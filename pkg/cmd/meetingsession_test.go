@@ -28,6 +28,8 @@ func TestMeetingSessionsCreate(t *testing.T) {
 			"--metadata", "{foo: bar}",
 			"--recording=true",
 			"--recording-export", "{bucket: meeting-recordings, prefix: weekly-planning}",
+			"--recording-retention", "{days: 30}",
+			"--recording-screenshare-participants", "overlap",
 			"--recording-view", "speaker_view",
 			"--speak-on-enter", "x",
 			"--summarize-on-end=true",
@@ -68,6 +70,8 @@ func TestMeetingSessionsCreate(t *testing.T) {
 			"--recording=true",
 			"--recording-export.bucket", "meeting-recordings",
 			"--recording-export.prefix", "weekly-planning",
+			"--recording-retention", "{days: 30}",
+			"--recording-screenshare-participants", "overlap",
 			"--recording-view", "speaker_view",
 			"--speak-on-enter", "x",
 			"--summarize-on-end=true",
@@ -111,6 +115,9 @@ func TestMeetingSessionsCreate(t *testing.T) {
 			"recording_export:\n" +
 			"  bucket: meeting-recordings\n" +
 			"  prefix: weekly-planning\n" +
+			"recording_retention:\n" +
+			"  days: 30\n" +
+			"recording_screenshare_participants: overlap\n" +
 			"recording_view: speaker_view\n" +
 			"speak_on_enter: x\n" +
 			"summarize_on_end: true\n" +
@@ -144,7 +151,7 @@ func TestMeetingSessionsUpdate(t *testing.T) {
 			"--api-key", "string",
 			"meeting-sessions", "update",
 			"--id", "mtgsess_a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-			"--bot-name", "x",
+			"--bot-name", "P",
 			"--join-at", "'2026-08-05T17:00:00Z'",
 		)
 	})
@@ -152,7 +159,7 @@ func TestMeetingSessionsUpdate(t *testing.T) {
 	t.Run("piping data", func(t *testing.T) {
 		// Test piping YAML data over stdin
 		pipeData := []byte("" +
-			"bot_name: x\n" +
+			"bot_name: P\n" +
 			"join_at: '2026-08-05T17:00:00Z'\n")
 		mocktest.TestRunMockTestWithPipeAndFlags(
 			t, pipeData,
@@ -199,6 +206,18 @@ func TestMeetingSessionsDeleteRecordingMedia(t *testing.T) {
 	})
 }
 
+func TestMeetingSessionsDeleteTranscript(t *testing.T) {
+	t.Skip("Mock server tests are disabled")
+	t.Run("regular flags", func(t *testing.T) {
+		mocktest.TestRunMockTestWithFlags(
+			t,
+			"--api-key", "string",
+			"meeting-sessions", "delete-transcript",
+			"--id", "mtgsess_a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+		)
+	})
+}
+
 func TestMeetingSessionsRetrieveEvents(t *testing.T) {
 	t.Skip("Mock server tests are disabled")
 	t.Run("regular flags", func(t *testing.T) {
@@ -209,6 +228,18 @@ func TestMeetingSessionsRetrieveEvents(t *testing.T) {
 			"--id", "mtgsess_a1b2c3d4-e5f6-7890-abcd-ef1234567890",
 			"--after", "0",
 			"--limit", "1",
+		)
+	})
+}
+
+func TestMeetingSessionsRetrieveMeeting(t *testing.T) {
+	t.Skip("Mock server tests are disabled")
+	t.Run("regular flags", func(t *testing.T) {
+		mocktest.TestRunMockTestWithFlags(
+			t,
+			"--api-key", "string",
+			"meeting-sessions", "retrieve-meeting",
+			"--id", "mtgsess_a1b2c3d4-e5f6-7890-abcd-ef1234567890",
 		)
 	})
 }

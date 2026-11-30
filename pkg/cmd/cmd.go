@@ -302,6 +302,8 @@ func init() {
 				Suggest:  true,
 				Commands: []*cli.Command{
 					&aiRetrieveConversationHistories,
+					&aiRetrieveSandboxAccess,
+					&aiRetrieveSandboxGPUTypes,
 					&aiSummarize,
 				},
 			},
@@ -572,17 +574,6 @@ func init() {
 					&aiEmbeddingsBucketsRetrieve,
 					&aiEmbeddingsBucketsList,
 					&aiEmbeddingsBucketsDelete,
-				},
-			},
-			{
-				Name:     "ai:fine-tuning:jobs",
-				Category: "API RESOURCE",
-				Suggest:  true,
-				Commands: []*cli.Command{
-					&aiFineTuningJobsCreate,
-					&aiFineTuningJobsRetrieve,
-					&aiFineTuningJobsList,
-					&aiFineTuningJobsCancel,
 				},
 			},
 			{
@@ -913,6 +904,58 @@ func init() {
 					&aiTestsTestFrameworkV1ScenariosRetrieveScenarioAgentProgress,
 					&aiTestsTestFrameworkV1ScenariosRunScenarios,
 					&aiTestsTestFrameworkV1ScenariosScenarioAgent,
+				},
+			},
+			{
+				Name:     "ai:sandboxes",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: []*cli.Command{
+					&aiSandboxesCreate,
+					&aiSandboxesRetrieve,
+					&aiSandboxesUpdate,
+					&aiSandboxesList,
+					&aiSandboxesRetrieveLogs,
+					&aiSandboxesRetrieveMetrics,
+					&aiSandboxesRetrieveWait,
+					&aiSandboxesTerminate,
+				},
+			},
+			{
+				Name:     "ai:sandboxes:execs",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: []*cli.Command{
+					&aiSandboxesExecsCreate,
+					&aiSandboxesExecsRetrieve,
+					&aiSandboxesExecsList,
+					&aiSandboxesExecsKill,
+				},
+			},
+			{
+				Name:     "ai:sandboxes:execs:stdin",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: []*cli.Command{
+					&aiSandboxesExecsStdinClose,
+				},
+			},
+			{
+				Name:     "ai:sandboxes:files",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: []*cli.Command{
+					&aiSandboxesFilesCreate,
+					&aiSandboxesFilesList,
+					&aiSandboxesFilesDeleteAll,
+				},
+			},
+			{
+				Name:     "ai:sandboxes:stdin",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: []*cli.Command{
+					&aiSandboxesStdinClose,
 				},
 			},
 			{
@@ -4115,7 +4158,9 @@ func init() {
 					&meetingSessionsList,
 					&meetingSessionsDelete,
 					&meetingSessionsDeleteRecordingMedia,
+					&meetingSessionsDeleteTranscript,
 					&meetingSessionsRetrieveEvents,
+					&meetingSessionsRetrieveMeeting,
 					&meetingSessionsRetrieveRecordings,
 					&meetingSessionsRetrieveTranscript,
 				},
@@ -4539,6 +4584,166 @@ func init() {
 				Suggest:  true,
 				Commands: []*cli.Command{
 					&meetingBotCalendarRetrieveOAuthCallback,
+				},
+			},
+			{
+				Name:     "dns-servers",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: []*cli.Command{
+					&dnsServersCreate,
+					&dnsServersRetrieve,
+					&dnsServersUpdate,
+					&dnsServersList,
+					&dnsServersDelete,
+				},
+			},
+			{
+				Name:     "iam",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: []*cli.Command{
+					&iamExplain,
+					&iamRetrieveAccessLogs,
+					&iamSimulate,
+				},
+			},
+			{
+				Name:     "iam:actions",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: []*cli.Command{
+					&iamActionsRetrieve,
+					&iamActionsList,
+				},
+			},
+			{
+				Name:     "iam:api-keys",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: []*cli.Command{
+					&iamAPIKeysList,
+					&iamAPIKeysDelete,
+				},
+			},
+			{
+				Name:     "iam:api-keys:actions",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: []*cli.Command{
+					&iamAPIKeysActionsActivate,
+					&iamAPIKeysActionsDeactivate,
+				},
+			},
+			{
+				Name:     "iam:api-keys:scopes",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: []*cli.Command{
+					&iamAPIKeysScopesCreate,
+					&iamAPIKeysScopesUpdate,
+					&iamAPIKeysScopesList,
+					&iamAPIKeysScopesDelete,
+				},
+			},
+			{
+				Name:     "iam:grants",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: []*cli.Command{
+					&iamGrantsCreate,
+					&iamGrantsList,
+					&iamGrantsDelete,
+				},
+			},
+			{
+				Name:     "iam:roles",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: []*cli.Command{
+					&iamRolesCreate,
+					&iamRolesRetrieve,
+					&iamRolesUpdate,
+					&iamRolesList,
+					&iamRolesDelete,
+				},
+			},
+			{
+				Name:     "iam:roles:statements",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: []*cli.Command{
+					&iamRolesStatementsCreate,
+					&iamRolesStatementsUpdate,
+					&iamRolesStatementsList,
+					&iamRolesStatementsDelete,
+				},
+			},
+			{
+				Name:     "iam:service-accounts",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: []*cli.Command{
+					&iamServiceAccountsCreate,
+					&iamServiceAccountsRetrieve,
+					&iamServiceAccountsUpdate,
+					&iamServiceAccountsList,
+					&iamServiceAccountsDelete,
+				},
+			},
+			{
+				Name:     "iam:service-accounts:actions",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: []*cli.Command{
+					&iamServiceAccountsActionsDisable,
+					&iamServiceAccountsActionsEnable,
+				},
+			},
+			{
+				Name:     "iam:service-accounts:tokens",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: []*cli.Command{
+					&iamServiceAccountsTokensCreate,
+					&iamServiceAccountsTokensRetrieve,
+					&iamServiceAccountsTokensUpdate,
+					&iamServiceAccountsTokensList,
+					&iamServiceAccountsTokensDelete,
+				},
+			},
+			{
+				Name:     "iam:service-accounts:tokens:actions",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: []*cli.Command{
+					&iamServiceAccountsTokensActionsActivate,
+					&iamServiceAccountsTokensActionsDeactivate,
+				},
+			},
+			{
+				Name:     "iam:settings",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: []*cli.Command{
+					&iamSettingsList,
+					&iamSettingsPatchAll,
+				},
+			},
+			{
+				Name:     "stt-integrations",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: []*cli.Command{
+					&sttIntegrationsCreate,
+					&sttIntegrationsRetrieve,
+					&sttIntegrationsUpdate,
+					&sttIntegrationsList,
+					&sttIntegrationsDelete,
+					&sttIntegrationsDisable,
+					&sttIntegrationsEnable,
+					&sttIntegrationsReplace,
+					&sttIntegrationsRetrieveDiscoverable,
 				},
 			},
 			{

@@ -32,6 +32,7 @@ func TestPhoneNumbersVoiceUpdate(t *testing.T) {
 			"--call-forwarding", "{call_forwarding_enabled: true, forwarding_type: always, forwards_to: '+13035559123'}",
 			"--call-recording", "{inbound_call_recording_channels: single, inbound_call_recording_enabled: true, inbound_call_recording_format: wav}",
 			"--caller-id-name-enabled=true",
+			"--caller-id-name-lookup-tier", "enhanced",
 			"--cnam-listing", "{cnam_listing_details: example, cnam_listing_enabled: true}",
 			"--inbound-call-screening", "disabled",
 			"--media-features", "{accept_any_rtp_packets_enabled: true, rtp_auto_adjust_enabled: true, t38_fax_gateway_enabled: true}",
@@ -58,6 +59,7 @@ func TestPhoneNumbersVoiceUpdate(t *testing.T) {
 			"--call-recording.inbound-call-recording-enabled=true",
 			"--call-recording.inbound-call-recording-format", "wav",
 			"--caller-id-name-enabled=true",
+			"--caller-id-name-lookup-tier", "enhanced",
 			"--cnam-listing.cnam-listing-details", "example",
 			"--cnam-listing.cnam-listing-enabled=true",
 			"--inbound-call-screening", "disabled",
@@ -82,6 +84,7 @@ func TestPhoneNumbersVoiceUpdate(t *testing.T) {
 			"  inbound_call_recording_enabled: true\n" +
 			"  inbound_call_recording_format: wav\n" +
 			"caller_id_name_enabled: true\n" +
+			"caller_id_name_lookup_tier: enhanced\n" +
 			"cnam_listing:\n" +
 			"  cnam_listing_details: example\n" +
 			"  cnam_listing_enabled: true\n" +

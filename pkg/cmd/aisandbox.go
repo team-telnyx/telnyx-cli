@@ -1,0 +1,694 @@
+// File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
+
+package cmd
+
+import (
+	"context"
+	"fmt"
+
+	"github.com/team-telnyx/telnyx-cli/internal/apiquery"
+	"github.com/team-telnyx/telnyx-cli/internal/requestflag"
+	"github.com/team-telnyx/telnyx-go/v4"
+	"github.com/team-telnyx/telnyx-go/v4/option"
+	"github.com/tidwall/gjson"
+	"github.com/urfave/cli/v3"
+)
+
+var aiSandboxesCreate = requestflag.WithInnerFlags(cli.Command{
+	Name:    "create",
+	Usage:   "Creates a sandbox and returns it at once in state `queued`. It then starts in\nthe background (`queued` → `preparing`, when its GPUs need preparing →\n`scheduled` → `starting` → `running`); follow it with\n`GET /ai/sandboxes/{sandbox_id}`, or wait for it to end with\n`GET /ai/sandboxes/{sandbox_id}/wait`.",
+	Suggest: true,
+	Flags: []cli.Flag{
+		&requestflag.Flag[map[string]any]{
+			Name:     "gpu",
+			Usage:    "The GPU type and count to rent. Only types listed by `GET /ai/sandbox-gpu-types` are accepted, with a count from their `allowed_counts`; anything else fails with `resources_not_allowed`. Currently each type lists one count, so the sandbox gets a whole node of that type.",
+			Required: true,
+			BodyPath: "gpu",
+		},
+		&requestflag.Flag[map[string]any]{
+			Name:     "image",
+			Usage:    "The container image to run. The image must be publicly pullable and have a `linux/amd64` variant.",
+			Required: true,
+			BodyPath: "image",
+		},
+		&requestflag.Flag[bool]{
+			Name:     "block-network",
+			Usage:    "No network at all, not even DNS (network mode `blocked`). Can't be combined with `cidr_allowlist`.",
+			Default:  false,
+			BodyPath: "block_network",
+		},
+		&requestflag.Flag[any]{
+			Name:     "cidr-allowlist",
+			Usage:    "Allow outbound traffic only to these CIDRs (network mode `allowlist`). Internal address ranges are always excluded; a CIDR entirely inside them fails with `cidr_not_allowed`. DNS isn't included: allow your resolver's addresses, or connect by IP. Can't be combined with `block_network`.",
+			BodyPath: "cidr_allowlist",
+		},
+		&requestflag.Flag[any]{
+			Name:     "command",
+			Usage:    "Full argv to run, replacing the image's ENTRYPOINT and CMD. Omit it to run the image's own ENTRYPOINT + CMD; if the image has neither, the sandbox ends with `termination_reason: no_command`.",
+			BodyPath: "command",
+		},
+		&requestflag.Flag[map[string]any]{
+			Name:     "env",
+			Usage:    "Environment variables, on top of the image's. Names must be POSIX names and can't start with `TELNYX_SANDBOX_`; at most 256 variables, 32 KiB each and 256 KiB in total (else `invalid_env`).",
+			BodyPath: "env",
+		},
+		&requestflag.Flag[*int64]{
+			Name:     "idle-timeout",
+			Usage:    "End the sandbox (reason `idle_timeout`) after this many seconds of no activity. Activity is an exec running, starting or finishing, and stdin written to an exec or to the main process. Reading output doesn't count, nor do file calls (reading, writing, listing or deleting files), nor does the main process's own work: a sandbox whose main process is a server, with nothing else going on, ends after `idle_timeout`. Must not exceed `timeout` when that is a number. Default: none.",
+			BodyPath: "idle_timeout",
+		},
+		&requestflag.Flag[*string]{
+			Name:     "log-bucket",
+			Usage:    "Your own Cloud Storage bucket for this sandbox's logs. It must exist, belong to your organization, be in the Cloud Storage region this service keeps sandbox logs in, and be writable; otherwise the create fails with `log_bucket_not_allowed`. Omit it to use a bucket created for you in your account, with a 30-day lifecycle rule; the sandbox waits for that bucket before it waits for capacity.",
+			BodyPath: "log_bucket",
+		},
+		&requestflag.Flag[*string]{
+			Name:     "name",
+			Usage:    "Optional name, unique among your non-terminated sandboxes (else `name_conflict`); reusable once the sandbox holding it is terminated. Look it up with `GET /ai/sandboxes?name=…`.",
+			BodyPath: "name",
+		},
+		&requestflag.Flag[int64]{
+			Name:     "queue-timeout",
+			Usage:    "How long to wait before placement, in seconds: resolving the image, waiting for capacity and preparing GPUs all count. Then the sandbox ends with `queue_timeout`, so with `0` it always does. Queued and preparing time isn't billed.",
+			Default:  600,
+			BodyPath: "queue_timeout",
+		},
+		&requestflag.Flag[map[string]any]{
+			Name:     "readiness-probe",
+			Usage:    "How to tell the sandbox is ready; drives the `ready` field. Set exactly one of `tcp_port` or `exec`; the other may be omitted or `null`.",
+			BodyPath: "readiness_probe",
+		},
+		&requestflag.Flag[map[string]any]{
+			Name:     "tags",
+			Usage:    "Your own key/value labels, e.g. `{\"project\": \"llm-ft\"}`. At most 20 tags; keys 1–63 characters, values up to 255. Filter on them with `GET /ai/sandboxes?tag[<key>]=<value>`.",
+			BodyPath: "tags",
+		},
+		&requestflag.Flag[*int64]{
+			Name:     "timeout",
+			Usage:    "Maximum lifetime in seconds. Omitted: 300 s. `null`: no limit; the sandbox runs until it's terminated. There's no maximum. Send an explicit `null` for no limit: a client that drops null fields gets the 300 s default.",
+			Default:  requestflag.Ptr[int64](300),
+			BodyPath: "timeout",
+		},
+		&requestflag.Flag[*string]{
+			Name:     "workdir",
+			Usage:    "Absolute working directory (else `invalid_workdir`). Defaults to the image's WorkingDir, then `/`. Execs default to it too.",
+			BodyPath: "workdir",
+		},
+		&requestflag.Flag[string]{
+			Name:       "idempotency-key",
+			HeaderPath: "Idempotency-Key",
+		},
+	},
+	Action:          handleAISandboxesCreate,
+	HideHelpCommand: true,
+}, map[string][]requestflag.HasOuterFlag{
+	"gpu": {
+		&requestflag.InnerFlag[int64]{
+			Name:       "gpu.count",
+			Usage:      "A count from the type's `allowed_counts`. Currently that's the node's GPU count, so the sandbox rents a whole node.",
+			InnerField: "count",
+		},
+		&requestflag.InnerFlag[string]{
+			Name:       "gpu.type",
+			Usage:      "GPU type, e.g. `B300`.",
+			InnerField: "type",
+		},
+	},
+	"image": {
+		&requestflag.InnerFlag[string]{
+			Name:       "image.ref",
+			Usage:      "Image reference, e.g. `ghcr.io/acme/trainer:1.4`. The image must be publicly pullable and have a `linux/amd64` variant. The registry must be a public DNS name; IP literals, `localhost`, single-label hosts and internal registries fail with `registry_not_allowed`.",
+			InnerField: "ref",
+		},
+	},
+})
+
+var aiSandboxesRetrieve = cli.Command{
+	Name:    "retrieve",
+	Usage:   "Returns one sandbox: its `state`, `termination_reason`, `exit_code` and `ready`,\nwhat was requested, and what was resolved. Poll it to follow a sandbox starting\nup (`state: running`, `ready: true`).",
+	Suggest: true,
+	Flags: []cli.Flag{
+		&requestflag.Flag[string]{
+			Name:      "sandbox-id",
+			Required:  true,
+			PathParam: "sandbox_id",
+		},
+	},
+	Action:          handleAISandboxesRetrieve,
+	HideHelpCommand: true,
+}
+
+var aiSandboxesUpdate = cli.Command{
+	Name:    "update",
+	Usage:   "Replaces the sandbox's whole tag set; `{}` clears it. Tags are the only thing\nyou can change after create; any other field is rejected. Works on terminated\nsandboxes too.",
+	Suggest: true,
+	Flags: []cli.Flag{
+		&requestflag.Flag[string]{
+			Name:      "sandbox-id",
+			Required:  true,
+			PathParam: "sandbox_id",
+		},
+		&requestflag.Flag[map[string]any]{
+			Name:     "tags",
+			Usage:    "Replaces the whole tag set; `{}` clears it. Your own key/value labels, e.g. `{\"project\": \"llm-ft\"}`. At most 20 tags; keys 1–63 characters, values up to 255. Filter on them with `GET /ai/sandboxes?tag[<key>]=<value>`.",
+			Required: true,
+			BodyPath: "tags",
+		},
+		&requestflag.Flag[string]{
+			Name:       "idempotency-key",
+			HeaderPath: "Idempotency-Key",
+		},
+	},
+	Action:          handleAISandboxesUpdate,
+	HideHelpCommand: true,
+}
+
+var aiSandboxesList = cli.Command{
+	Name:    "list",
+	Usage:   "Lists your organization's sandboxes, newest first. Without `state`, only\nnon-terminated sandboxes are listed; add `state=terminated` for finished ones.\nFilter by exact `name`, or by tags with `tag[<key>]=<value>`; every given tag\nmust match.",
+	Suggest: true,
+	Flags: []cli.Flag{
+		&requestflag.Flag[string]{
+			Name:      "name",
+			Usage:     "Exact sandbox name.",
+			QueryPath: "name",
+		},
+		&requestflag.Flag[int64]{
+			Name:      "page-number",
+			Usage:     "Page number (1-based).",
+			Default:   1,
+			QueryPath: "page[number]",
+		},
+		&requestflag.Flag[int64]{
+			Name:      "page-size",
+			Usage:     "Number of items per page (max 100).",
+			Default:   20,
+			QueryPath: "page[size]",
+		},
+		&requestflag.Flag[[]string]{
+			Name:      "state",
+			Usage:     "One or more states (repeat the parameter). Without it, only non-terminated sandboxes are listed.",
+			QueryPath: "state",
+		},
+		&requestflag.Flag[map[string]any]{
+			Name:      "tag",
+			Usage:     "Filter by tags: `tag[<key>]=<value>`, repeatable; every given tag must match.",
+			QueryPath: "tag",
+		},
+		&requestflag.Flag[int64]{
+			Name:  "max-items",
+			Usage: "The maximum number of items to return (use -1 for unlimited).",
+		},
+	},
+	Action:          handleAISandboxesList,
+	HideHelpCommand: true,
+}
+
+var aiSandboxesRetrieveLogs = cli.Command{
+	Name:    "retrieve-logs",
+	Usage:   "The output (stdout and stderr) of the sandbox's main process. Exec output isn't\nincluded; read it through the exec attach WebSocket.",
+	Suggest: true,
+	Flags: []cli.Flag{
+		&requestflag.Flag[string]{
+			Name:      "sandbox-id",
+			Required:  true,
+			PathParam: "sandbox_id",
+		},
+		&requestflag.Flag[bool]{
+			Name:      "follow",
+			Usage:     "`false`: one page of stored output as JSON. `true`: a Server-Sent Events stream of the stored output, then new output as it's stored, until the sandbox ends.",
+			Default:   false,
+			QueryPath: "follow",
+		},
+		&requestflag.Flag[string]{
+			Name:      "page-after",
+			Usage:     "Continue after this position (`meta.next_page_after`, or an event `id`). Omit it to start at the beginning of the retained log.",
+			QueryPath: "page[after]",
+		},
+		&requestflag.Flag[int64]{
+			Name:      "page-size",
+			Usage:     "Entries per page (max 100); `follow=false` only.",
+			Default:   20,
+			QueryPath: "page[size]",
+		},
+		&requestflag.Flag[string]{
+			Name:      "stream",
+			Usage:     "Which output stream a line came from.",
+			QueryPath: "stream",
+		},
+		&requestflag.Flag[string]{
+			Name:       "last-event-id",
+			HeaderPath: "Last-Event-ID",
+		},
+	},
+	Action:          handleAISandboxesRetrieveLogs,
+	HideHelpCommand: true,
+}
+
+var aiSandboxesRetrieveMetrics = cli.Command{
+	Name:    "retrieve-metrics",
+	Usage:   "The latest values plus a per-minute series for a time range: CPU, memory, disk\nand network. The range defaults to the last 60 minutes of the sandbox's life (up\nto now, or to its end) and spans at most 24 h; the series has one point per 60\ns, is empty where nothing is stored, and is kept 30 days.",
+	Suggest: true,
+	Flags: []cli.Flag{
+		&requestflag.Flag[string]{
+			Name:      "sandbox-id",
+			Required:  true,
+			PathParam: "sandbox_id",
+		},
+		&requestflag.Flag[any]{
+			Name:      "from",
+			Usage:     "Start of the range (RFC 3339, with a UTC offset). Default: 60 minutes before `to`, clipped to the sandbox's lifetime.",
+			QueryPath: "from",
+		},
+		&requestflag.Flag[any]{
+			Name:      "to",
+			Usage:     "End of the range (RFC 3339, with a UTC offset). Default: now, or the sandbox's end if it has ended.",
+			QueryPath: "to",
+		},
+	},
+	Action:          handleAISandboxesRetrieveMetrics,
+	HideHelpCommand: true,
+}
+
+var aiSandboxesRetrieveWait = cli.Command{
+	Name:    "retrieve-wait",
+	Usage:   "Long-poll: returns as soon as the sandbox is `terminated`, or after at most 10\ns, whichever comes first, always with `200` and the sandbox as it is then. If\n`state` isn't `terminated` yet, call again. This is how you wait for a\nlong-running sandbox without holding one connection open.",
+	Suggest: true,
+	Flags: []cli.Flag{
+		&requestflag.Flag[string]{
+			Name:      "sandbox-id",
+			Required:  true,
+			PathParam: "sandbox_id",
+		},
+		&requestflag.Flag[int64]{
+			Name:      "timeout",
+			Usage:     "Seconds to wait. The server waits at most 10 s; larger values are clamped. `0` returns at once.",
+			Default:   10,
+			QueryPath: "timeout",
+		},
+	},
+	Action:          handleAISandboxesRetrieveWait,
+	HideHelpCommand: true,
+}
+
+var aiSandboxesTerminate = cli.Command{
+	Name:    "terminate",
+	Usage:   "Stops the sandbox. A queued or preparing sandbox is cancelled at once. A sandbox\nthat has been placed is stopped asynchronously: its processes get `SIGTERM`,\nthen `SIGKILL` if they're still running after a grace period, and it reaches\n`terminated` with `termination_reason: terminated_by_user` and the main\nprocess's `exit_code` if it ran. The response shows the sandbox as it is now;\nuse `GET /ai/sandboxes/{sandbox_id}/wait` to see it end.",
+	Suggest: true,
+	Flags: []cli.Flag{
+		&requestflag.Flag[string]{
+			Name:      "sandbox-id",
+			Required:  true,
+			PathParam: "sandbox_id",
+		},
+		&requestflag.Flag[string]{
+			Name:       "idempotency-key",
+			HeaderPath: "Idempotency-Key",
+		},
+	},
+	Action:          handleAISandboxesTerminate,
+	HideHelpCommand: true,
+}
+
+func handleAISandboxesCreate(ctx context.Context, cmd *cli.Command) error {
+	client := telnyx.NewClient(getDefaultRequestOptions(cmd)...)
+	unusedArgs := cmd.Args().Slice()
+
+	if len(unusedArgs) > 0 {
+		return fmt.Errorf("Unexpected extra arguments: %v", unusedArgs)
+	}
+
+	options, err := flagOptions(
+		cmd,
+		apiquery.NestedQueryFormatBrackets,
+		apiquery.ArrayQueryFormatComma,
+		ApplicationJSON,
+		false,
+	)
+	if err != nil {
+		return err
+	}
+
+	params := telnyx.AISandboxNewParams{}
+
+	var res []byte
+	options = append(options, option.WithResponseBodyInto(&res))
+	_, err = client.AI.Sandboxes.New(ctx, params, options...)
+	if err != nil {
+		return err
+	}
+
+	obj := gjson.ParseBytes(res)
+	format := cmd.Root().String("format")
+	explicitFormat := cmd.Root().IsSet("format")
+	transform := cmd.Root().String("transform")
+	return ShowJSON(obj, ShowJSONOpts{
+		ExplicitFormat: explicitFormat,
+		Format:         format,
+		RawOutput:      cmd.Root().Bool("raw-output"),
+		Title:          "ai:sandboxes create",
+		Transform:      transform,
+	})
+}
+
+func handleAISandboxesRetrieve(ctx context.Context, cmd *cli.Command) error {
+	client := telnyx.NewClient(getDefaultRequestOptions(cmd)...)
+	unusedArgs := cmd.Args().Slice()
+	if !cmd.IsSet("sandbox-id") && len(unusedArgs) > 0 {
+		cmd.Set("sandbox-id", unusedArgs[0])
+		unusedArgs = unusedArgs[1:]
+	}
+	if len(unusedArgs) > 0 {
+		return fmt.Errorf("Unexpected extra arguments: %v", unusedArgs)
+	}
+
+	options, err := flagOptions(
+		cmd,
+		apiquery.NestedQueryFormatBrackets,
+		apiquery.ArrayQueryFormatComma,
+		EmptyBody,
+		false,
+	)
+	if err != nil {
+		return err
+	}
+
+	var res []byte
+	options = append(options, option.WithResponseBodyInto(&res))
+	_, err = client.AI.Sandboxes.Get(ctx, cmd.Value("sandbox-id").(string), options...)
+	if err != nil {
+		return err
+	}
+
+	obj := gjson.ParseBytes(res)
+	format := cmd.Root().String("format")
+	explicitFormat := cmd.Root().IsSet("format")
+	transform := cmd.Root().String("transform")
+	return ShowJSON(obj, ShowJSONOpts{
+		ExplicitFormat: explicitFormat,
+		Format:         format,
+		RawOutput:      cmd.Root().Bool("raw-output"),
+		Title:          "ai:sandboxes retrieve",
+		Transform:      transform,
+	})
+}
+
+func handleAISandboxesUpdate(ctx context.Context, cmd *cli.Command) error {
+	client := telnyx.NewClient(getDefaultRequestOptions(cmd)...)
+	unusedArgs := cmd.Args().Slice()
+	if !cmd.IsSet("sandbox-id") && len(unusedArgs) > 0 {
+		cmd.Set("sandbox-id", unusedArgs[0])
+		unusedArgs = unusedArgs[1:]
+	}
+	if len(unusedArgs) > 0 {
+		return fmt.Errorf("Unexpected extra arguments: %v", unusedArgs)
+	}
+
+	options, err := flagOptions(
+		cmd,
+		apiquery.NestedQueryFormatBrackets,
+		apiquery.ArrayQueryFormatComma,
+		ApplicationJSON,
+		false,
+	)
+	if err != nil {
+		return err
+	}
+
+	params := telnyx.AISandboxUpdateParams{}
+
+	var res []byte
+	options = append(options, option.WithResponseBodyInto(&res))
+	_, err = client.AI.Sandboxes.Update(
+		ctx,
+		cmd.Value("sandbox-id").(string),
+		params,
+		options...,
+	)
+	if err != nil {
+		return err
+	}
+
+	obj := gjson.ParseBytes(res)
+	format := cmd.Root().String("format")
+	explicitFormat := cmd.Root().IsSet("format")
+	transform := cmd.Root().String("transform")
+	return ShowJSON(obj, ShowJSONOpts{
+		ExplicitFormat: explicitFormat,
+		Format:         format,
+		RawOutput:      cmd.Root().Bool("raw-output"),
+		Title:          "ai:sandboxes update",
+		Transform:      transform,
+	})
+}
+
+func handleAISandboxesList(ctx context.Context, cmd *cli.Command) error {
+	client := telnyx.NewClient(getDefaultRequestOptions(cmd)...)
+	unusedArgs := cmd.Args().Slice()
+
+	if len(unusedArgs) > 0 {
+		return fmt.Errorf("Unexpected extra arguments: %v", unusedArgs)
+	}
+
+	options, err := flagOptions(
+		cmd,
+		apiquery.NestedQueryFormatBrackets,
+		apiquery.ArrayQueryFormatComma,
+		EmptyBody,
+		false,
+	)
+	if err != nil {
+		return err
+	}
+
+	params := telnyx.AISandboxListParams{}
+
+	format := cmd.Root().String("format")
+	explicitFormat := cmd.Root().IsSet("format")
+	transform := cmd.Root().String("transform")
+	if format == "raw" {
+		var res []byte
+		options = append(options, option.WithResponseBodyInto(&res))
+		_, err = client.AI.Sandboxes.List(ctx, params, options...)
+		if err != nil {
+			return err
+		}
+		obj := gjson.ParseBytes(res)
+		return ShowJSON(obj, ShowJSONOpts{
+			ExplicitFormat: explicitFormat,
+			Format:         format,
+			RawOutput:      cmd.Root().Bool("raw-output"),
+			Title:          "ai:sandboxes list",
+			Transform:      transform,
+		})
+	} else {
+		iter := client.AI.Sandboxes.ListAutoPaging(ctx, params, options...)
+		maxItems := int64(-1)
+		if cmd.IsSet("max-items") {
+			maxItems = cmd.Value("max-items").(int64)
+		}
+		return ShowJSONIterator(iter, maxItems, ShowJSONOpts{
+			ExplicitFormat: explicitFormat,
+			Format:         format,
+			RawOutput:      cmd.Root().Bool("raw-output"),
+			Title:          "ai:sandboxes list",
+			Transform:      transform,
+		})
+	}
+}
+
+func handleAISandboxesRetrieveLogs(ctx context.Context, cmd *cli.Command) error {
+	client := telnyx.NewClient(getDefaultRequestOptions(cmd)...)
+	unusedArgs := cmd.Args().Slice()
+	if !cmd.IsSet("sandbox-id") && len(unusedArgs) > 0 {
+		cmd.Set("sandbox-id", unusedArgs[0])
+		unusedArgs = unusedArgs[1:]
+	}
+	if len(unusedArgs) > 0 {
+		return fmt.Errorf("Unexpected extra arguments: %v", unusedArgs)
+	}
+
+	options, err := flagOptions(
+		cmd,
+		apiquery.NestedQueryFormatBrackets,
+		apiquery.ArrayQueryFormatComma,
+		EmptyBody,
+		false,
+	)
+	if err != nil {
+		return err
+	}
+
+	params := telnyx.AISandboxGetLogsParams{}
+
+	var res []byte
+	options = append(options, option.WithResponseBodyInto(&res))
+	_, err = client.AI.Sandboxes.GetLogs(
+		ctx,
+		cmd.Value("sandbox-id").(string),
+		params,
+		options...,
+	)
+	if err != nil {
+		return err
+	}
+
+	obj := gjson.ParseBytes(res)
+	format := cmd.Root().String("format")
+	explicitFormat := cmd.Root().IsSet("format")
+	transform := cmd.Root().String("transform")
+	return ShowJSON(obj, ShowJSONOpts{
+		ExplicitFormat: explicitFormat,
+		Format:         format,
+		RawOutput:      cmd.Root().Bool("raw-output"),
+		Title:          "ai:sandboxes retrieve-logs",
+		Transform:      transform,
+	})
+}
+
+func handleAISandboxesRetrieveMetrics(ctx context.Context, cmd *cli.Command) error {
+	client := telnyx.NewClient(getDefaultRequestOptions(cmd)...)
+	unusedArgs := cmd.Args().Slice()
+	if !cmd.IsSet("sandbox-id") && len(unusedArgs) > 0 {
+		cmd.Set("sandbox-id", unusedArgs[0])
+		unusedArgs = unusedArgs[1:]
+	}
+	if len(unusedArgs) > 0 {
+		return fmt.Errorf("Unexpected extra arguments: %v", unusedArgs)
+	}
+
+	options, err := flagOptions(
+		cmd,
+		apiquery.NestedQueryFormatBrackets,
+		apiquery.ArrayQueryFormatComma,
+		EmptyBody,
+		false,
+	)
+	if err != nil {
+		return err
+	}
+
+	params := telnyx.AISandboxGetMetricsParams{}
+
+	var res []byte
+	options = append(options, option.WithResponseBodyInto(&res))
+	_, err = client.AI.Sandboxes.GetMetrics(
+		ctx,
+		cmd.Value("sandbox-id").(string),
+		params,
+		options...,
+	)
+	if err != nil {
+		return err
+	}
+
+	obj := gjson.ParseBytes(res)
+	format := cmd.Root().String("format")
+	explicitFormat := cmd.Root().IsSet("format")
+	transform := cmd.Root().String("transform")
+	return ShowJSON(obj, ShowJSONOpts{
+		ExplicitFormat: explicitFormat,
+		Format:         format,
+		RawOutput:      cmd.Root().Bool("raw-output"),
+		Title:          "ai:sandboxes retrieve-metrics",
+		Transform:      transform,
+	})
+}
+
+func handleAISandboxesRetrieveWait(ctx context.Context, cmd *cli.Command) error {
+	client := telnyx.NewClient(getDefaultRequestOptions(cmd)...)
+	unusedArgs := cmd.Args().Slice()
+	if !cmd.IsSet("sandbox-id") && len(unusedArgs) > 0 {
+		cmd.Set("sandbox-id", unusedArgs[0])
+		unusedArgs = unusedArgs[1:]
+	}
+	if len(unusedArgs) > 0 {
+		return fmt.Errorf("Unexpected extra arguments: %v", unusedArgs)
+	}
+
+	options, err := flagOptions(
+		cmd,
+		apiquery.NestedQueryFormatBrackets,
+		apiquery.ArrayQueryFormatComma,
+		EmptyBody,
+		false,
+	)
+	if err != nil {
+		return err
+	}
+
+	params := telnyx.AISandboxGetWaitParams{}
+
+	var res []byte
+	options = append(options, option.WithResponseBodyInto(&res))
+	_, err = client.AI.Sandboxes.GetWait(
+		ctx,
+		cmd.Value("sandbox-id").(string),
+		params,
+		options...,
+	)
+	if err != nil {
+		return err
+	}
+
+	obj := gjson.ParseBytes(res)
+	format := cmd.Root().String("format")
+	explicitFormat := cmd.Root().IsSet("format")
+	transform := cmd.Root().String("transform")
+	return ShowJSON(obj, ShowJSONOpts{
+		ExplicitFormat: explicitFormat,
+		Format:         format,
+		RawOutput:      cmd.Root().Bool("raw-output"),
+		Title:          "ai:sandboxes retrieve-wait",
+		Transform:      transform,
+	})
+}
+
+func handleAISandboxesTerminate(ctx context.Context, cmd *cli.Command) error {
+	client := telnyx.NewClient(getDefaultRequestOptions(cmd)...)
+	unusedArgs := cmd.Args().Slice()
+	if !cmd.IsSet("sandbox-id") && len(unusedArgs) > 0 {
+		cmd.Set("sandbox-id", unusedArgs[0])
+		unusedArgs = unusedArgs[1:]
+	}
+	if len(unusedArgs) > 0 {
+		return fmt.Errorf("Unexpected extra arguments: %v", unusedArgs)
+	}
+
+	options, err := flagOptions(
+		cmd,
+		apiquery.NestedQueryFormatBrackets,
+		apiquery.ArrayQueryFormatComma,
+		EmptyBody,
+		false,
+	)
+	if err != nil {
+		return err
+	}
+
+	params := telnyx.AISandboxTerminateParams{}
+
+	var res []byte
+	options = append(options, option.WithResponseBodyInto(&res))
+	_, err = client.AI.Sandboxes.Terminate(
+		ctx,
+		cmd.Value("sandbox-id").(string),
+		params,
+		options...,
+	)
+	if err != nil {
+		return err
+	}
+
+	obj := gjson.ParseBytes(res)
+	format := cmd.Root().String("format")
+	explicitFormat := cmd.Root().IsSet("format")
+	transform := cmd.Root().String("transform")
+	return ShowJSON(obj, ShowJSONOpts{
+		ExplicitFormat: explicitFormat,
+		Format:         format,
+		RawOutput:      cmd.Root().Bool("raw-output"),
+		Title:          "ai:sandboxes terminate",
+		Transform:      transform,
+	})
+}

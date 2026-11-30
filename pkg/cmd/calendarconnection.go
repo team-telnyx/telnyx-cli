@@ -62,7 +62,7 @@ var calendarConnectionsUpdate = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[*string]{
 			Name:     "bot-name",
-			Usage:    "Bot display name; null clears the override.",
+			Usage:    "Bot display name; null clears the override. Must contain at least one non-whitespace character.",
 			BodyPath: "bot_name",
 		},
 		&requestflag.Flag[map[string]any]{

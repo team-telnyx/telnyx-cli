@@ -205,6 +205,11 @@ var uacConnectionsCreate = requestflag.WithInnerFlags(cli.Command{
 			Usage:      "The SIP proxy address of the external SIP peer used for registrations and outbound call routing.",
 			InnerField: "proxy",
 		},
+		&requestflag.InnerFlag[string]{
+			Name:       "external-uac-settings.secure-media",
+			Usage:      "Controls media encryption for calls from Telnyx to the external PBX. auto follows the SIP transport: SRTP with TLS, plain RTP with UDP or TCP. always requires SRTP on any transport. never uses plain RTP on any transport, including TLS. This does not change SIP signaling transport or PBX-to-Telnyx media behavior. Omit on update to preserve the saved value; send auto to restore transport-based behavior. Null and values outside the enum are rejected.",
+			InnerField: "secure_media",
+		},
 		&requestflag.InnerFlag[*string]{
 			Name:       "external-uac-settings.transport",
 			Usage:      "The transport protocol used for SIP signaling when communicating with the external SIP peer. One of UDP, TLS, or TCP.",
@@ -604,6 +609,11 @@ var uacConnectionsUpdate = requestflag.WithInnerFlags(cli.Command{
 			Name:       "external-uac-settings.proxy",
 			Usage:      "The SIP proxy address of the external SIP peer used for registrations and outbound call routing.",
 			InnerField: "proxy",
+		},
+		&requestflag.InnerFlag[string]{
+			Name:       "external-uac-settings.secure-media",
+			Usage:      "Controls media encryption for calls from Telnyx to the external PBX. auto follows the SIP transport: SRTP with TLS, plain RTP with UDP or TCP. always requires SRTP on any transport. never uses plain RTP on any transport, including TLS. This does not change SIP signaling transport or PBX-to-Telnyx media behavior. Omit on update to preserve the saved value; send auto to restore transport-based behavior. Null and values outside the enum are rejected.",
+			InnerField: "secure_media",
 		},
 		&requestflag.InnerFlag[*string]{
 			Name:       "external-uac-settings.transport",

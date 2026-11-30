@@ -16,6 +16,7 @@ func TestMessaging10dlcBrandExternalVettingList(t *testing.T) {
 			"--api-key", "string",
 			"messaging-10dlc:brand:external-vetting", "list",
 			"--brand-id", "brandId",
+			"--vetting-status", "PENDING",
 		)
 	})
 }

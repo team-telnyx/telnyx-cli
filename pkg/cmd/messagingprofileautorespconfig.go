@@ -26,22 +26,25 @@ var messagingProfilesAutorespConfigsCreate = cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:     "country-code",
+			Usage:    "ISO 3166-1 alpha-2 code of the sender's country the rule applies to, or `*` for every country. A rule for the sender's country takes precedence over a `*` rule, keyword by keyword. A `*` rule must include its `op`'s default keyword, exactly as written: `STOP` for `stop`, `START` for `start`, `HELP` for `info`.",
 			Required: true,
 			BodyPath: "country_code",
 		},
 		&requestflag.Flag[[]string]{
 			Name:     "keyword",
+			Usage:    "Keywords that trigger this rule, 1 to 20 characters each. Matching ignores case and surrounding spaces, and a keyword can appear in only one rule per messaging profile and `country_code`. Reserved keywords can only be used with one `op`: `STOP`, `STOPALL`, `STOP ALL`, `END`, `CANCEL`, `UNSUBSCRIBE`, `QUIT`, `REVOKE`, `OPT OUT`, `OPTOUT` and `OPT-OUT` with `stop`; `START` and `UNSTOP` with `start`; `HELP` with `info`. A rule created before these limits may keep an existing keyword that breaks them when updated with the same `op`.",
 			Required: true,
 			BodyPath: "keywords",
 		},
 		&requestflag.Flag[string]{
 			Name:     "op",
-			Usage:    `Allowed values: "start", "stop", "info".`,
+			Usage:    "What a matching inbound message does: `stop` opts the sender out (creates a block rule), `start` opts them back in (removes it), and `info` only sends `resp_text`.",
 			Required: true,
 			BodyPath: "op",
 		},
 		&requestflag.Flag[string]{
 			Name:     "resp-text",
+			Usage:    "Reply sent to the sender when the rule matches.",
 			BodyPath: "resp_text",
 		},
 	},
@@ -86,22 +89,25 @@ var messagingProfilesAutorespConfigsUpdate = cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:     "country-code",
+			Usage:    "ISO 3166-1 alpha-2 code of the sender's country the rule applies to, or `*` for every country. A rule for the sender's country takes precedence over a `*` rule, keyword by keyword. A `*` rule must include its `op`'s default keyword, exactly as written: `STOP` for `stop`, `START` for `start`, `HELP` for `info`.",
 			Required: true,
 			BodyPath: "country_code",
 		},
 		&requestflag.Flag[[]string]{
 			Name:     "keyword",
+			Usage:    "Keywords that trigger this rule, 1 to 20 characters each. Matching ignores case and surrounding spaces, and a keyword can appear in only one rule per messaging profile and `country_code`. Reserved keywords can only be used with one `op`: `STOP`, `STOPALL`, `STOP ALL`, `END`, `CANCEL`, `UNSUBSCRIBE`, `QUIT`, `REVOKE`, `OPT OUT`, `OPTOUT` and `OPT-OUT` with `stop`; `START` and `UNSTOP` with `start`; `HELP` with `info`. A rule created before these limits may keep an existing keyword that breaks them when updated with the same `op`.",
 			Required: true,
 			BodyPath: "keywords",
 		},
 		&requestflag.Flag[string]{
 			Name:     "op",
-			Usage:    `Allowed values: "start", "stop", "info".`,
+			Usage:    "What a matching inbound message does: `stop` opts the sender out (creates a block rule), `start` opts them back in (removes it), and `info` only sends `resp_text`.",
 			Required: true,
 			BodyPath: "op",
 		},
 		&requestflag.Flag[string]{
 			Name:     "resp-text",
+			Usage:    "Reply sent to the sender when the rule matches.",
 			BodyPath: "resp_text",
 		},
 	},

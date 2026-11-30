@@ -16,7 +16,7 @@ import (
 
 var aiTypesafeV1Systemone = cli.Command{
 	Name:    "systemone",
-	Usage:   "**Beta API.** Choose telnyx/decision-flash for the lowest cost and latency, or\ntelnyx/decision-pro for decisions that require long context, including inputs\nbeyond Jev’s 32k per-decision limit. Omitted model defaults to\ntelnyx/decision-flash.",
+	Usage:   "Choose telnyx/decision-flash for the lowest cost and latency, or\ntelnyx/decision-pro for decisions that require long context, including inputs\nbeyond Jev’s 32k per-decision limit. Omitted model defaults to\ntelnyx/decision-flash.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{

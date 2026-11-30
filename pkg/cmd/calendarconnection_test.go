@@ -52,7 +52,7 @@ func TestCalendarConnectionsUpdate(t *testing.T) {
 			"calendar-connections", "update",
 			"--id", "id",
 			"--auto-join-policy", "all_meetings",
-			"--bot-name", "x",
+			"--bot-name", "P",
 			"--default-assistant", "{id: x, audio_gate: half_duplex, dynamic_variables: {foo: string}, leave_on_end: true}",
 			"--default-barge-in=true",
 			"--default-recording=true",
@@ -74,7 +74,7 @@ func TestCalendarConnectionsUpdate(t *testing.T) {
 			"calendar-connections", "update",
 			"--id", "id",
 			"--auto-join-policy", "all_meetings",
-			"--bot-name", "x",
+			"--bot-name", "P",
 			"--default-assistant.id", "x",
 			"--default-assistant.audio-gate", "half_duplex",
 			"--default-assistant.dynamic-variables", "{foo: string}",
@@ -93,7 +93,7 @@ func TestCalendarConnectionsUpdate(t *testing.T) {
 		// Test piping YAML data over stdin
 		pipeData := []byte("" +
 			"auto_join_policy: all_meetings\n" +
-			"bot_name: x\n" +
+			"bot_name: P\n" +
 			"default_assistant:\n" +
 			"  id: x\n" +
 			"  audio_gate: half_duplex\n" +

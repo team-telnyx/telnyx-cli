@@ -51,9 +51,14 @@ var phoneNumbersVoiceUpdate = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[bool]{
 			Name:     "caller-id-name-enabled",
-			Usage:    "Controls whether the caller ID name is enabled for this phone number.",
+			Usage:    "Enables inbound caller name lookup for calls to this phone number. Turning lookup off retains the saved lookup tier.",
 			Default:  false,
 			BodyPath: "caller_id_name_enabled",
+		},
+		&requestflag.Flag[string]{
+			Name:     "caller-id-name-lookup-tier",
+			Usage:    "The inbound caller name lookup tier. The initial tier is `standard`. This setting applies when `caller_id_name_enabled` is true. Omit this field to keep the saved tier.",
+			BodyPath: "caller_id_name_lookup_tier",
 		},
 		&requestflag.Flag[map[string]any]{
 			Name:     "cnam-listing",
