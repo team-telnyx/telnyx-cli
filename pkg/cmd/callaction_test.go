@@ -52,20 +52,23 @@ func TestCallsActionsAnswer(t *testing.T) {
 			"--api-key", "string",
 			"calls:actions", "answer",
 			"--call-control-id", "call_control_id",
-			"--assistant", "{id: asst_123, dynamic_variables: {customer_name: John, account_id: ACC-12345}, external_llm: {authentication_method: token, base_url: base_url, certificate_ref: certificate_ref, forward_metadata: true, llm_api_key_ref: llm_api_key_ref, model: model, token_retrieval_url: token_retrieval_url}, fallback_config: {external_llm: {authentication_method: token, base_url: base_url, certificate_ref: certificate_ref, forward_metadata: true, llm_api_key_ref: llm_api_key_ref, model: model, token_retrieval_url: token_retrieval_url}, llm_api_key_ref: llm_api_key_ref, model: model}, greeting: greeting, instructions: You are a friendly voice assistant., llm_api_key_ref: my_llm_api_key, mcp_servers: [{foo: bar}], model: gpt-4o, name: name, observability_settings: {foo: bar}, openai_api_key_ref: my_openai_api_key, tools: [{book_appointment: {api_key_ref: my_calcom_api_key, event_type_id: 0, attendee_name: attendee_name, attendee_timezone: attendee_timezone}, type: book_appointment}], transcription: {language: language, model: distil-whisper/distil-large-v2}, voice_settings: {voice: voice, api_key_ref: api_key_ref, background_audio: {type: predefined_media, value: silence, volume: 0.1}, expressive_mode: true, language_boost: auto, similarity_boost: 0, speed: 0, style: 0, temperature: 0, use_speaker_boost: true, voice_speed: 0}}",
+			"--assistant", "{id: asst_123, dynamic_variables: {customer_name: John, account_id: ACC-12345}, external_llm: {authentication_method: token, base_url: base_url, certificate_ref: certificate_ref, forward_metadata: true, llm_api_key_ref: llm_api_key_ref, model: model, token_retrieval_url: token_retrieval_url}, fallback_config: {external_llm: {authentication_method: token, base_url: base_url, certificate_ref: certificate_ref, forward_metadata: true, llm_api_key_ref: llm_api_key_ref, model: model, token_retrieval_url: token_retrieval_url}, llm_api_key_ref: llm_api_key_ref, model: model}, greeting: greeting, instructions: You are a friendly voice assistant., llm_api_key_ref: my_llm_api_key, mcp_servers: [{foo: bar}], model: gpt-4o, name: name, observability_settings: {foo: bar}, openai_api_key_ref: my_openai_api_key, tools: [{book_appointment: {api_key_ref: my_calcom_api_key, event_type_id: 0, attendee_name: attendee_name, attendee_timezone: attendee_timezone}, type: book_appointment}], transcription: {api_key_ref: api_key_ref, language: language, model: distil-whisper/distil-large-v2}, voice_settings: {voice: voice, api_key_ref: api_key_ref, background_audio: {type: predefined_media, value: silence, volume: 0.1}, expressive_mode: true, language_boost: auto, similarity_boost: 0, speed: 0, style: 0, temperature: 0, use_speaker_boost: true, voice_speed: 0}}",
 			"--billing-group-id", "f5586561-8ff0-4291-a0ac-84fe544797bd",
 			"--client-state", "aGF2ZSBhIG5pY2UgZGF5ID1d",
 			"--command-id", "891510ac-f3e4-11e8-af5b-de00688a4901",
-			"--conversation-relay-config", "{url: wss://example.com/conversation-relay, custom_parameters: {customer_id: bar}, dtmf_detection: true, greeting: Hi! Ask me anything!, interruptible: speech, interruptible_greeting: dtmf, interruption_settings: {enable: true, interruptible: speech, interruptible_greeting: speech, welcome_greeting_interruptible: speech}, language: en-US, languages: [{language: en-US, speech_model: nova-3, transcription_engine: Deepgram, transcription_engine_config: {eager_eot_threshold: 0.5, eot_threshold: 0.5, interim_results: true}, transcription_provider: Deepgram, tts_provider: telnyx, voice: Telnyx.Ultra.alloy, voice_settings: {type: elevenlabs, api_key_ref: my_elevenlabs_api_key}}], provider: elevenlabs, structured_provider: {voice_id: bar, model_id: bar}, transcription_engine: Google, transcription_engine_config: {eager_eot_threshold: 0.5, eot_threshold: 0.5, interim_results: true}, tts_provider: telnyx, voice: Telnyx.KokoroTTS.af, voice_settings: {type: telnyx, voice_speed: 1}}",
+			"--conversation-relay-config", "{url: wss://example.com/conversation-relay, custom_parameters: {customer_id: bar}, dtmf_detection: true, events: [speaker-events, tokens-played], greeting: Hi! Ask me anything!, interruptible: speech, interruptible_greeting: dtmf, interruption_settings: {enable: true, interruptible: speech, interruptible_greeting: speech, welcome_greeting_interruptible: speech}, language: en-US, languages: [{language: en-US, speech_model: nova-3, transcription_engine: Deepgram, transcription_engine_config: {eager_eot_threshold: 0.5, eot_threshold: 0.5, interim_results: true}, transcription_provider: Deepgram, tts_provider: telnyx, voice: Telnyx.Ultra.alloy, voice_settings: {type: elevenlabs, api_key_ref: my_elevenlabs_api_key}}], provider: elevenlabs, structured_provider: {voice_id: bar, model_id: bar}, transcription_engine: Google, transcription_engine_config: {eager_eot_threshold: 0.5, eot_threshold: 0.5, interim_results: true}, tts_provider: telnyx, voice: Telnyx.KokoroTTS.af, voice_settings: {type: telnyx, voice_speed: 1}}",
 			"--custom-header", "{name: head_1, value: val_1}",
 			"--custom-header", "{name: head_2, value: val_2}",
 			"--deepfake-detection", "{enabled: true, rtp_timeout: 30, timeout: 15}",
+			"--enable-reconnect=true",
 			"--preferred-codecs", "G722,PCMU,PCMA,G729,OPUS,VP8,H264",
 			"--record", "record-from-answer",
 			"--record-channels", "single",
 			"--record-custom-file-name", "my_recording_file_name",
 			"--record-format", "wav",
 			"--record-max-length", "1000",
+			"--record-redaction", "pci",
+			"--record-redaction", "pii",
 			"--record-timeout-secs", "100",
 			"--record-track", "outbound",
 			"--record-trim", "trim-silence",
@@ -111,7 +114,7 @@ func TestCallsActionsAnswer(t *testing.T) {
 			"--assistant.observability-settings", "{foo: bar}",
 			"--assistant.openai-api-key-ref", "my_openai_api_key",
 			"--assistant.tools", "[{book_appointment: {api_key_ref: my_calcom_api_key, event_type_id: 0, attendee_name: attendee_name, attendee_timezone: attendee_timezone}, type: book_appointment}]",
-			"--assistant.transcription", "{language: language, model: distil-whisper/distil-large-v2}",
+			"--assistant.transcription", "{api_key_ref: api_key_ref, language: language, model: distil-whisper/distil-large-v2}",
 			"--assistant.voice-settings", "{voice: voice, api_key_ref: api_key_ref, background_audio: {type: predefined_media, value: silence, volume: 0.1}, expressive_mode: true, language_boost: auto, similarity_boost: 0, speed: 0, style: 0, temperature: 0, use_speaker_boost: true, voice_speed: 0}",
 			"--billing-group-id", "f5586561-8ff0-4291-a0ac-84fe544797bd",
 			"--client-state", "aGF2ZSBhIG5pY2UgZGF5ID1d",
@@ -119,6 +122,7 @@ func TestCallsActionsAnswer(t *testing.T) {
 			"--conversation-relay-config.url", "wss://example.com/conversation-relay",
 			"--conversation-relay-config.custom-parameters", "{customer_id: bar}",
 			"--conversation-relay-config.dtmf-detection=true",
+			"--conversation-relay-config.events", "[speaker-events, tokens-played]",
 			"--conversation-relay-config.greeting", "Hi! Ask me anything!",
 			"--conversation-relay-config.interruptible", "speech",
 			"--conversation-relay-config.interruptible-greeting", "dtmf",
@@ -139,12 +143,15 @@ func TestCallsActionsAnswer(t *testing.T) {
 			"--deepfake-detection.enabled=true",
 			"--deepfake-detection.rtp-timeout", "30",
 			"--deepfake-detection.timeout", "15",
+			"--enable-reconnect=true",
 			"--preferred-codecs", "G722,PCMU,PCMA,G729,OPUS,VP8,H264",
 			"--record", "record-from-answer",
 			"--record-channels", "single",
 			"--record-custom-file-name", "my_recording_file_name",
 			"--record-format", "wav",
 			"--record-max-length", "1000",
+			"--record-redaction", "pci",
+			"--record-redaction", "pii",
 			"--record-timeout-secs", "100",
 			"--record-track", "outbound",
 			"--record-trim", "trim-silence",
@@ -220,6 +227,7 @@ func TestCallsActionsAnswer(t *testing.T) {
 			"        attendee_timezone: attendee_timezone\n" +
 			"      type: book_appointment\n" +
 			"  transcription:\n" +
+			"    api_key_ref: api_key_ref\n" +
 			"    language: language\n" +
 			"    model: distil-whisper/distil-large-v2\n" +
 			"  voice_settings:\n" +
@@ -245,6 +253,9 @@ func TestCallsActionsAnswer(t *testing.T) {
 			"  custom_parameters:\n" +
 			"    customer_id: bar\n" +
 			"  dtmf_detection: true\n" +
+			"  events:\n" +
+			"    - speaker-events\n" +
+			"    - tokens-played\n" +
 			"  greeting: Hi! Ask me anything!\n" +
 			"  interruptible: speech\n" +
 			"  interruptible_greeting: dtmf\n" +
@@ -291,12 +302,16 @@ func TestCallsActionsAnswer(t *testing.T) {
 			"  enabled: true\n" +
 			"  rtp_timeout: 30\n" +
 			"  timeout: 15\n" +
+			"enable_reconnect: true\n" +
 			"preferred_codecs: G722,PCMU,PCMA,G729,OPUS,VP8,H264\n" +
 			"record: record-from-answer\n" +
 			"record_channels: single\n" +
 			"record_custom_file_name: my_recording_file_name\n" +
 			"record_format: wav\n" +
 			"record_max_length: 1000\n" +
+			"record_redaction:\n" +
+			"  - pci\n" +
+			"  - pii\n" +
 			"record_timeout_secs: 100\n" +
 			"record_track: outbound\n" +
 			"record_trim: trim-silence\n" +
@@ -382,6 +397,8 @@ func TestCallsActionsBridge(t *testing.T) {
 			"--record-custom-file-name", "my_recording_file_name",
 			"--record-format", "wav",
 			"--record-max-length", "1000",
+			"--record-redaction", "pci",
+			"--record-redaction", "pii",
 			"--record-timeout-secs", "100",
 			"--record-track", "outbound",
 			"--record-trim", "trim-silence",
@@ -408,6 +425,9 @@ func TestCallsActionsBridge(t *testing.T) {
 			"record_custom_file_name: my_recording_file_name\n" +
 			"record_format: wav\n" +
 			"record_max_length: 1000\n" +
+			"record_redaction:\n" +
+			"  - pci\n" +
+			"  - pii\n" +
 			"record_timeout_secs: 100\n" +
 			"record_track: outbound\n" +
 			"record_trim: trim-silence\n" +
@@ -521,7 +541,7 @@ func TestCallsActionsGatherUsingAI(t *testing.T) {
 			"--message-history", "{content: 'Hello, I''m John.', role: user}",
 			"--send-message-history-updates=true",
 			"--send-partial-results=true",
-			"--transcription", "{language: language, model: distil-whisper/distil-large-v2}",
+			"--transcription", "{api_key_ref: api_key_ref, language: language, model: distil-whisper/distil-large-v2}",
 			"--user-response-timeout-ms", "5000",
 			"--voice", "Telnyx.KokoroTTS.af",
 			"--voice-settings", "{type: elevenlabs, api_key_ref: my_elevenlabs_api_key}",
@@ -555,6 +575,7 @@ func TestCallsActionsGatherUsingAI(t *testing.T) {
 			"--message-history.role", "user",
 			"--send-message-history-updates=true",
 			"--send-partial-results=true",
+			"--transcription.api-key-ref", "api_key_ref",
 			"--transcription.language", "language",
 			"--transcription.model", "distil-whisper/distil-large-v2",
 			"--user-response-timeout-ms", "5000",
@@ -596,6 +617,7 @@ func TestCallsActionsGatherUsingAI(t *testing.T) {
 			"send_message_history_updates: true\n" +
 			"send_partial_results: true\n" +
 			"transcription:\n" +
+			"  api_key_ref: api_key_ref\n" +
 			"  language: language\n" +
 			"  model: distil-whisper/distil-large-v2\n" +
 			"user_response_timeout_ms: 5000\n" +
@@ -915,6 +937,7 @@ func TestCallsActionsPay(t *testing.T) {
 			"--valid-card-type", "visa",
 			"--valid-card-type", "mastercard",
 			"--voice", "female",
+			"--voice-settings", "{api_key_ref: my_elevenlabs_api_key}",
 		)
 	})
 
@@ -955,6 +978,7 @@ func TestCallsActionsPay(t *testing.T) {
 			"--valid-card-type", "visa",
 			"--valid-card-type", "mastercard",
 			"--voice", "female",
+			"--voice-settings.api-key-ref", "my_elevenlabs_api_key",
 		)
 	})
 
@@ -999,7 +1023,9 @@ func TestCallsActionsPay(t *testing.T) {
 			"valid_card_types:\n" +
 			"  - visa\n" +
 			"  - mastercard\n" +
-			"voice: female\n")
+			"voice: female\n" +
+			"voice_settings:\n" +
+			"  api_key_ref: my_elevenlabs_api_key\n")
 		mocktest.TestRunMockTestWithPipeAndFlags(
 			t, pipeData,
 			"--api-key", "string",
@@ -1252,7 +1278,7 @@ func TestCallsActionsStartAIAssistant(t *testing.T) {
 			"--api-key", "string",
 			"calls:actions", "start-ai-assistant",
 			"--call-control-id", "call_control_id",
-			"--assistant", "{id: id, dynamic_variables: {customer_name: John, account_id: ACC-12345}, external_llm: {authentication_method: token, base_url: base_url, certificate_ref: certificate_ref, forward_metadata: true, llm_api_key_ref: llm_api_key_ref, model: model, token_retrieval_url: token_retrieval_url}, fallback_config: {external_llm: {authentication_method: token, base_url: base_url, certificate_ref: certificate_ref, forward_metadata: true, llm_api_key_ref: llm_api_key_ref, model: model, token_retrieval_url: token_retrieval_url}, llm_api_key_ref: llm_api_key_ref, model: model}, greeting: greeting, instructions: You are a friendly voice assistant., llm_api_key_ref: my_llm_api_key, mcp_servers: [{foo: bar}], model: gpt-4o, name: name, observability_settings: {foo: bar}, openai_api_key_ref: my_openai_api_key, tools: [{book_appointment: {api_key_ref: my_calcom_api_key, event_type_id: 0, attendee_name: attendee_name, attendee_timezone: attendee_timezone}, type: book_appointment}], transcription: {language: language, model: distil-whisper/distil-large-v2}, voice_settings: {voice: voice, api_key_ref: api_key_ref, background_audio: {type: predefined_media, value: silence, volume: 0.1}, expressive_mode: true, language_boost: auto, similarity_boost: 0, speed: 0, style: 0, temperature: 0, use_speaker_boost: true, voice_speed: 0}}",
+			"--assistant", "{id: id, dynamic_variables: {customer_name: John, account_id: ACC-12345}, external_llm: {authentication_method: token, base_url: base_url, certificate_ref: certificate_ref, forward_metadata: true, llm_api_key_ref: llm_api_key_ref, model: model, token_retrieval_url: token_retrieval_url}, fallback_config: {external_llm: {authentication_method: token, base_url: base_url, certificate_ref: certificate_ref, forward_metadata: true, llm_api_key_ref: llm_api_key_ref, model: model, token_retrieval_url: token_retrieval_url}, llm_api_key_ref: llm_api_key_ref, model: model}, greeting: greeting, instructions: You are a friendly voice assistant., llm_api_key_ref: my_llm_api_key, mcp_servers: [{foo: bar}], model: gpt-4o, name: name, observability_settings: {foo: bar}, openai_api_key_ref: my_openai_api_key, tools: [{book_appointment: {api_key_ref: my_calcom_api_key, event_type_id: 0, attendee_name: attendee_name, attendee_timezone: attendee_timezone}, type: book_appointment}], transcription: {api_key_ref: api_key_ref, language: language, model: distil-whisper/distil-large-v2}, voice_settings: {voice: voice, api_key_ref: api_key_ref, background_audio: {type: predefined_media, value: silence, volume: 0.1}, expressive_mode: true, language_boost: auto, similarity_boost: 0, speed: 0, style: 0, temperature: 0, use_speaker_boost: true, voice_speed: 0}}",
 			"--client-state", "aGF2ZSBhIG5pY2UgZGF5ID1d",
 			"--command-id", "891510ac-f3e4-11e8-af5b-de00688a4901",
 			"--greeting", "Hello, can you tell me your age and where you live?",
@@ -1260,7 +1286,7 @@ func TestCallsActionsStartAIAssistant(t *testing.T) {
 			"--message-history", "{content: 'Hello, I would like some help.', role: user, metadata: {foo: bar}}",
 			"--participant", "{id: v3:abc123def456, role: user, name: John Doe, on_hangup: continue_conversation}",
 			"--send-message-history-updates=true",
-			"--transcription", "{language: language, model: distil-whisper/distil-large-v2}",
+			"--transcription", "{api_key_ref: api_key_ref, language: language, model: distil-whisper/distil-large-v2}",
 		)
 	})
 
@@ -1287,7 +1313,7 @@ func TestCallsActionsStartAIAssistant(t *testing.T) {
 			"--assistant.observability-settings", "{foo: bar}",
 			"--assistant.openai-api-key-ref", "my_openai_api_key",
 			"--assistant.tools", "[{book_appointment: {api_key_ref: my_calcom_api_key, event_type_id: 0, attendee_name: attendee_name, attendee_timezone: attendee_timezone}, type: book_appointment}]",
-			"--assistant.transcription", "{language: language, model: distil-whisper/distil-large-v2}",
+			"--assistant.transcription", "{api_key_ref: api_key_ref, language: language, model: distil-whisper/distil-large-v2}",
 			"--assistant.voice-settings", "{voice: voice, api_key_ref: api_key_ref, background_audio: {type: predefined_media, value: silence, volume: 0.1}, expressive_mode: true, language_boost: auto, similarity_boost: 0, speed: 0, style: 0, temperature: 0, use_speaker_boost: true, voice_speed: 0}",
 			"--client-state", "aGF2ZSBhIG5pY2UgZGF5ID1d",
 			"--command-id", "891510ac-f3e4-11e8-af5b-de00688a4901",
@@ -1299,6 +1325,7 @@ func TestCallsActionsStartAIAssistant(t *testing.T) {
 			"--participant.name", "John Doe",
 			"--participant.on-hangup", "continue_conversation",
 			"--send-message-history-updates=true",
+			"--transcription.api-key-ref", "api_key_ref",
 			"--transcription.language", "language",
 			"--transcription.model", "distil-whisper/distil-large-v2",
 		)
@@ -1349,6 +1376,7 @@ func TestCallsActionsStartAIAssistant(t *testing.T) {
 			"        attendee_timezone: attendee_timezone\n" +
 			"      type: book_appointment\n" +
 			"  transcription:\n" +
+			"    api_key_ref: api_key_ref\n" +
 			"    language: language\n" +
 			"    model: distil-whisper/distil-large-v2\n" +
 			"  voice_settings:\n" +
@@ -1383,6 +1411,7 @@ func TestCallsActionsStartAIAssistant(t *testing.T) {
 			"    on_hangup: continue_conversation\n" +
 			"send_message_history_updates: true\n" +
 			"transcription:\n" +
+			"  api_key_ref: api_key_ref\n" +
 			"  language: language\n" +
 			"  model: distil-whisper/distil-large-v2\n")
 		mocktest.TestRunMockTestWithPipeAndFlags(
@@ -1406,10 +1435,12 @@ func TestCallsActionsStartConversationRelay(t *testing.T) {
 			"--client-state", "aGF2ZSBhIG5pY2UgZGF5ID1d",
 			"--command-id", "891510ac-f3e4-11e8-af5b-de00688a4901",
 			"--conversation-relay-dtmf-detection=true",
-			"--conversation-relay-settings", "{url: wss://example.com/conversation-relay, dtmf_detection: true, interruptible: speech, interruptible_greeting: dtmf, languages: [{language: en-US, speech_model: nova-3, transcription_engine: Deepgram, transcription_engine_config: {eager_eot_threshold: 0.5, eot_threshold: 0.5, interim_results: true}, transcription_provider: Deepgram, tts_provider: telnyx, voice: Telnyx.KokoroTTS.af, voice_settings: {type: elevenlabs, api_key_ref: my_elevenlabs_api_key}}]}",
+			"--conversation-relay-settings", "{url: wss://example.com/conversation-relay, dtmf_detection: true, events: [speaker-events, tokens-played], interruptible: speech, interruptible_greeting: dtmf, languages: [{language: en-US, speech_model: nova-3, transcription_engine: Deepgram, transcription_engine_config: {eager_eot_threshold: 0.5, eot_threshold: 0.5, interim_results: true}, transcription_provider: Deepgram, tts_provider: telnyx, voice: Telnyx.KokoroTTS.af, voice_settings: {type: elevenlabs, api_key_ref: my_elevenlabs_api_key}}]}",
 			"--conversation-relay-url", "wss://example.com/conversation-relay",
 			"--custom-parameters", "{customer_id: bar}",
 			"--dtmf-detection=true",
+			"--event", "speaker-events",
+			"--event", "tokens-played",
 			"--greeting", "Hi! Ask me anything!",
 			"--interruptible", "speech",
 			"--interruptible-greeting", "dtmf",
@@ -1444,12 +1475,15 @@ func TestCallsActionsStartConversationRelay(t *testing.T) {
 			"--conversation-relay-dtmf-detection=true",
 			"--conversation-relay-settings.url", "wss://example.com/conversation-relay",
 			"--conversation-relay-settings.dtmf-detection=true",
+			"--conversation-relay-settings.events", "[speaker-events, tokens-played]",
 			"--conversation-relay-settings.interruptible", "speech",
 			"--conversation-relay-settings.interruptible-greeting", "dtmf",
 			"--conversation-relay-settings.languages", "[{language: en-US, speech_model: nova-3, transcription_engine: Deepgram, transcription_engine_config: {eager_eot_threshold: 0.5, eot_threshold: 0.5, interim_results: true}, transcription_provider: Deepgram, tts_provider: telnyx, voice: Telnyx.KokoroTTS.af, voice_settings: {type: elevenlabs, api_key_ref: my_elevenlabs_api_key}}]",
 			"--conversation-relay-url", "wss://example.com/conversation-relay",
 			"--custom-parameters", "{customer_id: bar}",
 			"--dtmf-detection=true",
+			"--event", "speaker-events",
+			"--event", "tokens-played",
 			"--greeting", "Hi! Ask me anything!",
 			"--interruptible", "speech",
 			"--interruptible-greeting", "dtmf",
@@ -1493,6 +1527,9 @@ func TestCallsActionsStartConversationRelay(t *testing.T) {
 			"conversation_relay_settings:\n" +
 			"  url: wss://example.com/conversation-relay\n" +
 			"  dtmf_detection: true\n" +
+			"  events:\n" +
+			"    - speaker-events\n" +
+			"    - tokens-played\n" +
 			"  interruptible: speech\n" +
 			"  interruptible_greeting: dtmf\n" +
 			"  languages:\n" +
@@ -1513,6 +1550,9 @@ func TestCallsActionsStartConversationRelay(t *testing.T) {
 			"custom_parameters:\n" +
 			"  customer_id: bar\n" +
 			"dtmf_detection: true\n" +
+			"events:\n" +
+			"  - speaker-events\n" +
+			"  - tokens-played\n" +
 			"greeting: Hi! Ask me anything!\n" +
 			"interruptible: speech\n" +
 			"interruptible_greeting: dtmf\n" +
@@ -1722,6 +1762,8 @@ func TestCallsActionsStartRecording(t *testing.T) {
 			"--max-length", "0",
 			"--play-beep=true",
 			"--recording-track", "outbound",
+			"--redaction", "pci",
+			"--redaction", "pii",
 			"--timeout-secs", "0",
 			"--transcription=true",
 			"--transcription-engine", "B",
@@ -1745,6 +1787,9 @@ func TestCallsActionsStartRecording(t *testing.T) {
 			"max_length: 0\n" +
 			"play_beep: true\n" +
 			"recording_track: outbound\n" +
+			"redaction:\n" +
+			"  - pci\n" +
+			"  - pii\n" +
 			"timeout_secs: 0\n" +
 			"transcription: true\n" +
 			"transcription_engine: B\n" +
@@ -1814,6 +1859,7 @@ func TestCallsActionsStartStreaming(t *testing.T) {
 			"--custom-parameter", "{name: param2, value: value2}",
 			"--dialogflow-config", "{analyze_sentiment: false, partial_automated_agent_reply: false}",
 			"--enable-dialogflow=false",
+			"--enable-reconnect=true",
 			"--stream-auth-token", "your-auth-token",
 			"--stream-bidirectional-codec", "G722",
 			"--stream-bidirectional-mode", "rtp",
@@ -1844,6 +1890,7 @@ func TestCallsActionsStartStreaming(t *testing.T) {
 			"--dialogflow-config.analyze-sentiment=false",
 			"--dialogflow-config.partial-automated-agent-reply=false",
 			"--enable-dialogflow=false",
+			"--enable-reconnect=true",
 			"--stream-auth-token", "your-auth-token",
 			"--stream-bidirectional-codec", "G722",
 			"--stream-bidirectional-mode", "rtp",
@@ -1869,6 +1916,7 @@ func TestCallsActionsStartStreaming(t *testing.T) {
 			"  analyze_sentiment: false\n" +
 			"  partial_automated_agent_reply: false\n" +
 			"enable_dialogflow: false\n" +
+			"enable_reconnect: true\n" +
 			"stream_auth_token: your-auth-token\n" +
 			"stream_bidirectional_codec: G722\n" +
 			"stream_bidirectional_mode: rtp\n" +
@@ -2269,6 +2317,8 @@ func TestCallsActionsTransfer(t *testing.T) {
 			"--record-custom-file-name", "my_recording_file_name",
 			"--record-format", "wav",
 			"--record-max-length", "1000",
+			"--record-redaction", "pci",
+			"--record-redaction", "pii",
 			"--record-timeout-secs", "100",
 			"--record-track", "outbound",
 			"--record-trim", "trim-silence",
@@ -2344,6 +2394,8 @@ func TestCallsActionsTransfer(t *testing.T) {
 			"--record-custom-file-name", "my_recording_file_name",
 			"--record-format", "wav",
 			"--record-max-length", "1000",
+			"--record-redaction", "pci",
+			"--record-redaction", "pii",
 			"--record-timeout-secs", "100",
 			"--record-track", "outbound",
 			"--record-trim", "trim-silence",
@@ -2418,6 +2470,9 @@ func TestCallsActionsTransfer(t *testing.T) {
 			"record_custom_file_name: my_recording_file_name\n" +
 			"record_format: wav\n" +
 			"record_max_length: 1000\n" +
+			"record_redaction:\n" +
+			"  - pci\n" +
+			"  - pii\n" +
 			"record_timeout_secs: 100\n" +
 			"record_track: outbound\n" +
 			"record_trim: trim-silence\n" +

@@ -212,6 +212,11 @@ var texmlAccountsConferencesParticipantsParticipants = requestflag.WithInnerFlag
 			BodyPath: "ConferenceRecord",
 		},
 		&requestflag.Flag[string]{
+			Name:     "conference-recording-redaction",
+			Usage:    "Silences spoken details of the given kinds in the recording: one or more of `pci` (card number, expiry date, security code), `pii` (personal details such as names, phone numbers, addresses and other identifying numbers) and `phi` (health details such as medications, doses and conditions), separated by commas, for example `pci,pii`. Redaction works on English speech only. Redacted recordings are charged at the Deepgram speech-to-text rate.",
+			BodyPath: "ConferenceRecordingRedaction",
+		},
+		&requestflag.Flag[string]{
 			Name:     "conference-recording-status-callback",
 			Usage:    "The URL the conference recording callbacks will be sent to.",
 			BodyPath: "ConferenceRecordingStatusCallback",

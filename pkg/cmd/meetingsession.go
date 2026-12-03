@@ -38,7 +38,7 @@ var meetingSessionsCreate = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:     "bot-name",
-			Usage:    `Display name for the bot in the meeting. Defaults to "Meeting Bot".`,
+			Usage:    `Display name for the bot in the meeting. Defaults to "Meeting Bot". Must contain at least one non-whitespace character.`,
 			BodyPath: "bot_name",
 		},
 		&requestflag.Flag[map[string]any]{
@@ -73,7 +73,7 @@ var meetingSessionsCreate = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[bool]{
 			Name:     "recording",
-			Usage:    "Google Meet and Teams only. Defaults to true when recording_export is supplied and false otherwise. True requires recording_export.bucket; false cannot be combined with recording_export. Fixed at creation, with no pause/resume action. Zoom rejects recording, recording_view, and recording_export with 422 unsupported_capability; omit these fields for Zoom.",
+			Usage:    "Google Meet and Teams: defaults to true when recording_export is supplied and false otherwise. True requires recording_export.bucket; false cannot be combined with recording_export. Zoom: defaults to true, and the recording is held by the Meeting service; false disables the saved recording, and recording_export is ignored. Fixed at creation, with no pause/resume action.",
 			BodyPath: "recording",
 		},
 		&requestflag.Flag[map[string]any]{
@@ -81,9 +81,20 @@ var meetingSessionsCreate = requestflag.WithInnerFlags(cli.Command{
 			Usage:    "Customer-owned Telnyx Storage destination for recording exports. Uses the authenticated organization and user; do not supply credentials, region, organization ID or object key.",
 			BodyPath: "recording_export",
 		},
+		&requestflag.Flag[map[string]any]{
+			Name:     "recording-retention",
+			Usage:    "Deletes the recording automatically. Supply exactly one of hours, days, or delete_at. Requires recording to be enabled: on Google Meet and Teams that means recording_export.bucket, and recording: false with a retention policy is rejected with 400. On Zoom the recording held by the Meeting service is deleted; that recording is removed after 167 hours at the latest, so a longer policy does not keep it longer. Fixed at creation. Only the recording is deleted; the session, transcript, events, and artifacts are kept. Returns 503 not_configured when automatic deletion is unavailable.",
+			BodyPath: "recording_retention",
+		},
+		&requestflag.Flag[string]{
+			Name:     "recording-screenshare-participants",
+			Usage:    "Where participant video goes in the recording while a screen is shared, on Google Meet, Teams, and Zoom. overlap (default) keeps the default layout, in which participant video can cover part of the shared screen. beside places participant video in a column next to the shared screen. hide records the shared screen alone. When nobody is sharing, the frame follows recording_view. Accepted at creation only; does not enable recording by itself.",
+			Default:  "overlap",
+			BodyPath: "recording_screenshare_participants",
+		},
 		&requestflag.Flag[string]{
 			Name:     "recording-view",
-			Usage:    "Recording layout for Google Meet and Teams. Defaults to speaker_view. Accepted at creation only; does not enable recording by itself.",
+			Usage:    "Recording layout while nobody is sharing a screen. Defaults to speaker_view. gallery_view_v2 is a Zoom grid that also draws a named tile for participants whose camera is off; Google Meet and Teams treat it as gallery_view and return it as gallery_view. audio_only records a Zoom meeting without video; Google Meet and Teams reject it with 422 unsupported_capability. speaker_view_no_sidebar applies to Google Meet and Teams and is ignored for Zoom. Accepted at creation only; does not enable recording by itself.",
 			Default:  "speaker_view",
 			BodyPath: "recording_view",
 		},
@@ -125,7 +136,7 @@ var meetingSessionsCreate = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.InnerFlag[bool]{
 			Name:       "assistant.avatar",
-			Usage:      "Beta. Show the avatar configured on the assistant (its `avatar_settings`; see [AI Assistant avatars](/docs/inference/ai-assistants/avatars)) as the bot's camera, lip-synced to the assistant's own speech. The request carries no avatar ID or key: the assistant is read at creation and the request is rejected with 400 `invalid_request` if it has no Telnyx avatar configured. Available for Google Meet, Zoom, and Teams sessions. REST-only. Not echoed back on `assistant`; the session's top-level `avatar` and `avatar_state` fields report it instead. If the avatar fails, the session continues voice-only and `avatar_state` becomes `degraded`.",
+			Usage:      "Show the avatar configured on the assistant (its `avatar_settings`; see [AI Assistant avatars](/docs/inference/ai-assistants/avatars)) as the bot's camera, lip-synced to the assistant's own speech. The request carries no avatar ID or key: the assistant is read at creation and the request is rejected with 400 `invalid_request` if it has no Telnyx avatar configured. Available for Google Meet, Zoom, and Teams sessions. REST-only. Not echoed back on `assistant`; the session's top-level `avatar` and `avatar_state` fields report it instead. If the avatar fails, the session continues voice-only and `avatar_state` becomes `degraded`.",
 			InnerField: "avatar",
 		},
 		&requestflag.InnerFlag[map[string]any]{
@@ -217,7 +228,7 @@ var meetingSessionsUpdate = cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:     "bot-name",
-			Usage:    "Updated display name for the bot.",
+			Usage:    "Updated display name for the bot. Must contain at least one non-whitespace character.",
 			BodyPath: "bot_name",
 		},
 		&requestflag.Flag[any]{
@@ -275,6 +286,21 @@ var meetingSessionsDeleteRecordingMedia = cli.Command{
 	HideHelpCommand: true,
 }
 
+var meetingSessionsDeleteTranscript = cli.Command{
+	Name:    "delete-transcript",
+	Usage:   "Irreversibly deletes the transcript of a meeting session: every transcript\nsegment, and the transcript.segment entries in the session's event history. The\nsession must have reached a terminal status and its transcript must be finalized\n(transcript.completed emitted); otherwise the request returns 409 invalid_state.\nA session that ended before the bot joined returns 200 with nothing to delete.\nThe call is idempotent: repeating it returns 200 with the original\ntranscript_deleted_at and segments_deleted 0. Afterwards the session carries\ntranscript_deleted_at, a transcript.deleted event is emitted, GET\n/meeting_sessions/{id}/transcript returns an empty list, and POST\n/meeting_sessions/{id}/artifacts returns 409 transcript_deleted. Artifacts\ngenerated before the deletion, webhook payloads already delivered, and\nrecordings are not deleted. A missing or foreign session returns 404.",
+	Suggest: true,
+	Flags: []cli.Flag{
+		&requestflag.Flag[string]{
+			Name:      "id",
+			Required:  true,
+			PathParam: "id",
+		},
+	},
+	Action:          handleMeetingSessionsDeleteTranscript,
+	HideHelpCommand: true,
+}
+
 var meetingSessionsRetrieveEvents = cli.Command{
 	Name:    "retrieve-events",
 	Usage:   "Returns stored events ordered by ascending `seq`. To continue, pass the last\nreturned item's `seq` as `after`. An empty page means no later stored events\nexisted at read time; this operation returns no separate next-page cursor.\nDefault `limit` is 100 and maximum is 1,000.",
@@ -302,9 +328,24 @@ var meetingSessionsRetrieveEvents = cli.Command{
 	HideHelpCommand: true,
 }
 
+var meetingSessionsRetrieveMeeting = cli.Command{
+	Name:    "retrieve-meeting",
+	Usage:   "Returns the meeting title and timing for a session, a participant list with one\nentry per participant ID, and the ordered join and leave events. Available while\nthe meeting is live and after it has ended. The bot itself is not listed, and\nthe transcript is not included. `participants[].id` matches `participant_id` on\ntranscript segments.",
+	Suggest: true,
+	Flags: []cli.Flag{
+		&requestflag.Flag[string]{
+			Name:      "id",
+			Required:  true,
+			PathParam: "id",
+		},
+	},
+	Action:          handleMeetingSessionsRetrieveMeeting,
+	HideHelpCommand: true,
+}
+
 var meetingSessionsRetrieveRecordings = cli.Command{
 	Name:    "retrieve-recordings",
-	Usage:   "Retrieve recording export status. Customer Storage exports include\nrecording_export with the bucket, region, key and pending/exported/failed\nstatus, or null when no reference is available. The data array is empty for\nthese exports. Download or share the object using the Storage API once its\nstatus is exported. Zoom recordings and existing Google Meet or Teams recordings\nheld by the Meeting service continue returning temporary download links in data\nthrough this same endpoint and session ID. Those recordings do not require\nStorage setup or migration. Refresh this endpoint when a link expires. Select\nthe download method from the returned fields, not the platform alone.",
+	Usage:   "Retrieve recording export status. Customer Storage exports include\nrecording_export with the bucket, region, key and pending/exported/failed\nstatus, or null when no reference is available. The data array is empty for\nthese exports. Download or share the object using the Storage API once its\nstatus is exported. Zoom recordings and existing Google Meet or Teams recordings\nheld by the Meeting service continue returning temporary download links in data\nthrough this same endpoint and session ID. Those recordings do not require\nStorage setup or migration. Refresh this endpoint when a link expires. Select\nthe download method from the returned fields, not the platform alone. Sessions\ncreated with recording_retention also return a retention object with the\nautomatic deletion state. recording_export keeps reporting exported after the\nrecording has been deleted; read retention.status.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
@@ -319,7 +360,7 @@ var meetingSessionsRetrieveRecordings = cli.Command{
 
 var meetingSessionsRetrieveTranscript = cli.Command{
 	Name:    "retrieve-transcript",
-	Usage:   "Returns transcript segments ordered by ascending seq. Default limit is 100,\nmaximum 1000. Continue with after=meta.next_after. On an empty page,\nmeta.next_after preserves a positive supplied after cursor, or is null when no\npositive cursor was supplied. wait_seconds holds an empty read for up to 25\nseconds; a timeout still returns 200.",
+	Usage:   "Returns transcript segments ordered by ascending seq. Default limit is 100,\nmaximum 1000. Continue with after=meta.next_after. On an empty page,\nmeta.next_after preserves a positive supplied after cursor, or is null when no\npositive cursor was supplied. wait_seconds holds an empty read for up to 25\nseconds; a timeout still returns 200. After the transcript has been deleted,\nthis operation returns 200 with an empty list. Each segment carries\n`participant_id`, the ID of the participant who spoke.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
@@ -607,6 +648,48 @@ func handleMeetingSessionsDeleteRecordingMedia(ctx context.Context, cmd *cli.Com
 	})
 }
 
+func handleMeetingSessionsDeleteTranscript(ctx context.Context, cmd *cli.Command) error {
+	client := telnyx.NewClient(getDefaultRequestOptions(cmd)...)
+	unusedArgs := cmd.Args().Slice()
+	if !cmd.IsSet("id") && len(unusedArgs) > 0 {
+		cmd.Set("id", unusedArgs[0])
+		unusedArgs = unusedArgs[1:]
+	}
+	if len(unusedArgs) > 0 {
+		return fmt.Errorf("Unexpected extra arguments: %v", unusedArgs)
+	}
+
+	options, err := flagOptions(
+		cmd,
+		apiquery.NestedQueryFormatBrackets,
+		apiquery.ArrayQueryFormatComma,
+		EmptyBody,
+		false,
+	)
+	if err != nil {
+		return err
+	}
+
+	var res []byte
+	options = append(options, option.WithResponseBodyInto(&res))
+	_, err = client.MeetingSessions.DeleteTranscript(ctx, cmd.Value("id").(string), options...)
+	if err != nil {
+		return err
+	}
+
+	obj := gjson.ParseBytes(res)
+	format := cmd.Root().String("format")
+	explicitFormat := cmd.Root().IsSet("format")
+	transform := cmd.Root().String("transform")
+	return ShowJSON(obj, ShowJSONOpts{
+		ExplicitFormat: explicitFormat,
+		Format:         format,
+		RawOutput:      cmd.Root().Bool("raw-output"),
+		Title:          "meeting-sessions delete-transcript",
+		Transform:      transform,
+	})
+}
+
 func handleMeetingSessionsRetrieveEvents(ctx context.Context, cmd *cli.Command) error {
 	client := telnyx.NewClient(getDefaultRequestOptions(cmd)...)
 	unusedArgs := cmd.Args().Slice()
@@ -652,6 +735,48 @@ func handleMeetingSessionsRetrieveEvents(ctx context.Context, cmd *cli.Command) 
 		Format:         format,
 		RawOutput:      cmd.Root().Bool("raw-output"),
 		Title:          "meeting-sessions retrieve-events",
+		Transform:      transform,
+	})
+}
+
+func handleMeetingSessionsRetrieveMeeting(ctx context.Context, cmd *cli.Command) error {
+	client := telnyx.NewClient(getDefaultRequestOptions(cmd)...)
+	unusedArgs := cmd.Args().Slice()
+	if !cmd.IsSet("id") && len(unusedArgs) > 0 {
+		cmd.Set("id", unusedArgs[0])
+		unusedArgs = unusedArgs[1:]
+	}
+	if len(unusedArgs) > 0 {
+		return fmt.Errorf("Unexpected extra arguments: %v", unusedArgs)
+	}
+
+	options, err := flagOptions(
+		cmd,
+		apiquery.NestedQueryFormatBrackets,
+		apiquery.ArrayQueryFormatComma,
+		EmptyBody,
+		false,
+	)
+	if err != nil {
+		return err
+	}
+
+	var res []byte
+	options = append(options, option.WithResponseBodyInto(&res))
+	_, err = client.MeetingSessions.GetMeeting(ctx, cmd.Value("id").(string), options...)
+	if err != nil {
+		return err
+	}
+
+	obj := gjson.ParseBytes(res)
+	format := cmd.Root().String("format")
+	explicitFormat := cmd.Root().IsSet("format")
+	transform := cmd.Root().String("transform")
+	return ShowJSON(obj, ShowJSONOpts{
+		ExplicitFormat: explicitFormat,
+		Format:         format,
+		RawOutput:      cmd.Root().Bool("raw-output"),
+		Title:          "meeting-sessions retrieve-meeting",
 		Transform:      transform,
 	})
 }

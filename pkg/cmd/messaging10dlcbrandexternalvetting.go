@@ -16,13 +16,19 @@ import (
 
 var messaging10dlcBrandExternalVettingList = cli.Command{
 	Name:    "list",
-	Usage:   "Get list of valid external vetting record for a given brand",
+	Usage:   "Get list of external vetting records for a given brand. Only ACTIVE records are\nreturned unless `vettingStatus` is set.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "brand-id",
 			Required:  true,
 			PathParam: "brandId",
+		},
+		&requestflag.Flag[[]string]{
+			Name:      "vetting-status",
+			Usage:     "Filter vetting records by status. Repeat the parameter to include multiple statuses, for example `?vettingStatus=ACTIVE&vettingStatus=EXPIRED`.",
+			Default:   []string{"ACTIVE"},
+			QueryPath: "vettingStatus",
 		},
 	},
 	Action:          handleMessaging10dlcBrandExternalVettingList,
@@ -110,9 +116,16 @@ func handleMessaging10dlcBrandExternalVettingList(ctx context.Context, cmd *cli.
 		return err
 	}
 
+	params := telnyx.Messaging10dlcBrandExternalVettingListParams{}
+
 	var res []byte
 	options = append(options, option.WithResponseBodyInto(&res))
-	_, err = client.Messaging10dlc.Brand.ExternalVetting.List(ctx, cmd.Value("brand-id").(string), options...)
+	_, err = client.Messaging10dlc.Brand.ExternalVetting.List(
+		ctx,
+		cmd.Value("brand-id").(string),
+		params,
+		options...,
+	)
 	if err != nil {
 		return err
 	}

@@ -103,7 +103,7 @@ var llmTokenGatewayTokenKeysRetrieve = cli.Command{
 
 var llmTokenGatewayTokenKeysUpdate = cli.Command{
 	Name:    "update",
-	Usage:   "Update gateway token key within the authenticated Telnyx account. Foreign and\nunknown resource IDs return the same 404 response. Omitted fields are preserved.\nNull clears max_parallel_requests; null resets budget and rate limits to their\nmaximum. A stale If-Match returns 412.",
+	Usage:   "Update gateway token key within the authenticated Telnyx account. Foreign and\nunknown resource IDs return the same 404 response. Omitted fields are preserved.\nNull clears max_budget and max_parallel_requests; null resets rate limits to\ntheir maximums. A stale If-Match returns 412.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{

@@ -39,6 +39,7 @@ func TestCredentialConnectionsCreate(t *testing.T) {
 			"--sip-uri-calling-preference", "disabled",
 			"--tag", "tag1",
 			"--tag", "tag2",
+			"--transfer-caller-id", "from-transferee",
 			"--webhook-api-version", "1",
 			"--webhook-event-failover-url", "https://failover.example.com",
 			"--webhook-event-url", "https://example.com",
@@ -103,6 +104,7 @@ func TestCredentialConnectionsCreate(t *testing.T) {
 			"--sip-uri-calling-preference", "disabled",
 			"--tag", "tag1",
 			"--tag", "tag2",
+			"--transfer-caller-id", "from-transferee",
 			"--webhook-api-version", "1",
 			"--webhook-event-failover-url", "https://failover.example.com",
 			"--webhook-event-url", "https://example.com",
@@ -168,6 +170,7 @@ func TestCredentialConnectionsCreate(t *testing.T) {
 			"tags:\n" +
 			"  - tag1\n" +
 			"  - tag2\n" +
+			"transfer_caller_id: from-transferee\n" +
 			"webhook_api_version: '1'\n" +
 			"webhook_event_failover_url: https://failover.example.com\n" +
 			"webhook_event_url: https://example.com\n" +
@@ -223,6 +226,7 @@ func TestCredentialConnectionsUpdate(t *testing.T) {
 			"--sip-uri-calling-preference", "disabled",
 			"--tag", "tag1",
 			"--tag", "tag2",
+			"--transfer-caller-id", "from-transferee",
 			"--user-name", "myusername123",
 			"--webhook-api-version", "1",
 			"--webhook-event-failover-url", "https://failover.example.com",
@@ -289,6 +293,7 @@ func TestCredentialConnectionsUpdate(t *testing.T) {
 			"--sip-uri-calling-preference", "disabled",
 			"--tag", "tag1",
 			"--tag", "tag2",
+			"--transfer-caller-id", "from-transferee",
 			"--user-name", "myusername123",
 			"--webhook-api-version", "1",
 			"--webhook-event-failover-url", "https://failover.example.com",
@@ -355,6 +360,7 @@ func TestCredentialConnectionsUpdate(t *testing.T) {
 			"tags:\n" +
 			"  - tag1\n" +
 			"  - tag2\n" +
+			"transfer_caller_id: from-transferee\n" +
 			"user_name: myusername123\n" +
 			"webhook_api_version: '1'\n" +
 			"webhook_event_failover_url: https://failover.example.com\n" +

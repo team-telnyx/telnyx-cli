@@ -36,6 +36,7 @@ func TestIPConnectionsCreate(t *testing.T) {
 			"--rtcp-settings", "{capture_enabled: true, port: rtcp-mux, report_frequency_secs: 10}",
 			"--tag", "tag1",
 			"--tag", "tag2",
+			"--transfer-caller-id", "from-transferee",
 			"--transport-protocol", "TLS",
 			"--webhook-api-version", "1",
 			"--webhook-event-failover-url", "https://failover.example.com",
@@ -103,6 +104,7 @@ func TestIPConnectionsCreate(t *testing.T) {
 			"--rtcp-settings.report-frequency-secs", "10",
 			"--tag", "tag1",
 			"--tag", "tag2",
+			"--transfer-caller-id", "from-transferee",
 			"--transport-protocol", "TLS",
 			"--webhook-api-version", "1",
 			"--webhook-event-failover-url", "https://failover.example.com",
@@ -171,6 +173,7 @@ func TestIPConnectionsCreate(t *testing.T) {
 			"tags:\n" +
 			"  - tag1\n" +
 			"  - tag2\n" +
+			"transfer_caller_id: from-transferee\n" +
 			"transport_protocol: TLS\n" +
 			"webhook_api_version: '1'\n" +
 			"webhook_event_failover_url: https://failover.example.com\n" +
@@ -225,6 +228,7 @@ func TestIPConnectionsUpdate(t *testing.T) {
 			"--rtcp-settings", "{capture_enabled: true, port: rtcp-mux, report_frequency_secs: 10}",
 			"--tag", "tag1",
 			"--tag", "tag2",
+			"--transfer-caller-id", "from-transferee",
 			"--transport-protocol", "TLS",
 			"--webhook-api-version", "1",
 			"--webhook-event-failover-url", "https://failover.example.com",
@@ -297,6 +301,7 @@ func TestIPConnectionsUpdate(t *testing.T) {
 			"--rtcp-settings.report-frequency-secs", "10",
 			"--tag", "tag1",
 			"--tag", "tag2",
+			"--transfer-caller-id", "from-transferee",
 			"--transport-protocol", "TLS",
 			"--webhook-api-version", "1",
 			"--webhook-event-failover-url", "https://failover.example.com",
@@ -369,6 +374,7 @@ func TestIPConnectionsUpdate(t *testing.T) {
 			"tags:\n" +
 			"  - tag1\n" +
 			"  - tag2\n" +
+			"transfer_caller_id: from-transferee\n" +
 			"transport_protocol: TLS\n" +
 			"webhook_api_version: '1'\n" +
 			"webhook_event_failover_url: https://failover.example.com\n" +

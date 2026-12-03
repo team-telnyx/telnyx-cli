@@ -19,6 +19,7 @@ func TestTexmlAccountsCallsRecordingsJsonRecordingsJson(t *testing.T) {
 			"--call-sid", "call_sid",
 			"--play-beep=false",
 			"--recording-channels", "single",
+			"--recording-redaction", "pci,pii",
 			"--recording-status-callback", "http://webhook.com/callback",
 			"--recording-status-callback-event", "in-progress completed absent",
 			"--recording-status-callback-method", "GET",
@@ -32,6 +33,7 @@ func TestTexmlAccountsCallsRecordingsJsonRecordingsJson(t *testing.T) {
 		pipeData := []byte("" +
 			"PlayBeep: false\n" +
 			"RecordingChannels: single\n" +
+			"RecordingRedaction: pci,pii\n" +
 			"RecordingStatusCallback: http://webhook.com/callback\n" +
 			"RecordingStatusCallbackEvent: in-progress completed absent\n" +
 			"RecordingStatusCallbackMethod: GET\n" +

@@ -97,6 +97,37 @@ var aiRetrieveConversationHistories = cli.Command{
 	HideHelpCommand: true,
 }
 
+var aiRetrieveSandboxAccess = cli.Command{
+	Name:            "retrieve-sandbox-access",
+	Usage:           "Tells you whether Sandboxes is enabled for your organization. During the\ninvite-only preview, only enabled organizations can use the other Sandboxes\nendpoints; for any other organization they answer\n`403 sandboxes_not_whitelisted`. This endpoint answers `200` either way.",
+	Suggest:         true,
+	Flags:           []cli.Flag{},
+	Action:          handleAIRetrieveSandboxAccess,
+	HideHelpCommand: true,
+}
+
+var aiRetrieveSandboxGPUTypes = cli.Command{
+	Name:    "retrieve-sandbox-gpu-types",
+	Usage:   "Lists the GPU types you can rent: each with its GPU count per node, the CPU,\nmemory and disk a sandbox of that type gets per GPU, and prices.",
+	Suggest: true,
+	Flags: []cli.Flag{
+		&requestflag.Flag[int64]{
+			Name:      "page-number",
+			Usage:     "Page number (1-based).",
+			Default:   1,
+			QueryPath: "page[number]",
+		},
+		&requestflag.Flag[int64]{
+			Name:      "page-size",
+			Usage:     "Number of items per page (max 100).",
+			Default:   20,
+			QueryPath: "page[size]",
+		},
+	},
+	Action:          handleAIRetrieveSandboxGPUTypes,
+	HideHelpCommand: true,
+}
+
 var aiSummarize = cli.Command{
 	Name:    "summarize",
 	Usage:   "Generate a summary of a file's contents.",
@@ -181,6 +212,86 @@ func handleAIRetrieveConversationHistories(ctx context.Context, cmd *cli.Command
 			Transform:      transform,
 		})
 	}
+}
+
+func handleAIRetrieveSandboxAccess(ctx context.Context, cmd *cli.Command) error {
+	client := telnyx.NewClient(getDefaultRequestOptions(cmd)...)
+	unusedArgs := cmd.Args().Slice()
+
+	if len(unusedArgs) > 0 {
+		return fmt.Errorf("Unexpected extra arguments: %v", unusedArgs)
+	}
+
+	options, err := flagOptions(
+		cmd,
+		apiquery.NestedQueryFormatBrackets,
+		apiquery.ArrayQueryFormatComma,
+		EmptyBody,
+		false,
+	)
+	if err != nil {
+		return err
+	}
+
+	var res []byte
+	options = append(options, option.WithResponseBodyInto(&res))
+	_, err = client.AI.GetSandboxAccess(ctx, options...)
+	if err != nil {
+		return err
+	}
+
+	obj := gjson.ParseBytes(res)
+	format := cmd.Root().String("format")
+	explicitFormat := cmd.Root().IsSet("format")
+	transform := cmd.Root().String("transform")
+	return ShowJSON(obj, ShowJSONOpts{
+		ExplicitFormat: explicitFormat,
+		Format:         format,
+		RawOutput:      cmd.Root().Bool("raw-output"),
+		Title:          "ai retrieve-sandbox-access",
+		Transform:      transform,
+	})
+}
+
+func handleAIRetrieveSandboxGPUTypes(ctx context.Context, cmd *cli.Command) error {
+	client := telnyx.NewClient(getDefaultRequestOptions(cmd)...)
+	unusedArgs := cmd.Args().Slice()
+
+	if len(unusedArgs) > 0 {
+		return fmt.Errorf("Unexpected extra arguments: %v", unusedArgs)
+	}
+
+	options, err := flagOptions(
+		cmd,
+		apiquery.NestedQueryFormatBrackets,
+		apiquery.ArrayQueryFormatComma,
+		EmptyBody,
+		false,
+	)
+	if err != nil {
+		return err
+	}
+
+	params := telnyx.AIGetSandboxGPUTypesParams{}
+
+	var res []byte
+	options = append(options, option.WithResponseBodyInto(&res))
+	_, err = client.AI.GetSandboxGPUTypes(ctx, params, options...)
+	if err != nil {
+		return err
+	}
+
+	obj := gjson.ParseBytes(res)
+	format := cmd.Root().String("format")
+	explicitFormat := cmd.Root().IsSet("format")
+	transform := cmd.Root().String("transform")
+	return ShowJSON(obj, ShowJSONOpts{
+		ExplicitFormat: explicitFormat,
+		Format:         format,
+		RawOutput:      cmd.Root().Bool("raw-output"),
+		Title:          "ai retrieve-sandbox-gpu-types",
+		Transform:      transform,
+	})
 }
 
 func handleAISummarize(ctx context.Context, cmd *cli.Command) error {

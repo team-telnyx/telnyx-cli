@@ -106,7 +106,7 @@ var simCardsActionsBulkEnableVoice = cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:     "connection-id",
-			Usage:    "The identifier of the Mobile Voice Connection to associate with the SIM cards. The connection must be owned by the same user and of type <code>mobile_voice</code>. If omitted, voice is enabled without a connection association.",
+			Usage:    "The identifier of the Mobile Voice Connection to associate with the SIM cards. The connection must be owned by the same user and of type <code>mobile_voice</code>. If omitted, a default Mobile Voice Connection is created and assigned automatically.",
 			BodyPath: "connection_id",
 		},
 	},
@@ -186,7 +186,7 @@ var simCardsActionsEnableVoice = cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:     "connection-id",
-			Usage:    "The identifier of the Mobile Voice Connection to associate with this SIM card. The connection must be owned by the same user and of type <code>mobile_voice</code>. If omitted, voice is enabled without a connection association.",
+			Usage:    "The identifier of the Mobile Voice Connection to associate with this SIM card. The connection must be owned by the same user and of type <code>mobile_voice</code>. If omitted, a default Mobile Voice Connection is created and assigned automatically.",
 			BodyPath: "connection_id",
 		},
 	},

@@ -323,14 +323,14 @@ var texmlApplicationsList = requestflag.WithInnerFlags(cli.Command{
 	HideHelpCommand: true,
 }, map[string][]requestflag.HasOuterFlag{
 	"filter": {
-		&requestflag.InnerFlag[string]{
+		&requestflag.InnerFlag[any]{
 			Name:       "filter.friendly-name",
-			Usage:      "If present, applications with <code>friendly_name</code> containing the given value will be returned. Matching is not case-sensitive. Requires at least three characters.",
+			Usage:      "If present, applications with <code>friendly_name</code> exactly matching the given value will be returned. Matching is case-sensitive.",
 			InnerField: "friendly_name",
 		},
-		&requestflag.InnerFlag[string]{
+		&requestflag.InnerFlag[any]{
 			Name:       "filter.outbound-voice-profile-id",
-			Usage:      "Identifies the associated outbound voice profile.",
+			Usage:      "If present, only applications associated with the given outbound voice profile will be returned. Matching is exact.",
 			InnerField: "outbound_voice_profile_id",
 		},
 	},

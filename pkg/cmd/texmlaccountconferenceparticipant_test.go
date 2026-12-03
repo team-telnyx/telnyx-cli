@@ -105,6 +105,7 @@ func TestTexmlAccountsConferencesParticipantsParticipants(t *testing.T) {
 			"--cancel-playback-on-machine-detection=false",
 			"--coaching=false",
 			"--conference-record", "record-from-start",
+			"--conference-recording-redaction", "pci,pii",
 			"--conference-recording-status-callback", "https://example.com/conference_recording_status_callback",
 			"--conference-recording-status-callback-event", "in-progress completed failed absent",
 			"--conference-recording-status-callback-method", "GET",
@@ -175,6 +176,7 @@ func TestTexmlAccountsConferencesParticipantsParticipants(t *testing.T) {
 			"--cancel-playback-on-machine-detection=false",
 			"--coaching=false",
 			"--conference-record", "record-from-start",
+			"--conference-recording-redaction", "pci,pii",
 			"--conference-recording-status-callback", "https://example.com/conference_recording_status_callback",
 			"--conference-recording-status-callback-event", "in-progress completed failed absent",
 			"--conference-recording-status-callback-method", "GET",
@@ -238,6 +240,7 @@ func TestTexmlAccountsConferencesParticipantsParticipants(t *testing.T) {
 			"CancelPlaybackOnMachineDetection: false\n" +
 			"Coaching: false\n" +
 			"ConferenceRecord: record-from-start\n" +
+			"ConferenceRecordingRedaction: pci,pii\n" +
 			"ConferenceRecordingStatusCallback: https://example.com/conference_recording_status_callback\n" +
 			"ConferenceRecordingStatusCallbackEvent: in-progress completed failed absent\n" +
 			"ConferenceRecordingStatusCallbackMethod: GET\n" +

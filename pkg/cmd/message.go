@@ -72,7 +72,7 @@ var messagesSchedule = cli.Command{
 		},
 		&requestflag.Flag[bool]{
 			Name:     "auto-detect",
-			Usage:    "Automatically detect if an SMS message is unusually long and exceeds a recommended limit of message parts.",
+			Usage:    "When `true`, rejects the request with error `40328` if `text` is longer than 765 characters and can be encoded as GSM-7, or longer than 670 characters otherwise. This is a character limit on `text` as submitted, before smart encoding is applied, not a count of the parts the message is sent in. Not applied to MMS or to messages sent from an alphanumeric sender ID.",
 			Default:  false,
 			BodyPath: "auto_detect",
 		},
@@ -145,7 +145,7 @@ var messagesSend = cli.Command{
 		},
 		&requestflag.Flag[bool]{
 			Name:     "auto-detect",
-			Usage:    "Automatically detect if an SMS message is unusually long and exceeds a recommended limit of message parts.",
+			Usage:    "When `true`, rejects the request with error `40328` if `text` is longer than 765 characters and can be encoded as GSM-7, or longer than 670 characters otherwise. This is a character limit on `text` as submitted, before `encoding` or smart encoding is applied, not a count of the parts the message is sent in. Not applied to MMS or to messages sent from an alphanumeric sender ID.",
 			Default:  false,
 			BodyPath: "auto_detect",
 		},
@@ -291,7 +291,7 @@ var messagesSendLongCode = cli.Command{
 		},
 		&requestflag.Flag[bool]{
 			Name:     "auto-detect",
-			Usage:    "Automatically detect if an SMS message is unusually long and exceeds a recommended limit of message parts.",
+			Usage:    "When `true`, rejects the request with error `40328` if `text` is longer than 765 characters and can be encoded as GSM-7, or longer than 670 characters otherwise. This is a character limit on `text` as submitted, before `encoding` or smart encoding is applied, not a count of the parts the message is sent in. Not applied to MMS.",
 			Default:  false,
 			BodyPath: "auto_detect",
 		},
@@ -365,7 +365,7 @@ var messagesSendNumberPool = cli.Command{
 		},
 		&requestflag.Flag[bool]{
 			Name:     "auto-detect",
-			Usage:    "Automatically detect if an SMS message is unusually long and exceeds a recommended limit of message parts.",
+			Usage:    "When `true`, rejects the request with error `40328` if `text` is longer than 765 characters and can be encoded as GSM-7, or longer than 670 characters otherwise. This is a character limit on `text` as submitted, before `encoding` or smart encoding is applied, not a count of the parts the message is sent in. Not applied to MMS.",
 			Default:  false,
 			BodyPath: "auto_detect",
 		},
@@ -439,7 +439,7 @@ var messagesSendShortCode = cli.Command{
 		},
 		&requestflag.Flag[bool]{
 			Name:     "auto-detect",
-			Usage:    "Automatically detect if an SMS message is unusually long and exceeds a recommended limit of message parts.",
+			Usage:    "When `true`, rejects the request with error `40328` if `text` is longer than 765 characters and can be encoded as GSM-7, or longer than 670 characters otherwise. This is a character limit on `text` as submitted, before `encoding` or smart encoding is applied, not a count of the parts the message is sent in. Not applied to MMS.",
 			Default:  false,
 			BodyPath: "auto_detect",
 		},
