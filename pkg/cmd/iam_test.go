@@ -19,6 +19,7 @@ func TestIamExplain(t *testing.T) {
 			"--action", "number_order.create",
 			"--principal-id", "e6cd1ff6-6e3a-4ff3-88d5-2234142c1df2",
 			"--principal-type", "service_account",
+			"--ip", "ip",
 		)
 	})
 
@@ -27,7 +28,8 @@ func TestIamExplain(t *testing.T) {
 		pipeData := []byte("" +
 			"action: number_order.create\n" +
 			"principal_id: e6cd1ff6-6e3a-4ff3-88d5-2234142c1df2\n" +
-			"principal_type: service_account\n")
+			"principal_type: service_account\n" +
+			"ip: ip\n")
 		mocktest.TestRunMockTestWithPipeAndFlags(
 			t, pipeData,
 			"--api-key", "string",
@@ -68,8 +70,8 @@ func TestIamSimulate(t *testing.T) {
 			"iam", "simulate",
 			"--principal-id", "b1d7e2c4-9a3f-4e58-8c61-0f2a7d5e9b13",
 			"--principal-type", "user",
-			"--request", "{action: number_order.create}",
-			"--request", "{action: number.delete}",
+			"--request", "{action: number_order.create, ip: ip}",
+			"--request", "{action: number.delete, ip: ip}",
 			"--with-role-id", "8c4a9715-0246-4c6f-9eca-390e13bd8af0",
 		)
 	})
@@ -86,7 +88,9 @@ func TestIamSimulate(t *testing.T) {
 			"--principal-id", "b1d7e2c4-9a3f-4e58-8c61-0f2a7d5e9b13",
 			"--principal-type", "user",
 			"--request.action", "number_order.create",
+			"--request.ip", "ip",
 			"--request.action", "number.delete",
+			"--request.ip", "ip",
 			"--with-role-id", "8c4a9715-0246-4c6f-9eca-390e13bd8af0",
 		)
 	})
@@ -98,7 +102,9 @@ func TestIamSimulate(t *testing.T) {
 			"principal_type: user\n" +
 			"requests:\n" +
 			"  - action: number_order.create\n" +
+			"    ip: ip\n" +
 			"  - action: number.delete\n" +
+			"    ip: ip\n" +
 			"with_role_ids:\n" +
 			"  - 8c4a9715-0246-4c6f-9eca-390e13bd8af0\n")
 		mocktest.TestRunMockTestWithPipeAndFlags(

@@ -37,6 +37,11 @@ var iamExplain = cli.Command{
 			Required: true,
 			BodyPath: "principal_type",
 		},
+		&requestflag.Flag[*string]{
+			Name:     "ip",
+			Usage:    "The client IPv4 or IPv6 address to decide for, without a CIDR prefix. Without it, a matching statement with an IP condition counts as a deny.",
+			BodyPath: "ip",
+		},
 	},
 	Action:          handleIamExplain,
 	HideHelpCommand: true,
@@ -151,6 +156,11 @@ var iamSimulate = requestflag.WithInnerFlags(cli.Command{
 			Name:       "request.action",
 			Usage:      "An exact action ID from the catalog. A wildcard is refused.",
 			InnerField: "action",
+		},
+		&requestflag.InnerFlag[*string]{
+			Name:       "request.ip",
+			Usage:      "The client IPv4 or IPv6 address to decide for, without a CIDR prefix. Without it, a matching statement with an IP condition counts as a deny.",
+			InnerField: "ip",
 		},
 	},
 })

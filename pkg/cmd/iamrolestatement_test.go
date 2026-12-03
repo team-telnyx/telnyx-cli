@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/team-telnyx/telnyx-cli/internal/mocktest"
+	"github.com/team-telnyx/telnyx-cli/internal/requestflag"
 )
 
 func TestIamRolesStatementsCreate(t *testing.T) {
@@ -19,6 +20,25 @@ func TestIamRolesStatementsCreate(t *testing.T) {
 			"--action", "phone_numbers.list",
 			"--action", "number_order.create",
 			"--action", "number.update",
+			"--conditions", "{ip: [string]}",
+			"--effect", "allow",
+		)
+	})
+
+	t.Run("inner flags", func(t *testing.T) {
+		// Check that inner flags have been set up correctly
+		requestflag.CheckInnerFlags(iamRolesStatementsCreate)
+
+		// Alternative argument passing style using inner flags
+		mocktest.TestRunMockTestWithFlags(
+			t,
+			"--api-key", "string",
+			"iam:roles:statements", "create",
+			"--role-id", "8c4a9715-0246-4c6f-9eca-390e13bd8af0",
+			"--action", "phone_numbers.list",
+			"--action", "number_order.create",
+			"--action", "number.update",
+			"--conditions.ip", "[string]",
 			"--effect", "allow",
 		)
 	})
@@ -30,6 +50,9 @@ func TestIamRolesStatementsCreate(t *testing.T) {
 			"  - phone_numbers.list\n" +
 			"  - number_order.create\n" +
 			"  - number.update\n" +
+			"conditions:\n" +
+			"  ip:\n" +
+			"    - string\n" +
 			"effect: allow\n")
 		mocktest.TestRunMockTestWithPipeAndFlags(
 			t, pipeData,
@@ -53,6 +76,26 @@ func TestIamRolesStatementsUpdate(t *testing.T) {
 			"--action", "number_order.*",
 			"--action", "phone_numbers.list",
 			"--effect", "allow",
+			"--conditions", "{ip: [string]}",
+		)
+	})
+
+	t.Run("inner flags", func(t *testing.T) {
+		// Check that inner flags have been set up correctly
+		requestflag.CheckInnerFlags(iamRolesStatementsUpdate)
+
+		// Alternative argument passing style using inner flags
+		mocktest.TestRunMockTestWithFlags(
+			t,
+			"--api-key", "string",
+			"iam:roles:statements", "update",
+			"--role-id", "8c4a9715-0246-4c6f-9eca-390e13bd8af0",
+			"--statement-id", "f319340f-b0f0-4c3e-a0e5-d5f65bc1bc4a",
+			"--action", "number.*",
+			"--action", "number_order.*",
+			"--action", "phone_numbers.list",
+			"--effect", "allow",
+			"--conditions.ip", "[string]",
 		)
 	})
 
@@ -63,7 +106,10 @@ func TestIamRolesStatementsUpdate(t *testing.T) {
 			"  - number.*\n" +
 			"  - number_order.*\n" +
 			"  - phone_numbers.list\n" +
-			"effect: allow\n")
+			"effect: allow\n" +
+			"conditions:\n" +
+			"  ip:\n" +
+			"    - string\n")
 		mocktest.TestRunMockTestWithPipeAndFlags(
 			t, pipeData,
 			"--api-key", "string",

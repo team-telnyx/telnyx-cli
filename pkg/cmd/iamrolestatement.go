@@ -14,9 +14,9 @@ import (
 	"github.com/urfave/cli/v3"
 )
 
-var iamRolesStatementsCreate = cli.Command{
+var iamRolesStatementsCreate = requestflag.WithInnerFlags(cli.Command{
 	Name:    "create",
-	Usage:   "Adds one statement to a role. A statement has an effect, `allow` unless it says\n`deny`, and a list of actions: exact action IDs, wildcards such as\n`number_order.*`, or `*`. Every entry must match the catalog, and there is no\nupper limit on the number of entries. A role can hold both an allow and a deny,\nsuch as an allow of `number.*` and a deny of `number.delete`. A change applies\nto new requests within five seconds.",
+	Usage:   "Adds one statement to a role. A statement has an effect, `allow` unless it says\n`deny`, and a list of actions: exact action IDs, wildcards such as\n`number_order.*`, or `*`. Every entry must match the catalog, and there is no\nupper limit on the number of entries. A role can hold both an allow and a deny,\nsuch as an allow of `number.*` and a deny of `number.delete`. A statement can\nalso carry `conditions.ip`, a list of IPv4 or IPv6 addresses or CIDR ranges, and\nthen applies only to requests from those addresses. A change applies to new\nrequests within five seconds.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
@@ -30,6 +30,11 @@ var iamRolesStatementsCreate = cli.Command{
 			Required: true,
 			BodyPath: "actions",
 		},
+		&requestflag.Flag[map[string]any]{
+			Name:     "conditions",
+			Usage:    "Conditions a request must meet for the statement to apply to it.",
+			BodyPath: "conditions",
+		},
 		&requestflag.Flag[string]{
 			Name:     "effect",
 			Usage:    "Whether the statement allows or denies its actions.",
@@ -39,11 +44,19 @@ var iamRolesStatementsCreate = cli.Command{
 	},
 	Action:          handleIamRolesStatementsCreate,
 	HideHelpCommand: true,
-}
+}, map[string][]requestflag.HasOuterFlag{
+	"conditions": {
+		&requestflag.InnerFlag[any]{
+			Name:       "conditions.ip",
+			Usage:      "IPv4 or IPv6 addresses or CIDR ranges, such as `203.0.113.0/24`. The statement applies only to requests from one of them. A bare address is a single host. `null` means no IP condition.",
+			InnerField: "ip",
+		},
+	},
+})
 
-var iamRolesStatementsUpdate = cli.Command{
+var iamRolesStatementsUpdate = requestflag.WithInnerFlags(cli.Command{
 	Name:    "update",
-	Usage:   "Replaces a statement's effect and actions. Both are required. A change applies\nto new requests within five seconds.",
+	Usage:   "Replaces a statement's effect, actions, and conditions. `effect` and `actions`\nare required, and leaving out `conditions` clears them. A change applies to new\nrequests within five seconds.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
@@ -68,10 +81,23 @@ var iamRolesStatementsUpdate = cli.Command{
 			Required: true,
 			BodyPath: "effect",
 		},
+		&requestflag.Flag[map[string]any]{
+			Name:     "conditions",
+			Usage:    "Conditions a request must meet for the statement to apply to it.",
+			BodyPath: "conditions",
+		},
 	},
 	Action:          handleIamRolesStatementsUpdate,
 	HideHelpCommand: true,
-}
+}, map[string][]requestflag.HasOuterFlag{
+	"conditions": {
+		&requestflag.InnerFlag[any]{
+			Name:       "conditions.ip",
+			Usage:      "IPv4 or IPv6 addresses or CIDR ranges, such as `203.0.113.0/24`. The statement applies only to requests from one of them. A bare address is a single host. `null` means no IP condition.",
+			InnerField: "ip",
+		},
+	},
+})
 
 var iamRolesStatementsList = cli.Command{
 	Name:    "list",

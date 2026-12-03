@@ -233,7 +233,7 @@ var phoneNumbersJobsUpdateBatch = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.InnerFlag[map[string]any]{
 			Name:       "voice.cnam-listing",
-			Usage:      "The CNAM listing settings for a phone number.",
+			Usage:      "The CNAM listing settings for a phone number. See the [Caller ID & CNAM guide](https://developers.telnyx.com/docs/numbers/phone-numbers/caller-id-cnam) for setup steps and coverage details.",
 			InnerField: "cnam_listing",
 		},
 		&requestflag.InnerFlag[string]{

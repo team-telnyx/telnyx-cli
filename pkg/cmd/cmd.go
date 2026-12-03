@@ -4731,6 +4731,25 @@ func init() {
 				},
 			},
 			{
+				Name:     "iam:guardrail",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: []*cli.Command{
+					&iamGuardrailDeleteAll,
+				},
+			},
+			{
+				Name:     "iam:guardrail:statements",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: []*cli.Command{
+					&iamGuardrailStatementsCreate,
+					&iamGuardrailStatementsUpdate,
+					&iamGuardrailStatementsList,
+					&iamGuardrailStatementsDelete,
+				},
+			},
+			{
 				Name:     "stt-integrations",
 				Category: "API RESOURCE",
 				Suggest:  true,

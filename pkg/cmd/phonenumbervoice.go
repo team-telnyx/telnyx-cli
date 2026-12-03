@@ -62,7 +62,7 @@ var phoneNumbersVoiceUpdate = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[map[string]any]{
 			Name:     "cnam-listing",
-			Usage:    "The CNAM listing settings for a phone number.",
+			Usage:    "The CNAM listing settings for a phone number. See the [Caller ID & CNAM guide](https://developers.telnyx.com/docs/numbers/phone-numbers/caller-id-cnam) for setup steps and coverage details.",
 			BodyPath: "cnam_listing",
 		},
 		&requestflag.Flag[string]{

@@ -123,11 +123,6 @@ var userProfilePatchAll = cli.Command{
 			Usage:    "Whether to notify the user when an invoice is paid.",
 			BodyPath: "notify_on_invoice_payment",
 		},
-		&requestflag.Flag[bool]{
-			Name:     "npac-user",
-			Usage:    "Whether the user is an NPAC user.",
-			BodyPath: "npac_user",
-		},
 		&requestflag.Flag[[]string]{
 			Name:     "onboarding-build-method",
 			Usage:    "Build methods reported during onboarding.",
