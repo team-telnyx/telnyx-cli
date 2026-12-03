@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.40.0](https://github.com/team-telnyx/telnyx-cli/compare/v0.39.0...v0.40.0) (2026-12-03)
+
+
+### Features
+
+* promote from staging bb1c8d1 ([5c0e5ad](https://github.com/team-telnyx/telnyx-cli/commit/5c0e5ad29205945ee33a22a114ba5d0e95984f6d))
+
 ## [0.39.0](https://github.com/team-telnyx/telnyx-cli/compare/v0.38.0...v0.39.0) (2026-12-03)
 
 
