@@ -33,6 +33,30 @@ func TestAIRetrieveConversationHistories(t *testing.T) {
 	})
 }
 
+func TestAIRetrieveSandboxAccess(t *testing.T) {
+	t.Skip("Mock server tests are disabled")
+	t.Run("regular flags", func(t *testing.T) {
+		mocktest.TestRunMockTestWithFlags(
+			t,
+			"--api-key", "string",
+			"ai", "retrieve-sandbox-access",
+		)
+	})
+}
+
+func TestAIRetrieveSandboxGPUTypes(t *testing.T) {
+	t.Skip("Mock server tests are disabled")
+	t.Run("regular flags", func(t *testing.T) {
+		mocktest.TestRunMockTestWithFlags(
+			t,
+			"--api-key", "string",
+			"ai", "retrieve-sandbox-gpu-types",
+			"--page-number", "1",
+			"--page-size", "1",
+		)
+	})
+}
+
 func TestAISummarize(t *testing.T) {
 	t.Skip("Mock server tests are disabled")
 	t.Run("regular flags", func(t *testing.T) {

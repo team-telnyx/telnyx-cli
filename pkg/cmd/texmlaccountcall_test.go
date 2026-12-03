@@ -70,7 +70,7 @@ func TestTexmlAccountsCallsCalls(t *testing.T) {
 			"--api-key", "string",
 			"texml:accounts:calls", "calls",
 			"--account-sid", "f5586561-8ff0-4291-a51b-c7dfe4139ff9",
-			"--body", "{Url: https://www.example.com/texml.xml, ApplicationSid: '1293384261075731499', AsyncAmd: true, AsyncAmdStatusCallback: https://www.example.com/callback, AsyncAmdStatusCallbackMethod: GET, CallerId: Info, CancelPlaybackOnDetectMessageEnd: false, CancelPlaybackOnMachineDetection: false, CustomHeaders: [{name: X-Custom-Header, value: custom-value}], DeepfakeDetection: Enable, DeepfakeDetectionCallbackMethod: GET, DeepfakeDetectionCallbackUrl: https://www.example.com/deepfake-callback, DetectionMode: Premium, FallbackUrl: https://www.example.com/instructions-fallback.xml, From: '+13120001234', MachineDetection: Enable, MachineDetectionBeepMaxFrequency: 2000, MachineDetectionBeepMinFrequency: 550, MachineDetectionBeepMinToneDuration: 300, MachineDetectionBeepProfile: freq_only, MachineDetectionBeepSpectralConfirmation: true, MachineDetectionBeepSpectralMinPurity: 0.8, MachineDetectionBeepSpectralRejectFaxCng: true, MachineDetectionBeepSpectralWindow: 100, MachineDetectionPromptEndTimeout: 5000, MachineDetectionSilenceTimeout: 2000, MachineDetectionSpeechEndThreshold: 2000, MachineDetectionSpeechThreshold: 2000, MachineDetectionTimeout: 5000, MediaEncryption: disabled, PreferredCodecs: 'PCMA,PCMU', Record: false, RecordingChannels: dual, RecordingStatusCallback: https://example.com/recording_status_callback, RecordingStatusCallbackEvent: in-progress completed absent, RecordingStatusCallbackMethod: GET, RecordingTimeout: 5, RecordingTrack: inbound, SendRecordingUrl: false, SipAuthPassword: '1234', SipAuthUsername: user, SipRegion: Canada, StatusCallback: https://www.example.com/statuscallback-listener, StatusCallbackEvent: initiated answered, StatusCallbackMethod: GET, SuperviseCallSid: v3:MdI91X4lWFEs7IgbBEOT9M4AigoY08M0WWZFISt1Yw2axZ_IiE4pqg, SupervisingRole: monitor, Texml: Texml, TimeLimit: 3600, Timeout: 60, To: '+13121230000', Trim: trim-silence, UrlMethod: GET}",
+			"--body", "{Url: https://www.example.com/texml.xml, ApplicationSid: '1293384261075731499', AsyncAmd: true, AsyncAmdStatusCallback: https://www.example.com/callback, AsyncAmdStatusCallbackMethod: GET, CallerId: Info, CancelPlaybackOnDetectMessageEnd: false, CancelPlaybackOnMachineDetection: false, CustomHeaders: [{name: X-Custom-Header, value: custom-value}], DeepfakeDetection: Enable, DeepfakeDetectionCallbackMethod: GET, DeepfakeDetectionCallbackUrl: https://www.example.com/deepfake-callback, DetectionMode: Premium, FallbackUrl: https://www.example.com/instructions-fallback.xml, From: '+13120001234', MachineDetection: Enable, MachineDetectionBeepMaxFrequency: 2000, MachineDetectionBeepMinFrequency: 550, MachineDetectionBeepMinToneDuration: 300, MachineDetectionBeepProfile: freq_only, MachineDetectionBeepSpectralConfirmation: true, MachineDetectionBeepSpectralMinPurity: 0.8, MachineDetectionBeepSpectralRejectFaxCng: true, MachineDetectionBeepSpectralWindow: 100, MachineDetectionPromptEndTimeout: 5000, MachineDetectionSilenceTimeout: 2000, MachineDetectionSpeechEndThreshold: 2000, MachineDetectionSpeechThreshold: 2000, MachineDetectionTimeout: 5000, MediaEncryption: disabled, PreferredCodecs: 'PCMA,PCMU', Record: false, RecordingChannels: dual, RecordingRedaction: 'pci,pii', RecordingStatusCallback: https://example.com/recording_status_callback, RecordingStatusCallbackEvent: in-progress completed absent, RecordingStatusCallbackMethod: GET, RecordingTimeout: 5, RecordingTrack: inbound, SendDigits: wwww1234#, SendRecordingUrl: false, SipAuthPassword: '1234', SipAuthUsername: user, SipRegion: Canada, StatusCallback: https://www.example.com/statuscallback-listener, StatusCallbackEvent: initiated answered, StatusCallbackMethod: GET, StreamAuthToken: your-auth-token, StreamBidirectionalCodec: G722, StreamBidirectionalMode: rtp, StreamBidirectionalSamplingRate: 16000, StreamCodec: PCMA, StreamEstablishBeforeCallOriginate: true, StreamTrack: both_tracks, StreamUrl: wss://www.example.com/websocket, SuperviseCallSid: v3:MdI91X4lWFEs7IgbBEOT9M4AigoY08M0WWZFISt1Yw2axZ_IiE4pqg, SupervisingRole: monitor, Texml: Texml, TimeLimit: 3600, Timeout: 60, To: '+13121230000', Trim: trim-silence, UrlMethod: GET}",
 		)
 	})
 
@@ -112,11 +112,13 @@ func TestTexmlAccountsCallsCalls(t *testing.T) {
 			"PreferredCodecs: PCMA,PCMU\n" +
 			"Record: false\n" +
 			"RecordingChannels: dual\n" +
+			"RecordingRedaction: pci,pii\n" +
 			"RecordingStatusCallback: https://example.com/recording_status_callback\n" +
 			"RecordingStatusCallbackEvent: in-progress completed absent\n" +
 			"RecordingStatusCallbackMethod: GET\n" +
 			"RecordingTimeout: 5\n" +
 			"RecordingTrack: inbound\n" +
+			"SendDigits: wwww1234#\n" +
 			"SendRecordingUrl: false\n" +
 			"SipAuthPassword: '1234'\n" +
 			"SipAuthUsername: user\n" +
@@ -124,6 +126,14 @@ func TestTexmlAccountsCallsCalls(t *testing.T) {
 			"StatusCallback: https://www.example.com/statuscallback-listener\n" +
 			"StatusCallbackEvent: initiated answered\n" +
 			"StatusCallbackMethod: GET\n" +
+			"StreamAuthToken: your-auth-token\n" +
+			"StreamBidirectionalCodec: G722\n" +
+			"StreamBidirectionalMode: rtp\n" +
+			"StreamBidirectionalSamplingRate: 16000\n" +
+			"StreamCodec: PCMA\n" +
+			"StreamEstablishBeforeCallOriginate: true\n" +
+			"StreamTrack: both_tracks\n" +
+			"StreamUrl: wss://www.example.com/websocket\n" +
 			"SuperviseCallSid: v3:MdI91X4lWFEs7IgbBEOT9M4AigoY08M0WWZFISt1Yw2axZ_IiE4pqg\n" +
 			"SupervisingRole: monitor\n" +
 			"Texml: Texml\n" +

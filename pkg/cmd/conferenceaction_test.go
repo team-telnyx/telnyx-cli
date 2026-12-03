@@ -373,6 +373,8 @@ func TestConferencesActionsRecordStart(t *testing.T) {
 			"--command-id", "891510ac-f3e4-11e8-af5b-de00688a4901",
 			"--custom-file-name", "my_recording_file_name",
 			"--play-beep=true",
+			"--redaction", "pci",
+			"--redaction", "pii",
 			"--region", "US",
 			"--trim", "trim-silence",
 		)
@@ -386,6 +388,9 @@ func TestConferencesActionsRecordStart(t *testing.T) {
 			"command_id: 891510ac-f3e4-11e8-af5b-de00688a4901\n" +
 			"custom_file_name: my_recording_file_name\n" +
 			"play_beep: true\n" +
+			"redaction:\n" +
+			"  - pci\n" +
+			"  - pii\n" +
 			"region: US\n" +
 			"trim: trim-silence\n")
 		mocktest.TestRunMockTestWithPipeAndFlags(

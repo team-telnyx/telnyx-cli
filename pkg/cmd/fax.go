@@ -16,7 +16,7 @@ import (
 
 var faxesCreate = cli.Command{
 	Name:    "create",
-	Usage:   "Send a fax. Files have size limits and page count limit validations. If a file\nis bigger than 50MB or has more than 350 pages it will fail with\n`file_size_limit_exceeded` and `page_count_limit_exceeded` respectively.",
+	Usage:   "Send a fax. Each media file is validated on its own:",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{

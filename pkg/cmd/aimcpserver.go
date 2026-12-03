@@ -14,7 +14,7 @@ import (
 	"github.com/urfave/cli/v3"
 )
 
-var aiMcpServersCreate = cli.Command{
+var aiMcpServersCreate = requestflag.WithInnerFlags(cli.Command{
 	Name:    "create",
 	Usage:   "Creates a new MCP server configuration on your account and returns the created\nserver.",
 	Suggest: true,
@@ -42,6 +42,11 @@ var aiMcpServersCreate = cli.Command{
 			Name:     "api-key-ref",
 			BodyPath: "api_key_ref",
 		},
+		&requestflag.Flag[any]{
+			Name:     "store-fields-as-variable",
+			Usage:    "Store fields of this server's tool results as dynamic variables, like a webhook tool's `store_fields_as_variables`. Each entry names the MCP tool, the dynamic variable, and a dot-separated path into the tool's JSON result (read from its text content). A missing path or a non-JSON result leaves the variable unset; the tool result the assistant receives is unchanged. Variable names starting with `telnyx_` are reserved. Applies to voice conversations.",
+			BodyPath: "store_fields_as_variables",
+		},
 		&requestflag.Flag[string]{
 			Name:       "idempotency-key",
 			HeaderPath: "Idempotency-Key",
@@ -49,7 +54,28 @@ var aiMcpServersCreate = cli.Command{
 	},
 	Action:          handleAIMcpServersCreate,
 	HideHelpCommand: true,
-}
+}, map[string][]requestflag.HasOuterFlag{
+	"store-fields-as-variable": {
+		&requestflag.InnerFlag[string]{
+			Name:                  "store-fields-as-variable.name",
+			Usage:                 "Dynamic variable to store the value in. Letters, digits, `.`, `_` and `-` only; must not start with `telnyx_`.",
+			InnerField:            "name",
+			OuterIsArrayOfObjects: true,
+		},
+		&requestflag.InnerFlag[string]{
+			Name:                  "store-fields-as-variable.tool-name",
+			Usage:                 "Name of the MCP tool whose result the field is read from.",
+			InnerField:            "tool_name",
+			OuterIsArrayOfObjects: true,
+		},
+		&requestflag.InnerFlag[string]{
+			Name:                  "store-fields-as-variable.value-path",
+			Usage:                 "Dot-separated path into the tool's JSON result. A numeric segment indexes an array, e.g. `orders.0.id`.",
+			InnerField:            "value_path",
+			OuterIsArrayOfObjects: true,
+		},
+	},
+})
 
 var aiMcpServersRetrieve = cli.Command{
 	Name:    "retrieve",
@@ -66,7 +92,7 @@ var aiMcpServersRetrieve = cli.Command{
 	HideHelpCommand: true,
 }
 
-var aiMcpServersUpdate = cli.Command{
+var aiMcpServersUpdate = requestflag.WithInnerFlags(cli.Command{
 	Name:    "update",
 	Usage:   "Updates the specified MCP server's configuration and returns the updated server.",
 	Suggest: true,
@@ -96,6 +122,11 @@ var aiMcpServersUpdate = cli.Command{
 			Name:     "name",
 			BodyPath: "name",
 		},
+		&requestflag.Flag[any]{
+			Name:     "store-fields-as-variable",
+			Usage:    "Store fields of this server's tool results as dynamic variables, like a webhook tool's `store_fields_as_variables`. Each entry names the MCP tool, the dynamic variable, and a dot-separated path into the tool's JSON result (read from its text content). A missing path or a non-JSON result leaves the variable unset; the tool result the assistant receives is unchanged. Variable names starting with `telnyx_` are reserved. Applies to voice conversations.",
+			BodyPath: "store_fields_as_variables",
+		},
 		&requestflag.Flag[string]{
 			Name:     "type",
 			BodyPath: "type",
@@ -107,7 +138,28 @@ var aiMcpServersUpdate = cli.Command{
 	},
 	Action:          handleAIMcpServersUpdate,
 	HideHelpCommand: true,
-}
+}, map[string][]requestflag.HasOuterFlag{
+	"store-fields-as-variable": {
+		&requestflag.InnerFlag[string]{
+			Name:                  "store-fields-as-variable.name",
+			Usage:                 "Dynamic variable to store the value in. Letters, digits, `.`, `_` and `-` only; must not start with `telnyx_`.",
+			InnerField:            "name",
+			OuterIsArrayOfObjects: true,
+		},
+		&requestflag.InnerFlag[string]{
+			Name:                  "store-fields-as-variable.tool-name",
+			Usage:                 "Name of the MCP tool whose result the field is read from.",
+			InnerField:            "tool_name",
+			OuterIsArrayOfObjects: true,
+		},
+		&requestflag.InnerFlag[string]{
+			Name:                  "store-fields-as-variable.value-path",
+			Usage:                 "Dot-separated path into the tool's JSON result. A numeric segment indexes an array, e.g. `orders.0.id`.",
+			InnerField:            "value_path",
+			OuterIsArrayOfObjects: true,
+		},
+	},
+})
 
 var aiMcpServersList = cli.Command{
 	Name:    "list",

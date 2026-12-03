@@ -139,6 +139,12 @@ var credentialConnectionsCreate = requestflag.WithInnerFlags(cli.Command{
 			BodyPath: "tags",
 		},
 		&requestflag.Flag[string]{
+			Name:     "transfer-caller-id",
+			Usage:    "Selects the caller ID presented to the destination of a SIP REFER transfer: from-transferee uses the number of the party being transferred, from-transferor the number of the party initiating the transfer. Optional; defaults to from-transferee when omitted on creation. Only from-transferee and from-transferor are accepted; null and other values are rejected. This API provisions the preference; dialplan behavior is implemented separately.",
+			Default:  "from-transferee",
+			BodyPath: "transfer_caller_id",
+		},
+		&requestflag.Flag[string]{
 			Name:     "webhook-api-version",
 			Usage:    "Determines which webhook format will be used, Telnyx API v1, v2 or texml. Note - texml can only be set when the outbound object parameter call_parking_enabled is included and set to true.",
 			Default:  "1",
@@ -467,6 +473,12 @@ var credentialConnectionsUpdate = requestflag.WithInnerFlags(cli.Command{
 			Name:     "tag",
 			Usage:    "Tags associated with the connection.",
 			BodyPath: "tags",
+		},
+		&requestflag.Flag[string]{
+			Name:     "transfer-caller-id",
+			Usage:    "Selects the caller ID presented to the destination of a SIP REFER transfer: from-transferee uses the number of the party being transferred, from-transferor the number of the party initiating the transfer. Optional; omitting this field preserves the saved value. Only from-transferee and from-transferor are accepted; null and other values are rejected. This API provisions the preference; dialplan behavior is implemented separately.",
+			Default:  "from-transferee",
+			BodyPath: "transfer_caller_id",
 		},
 		&requestflag.Flag[string]{
 			Name:     "user-name",

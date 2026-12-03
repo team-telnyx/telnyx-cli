@@ -16,7 +16,7 @@ import (
 
 var aiMemoryNamespacesCreate = cli.Command{
 	Name:    "create",
-	Usage:   "Create a namespace. An organization can have at most five, `default` among them\n— a sixth returns `403`.",
+	Usage:   "Create a namespace. An organization can have at most three, `default` among them\n— a fourth returns `403`.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{

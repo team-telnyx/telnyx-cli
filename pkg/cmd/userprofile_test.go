@@ -45,7 +45,6 @@ func TestUserProfilePatchAll(t *testing.T) {
 			"--low-balance-threshold-amount", "10",
 			"--notify-on-invoice-available=true",
 			"--notify-on-invoice-payment=false",
-			"--npac-user=false",
 			"--onboarding-build-method", "API",
 			"--onboarding-industry", "software",
 			"--onboarding-monthly-budget", "1000-5000",
@@ -88,7 +87,6 @@ func TestUserProfilePatchAll(t *testing.T) {
 			"low_balance_threshold_amount: 10\n" +
 			"notify_on_invoice_available: true\n" +
 			"notify_on_invoice_payment: false\n" +
-			"npac_user: false\n" +
 			"onboarding_build_method:\n" +
 			"  - API\n" +
 			"onboarding_industries:\n" +

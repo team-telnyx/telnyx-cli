@@ -102,7 +102,7 @@ func TestPhoneNumbersJobsUpdateBatch(t *testing.T) {
 			"--external-pin", "123456",
 			"--hd-voice-enabled=true",
 			"--tag", "tag",
-			"--voice", "{call_forwarding: {call_forwarding_enabled: true, forwarding_type: always, forwards_to: '+13035559123'}, call_recording: {inbound_call_recording_channels: single, inbound_call_recording_enabled: true, inbound_call_recording_format: wav}, caller_id_name_enabled: true, cnam_listing: {cnam_listing_details: example, cnam_listing_enabled: true}, inbound_call_screening: disabled, media_features: {accept_any_rtp_packets_enabled: true, rtp_auto_adjust_enabled: true, t38_fax_gateway_enabled: true}, tech_prefix_enabled: true, translated_number: '+13035559999', usage_payment_method: pay-per-minute}",
+			"--voice", "{call_forwarding: {call_forwarding_enabled: true, forwarding_type: always, forwards_to: '+13035559123'}, call_recording: {inbound_call_recording_channels: single, inbound_call_recording_enabled: true, inbound_call_recording_format: wav}, caller_id_name_enabled: true, caller_id_name_lookup_tier: enhanced, cnam_listing: {cnam_listing_details: example, cnam_listing_enabled: true}, inbound_call_screening: disabled, media_features: {accept_any_rtp_packets_enabled: true, rtp_auto_adjust_enabled: true, t38_fax_gateway_enabled: true}, tech_prefix_enabled: true, translated_number: '+13035559999', usage_payment_method: pay-per-minute}",
 		)
 	})
 
@@ -137,6 +137,7 @@ func TestPhoneNumbersJobsUpdateBatch(t *testing.T) {
 			"--voice.call-forwarding", "{call_forwarding_enabled: true, forwarding_type: always, forwards_to: '+13035559123'}",
 			"--voice.call-recording", "{inbound_call_recording_channels: single, inbound_call_recording_enabled: true, inbound_call_recording_format: wav}",
 			"--voice.caller-id-name-enabled=true",
+			"--voice.caller-id-name-lookup-tier", "enhanced",
 			"--voice.cnam-listing", "{cnam_listing_details: example, cnam_listing_enabled: true}",
 			"--voice.inbound-call-screening", "disabled",
 			"--voice.media-features", "{accept_any_rtp_packets_enabled: true, rtp_auto_adjust_enabled: true, t38_fax_gateway_enabled: true}",
@@ -170,6 +171,7 @@ func TestPhoneNumbersJobsUpdateBatch(t *testing.T) {
 			"    inbound_call_recording_enabled: true\n" +
 			"    inbound_call_recording_format: wav\n" +
 			"  caller_id_name_enabled: true\n" +
+			"  caller_id_name_lookup_tier: enhanced\n" +
 			"  cnam_listing:\n" +
 			"    cnam_listing_details: example\n" +
 			"    cnam_listing_enabled: true\n" +

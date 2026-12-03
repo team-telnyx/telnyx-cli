@@ -21,7 +21,7 @@ func TestCallsDial(t *testing.T) {
 			"--to", "+18005550100 or sip:username@sip.telnyx.com;secure=srtp",
 			"--answering-machine-detection", "detect",
 			"--answering-machine-detection-config", "{after_greeting_silence_millis: 1000, beep_detection_profile: freq_only, beep_max_frequency_hz: 2000, beep_min_frequency_hz: 550, beep_min_tone_duration_millis: 300, beep_spectral_confirmation: true, beep_spectral_min_purity: 0.8, beep_spectral_reject_fax_cng: true, beep_spectral_window_millis: 100, between_words_silence_millis: 1000, greeting_duration_millis: 1000, greeting_silence_duration_millis: 2000, greeting_total_analysis_time_millis: 50000, initial_silence_millis: 1000, maximum_number_of_words: 1000, maximum_word_length_millis: 2000, prompt_end_timeout_millis: 5000, silence_threshold: 512, total_analysis_time_millis: 5000}",
-			"--assistant", "{id: id, dynamic_variables: {customer_name: John, account_id: ACC-12345}, external_llm: {authentication_method: token, base_url: base_url, certificate_ref: certificate_ref, forward_metadata: true, llm_api_key_ref: llm_api_key_ref, model: model, token_retrieval_url: token_retrieval_url}, fallback_config: {external_llm: {authentication_method: token, base_url: base_url, certificate_ref: certificate_ref, forward_metadata: true, llm_api_key_ref: llm_api_key_ref, model: model, token_retrieval_url: token_retrieval_url}, llm_api_key_ref: llm_api_key_ref, model: model}, greeting: greeting, instructions: You are a friendly voice assistant., llm_api_key_ref: my_llm_api_key, mcp_servers: [{foo: bar}], model: gpt-4o, name: name, observability_settings: {foo: bar}, openai_api_key_ref: my_openai_api_key, tools: [{book_appointment: {api_key_ref: my_calcom_api_key, event_type_id: 0, attendee_name: attendee_name, attendee_timezone: attendee_timezone}, type: book_appointment}], transcription: {language: language, model: distil-whisper/distil-large-v2}, voice_settings: {voice: voice, api_key_ref: api_key_ref, background_audio: {type: predefined_media, value: silence, volume: 0.1}, expressive_mode: true, language_boost: auto, similarity_boost: 0, speed: 0, style: 0, temperature: 0, use_speaker_boost: true, voice_speed: 0}}",
+			"--assistant", "{id: id, dynamic_variables: {customer_name: John, account_id: ACC-12345}, external_llm: {authentication_method: token, base_url: base_url, certificate_ref: certificate_ref, forward_metadata: true, llm_api_key_ref: llm_api_key_ref, model: model, token_retrieval_url: token_retrieval_url}, fallback_config: {external_llm: {authentication_method: token, base_url: base_url, certificate_ref: certificate_ref, forward_metadata: true, llm_api_key_ref: llm_api_key_ref, model: model, token_retrieval_url: token_retrieval_url}, llm_api_key_ref: llm_api_key_ref, model: model}, greeting: greeting, instructions: You are a friendly voice assistant., llm_api_key_ref: my_llm_api_key, mcp_servers: [{foo: bar}], model: gpt-4o, name: name, observability_settings: {foo: bar}, openai_api_key_ref: my_openai_api_key, tools: [{book_appointment: {api_key_ref: my_calcom_api_key, event_type_id: 0, attendee_name: attendee_name, attendee_timezone: attendee_timezone}, type: book_appointment}], transcription: {api_key_ref: api_key_ref, language: language, model: distil-whisper/distil-large-v2}, voice_settings: {voice: voice, api_key_ref: api_key_ref, background_audio: {type: predefined_media, value: silence, volume: 0.1}, expressive_mode: true, language_boost: auto, similarity_boost: 0, speed: 0, style: 0, temperature: 0, use_speaker_boost: true, voice_speed: 0}}",
 			"--audio-url", "http://www.example.com/sounds/greeting.wav",
 			"--billing-group-id", "f5586561-8ff0-4291-a0ac-84fe544797bd",
 			"--bridge-intent=true",
@@ -29,13 +29,14 @@ func TestCallsDial(t *testing.T) {
 			"--client-state", "aGF2ZSBhIG5pY2UgZGF5ID1d",
 			"--command-id", "891510ac-f3e4-11e8-af5b-de00688a4901",
 			"--conference-config", "{id: 0ccc7b54-4df3-4bca-a65a-3da1ecc777f0, beep_enabled: on_exit, conference_name: telnyx-conference, early_media: false, end_conference_on_exit: true, hold: true, hold_audio_url: http://example.com/message.wav, hold_media_name: my_media_uploaded_to_media_storage_api, mute: true, soft_end_conference_on_exit: true, start_conference_on_create: false, start_conference_on_enter: true, supervisor_role: whisper, whisper_call_control_ids: [v2:Sg1xxxQ_U3ixxxyXT_VDNI3xxxazZdg6Vxxxs4-GNYxxxVaJPOhFMRQ, v2:qqpb0mmvd-ovhhBr0BUQQn0fld5jIboaaX3-De0DkqXHzbf8d75xkw]}",
-			"--conversation-relay-config", "{url: wss://example.com/conversation-relay, custom_parameters: {customer_id: bar}, dtmf_detection: true, greeting: Hi! Ask me anything!, interruptible: speech, interruptible_greeting: dtmf, interruption_settings: {enable: true, interruptible: speech, interruptible_greeting: speech, welcome_greeting_interruptible: speech}, language: en-US, languages: [{language: en-US, speech_model: nova-3, transcription_engine: Deepgram, transcription_engine_config: {eager_eot_threshold: 0.5, eot_threshold: 0.5, interim_results: true}, transcription_provider: Deepgram, tts_provider: telnyx, voice: Telnyx.Ultra.alloy, voice_settings: {type: elevenlabs, api_key_ref: my_elevenlabs_api_key}}], provider: elevenlabs, structured_provider: {voice_id: bar, model_id: bar}, transcription_engine: Google, transcription_engine_config: {eager_eot_threshold: 0.5, eot_threshold: 0.5, interim_results: true}, tts_provider: telnyx, voice: Telnyx.KokoroTTS.af, voice_settings: {type: telnyx, voice_speed: 1}}",
+			"--conversation-relay-config", "{url: wss://example.com/conversation-relay, custom_parameters: {customer_id: bar}, dtmf_detection: true, events: [speaker-events, tokens-played], greeting: Hi! Ask me anything!, interruptible: speech, interruptible_greeting: dtmf, interruption_settings: {enable: true, interruptible: speech, interruptible_greeting: speech, welcome_greeting_interruptible: speech}, language: en-US, languages: [{language: en-US, speech_model: nova-3, transcription_engine: Deepgram, transcription_engine_config: {eager_eot_threshold: 0.5, eot_threshold: 0.5, interim_results: true}, transcription_provider: Deepgram, tts_provider: telnyx, voice: Telnyx.Ultra.alloy, voice_settings: {type: elevenlabs, api_key_ref: my_elevenlabs_api_key}}], provider: elevenlabs, structured_provider: {voice_id: bar, model_id: bar}, transcription_engine: Google, transcription_engine_config: {eager_eot_threshold: 0.5, eot_threshold: 0.5, interim_results: true}, tts_provider: telnyx, voice: Telnyx.KokoroTTS.af, voice_settings: {type: telnyx, voice_speed: 1}}",
 			"--custom-header", "{name: head_1, value: val_1}",
 			"--custom-header", "{name: head_2, value: val_2}",
 			"--deepfake-detection", "{enabled: true, rtp_timeout: 30, timeout: 15}",
 			"--dialogflow-config", "{analyze_sentiment: false, partial_automated_agent_reply: false}",
 			"--diversion", "+18005550101",
 			"--enable-dialogflow=false",
+			"--enable-reconnect=true",
 			"--from-display-name", "Company Name",
 			"--link-to", "ilditnZK_eVysupV21KzmzN_sM29ygfauQojpm4BgFtfX5hXAcjotg==",
 			"--media-encryption", "SRTP",
@@ -49,6 +50,8 @@ func TestCallsDial(t *testing.T) {
 			"--record-custom-file-name", "my_recording_file_name",
 			"--record-format", "wav",
 			"--record-max-length", "1000",
+			"--record-redaction", "pci",
+			"--record-redaction", "pii",
 			"--record-timeout-secs", "100",
 			"--record-track", "outbound",
 			"--record-trim", "trim-silence",
@@ -130,7 +133,7 @@ func TestCallsDial(t *testing.T) {
 			"--assistant.observability-settings", "{foo: bar}",
 			"--assistant.openai-api-key-ref", "my_openai_api_key",
 			"--assistant.tools", "[{book_appointment: {api_key_ref: my_calcom_api_key, event_type_id: 0, attendee_name: attendee_name, attendee_timezone: attendee_timezone}, type: book_appointment}]",
-			"--assistant.transcription", "{language: language, model: distil-whisper/distil-large-v2}",
+			"--assistant.transcription", "{api_key_ref: api_key_ref, language: language, model: distil-whisper/distil-large-v2}",
 			"--assistant.voice-settings", "{voice: voice, api_key_ref: api_key_ref, background_audio: {type: predefined_media, value: silence, volume: 0.1}, expressive_mode: true, language_boost: auto, similarity_boost: 0, speed: 0, style: 0, temperature: 0, use_speaker_boost: true, voice_speed: 0}",
 			"--audio-url", "http://www.example.com/sounds/greeting.wav",
 			"--billing-group-id", "f5586561-8ff0-4291-a0ac-84fe544797bd",
@@ -155,6 +158,7 @@ func TestCallsDial(t *testing.T) {
 			"--conversation-relay-config.url", "wss://example.com/conversation-relay",
 			"--conversation-relay-config.custom-parameters", "{customer_id: bar}",
 			"--conversation-relay-config.dtmf-detection=true",
+			"--conversation-relay-config.events", "[speaker-events, tokens-played]",
 			"--conversation-relay-config.greeting", "Hi! Ask me anything!",
 			"--conversation-relay-config.interruptible", "speech",
 			"--conversation-relay-config.interruptible-greeting", "dtmf",
@@ -179,6 +183,7 @@ func TestCallsDial(t *testing.T) {
 			"--dialogflow-config.partial-automated-agent-reply=false",
 			"--diversion", "+18005550101",
 			"--enable-dialogflow=false",
+			"--enable-reconnect=true",
 			"--from-display-name", "Company Name",
 			"--link-to", "ilditnZK_eVysupV21KzmzN_sM29ygfauQojpm4BgFtfX5hXAcjotg==",
 			"--media-encryption", "SRTP",
@@ -192,6 +197,8 @@ func TestCallsDial(t *testing.T) {
 			"--record-custom-file-name", "my_recording_file_name",
 			"--record-format", "wav",
 			"--record-max-length", "1000",
+			"--record-redaction", "pci",
+			"--record-redaction", "pii",
 			"--record-timeout-secs", "100",
 			"--record-track", "outbound",
 			"--record-trim", "trim-silence",
@@ -305,6 +312,7 @@ func TestCallsDial(t *testing.T) {
 			"        attendee_timezone: attendee_timezone\n" +
 			"      type: book_appointment\n" +
 			"  transcription:\n" +
+			"    api_key_ref: api_key_ref\n" +
 			"    language: language\n" +
 			"    model: distil-whisper/distil-large-v2\n" +
 			"  voice_settings:\n" +
@@ -350,6 +358,9 @@ func TestCallsDial(t *testing.T) {
 			"  custom_parameters:\n" +
 			"    customer_id: bar\n" +
 			"  dtmf_detection: true\n" +
+			"  events:\n" +
+			"    - speaker-events\n" +
+			"    - tokens-played\n" +
 			"  greeting: Hi! Ask me anything!\n" +
 			"  interruptible: speech\n" +
 			"  interruptible_greeting: dtmf\n" +
@@ -401,6 +412,7 @@ func TestCallsDial(t *testing.T) {
 			"  partial_automated_agent_reply: false\n" +
 			"diversion: '+18005550101'\n" +
 			"enable_dialogflow: false\n" +
+			"enable_reconnect: true\n" +
 			"from_display_name: Company Name\n" +
 			"link_to: ilditnZK_eVysupV21KzmzN_sM29ygfauQojpm4BgFtfX5hXAcjotg==\n" +
 			"media_encryption: SRTP\n" +
@@ -414,6 +426,9 @@ func TestCallsDial(t *testing.T) {
 			"record_custom_file_name: my_recording_file_name\n" +
 			"record_format: wav\n" +
 			"record_max_length: 1000\n" +
+			"record_redaction:\n" +
+			"  - pci\n" +
+			"  - pii\n" +
 			"record_timeout_secs: 100\n" +
 			"record_track: outbound\n" +
 			"record_trim: trim-silence\n" +

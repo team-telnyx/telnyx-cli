@@ -35,6 +35,11 @@ var whatsappSignupList = cli.Command{
 			QueryPath: "filter[customer_id]",
 		},
 		&requestflag.Flag[string]{
+			Name:      "filter-hosted-signup-id",
+			Usage:     "Filter by the hosted signup ID that produced the session",
+			QueryPath: "filter[hosted_signup_id]",
+		},
+		&requestflag.Flag[string]{
 			Name:      "filter-waba-id",
 			Usage:     "Filter by Meta WABA ID",
 			QueryPath: "filter[waba_id]",

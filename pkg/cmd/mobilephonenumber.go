@@ -41,6 +41,7 @@ var mobilePhoneNumbersUpdate = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[map[string]any]{
 			Name:     "call-forwarding",
+			Usage:    "The call forwarding settings for this mobile phone number. Call forwarding is the same feature as on SIP trunking phone numbers.",
 			BodyPath: "call_forwarding",
 		},
 		&requestflag.Flag[map[string]any]{
@@ -91,15 +92,17 @@ var mobilePhoneNumbersUpdate = requestflag.WithInnerFlags(cli.Command{
 	"call-forwarding": {
 		&requestflag.InnerFlag[bool]{
 			Name:       "call-forwarding.call-forwarding-enabled",
+			Usage:      "Indicates whether call forwarding is enabled for this number. Call forwarding takes effect when forwards_to and forwarding_type are set.",
 			InnerField: "call_forwarding_enabled",
 		},
 		&requestflag.InnerFlag[*string]{
 			Name:       "call-forwarding.forwarding-type",
-			Usage:      `Allowed values: "always", "on-failure".`,
+			Usage:      "Call forwarding type. 'forwards_to' must be set for this to have an effect.",
 			InnerField: "forwarding_type",
 		},
 		&requestflag.InnerFlag[*string]{
 			Name:       "call-forwarding.forwards-to",
+			Usage:      "The phone number to which inbound calls to this number are forwarded. Inbound calls will not be forwarded if this field is left blank. If set, must be a +E.164-formatted phone number.",
 			InnerField: "forwards_to",
 		},
 	},
