@@ -52,7 +52,7 @@ var outboundVoiceProfilesCreate = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[bool]{
 			Name:     "daily-spend-limit-enabled",
-			Usage:    "Specifies whether to enforce the daily_spend_limit on this outbound voice profile.",
+			Usage:    "Specifies whether to enforce the daily_spend_limit on this outbound voice profile. Supported emergency calls can still be placed after the daily spend limit has been reached.",
 			Default:  false,
 			BodyPath: "daily_spend_limit_enabled",
 		},
@@ -64,7 +64,7 @@ var outboundVoiceProfilesCreate = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[float64]{
 			Name:     "max-destination-rate",
-			Usage:    "Maximum rate (price per minute) for a Destination to be allowed when making outbound calls.",
+			Usage:    "Maximum rate (price per minute) for a Destination to be allowed when making outbound calls. Supported emergency calls are exempt from this restriction.",
 			BodyPath: "max_destination_rate",
 		},
 		&requestflag.Flag[string]{
@@ -91,7 +91,7 @@ var outboundVoiceProfilesCreate = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[[]string]{
 			Name:     "whitelisted-destination",
-			Usage:    "The list of destinations you want to be able to call using this outbound voice profile formatted in alpha2.",
+			Usage:    "The list of destinations you want to be able to call using this outbound voice profile formatted in alpha2. Supported emergency calls are exempt from this restriction.",
 			Default:  []string{"US", "CA"},
 			BodyPath: "whitelisted_destinations",
 		},
@@ -198,7 +198,7 @@ var outboundVoiceProfilesUpdate = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[bool]{
 			Name:     "daily-spend-limit-enabled",
-			Usage:    "Specifies whether to enforce the daily_spend_limit on this outbound voice profile.",
+			Usage:    "Specifies whether to enforce the daily_spend_limit on this outbound voice profile. Supported emergency calls can still be placed after the daily spend limit has been reached.",
 			Default:  false,
 			BodyPath: "daily_spend_limit_enabled",
 		},
@@ -210,7 +210,7 @@ var outboundVoiceProfilesUpdate = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[float64]{
 			Name:     "max-destination-rate",
-			Usage:    "Maximum rate (price per minute) for a Destination to be allowed when making outbound calls.",
+			Usage:    "Maximum rate (price per minute) for a Destination to be allowed when making outbound calls. Supported emergency calls are exempt from this restriction.",
 			BodyPath: "max_destination_rate",
 		},
 		&requestflag.Flag[string]{
@@ -237,7 +237,7 @@ var outboundVoiceProfilesUpdate = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[[]string]{
 			Name:     "whitelisted-destination",
-			Usage:    "The list of destinations you want to be able to call using this outbound voice profile formatted in alpha2.",
+			Usage:    "The list of destinations you want to be able to call using this outbound voice profile formatted in alpha2. Supported emergency calls are exempt from this restriction.",
 			Default:  []string{"US", "CA"},
 			BodyPath: "whitelisted_destinations",
 		},

@@ -21,7 +21,7 @@ var pronunciationDictsCreate = cli.Command{
 	Flags: []cli.Flag{
 		&requestflag.Flag[[]map[string]any]{
 			Name:     "item",
-			Usage:    "List of pronunciation items (alias or phoneme type). At least one item is required.",
+			Usage:    "List of pronunciation items (alias or phoneme type). 1-2,000 items. Each `text` must be unique, ignoring case.",
 			Required: true,
 			BodyPath: "items",
 		},
@@ -53,7 +53,7 @@ var pronunciationDictsRetrieve = cli.Command{
 
 var pronunciationDictsUpdate = cli.Command{
 	Name:    "update",
-	Usage:   "Update the name and/or items of an existing pronunciation dictionary. Uses\noptimistic locking — if the dictionary was modified concurrently, the request\nreturns 409 Conflict.",
+	Usage:   "Update the name and/or items of an existing pronunciation dictionary. The item\nlimits are the same as for create (maximum 2,000 items). Uses optimistic locking\n— if the dictionary was modified concurrently, the request returns 409 Conflict.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
@@ -63,7 +63,7 @@ var pronunciationDictsUpdate = cli.Command{
 		},
 		&requestflag.Flag[[]map[string]any]{
 			Name:     "item",
-			Usage:    "Updated list of pronunciation items (alias or phoneme type).",
+			Usage:    "Updated list of pronunciation items (alias or phoneme type). 1-2,000 items. Each `text` must be unique, ignoring case.",
 			BodyPath: "items",
 		},
 		&requestflag.Flag[string]{

@@ -44,25 +44,3 @@ func TestBotSignupCreate(t *testing.T) {
 		)
 	})
 }
-
-func TestBotSignupResendMagicLink(t *testing.T) {
-	t.Skip("Mock server tests are disabled")
-	t.Run("regular flags", func(t *testing.T) {
-		mocktest.TestRunMockTestWithFlags(
-			t,
-			"--api-key", "string",
-			"bot-signup", "resend-magic-link",
-			"--email", "agent-owner@example.com",
-		)
-	})
-
-	t.Run("piping data", func(t *testing.T) {
-		// Test piping YAML data over stdin
-		pipeData := []byte("email: agent-owner@example.com")
-		mocktest.TestRunMockTestWithPipeAndFlags(
-			t, pipeData,
-			"--api-key", "string",
-			"bot-signup", "resend-magic-link",
-		)
-	})
-}

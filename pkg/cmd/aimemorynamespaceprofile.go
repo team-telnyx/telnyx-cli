@@ -96,32 +96,6 @@ var aiMemoryNamespacesProfilesIngest = cli.Command{
 	HideHelpCommand: true,
 }
 
-var aiMemoryNamespacesProfilesPreview = cli.Command{
-	Name:    "preview",
-	Usage:   "Try a candidate note on one profile and see how that profile's summary would\nread under it, without saving the note and without touching the stored summary.\nComposes the same source query the apply path\n(`PATCH /ai/memory/namespaces/{namespace}/settings`) would use, so a preview\ncannot drift from what saving the note would produce. Reads the candidate alone\n-- the namespace's current instructions and the profile's stored summary are\nneither read nor replaced. Bounded at 120 seconds: the summary is generated on\nthe spot rather than read from a stored one. Nothing about the request is\nstored.",
-	Suggest: true,
-	Flags: []cli.Flag{
-		&requestflag.Flag[string]{
-			Name:      "namespace",
-			Usage:     "The namespace. `default` exists for every organization.",
-			Required:  true,
-			PathParam: "namespace",
-		},
-		&requestflag.Flag[string]{
-			Name:      "profile-id",
-			Required:  true,
-			PathParam: "profile_id",
-		},
-		&requestflag.Flag[*string]{
-			Name:     "instructions",
-			Usage:    "The candidate note to try. `null`, empty, or whitespace-only previews the neutral default -- the summary a profile returns to when instructions are cleared. Capped at 2000 characters, the same cap `PATCH /settings` applies on save; a longer note is refused with `422` before anything is generated.",
-			BodyPath: "instructions",
-		},
-	},
-	Action:          handleAIMemoryNamespacesProfilesPreview,
-	HideHelpCommand: true,
-}
-
 var aiMemoryNamespacesProfilesRecall = cli.Command{
 	Name:    "recall",
 	Usage:   "Ranked memories for a question. Matching runs over the profile's memories and\nreturns them in rank order with a relevance `score`; the score is null where the\ndeployment's reranker is a passthrough, in which case order is the only signal.\nNo model runs in this path — recall returns facts, it does not compose an\nanswer.",
@@ -363,57 +337,6 @@ func handleAIMemoryNamespacesProfilesIngest(ctx context.Context, cmd *cli.Comman
 		Format:         format,
 		RawOutput:      cmd.Root().Bool("raw-output"),
 		Title:          "ai:memory:namespaces:profiles ingest",
-		Transform:      transform,
-	})
-}
-
-func handleAIMemoryNamespacesProfilesPreview(ctx context.Context, cmd *cli.Command) error {
-	client := telnyx.NewClient(getDefaultRequestOptions(cmd)...)
-	unusedArgs := cmd.Args().Slice()
-	if !cmd.IsSet("profile-id") && len(unusedArgs) > 0 {
-		cmd.Set("profile-id", unusedArgs[0])
-		unusedArgs = unusedArgs[1:]
-	}
-	if len(unusedArgs) > 0 {
-		return fmt.Errorf("Unexpected extra arguments: %v", unusedArgs)
-	}
-
-	options, err := flagOptions(
-		cmd,
-		apiquery.NestedQueryFormatBrackets,
-		apiquery.ArrayQueryFormatComma,
-		ApplicationJSON,
-		false,
-	)
-	if err != nil {
-		return err
-	}
-
-	params := telnyx.AIMemoryNamespaceProfilePreviewParams{
-		Namespace: cmd.Value("namespace").(string),
-	}
-
-	var res []byte
-	options = append(options, option.WithResponseBodyInto(&res))
-	_, err = client.AI.Memory.Namespaces.Profiles.Preview(
-		ctx,
-		cmd.Value("profile-id").(string),
-		params,
-		options...,
-	)
-	if err != nil {
-		return err
-	}
-
-	obj := gjson.ParseBytes(res)
-	format := cmd.Root().String("format")
-	explicitFormat := cmd.Root().IsSet("format")
-	transform := cmd.Root().String("transform")
-	return ShowJSON(obj, ShowJSONOpts{
-		ExplicitFormat: explicitFormat,
-		Format:         format,
-		RawOutput:      cmd.Root().Bool("raw-output"),
-		Title:          "ai:memory:namespaces:profiles preview",
 		Transform:      transform,
 	})
 }

@@ -148,6 +148,11 @@ var simCardsList = requestflag.WithInnerFlags(cli.Command{
 }, map[string][]requestflag.HasOuterFlag{
 	"filter": {
 		&requestflag.InnerFlag[string]{
+			Name:       "filter.enterprise",
+			Usage:      "When true, returns only SIM cards on the enterprise organization EID whitelist. When false or omitted, applies no enterprise filtering.",
+			InnerField: "enterprise",
+		},
+		&requestflag.InnerFlag[string]{
 			Name:       "filter.iccid",
 			Usage:      "A search string to partially match for the SIM card's ICCID.",
 			InnerField: "iccid",

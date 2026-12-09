@@ -54,36 +54,6 @@ var notificationChannelsRetrieve = cli.Command{
 	HideHelpCommand: true,
 }
 
-var notificationChannelsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates the specified notification channel and returns the updated channel.",
-	Suggest: true,
-	Flags: []cli.Flag{
-		&requestflag.Flag[string]{
-			Name:      "notification-channel-id",
-			Required:  true,
-			PathParam: "id",
-		},
-		&requestflag.Flag[string]{
-			Name:     "channel-destination",
-			Usage:    "The destination associated with the channel type.",
-			BodyPath: "channel_destination",
-		},
-		&requestflag.Flag[string]{
-			Name:     "channel-type-id",
-			Usage:    "A Channel Type ID",
-			BodyPath: "channel_type_id",
-		},
-		&requestflag.Flag[string]{
-			Name:     "notification-profile-id",
-			Usage:    "A UUID reference to the associated Notification Profile.",
-			BodyPath: "notification_profile_id",
-		},
-	},
-	Action:          handleNotificationChannelsUpdate,
-	HideHelpCommand: true,
-}
-
 var notificationChannelsList = requestflag.WithInnerFlags(cli.Command{
 	Name:    "list",
 	Usage:   "Returns a paginated list of your notification channels, the destinations that\nreceive notifications.",
@@ -232,55 +202,6 @@ func handleNotificationChannelsRetrieve(ctx context.Context, cmd *cli.Command) e
 		Format:         format,
 		RawOutput:      cmd.Root().Bool("raw-output"),
 		Title:          "notification-channels retrieve",
-		Transform:      transform,
-	})
-}
-
-func handleNotificationChannelsUpdate(ctx context.Context, cmd *cli.Command) error {
-	client := telnyx.NewClient(getDefaultRequestOptions(cmd)...)
-	unusedArgs := cmd.Args().Slice()
-	if !cmd.IsSet("notification-channel-id") && len(unusedArgs) > 0 {
-		cmd.Set("notification-channel-id", unusedArgs[0])
-		unusedArgs = unusedArgs[1:]
-	}
-	if len(unusedArgs) > 0 {
-		return fmt.Errorf("Unexpected extra arguments: %v", unusedArgs)
-	}
-
-	options, err := flagOptions(
-		cmd,
-		apiquery.NestedQueryFormatBrackets,
-		apiquery.ArrayQueryFormatComma,
-		ApplicationJSON,
-		false,
-	)
-	if err != nil {
-		return err
-	}
-
-	params := telnyx.NotificationChannelUpdateParams{}
-
-	var res []byte
-	options = append(options, option.WithResponseBodyInto(&res))
-	_, err = client.NotificationChannels.Update(
-		ctx,
-		cmd.Value("notification-channel-id").(string),
-		params,
-		options...,
-	)
-	if err != nil {
-		return err
-	}
-
-	obj := gjson.ParseBytes(res)
-	format := cmd.Root().String("format")
-	explicitFormat := cmd.Root().IsSet("format")
-	transform := cmd.Root().String("transform")
-	return ShowJSON(obj, ShowJSONOpts{
-		ExplicitFormat: explicitFormat,
-		Format:         format,
-		RawOutput:      cmd.Root().Bool("raw-output"),
-		Title:          "notification-channels update",
 		Transform:      transform,
 	})
 }

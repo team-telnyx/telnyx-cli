@@ -247,7 +247,7 @@ var aiSandboxesRetrieveLogs = cli.Command{
 
 var aiSandboxesRetrieveMetrics = cli.Command{
 	Name:    "retrieve-metrics",
-	Usage:   "The latest values plus a per-minute series for a time range: CPU, memory, disk\nand network. The range defaults to the last 60 minutes of the sandbox's life (up\nto now, or to its end) and spans at most 24 h; the series has one point per 60\ns, is empty where nothing is stored, and is kept 30 days.",
+	Usage:   "The latest values plus a per-minute series for a time range: CPU, memory, disk,\nnetwork, and each GPU's utilization and memory. The range defaults to the last\n60 minutes of the sandbox's life (up to now, or to its end) and spans at most 24\nh; the series has one point per 60 s, is empty where nothing is stored, and is\nkept 30 days.",
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{

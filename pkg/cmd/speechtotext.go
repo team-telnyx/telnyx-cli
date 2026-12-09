@@ -41,7 +41,7 @@ var speechToTextRetrieveTranscription = cli.Command{
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "input-format",
-			Usage:     "The format of input audio stream.",
+			Usage:     "The format of input audio stream. Supported formats vary by engine and model; `mulaw` and `alaw` are raw telephony encodings and need `sample_rate`. See [Audio formats](https://developers.telnyx.com/docs/voice/stt/websocket-streaming/parameters/audio-formats).",
 			Required:  true,
 			QueryPath: "input_format",
 		},

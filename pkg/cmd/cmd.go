@@ -555,6 +555,15 @@ func init() {
 				},
 			},
 			{
+				Name:     "ai:conversations:quality",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: []*cli.Command{
+					&aiConversationsQualityList,
+					&aiConversationsQualityGet,
+				},
+			},
+			{
 				Name:     "ai:embeddings",
 				Category: "API RESOURCE",
 				Suggest:  true,
@@ -785,7 +794,6 @@ func init() {
 					&aiMemoryNamespacesProfilesList,
 					&aiMemoryNamespacesProfilesDelete,
 					&aiMemoryNamespacesProfilesIngest,
-					&aiMemoryNamespacesProfilesPreview,
 					&aiMemoryNamespacesProfilesRecall,
 					&aiMemoryNamespacesProfilesRemember,
 					&aiMemoryNamespacesProfilesRetrieveSummary,
@@ -1459,14 +1467,6 @@ func init() {
 				},
 			},
 			{
-				Name:     "global-ip-assignment-health",
-				Category: "API RESOURCE",
-				Suggest:  true,
-				Commands: []*cli.Command{
-					&globalIPAssignmentHealthRetrieve,
-				},
-			},
-			{
 				Name:     "global-ip-assignments",
 				Category: "API RESOURCE",
 				Suggest:  true,
@@ -1519,14 +1519,6 @@ func init() {
 				Suggest:  true,
 				Commands: []*cli.Command{
 					&globalIPProtocolsList,
-				},
-			},
-			{
-				Name:     "global-ip-usage",
-				Category: "API RESOURCE",
-				Suggest:  true,
-				Commands: []*cli.Command{
-					&globalIPUsageRetrieve,
 				},
 			},
 			{
@@ -1661,7 +1653,6 @@ func init() {
 					&messagesRetrieve,
 					&messagesCancelScheduled,
 					&messagesRetrieveGroupMessages,
-					&messagesSchedule,
 					&messagesSend,
 					&messagesSendGroupMms,
 					&messagesSendLongCode,
@@ -1796,7 +1787,6 @@ func init() {
 					&messagingTollfreeVerificationRequestsUpdate,
 					&messagingTollfreeVerificationRequestsList,
 					&messagingTollfreeVerificationRequestsDelete,
-					&messagingTollfreeVerificationRequestsRetrieveStatusHistory,
 				},
 			},
 			{
@@ -1864,7 +1854,6 @@ func init() {
 				Commands: []*cli.Command{
 					&notificationChannelsCreate,
 					&notificationChannelsRetrieve,
-					&notificationChannelsUpdate,
 					&notificationChannelsList,
 					&notificationChannelsDelete,
 				},
@@ -2461,15 +2450,6 @@ func init() {
 				},
 			},
 			{
-				Name:     "reports",
-				Category: "API RESOURCE",
-				Suggest:  true,
-				Commands: []*cli.Command{
-					&reportsListMdrs,
-					&reportsListWdrs,
-				},
-			},
-			{
 				Name:     "reports:cdr-usage-reports",
 				Category: "API RESOURCE",
 				Suggest:  true,
@@ -2718,7 +2698,6 @@ func init() {
 				Commands: []*cli.Command{
 					&siprecConnectorsCreate,
 					&siprecConnectorsRetrieve,
-					&siprecConnectorsUpdate,
 					&siprecConnectorsDelete,
 				},
 			},
@@ -3038,6 +3017,7 @@ func init() {
 				Commands: []*cli.Command{
 					&usageReportsList,
 					&usageReportsGetOptions,
+					&usageReportsRetrieveSummary,
 				},
 			},
 			{
@@ -3290,7 +3270,6 @@ func init() {
 					&messaging10dlcBrandDelete,
 					&messaging10dlcBrandGetFeedback,
 					&messaging10dlcBrandGetSMSOtpByReference,
-					&messaging10dlcBrandResend2faEmail,
 					&messaging10dlcBrandRetrieveSMSOtpStatus,
 					&messaging10dlcBrandRevet,
 					&messaging10dlcBrandTriggerSMSOtp,
@@ -3925,7 +3904,6 @@ func init() {
 					&emailDomainsDelete,
 					&emailDomainsRetrieveDNSRecords,
 					&emailDomainsRetrieveHealth,
-					&emailDomainsRotateDkim,
 					&emailDomainsVerify,
 				},
 			},
@@ -4254,7 +4232,6 @@ func init() {
 				Suggest:  true,
 				Commands: []*cli.Command{
 					&botSignupCreate,
-					&botSignupResendMagicLink,
 				},
 			},
 			{
@@ -4763,6 +4740,14 @@ func init() {
 					&sttIntegrationsEnable,
 					&sttIntegrationsReplace,
 					&sttIntegrationsRetrieveDiscoverable,
+				},
+			},
+			{
+				Name:     "audio-watermark-detections",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: []*cli.Command{
+					&audioWatermarkDetectionsCreate,
 				},
 			},
 			{

@@ -514,33 +514,6 @@ var messagingTollfreeVerificationRequestsDelete = cli.Command{
 	HideHelpCommand: true,
 }
 
-var messagingTollfreeVerificationRequestsRetrieveStatusHistory = cli.Command{
-	Name:    "retrieve-status-history",
-	Usage:   "Get the history of status changes for a verification request.",
-	Suggest: true,
-	Flags: []cli.Flag{
-		&requestflag.Flag[string]{
-			Name:      "id",
-			Required:  true,
-			PathParam: "id",
-		},
-		&requestflag.Flag[int64]{
-			Name:      "page-number",
-			Usage:     "Page number to retrieve (1-based).",
-			Required:  true,
-			QueryPath: "page[number]",
-		},
-		&requestflag.Flag[int64]{
-			Name:      "page-size",
-			Usage:     "Number of items to return per page.",
-			Required:  true,
-			QueryPath: "page[size]",
-		},
-	},
-	Action:          handleMessagingTollfreeVerificationRequestsRetrieveStatusHistory,
-	HideHelpCommand: true,
-}
-
 func handleMessagingTollfreeVerificationRequestsCreate(ctx context.Context, cmd *cli.Command) error {
 	client := telnyx.NewClient(getDefaultRequestOptions(cmd)...)
 	unusedArgs := cmd.Args().Slice()
@@ -751,53 +724,4 @@ func handleMessagingTollfreeVerificationRequestsDelete(ctx context.Context, cmd 
 	}
 
 	return client.MessagingTollfree.Verification.Requests.Delete(ctx, cmd.Value("id").(string), options...)
-}
-
-func handleMessagingTollfreeVerificationRequestsRetrieveStatusHistory(ctx context.Context, cmd *cli.Command) error {
-	client := telnyx.NewClient(getDefaultRequestOptions(cmd)...)
-	unusedArgs := cmd.Args().Slice()
-	if !cmd.IsSet("id") && len(unusedArgs) > 0 {
-		cmd.Set("id", unusedArgs[0])
-		unusedArgs = unusedArgs[1:]
-	}
-	if len(unusedArgs) > 0 {
-		return fmt.Errorf("Unexpected extra arguments: %v", unusedArgs)
-	}
-
-	options, err := flagOptions(
-		cmd,
-		apiquery.NestedQueryFormatBrackets,
-		apiquery.ArrayQueryFormatComma,
-		EmptyBody,
-		false,
-	)
-	if err != nil {
-		return err
-	}
-
-	params := telnyx.MessagingTollfreeVerificationRequestGetStatusHistoryParams{}
-
-	var res []byte
-	options = append(options, option.WithResponseBodyInto(&res))
-	_, err = client.MessagingTollfree.Verification.Requests.GetStatusHistory(
-		ctx,
-		cmd.Value("id").(string),
-		params,
-		options...,
-	)
-	if err != nil {
-		return err
-	}
-
-	obj := gjson.ParseBytes(res)
-	format := cmd.Root().String("format")
-	explicitFormat := cmd.Root().IsSet("format")
-	transform := cmd.Root().String("transform")
-	return ShowJSON(obj, ShowJSONOpts{
-		ExplicitFormat: explicitFormat,
-		Format:         format,
-		RawOutput:      cmd.Root().Bool("raw-output"),
-		Title:          "messaging-tollfree:verification:requests retrieve-status-history",
-		Transform:      transform,
-	})
 }

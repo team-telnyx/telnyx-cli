@@ -16,7 +16,7 @@ func TestAIAssistantsTestsCreate(t *testing.T) {
 			t,
 			"--api-key", "string",
 			"ai:assistants:tests", "create",
-			"--destination", "+15551234567",
+			"--destination", "550e8400-e29b-41d4-a716-446655440000",
 			"--instructions", "Act as a frustrated customer who received a damaged product. Ask for a refund and escalate if not satisfied with the initial response.",
 			"--name", "Customer Support Bot Test",
 			"--rubric", "{criteria: Assistant responds within 30 seconds, name: Response Time}",
@@ -38,7 +38,7 @@ func TestAIAssistantsTestsCreate(t *testing.T) {
 			t,
 			"--api-key", "string",
 			"ai:assistants:tests", "create",
-			"--destination", "+15551234567",
+			"--destination", "550e8400-e29b-41d4-a716-446655440000",
 			"--instructions", "Act as a frustrated customer who received a damaged product. Ask for a refund and escalate if not satisfied with the initial response.",
 			"--name", "Customer Support Bot Test",
 			"--rubric.criteria", "Assistant responds within 30 seconds",
@@ -56,7 +56,7 @@ func TestAIAssistantsTestsCreate(t *testing.T) {
 	t.Run("piping data", func(t *testing.T) {
 		// Test piping YAML data over stdin
 		pipeData := []byte("" +
-			"destination: '+15551234567'\n" +
+			"destination: 550e8400-e29b-41d4-a716-446655440000\n" +
 			"instructions: >-\n" +
 			"  Act as a frustrated customer who received a damaged product. Ask for a refund\n" +
 			"  and escalate if not satisfied with the initial response.\n" +

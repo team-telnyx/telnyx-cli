@@ -59,79 +59,6 @@ var messagesRetrieveGroupMessages = cli.Command{
 	HideHelpCommand: true,
 }
 
-var messagesSchedule = cli.Command{
-	Name:    "schedule",
-	Usage:   "Schedule a message with a Phone Number, Alphanumeric Sender ID, Short Code or\nNumber Pool.",
-	Suggest: true,
-	Flags: []cli.Flag{
-		&requestflag.Flag[string]{
-			Name:     "to",
-			Usage:    "Receiving address (+E.164 formatted phone number or short code).",
-			Required: true,
-			BodyPath: "to",
-		},
-		&requestflag.Flag[bool]{
-			Name:     "auto-detect",
-			Usage:    "When `true`, rejects the request with error `40328` if `text` is longer than 765 characters and can be encoded as GSM-7, or longer than 670 characters otherwise. This is a character limit on `text` as submitted, before smart encoding is applied, not a count of the parts the message is sent in. Not applied to MMS or to messages sent from an alphanumeric sender ID.",
-			Default:  false,
-			BodyPath: "auto_detect",
-		},
-		&requestflag.Flag[string]{
-			Name:     "from",
-			Usage:    "Sending address (+E.164 formatted phone number, alphanumeric sender ID, or short code).\n\n**Required if sending with a phone number, short code, or alphanumeric sender ID.**\n",
-			BodyPath: "from",
-		},
-		&requestflag.Flag[[]string]{
-			Name:     "media-url",
-			Usage:    "A list of media URLs. The total media size must be less than 1 MB.\n\n**Required for MMS**",
-			BodyPath: "media_urls",
-		},
-		&requestflag.Flag[string]{
-			Name:     "messaging-profile-id",
-			Usage:    "Unique identifier for a messaging profile.\n\n**Required if sending via number pool or with an alphanumeric sender ID.**\n",
-			BodyPath: "messaging_profile_id",
-		},
-		&requestflag.Flag[any]{
-			Name:     "send-at",
-			Usage:    "ISO 8601 formatted date indicating when to send the message - accurate up till a minute.",
-			BodyPath: "send_at",
-		},
-		&requestflag.Flag[string]{
-			Name:     "subject",
-			Usage:    "Subject of multimedia message",
-			BodyPath: "subject",
-		},
-		&requestflag.Flag[string]{
-			Name:     "text",
-			Usage:    "Message body (i.e., content) as a non-empty string.\n\n**Required for SMS**",
-			BodyPath: "text",
-		},
-		&requestflag.Flag[string]{
-			Name:     "type",
-			Usage:    "The protocol for sending the message, either SMS or MMS.",
-			BodyPath: "type",
-		},
-		&requestflag.Flag[bool]{
-			Name:     "use-profile-webhooks",
-			Usage:    "If the profile this number is associated with has webhooks, use them for delivery notifications. If webhooks are also specified on the message itself, they will be attempted first, then those on the profile.",
-			Default:  true,
-			BodyPath: "use_profile_webhooks",
-		},
-		&requestflag.Flag[string]{
-			Name:     "webhook-failover-url",
-			Usage:    "The failover URL where webhooks related to this message will be sent if sending to the primary URL fails.",
-			BodyPath: "webhook_failover_url",
-		},
-		&requestflag.Flag[string]{
-			Name:     "webhook-url",
-			Usage:    "The URL where webhooks related to this message will be sent.",
-			BodyPath: "webhook_url",
-		},
-	},
-	Action:          handleMessagesSchedule,
-	HideHelpCommand: true,
-}
-
 var messagesSend = cli.Command{
 	Name:    "send",
 	Usage:   "Send a message with a Phone Number, Alphanumeric Sender ID, Short Code or Number\nPool.",
@@ -162,7 +89,7 @@ var messagesSend = cli.Command{
 		},
 		&requestflag.Flag[[]string]{
 			Name:     "media-url",
-			Usage:    "A list of media URLs. The total media size must be less than 1 MB.\n\n**Required for MMS**",
+			Usage:    "A list of media URLs. The sum of the sizes of all `media_url`s must be no more than 5 MiB.\n\n**Required for MMS**",
 			BodyPath: "media_urls",
 		},
 		&requestflag.Flag[string]{
@@ -172,13 +99,18 @@ var messagesSend = cli.Command{
 		},
 		&requestflag.Flag[any]{
 			Name:     "send-at",
-			Usage:    "ISO 8601 formatted date indicating when to send the message - accurate up till a minute.",
+			Usage:    "ISO 8601 formatted date indicating when to send the message - accurate up till a minute.\n\nThe `send_at` timestamp must be in ISO 8601 format ending in `Z` (UTC), at least 5 minutes and no more than 5 days in the future.",
 			BodyPath: "send_at",
 		},
 		&requestflag.Flag[string]{
 			Name:     "subject",
 			Usage:    "Subject of multimedia message",
 			BodyPath: "subject",
+		},
+		&requestflag.Flag[[]string]{
+			Name:     "tag",
+			Usage:    "A list of user-defined tags to help organize and report on messages.",
+			BodyPath: "tags",
 		},
 		&requestflag.Flag[string]{
 			Name:     "text",
@@ -195,6 +127,12 @@ var messagesSend = cli.Command{
 			Usage:    "If the profile this number is associated with has webhooks, use them for delivery notifications. If webhooks are also specified on the message itself, they will be attempted first, then those on the profile.",
 			Default:  true,
 			BodyPath: "use_profile_webhooks",
+		},
+		&requestflag.Flag[float64]{
+			Name:     "validity-period-secs",
+			Usage:    "The number of milliseconds for which the message is valid for delivery. Note: despite the field name, the value is in **milliseconds**. Defaults to 3600000 (1 hour).",
+			Default:  3600000,
+			BodyPath: "validity_period_secs",
 		},
 		&requestflag.Flag[string]{
 			Name:     "webhook-failover-url",
@@ -234,13 +172,18 @@ var messagesSendGroupMms = cli.Command{
 		},
 		&requestflag.Flag[[]string]{
 			Name:     "media-url",
-			Usage:    "A list of media URLs. The total media size must be less than 1 MB.",
+			Usage:    "A list of media URLs. The sum of the sizes of all `media_url`s must be no more than 5 MiB.",
 			BodyPath: "media_urls",
 		},
 		&requestflag.Flag[string]{
 			Name:     "subject",
 			Usage:    "Subject of multimedia message",
 			BodyPath: "subject",
+		},
+		&requestflag.Flag[[]string]{
+			Name:     "tag",
+			Usage:    "A list of user-defined tags to help organize and report on messages.",
+			BodyPath: "tags",
 		},
 		&requestflag.Flag[string]{
 			Name:     "text",
@@ -252,6 +195,12 @@ var messagesSendGroupMms = cli.Command{
 			Usage:    "If the profile this number is associated with has webhooks, use them for delivery notifications. If webhooks are also specified on the message itself, they will be attempted first, then those on the profile.",
 			Default:  true,
 			BodyPath: "use_profile_webhooks",
+		},
+		&requestflag.Flag[float64]{
+			Name:     "validity-period-secs",
+			Usage:    "The number of milliseconds for which the message is valid for delivery. Note: despite the field name, the value is in **milliseconds**. Defaults to 3600000 (1 hour).",
+			Default:  3600000,
+			BodyPath: "validity_period_secs",
 		},
 		&requestflag.Flag[string]{
 			Name:     "webhook-failover-url",
@@ -303,13 +252,18 @@ var messagesSendLongCode = cli.Command{
 		},
 		&requestflag.Flag[[]string]{
 			Name:     "media-url",
-			Usage:    "A list of media URLs. The total media size must be less than 1 MB.\n\n**Required for MMS**",
+			Usage:    "A list of media URLs. The sum of the sizes of all `media_url`s must be no more than 5 MiB.\n\n**Required for MMS**",
 			BodyPath: "media_urls",
 		},
 		&requestflag.Flag[string]{
 			Name:     "subject",
 			Usage:    "Subject of multimedia message",
 			BodyPath: "subject",
+		},
+		&requestflag.Flag[[]string]{
+			Name:     "tag",
+			Usage:    "A list of user-defined tags to help organize and report on messages.",
+			BodyPath: "tags",
 		},
 		&requestflag.Flag[string]{
 			Name:     "text",
@@ -326,6 +280,12 @@ var messagesSendLongCode = cli.Command{
 			Usage:    "If the profile this number is associated with has webhooks, use them for delivery notifications. If webhooks are also specified on the message itself, they will be attempted first, then those on the profile.",
 			Default:  true,
 			BodyPath: "use_profile_webhooks",
+		},
+		&requestflag.Flag[float64]{
+			Name:     "validity-period-secs",
+			Usage:    "The number of milliseconds for which the message is valid for delivery. Note: despite the field name, the value is in **milliseconds**. Defaults to 3600000 (1 hour).",
+			Default:  3600000,
+			BodyPath: "validity_period_secs",
 		},
 		&requestflag.Flag[string]{
 			Name:     "webhook-failover-url",
@@ -377,13 +337,18 @@ var messagesSendNumberPool = cli.Command{
 		},
 		&requestflag.Flag[[]string]{
 			Name:     "media-url",
-			Usage:    "A list of media URLs. The total media size must be less than 1 MB.\n\n**Required for MMS**",
+			Usage:    "A list of media URLs. The sum of the sizes of all `media_url`s must be no more than 5 MiB.\n\n**Required for MMS**",
 			BodyPath: "media_urls",
 		},
 		&requestflag.Flag[string]{
 			Name:     "subject",
 			Usage:    "Subject of multimedia message",
 			BodyPath: "subject",
+		},
+		&requestflag.Flag[[]string]{
+			Name:     "tag",
+			Usage:    "A list of user-defined tags to help organize and report on messages.",
+			BodyPath: "tags",
 		},
 		&requestflag.Flag[string]{
 			Name:     "text",
@@ -400,6 +365,12 @@ var messagesSendNumberPool = cli.Command{
 			Usage:    "If the profile this number is associated with has webhooks, use them for delivery notifications. If webhooks are also specified on the message itself, they will be attempted first, then those on the profile.",
 			Default:  true,
 			BodyPath: "use_profile_webhooks",
+		},
+		&requestflag.Flag[float64]{
+			Name:     "validity-period-secs",
+			Usage:    "The number of milliseconds for which the message is valid for delivery. Note: despite the field name, the value is in **milliseconds**. Defaults to 3600000 (1 hour).",
+			Default:  3600000,
+			BodyPath: "validity_period_secs",
 		},
 		&requestflag.Flag[string]{
 			Name:     "webhook-failover-url",
@@ -451,13 +422,18 @@ var messagesSendShortCode = cli.Command{
 		},
 		&requestflag.Flag[[]string]{
 			Name:     "media-url",
-			Usage:    "A list of media URLs. The total media size must be less than 1 MB.\n\n**Required for MMS**",
+			Usage:    "A list of media URLs. The sum of the sizes of all `media_url`s must be no more than 5 MiB.\n\n**Required for MMS**",
 			BodyPath: "media_urls",
 		},
 		&requestflag.Flag[string]{
 			Name:     "subject",
 			Usage:    "Subject of multimedia message",
 			BodyPath: "subject",
+		},
+		&requestflag.Flag[[]string]{
+			Name:     "tag",
+			Usage:    "A list of user-defined tags to help organize and report on messages.",
+			BodyPath: "tags",
 		},
 		&requestflag.Flag[string]{
 			Name:     "text",
@@ -474,6 +450,12 @@ var messagesSendShortCode = cli.Command{
 			Usage:    "If the profile this number is associated with has webhooks, use them for delivery notifications. If webhooks are also specified on the message itself, they will be attempted first, then those on the profile.",
 			Default:  true,
 			BodyPath: "use_profile_webhooks",
+		},
+		&requestflag.Flag[float64]{
+			Name:     "validity-period-secs",
+			Usage:    "The number of milliseconds for which the message is valid for delivery. Note: despite the field name, the value is in **milliseconds**. Defaults to 3600000 (1 hour).",
+			Default:  3600000,
+			BodyPath: "validity_period_secs",
 		},
 		&requestflag.Flag[string]{
 			Name:     "webhook-failover-url",
@@ -523,10 +505,21 @@ var messagesSendWithAlphanumericSender = cli.Command{
 			Required: true,
 			BodyPath: "to",
 		},
+		&requestflag.Flag[[]string]{
+			Name:     "tag",
+			Usage:    "A list of user-defined tags to help organize and report on messages.",
+			BodyPath: "tags",
+		},
 		&requestflag.Flag[bool]{
 			Name:     "use-profile-webhooks",
 			Usage:    "If true, use the messaging profile's webhook settings.",
 			BodyPath: "use_profile_webhooks",
+		},
+		&requestflag.Flag[float64]{
+			Name:     "validity-period-secs",
+			Usage:    "The number of milliseconds for which the message is valid for delivery. Note: despite the field name, the value is in **milliseconds**. Defaults to 3600000 (1 hour).",
+			Default:  3600000,
+			BodyPath: "validity_period_secs",
 		},
 		&requestflag.Flag[*string]{
 			Name:     "webhook-failover-url",
@@ -578,6 +571,11 @@ var messagesWhatsapp = requestflag.WithInnerFlags(cli.Command{
 			Name:     "type",
 			Usage:    `Message type - must be set to "WHATSAPP"`,
 			BodyPath: "type",
+		},
+		&requestflag.Flag[string]{
+			Name:     "webhook-failover-url",
+			Usage:    "The failover URL where webhooks related to this message will be sent if the primary `webhook_url` is unreachable.",
+			BodyPath: "webhook_failover_url",
 		},
 		&requestflag.Flag[string]{
 			Name:     "webhook-url",
@@ -774,47 +772,6 @@ func handleMessagesRetrieveGroupMessages(ctx context.Context, cmd *cli.Command) 
 		Format:         format,
 		RawOutput:      cmd.Root().Bool("raw-output"),
 		Title:          "messages retrieve-group-messages",
-		Transform:      transform,
-	})
-}
-
-func handleMessagesSchedule(ctx context.Context, cmd *cli.Command) error {
-	client := telnyx.NewClient(getDefaultRequestOptions(cmd)...)
-	unusedArgs := cmd.Args().Slice()
-
-	if len(unusedArgs) > 0 {
-		return fmt.Errorf("Unexpected extra arguments: %v", unusedArgs)
-	}
-
-	options, err := flagOptions(
-		cmd,
-		apiquery.NestedQueryFormatBrackets,
-		apiquery.ArrayQueryFormatComma,
-		ApplicationJSON,
-		false,
-	)
-	if err != nil {
-		return err
-	}
-
-	params := telnyx.MessageScheduleParams{}
-
-	var res []byte
-	options = append(options, option.WithResponseBodyInto(&res))
-	_, err = client.Messages.Schedule(ctx, params, options...)
-	if err != nil {
-		return err
-	}
-
-	obj := gjson.ParseBytes(res)
-	format := cmd.Root().String("format")
-	explicitFormat := cmd.Root().IsSet("format")
-	transform := cmd.Root().String("transform")
-	return ShowJSON(obj, ShowJSONOpts{
-		ExplicitFormat: explicitFormat,
-		Format:         format,
-		RawOutput:      cmd.Root().Bool("raw-output"),
-		Title:          "messages schedule",
 		Transform:      transform,
 	})
 }

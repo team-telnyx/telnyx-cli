@@ -20,6 +20,12 @@ var messaging10dlcBrandCreate = cli.Command{
 	Suggest: true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
+			Name:     "city",
+			Usage:    "City name",
+			Required: true,
+			BodyPath: "city",
+		},
+		&requestflag.Flag[string]{
 			Name:     "country",
 			Usage:    "ISO2 2 characters country code. Example: US - United States",
 			Required: true,
@@ -44,6 +50,30 @@ var messaging10dlcBrandCreate = cli.Command{
 			BodyPath: "entityType",
 		},
 		&requestflag.Flag[string]{
+			Name:     "phone",
+			Usage:    "Valid phone number in e.164 international format.",
+			Required: true,
+			BodyPath: "phone",
+		},
+		&requestflag.Flag[string]{
+			Name:     "postal-code",
+			Usage:    "Postal codes. Use 5 digit zipcode for United States",
+			Required: true,
+			BodyPath: "postalCode",
+		},
+		&requestflag.Flag[string]{
+			Name:     "state",
+			Usage:    "State. Must be 2 letters code for United States.",
+			Required: true,
+			BodyPath: "state",
+		},
+		&requestflag.Flag[string]{
+			Name:     "street",
+			Usage:    "Street number and name.",
+			Required: true,
+			BodyPath: "street",
+		},
+		&requestflag.Flag[string]{
 			Name:     "vertical",
 			Usage:    "Vertical or industry segment of the brand or campaign.",
 			Required: true,
@@ -53,11 +83,6 @@ var messaging10dlcBrandCreate = cli.Command{
 			Name:     "business-contact-email",
 			Usage:    "Business contact email.\n\nRequired if `entityType` is `PUBLIC_PROFIT`. Otherwise, it is recommended to either omit this field or set it to `null`.",
 			BodyPath: "businessContactEmail",
-		},
-		&requestflag.Flag[string]{
-			Name:     "city",
-			Usage:    "City name",
-			BodyPath: "city",
 		},
 		&requestflag.Flag[string]{
 			Name:     "company-name",
@@ -101,21 +126,6 @@ var messaging10dlcBrandCreate = cli.Command{
 			BodyPath: "mock",
 		},
 		&requestflag.Flag[string]{
-			Name:     "phone",
-			Usage:    "Valid phone number in e.164 international format.",
-			BodyPath: "phone",
-		},
-		&requestflag.Flag[string]{
-			Name:     "postal-code",
-			Usage:    "Postal codes. Use 5 digit zipcode for United States",
-			BodyPath: "postalCode",
-		},
-		&requestflag.Flag[string]{
-			Name:     "state",
-			Usage:    "State. Must be 2 letters code for United States.",
-			BodyPath: "state",
-		},
-		&requestflag.Flag[string]{
 			Name:     "stock-exchange",
 			Usage:    "(Required for public company) stock exchange.",
 			BodyPath: "stockExchange",
@@ -124,11 +134,6 @@ var messaging10dlcBrandCreate = cli.Command{
 			Name:     "stock-symbol",
 			Usage:    "(Required for public company) stock symbol.",
 			BodyPath: "stockSymbol",
-		},
-		&requestflag.Flag[string]{
-			Name:     "street",
-			Usage:    "Street number and name.",
-			BodyPath: "street",
 		},
 		&requestflag.Flag[string]{
 			Name:     "webhook-failover-url",
@@ -142,7 +147,7 @@ var messaging10dlcBrandCreate = cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:     "website",
-			Usage:    "Brand website URL.",
+			Usage:    "Brand website HTTP(S) URL.",
 			BodyPath: "website",
 		},
 	},
@@ -176,36 +181,6 @@ var messaging10dlcBrandUpdate = cli.Command{
 			PathParam: "brandId",
 		},
 		&requestflag.Flag[string]{
-			Name:     "country",
-			Usage:    "ISO2 2 characters country code. Example: US - United States",
-			Required: true,
-			BodyPath: "country",
-		},
-		&requestflag.Flag[string]{
-			Name:     "display-name",
-			Usage:    "Display or marketing name of the brand.",
-			Required: true,
-			BodyPath: "displayName",
-		},
-		&requestflag.Flag[string]{
-			Name:     "email",
-			Usage:    "Valid email address of brand support contact.",
-			Required: true,
-			BodyPath: "email",
-		},
-		&requestflag.Flag[string]{
-			Name:     "entity-type",
-			Usage:    "Entity type behind the brand. This is the form of business establishment.",
-			Required: true,
-			BodyPath: "entityType",
-		},
-		&requestflag.Flag[string]{
-			Name:     "vertical",
-			Usage:    "Vertical or industry segment of the brand or campaign.",
-			Required: true,
-			BodyPath: "vertical",
-		},
-		&requestflag.Flag[string]{
 			Name:     "alt-business-id",
 			Usage:    "Alternate business identifier such as DUNS, LEI, or GIIN",
 			BodyPath: "altBusinessId",
@@ -231,9 +206,29 @@ var messaging10dlcBrandUpdate = cli.Command{
 			BodyPath: "companyName",
 		},
 		&requestflag.Flag[string]{
+			Name:     "country",
+			Usage:    "ISO2 2 characters country code. Example: US - United States",
+			BodyPath: "country",
+		},
+		&requestflag.Flag[string]{
+			Name:     "display-name",
+			Usage:    "Display or marketing name of the brand.",
+			BodyPath: "displayName",
+		},
+		&requestflag.Flag[string]{
 			Name:     "ein",
 			Usage:    "(Required for Non-profit) Government assigned corporate tax ID. EIN is 9-digits in U.S.",
 			BodyPath: "ein",
+		},
+		&requestflag.Flag[string]{
+			Name:     "email",
+			Usage:    "Valid email address of brand support contact.",
+			BodyPath: "email",
+		},
+		&requestflag.Flag[string]{
+			Name:     "entity-type",
+			Usage:    "Entity type behind the brand. This is the form of business establishment.",
+			BodyPath: "entityType",
 		},
 		&requestflag.Flag[string]{
 			Name:     "first-name",
@@ -288,6 +283,11 @@ var messaging10dlcBrandUpdate = cli.Command{
 			Name:     "street",
 			Usage:    "Street number and name.",
 			BodyPath: "street",
+		},
+		&requestflag.Flag[string]{
+			Name:     "vertical",
+			Usage:    "Vertical or industry segment of the brand or campaign.",
+			BodyPath: "vertical",
 		},
 		&requestflag.Flag[string]{
 			Name:     "webhook-failover-url",
@@ -418,21 +418,6 @@ var messaging10dlcBrandGetSMSOtpByReference = cli.Command{
 		},
 	},
 	Action:          handleMessaging10dlcBrandGetSMSOtpByReference,
-	HideHelpCommand: true,
-}
-
-var messaging10dlcBrandResend2faEmail = cli.Command{
-	Name:    "resend-2fa-email",
-	Usage:   "Requests a new two-factor authentication email for the specified 10DLC brand.\nComplete verification through the link delivered to the brand contact before\ncontinuing registration.",
-	Suggest: true,
-	Flags: []cli.Flag{
-		&requestflag.Flag[string]{
-			Name:      "brand-id",
-			Required:  true,
-			PathParam: "brandId",
-		},
-	},
-	Action:          handleMessaging10dlcBrandResend2faEmail,
 	HideHelpCommand: true,
 }
 
@@ -815,31 +800,6 @@ func handleMessaging10dlcBrandGetSMSOtpByReference(ctx context.Context, cmd *cli
 		Title:          "messaging-10dlc:brand get-sms-otp-by-reference",
 		Transform:      transform,
 	})
-}
-
-func handleMessaging10dlcBrandResend2faEmail(ctx context.Context, cmd *cli.Command) error {
-	client := telnyx.NewClient(getDefaultRequestOptions(cmd)...)
-	unusedArgs := cmd.Args().Slice()
-	if !cmd.IsSet("brand-id") && len(unusedArgs) > 0 {
-		cmd.Set("brand-id", unusedArgs[0])
-		unusedArgs = unusedArgs[1:]
-	}
-	if len(unusedArgs) > 0 {
-		return fmt.Errorf("Unexpected extra arguments: %v", unusedArgs)
-	}
-
-	options, err := flagOptions(
-		cmd,
-		apiquery.NestedQueryFormatBrackets,
-		apiquery.ArrayQueryFormatComma,
-		EmptyBody,
-		false,
-	)
-	if err != nil {
-		return err
-	}
-
-	return client.Messaging10dlc.Brand.Resend2faEmail(ctx, cmd.Value("brand-id").(string), options...)
 }
 
 func handleMessaging10dlcBrandRetrieveSMSOtpStatus(ctx context.Context, cmd *cli.Command) error {

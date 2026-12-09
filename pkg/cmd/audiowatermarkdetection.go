@@ -14,35 +14,24 @@ import (
 	"github.com/urfave/cli/v3"
 )
 
-var globalIPAssignmentHealthRetrieve = requestflag.WithInnerFlags(cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve health check metrics for your Global IP assignments.",
+var audioWatermarkDetectionsCreate = cli.Command{
+	Name:    "create",
+	Usage:   "Upload an audio file and check whether it contains the watermark that Telnyx\ntext-to-speech embeds in synthesized speech. The request is synchronous: the\nresponse carries the result. Every channel is read on its own, so in a call\nrecorded with one channel per leg, the result shows which leg carries Telnyx TTS\naudio.",
 	Suggest: true,
 	Flags: []cli.Flag{
-		&requestflag.Flag[map[string]any]{
-			Name:      "filter",
-			Usage:     "Consolidated filter parameter (deepObject style). Originally: filter[global_ip_id][in], filter[global_ip_assignment_id][in]",
-			QueryPath: "filter",
+		&requestflag.Flag[string]{
+			Name:      "file",
+			Usage:     "The audio file: WAV (PCM, µ-law, A-law, float), MP3, FLAC, OGG (Vorbis or Opus) or AIFF, up to 8 channels, 100 MB and 60 minutes per channel. Send each call leg on its own channel when you have them: a mono mix of both parties reads less reliably.",
+			Required:  true,
+			BodyPath:  "file",
+			FileInput: true,
 		},
 	},
-	Action:          handleGlobalIPAssignmentHealthRetrieve,
+	Action:          handleAudioWatermarkDetectionsCreate,
 	HideHelpCommand: true,
-}, map[string][]requestflag.HasOuterFlag{
-	"filter": {
-		&requestflag.InnerFlag[any]{
-			Name:       "filter.global-ip-assignment-id",
-			Usage:      "Filter by exact Global IP Assignment ID",
-			InnerField: "global_ip_assignment_id",
-		},
-		&requestflag.InnerFlag[any]{
-			Name:       "filter.global-ip-id",
-			Usage:      "Filter by exact Global IP ID",
-			InnerField: "global_ip_id",
-		},
-	},
-})
+}
 
-func handleGlobalIPAssignmentHealthRetrieve(ctx context.Context, cmd *cli.Command) error {
+func handleAudioWatermarkDetectionsCreate(ctx context.Context, cmd *cli.Command) error {
 	client := telnyx.NewClient(getDefaultRequestOptions(cmd)...)
 	unusedArgs := cmd.Args().Slice()
 
@@ -54,18 +43,18 @@ func handleGlobalIPAssignmentHealthRetrieve(ctx context.Context, cmd *cli.Comman
 		cmd,
 		apiquery.NestedQueryFormatBrackets,
 		apiquery.ArrayQueryFormatComma,
-		EmptyBody,
+		MultipartFormEncoded,
 		false,
 	)
 	if err != nil {
 		return err
 	}
 
-	params := telnyx.GlobalIPAssignmentHealthGetParams{}
+	params := telnyx.AudioWatermarkDetectionNewParams{}
 
 	var res []byte
 	options = append(options, option.WithResponseBodyInto(&res))
-	_, err = client.GlobalIPAssignmentHealth.Get(ctx, params, options...)
+	_, err = client.AudioWatermarkDetections.New(ctx, params, options...)
 	if err != nil {
 		return err
 	}
@@ -78,7 +67,7 @@ func handleGlobalIPAssignmentHealthRetrieve(ctx context.Context, cmd *cli.Comman
 		ExplicitFormat: explicitFormat,
 		Format:         format,
 		RawOutput:      cmd.Root().Bool("raw-output"),
-		Title:          "global-ip-assignment-health retrieve",
+		Title:          "audio-watermark-detections create",
 		Transform:      transform,
 	})
 }

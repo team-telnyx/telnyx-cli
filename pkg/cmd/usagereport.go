@@ -33,7 +33,7 @@ var usageReportsList = cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:      "product",
-			Usage:     "Telnyx product",
+			Usage:     "Product to report on, for example `sip-trunking` or `messaging`. The valid values are the `product` values returned by `GET /usage_reports/options`; `GET /usage_reports/summary` returns the products with usage in a time range.",
 			Required:  true,
 			QueryPath: "product",
 		},
@@ -101,7 +101,7 @@ var usageReportsGetOptions = cli.Command{
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "product",
-			Usage:     "Options (dimensions and metrics) for a given product. If none specified, all products will be returned.",
+			Usage:     "Product to return options (dimensions and metrics) for, for example `sip-trunking` or `messaging`. Omit it to return every product, which is the full list of valid `product` values.",
 			QueryPath: "product",
 		},
 		&requestflag.Flag[string]{
@@ -111,6 +111,36 @@ var usageReportsGetOptions = cli.Command{
 		},
 	},
 	Action:          handleUsageReportsGetOptions,
+	HideHelpCommand: true,
+}
+
+var usageReportsRetrieveSummary = cli.Command{
+	Name:    "retrieve-summary",
+	Usage:   "List the products the account has usage on in the time range, with the record\ncount and the total cost in each currency. Products with no usage are omitted.\nUse it to find which products to request from the usage reports endpoint.",
+	Suggest: true,
+	Flags: []cli.Flag{
+		&requestflag.Flag[string]{
+			Name:      "date-range",
+			Usage:     "A date literal that sets the time range, used instead of `start_date` and `end_date`. The range it resolves to can span at most 31 days.",
+			QueryPath: "date_range",
+		},
+		&requestflag.Flag[string]{
+			Name:      "end-date",
+			Usage:     "The end of the time range (exclusive). Usage is counted by the hour, so an hour that starts before the end is included in full. The maximum time range is 31 days. Format: YYYY-MM-DDTHH:mm:ssZ",
+			QueryPath: "end_date",
+		},
+		&requestflag.Flag[string]{
+			Name:      "start-date",
+			Usage:     "The start of the time range. Usage is counted by the hour, so the start is rounded down to the hour. The maximum time range is 31 days. Format: YYYY-MM-DDTHH:mm:ssZ",
+			QueryPath: "start_date",
+		},
+		&requestflag.Flag[string]{
+			Name:       "authorization-bearer",
+			Usage:      "Authenticates the request with your Telnyx API V2 KEY",
+			HeaderPath: "authorization_bearer",
+		},
+	},
+	Action:          handleUsageReportsRetrieveSummary,
 	HideHelpCommand: true,
 }
 
@@ -206,6 +236,47 @@ func handleUsageReportsGetOptions(ctx context.Context, cmd *cli.Command) error {
 		Format:         format,
 		RawOutput:      cmd.Root().Bool("raw-output"),
 		Title:          "usage-reports get-options",
+		Transform:      transform,
+	})
+}
+
+func handleUsageReportsRetrieveSummary(ctx context.Context, cmd *cli.Command) error {
+	client := telnyx.NewClient(getDefaultRequestOptions(cmd)...)
+	unusedArgs := cmd.Args().Slice()
+
+	if len(unusedArgs) > 0 {
+		return fmt.Errorf("Unexpected extra arguments: %v", unusedArgs)
+	}
+
+	options, err := flagOptions(
+		cmd,
+		apiquery.NestedQueryFormatBrackets,
+		apiquery.ArrayQueryFormatComma,
+		EmptyBody,
+		false,
+	)
+	if err != nil {
+		return err
+	}
+
+	params := telnyx.UsageReportGetSummaryParams{}
+
+	var res []byte
+	options = append(options, option.WithResponseBodyInto(&res))
+	_, err = client.UsageReports.GetSummary(ctx, params, options...)
+	if err != nil {
+		return err
+	}
+
+	obj := gjson.ParseBytes(res)
+	format := cmd.Root().String("format")
+	explicitFormat := cmd.Root().IsSet("format")
+	transform := cmd.Root().String("transform")
+	return ShowJSON(obj, ShowJSONOpts{
+		ExplicitFormat: explicitFormat,
+		Format:         format,
+		RawOutput:      cmd.Root().Bool("raw-output"),
+		Title:          "usage-reports retrieve-summary",
 		Transform:      transform,
 	})
 }

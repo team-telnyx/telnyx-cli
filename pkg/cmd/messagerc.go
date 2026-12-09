@@ -81,6 +81,11 @@ var messagesRcsSend = requestflag.WithInnerFlags(cli.Command{
 			BodyPath: "type",
 		},
 		&requestflag.Flag[string]{
+			Name:     "webhook-failover-url",
+			Usage:    "The failover URL where webhooks related to this message will be sent if the primary `webhook_url` is unreachable.",
+			BodyPath: "webhook_failover_url",
+		},
+		&requestflag.Flag[string]{
 			Name:     "webhook-url",
 			Usage:    "The URL where webhooks related to this message will be sent.",
 			BodyPath: "webhook_url",

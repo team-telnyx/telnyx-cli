@@ -64,6 +64,11 @@ var mobilePhoneNumbersUpdate = requestflag.WithInnerFlags(cli.Command{
 			Name:     "customer-reference",
 			BodyPath: "customer_reference",
 		},
+		&requestflag.Flag[bool]{
+			Name:     "hd-voice-enabled",
+			Usage:    "Enable or disable HD voice for the phone number.",
+			BodyPath: "hd_voice_enabled",
+		},
 		&requestflag.Flag[map[string]any]{
 			Name:     "inbound",
 			BodyPath: "inbound",

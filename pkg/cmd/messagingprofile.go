@@ -95,6 +95,18 @@ var messagingProfilesCreate = requestflag.WithInnerFlags(cli.Command{
 			Usage:    "Number Pool allows you to send messages from a pool of numbers of different types, assigning\nweights to each type. The pool consists of all the long code and toll free numbers\nassigned to the messaging profile.\n\nTo disable this feature, set the object field to `null`.\n",
 			BodyPath: "number_pool_settings",
 		},
+		&requestflag.Flag[bool]{
+			Name:     "redaction-enabled",
+			Usage:    "Enables message content redaction for allowlisted organizations. Contact support to enable access. For organizations not on the allowlist, creation uses redaction_enabled=false and redaction_level=2.",
+			Default:  false,
+			BodyPath: "redaction_enabled",
+		},
+		&requestflag.Flag[int64]{
+			Name:     "redaction-level",
+			Usage:    "Applies when redaction_enabled is true. Level 1 redacts message records and reporting, but not inbound webhook payloads. Level 2 (default) also redacts message body, media, and source phone number in inbound webhook payloads. Available only to allowlisted organizations. For organizations not on the allowlist, creation uses redaction_enabled=false and redaction_level=2.",
+			Default:  2,
+			BodyPath: "redaction_level",
+		},
 		&requestflag.Flag[*string]{
 			Name:     "resource-group-id",
 			Usage:    "The resource group ID to associate with this messaging profile.",
@@ -194,6 +206,11 @@ var messagingProfilesCreate = requestflag.WithInnerFlags(cli.Command{
 			Name:       "url-shortener-settings.prefix",
 			Usage:      "Optional prefix that can be used to identify your brand, and will appear in the Telnyx generated URLs after the domain name.\n",
 			InnerField: "prefix",
+		},
+		&requestflag.InnerFlag[bool]{
+			Name:       "url-shortener-settings.prevent-additional-segments",
+			Usage:      "When true, preserves the original message body if URL replacement would increase the number of SMS message parts (segments).",
+			InnerField: "prevent_additional_segments",
 		},
 		&requestflag.InnerFlag[bool]{
 			Name:       "url-shortener-settings.replace-blacklist-only",
@@ -298,13 +315,13 @@ var messagingProfilesUpdate = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[bool]{
 			Name:     "redaction-enabled",
-			Usage:    "Set to true to enable message content redaction on this profile, or false to disable it. Ignored if the organization is not on the redaction allowlist. See the [Message Redaction guide](/docs/messaging/messages/message-redaction) for what is redacted.",
+			Usage:    "Enables message content redaction for allowlisted organizations. Contact support to enable access. Updates to these fields are ignored for organizations not on the allowlist.",
 			Default:  false,
 			BodyPath: "redaction_enabled",
 		},
 		&requestflag.Flag[int64]{
 			Name:     "redaction-level",
-			Usage:    "The redaction level to apply when redaction is enabled. 1: redact message records and reporting only. 2 (default): also redact inbound webhook payloads. See the [Message Redaction guide](/docs/messaging/messages/message-redaction).",
+			Usage:    "Applies when redaction_enabled is true. Level 1 redacts message records and reporting, but not inbound webhook payloads. Level 2 (default) also redacts message body, media, and source phone number in inbound webhook payloads. Available only to allowlisted organizations. Updates to these fields are ignored for organizations not on the allowlist.",
 			Default:  2,
 			BodyPath: "redaction_level",
 		},
@@ -409,6 +426,11 @@ var messagingProfilesUpdate = requestflag.WithInnerFlags(cli.Command{
 			Name:       "url-shortener-settings.prefix",
 			Usage:      "Optional prefix that can be used to identify your brand, and will appear in the Telnyx generated URLs after the domain name.\n",
 			InnerField: "prefix",
+		},
+		&requestflag.InnerFlag[bool]{
+			Name:       "url-shortener-settings.prevent-additional-segments",
+			Usage:      "When true, preserves the original message body if URL replacement would increase the number of SMS message parts (segments).",
+			InnerField: "prevent_additional_segments",
 		},
 		&requestflag.InnerFlag[bool]{
 			Name:       "url-shortener-settings.replace-blacklist-only",

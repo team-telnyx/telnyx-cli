@@ -145,10 +145,23 @@ var legacyReportingBatchDetailRecordsVoiceRetrieve = cli.Command{
 }
 
 var legacyReportingBatchDetailRecordsVoiceList = cli.Command{
-	Name:            "list",
-	Usage:           "Retrieves all CDR report requests for the authenticated user",
-	Suggest:         true,
-	Flags:           []cli.Flag{},
+	Name:    "list",
+	Usage:   "Retrieves all CDR report requests for the authenticated user",
+	Suggest: true,
+	Flags: []cli.Flag{
+		&requestflag.Flag[int64]{
+			Name:      "page-number",
+			QueryPath: "page[number]",
+		},
+		&requestflag.Flag[int64]{
+			Name:      "page-size",
+			QueryPath: "page[size]",
+		},
+		&requestflag.Flag[int64]{
+			Name:  "max-items",
+			Usage: "The maximum number of items to return (use -1 for unlimited).",
+		},
+	},
 	Action:          handleLegacyReportingBatchDetailRecordsVoiceList,
 	HideHelpCommand: true,
 }
@@ -279,24 +292,40 @@ func handleLegacyReportingBatchDetailRecordsVoiceList(ctx context.Context, cmd *
 		return err
 	}
 
-	var res []byte
-	options = append(options, option.WithResponseBodyInto(&res))
-	_, err = client.Legacy.Reporting.BatchDetailRecords.Voice.List(ctx, options...)
-	if err != nil {
-		return err
-	}
+	params := telnyx.LegacyReportingBatchDetailRecordVoiceListParams{}
 
-	obj := gjson.ParseBytes(res)
 	format := cmd.Root().String("format")
 	explicitFormat := cmd.Root().IsSet("format")
 	transform := cmd.Root().String("transform")
-	return ShowJSON(obj, ShowJSONOpts{
-		ExplicitFormat: explicitFormat,
-		Format:         format,
-		RawOutput:      cmd.Root().Bool("raw-output"),
-		Title:          "legacy:reporting:batch-detail-records:voice list",
-		Transform:      transform,
-	})
+	if format == "raw" {
+		var res []byte
+		options = append(options, option.WithResponseBodyInto(&res))
+		_, err = client.Legacy.Reporting.BatchDetailRecords.Voice.List(ctx, params, options...)
+		if err != nil {
+			return err
+		}
+		obj := gjson.ParseBytes(res)
+		return ShowJSON(obj, ShowJSONOpts{
+			ExplicitFormat: explicitFormat,
+			Format:         format,
+			RawOutput:      cmd.Root().Bool("raw-output"),
+			Title:          "legacy:reporting:batch-detail-records:voice list",
+			Transform:      transform,
+		})
+	} else {
+		iter := client.Legacy.Reporting.BatchDetailRecords.Voice.ListAutoPaging(ctx, params, options...)
+		maxItems := int64(-1)
+		if cmd.IsSet("max-items") {
+			maxItems = cmd.Value("max-items").(int64)
+		}
+		return ShowJSONIterator(iter, maxItems, ShowJSONOpts{
+			ExplicitFormat: explicitFormat,
+			Format:         format,
+			RawOutput:      cmd.Root().Bool("raw-output"),
+			Title:          "legacy:reporting:batch-detail-records:voice list",
+			Transform:      transform,
+		})
+	}
 }
 
 func handleLegacyReportingBatchDetailRecordsVoiceDelete(ctx context.Context, cmd *cli.Command) error {

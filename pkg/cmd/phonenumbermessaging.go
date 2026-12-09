@@ -54,6 +54,11 @@ var phoneNumbersMessagingUpdate = cli.Command{
 			Usage:    "Tags to set on this phone number.",
 			BodyPath: "tags",
 		},
+		&requestflag.Flag[bool]{
+			Name:     "test-mode",
+			Usage:    "If true, one can send test messages from this number to the verified phone number.",
+			BodyPath: "test_mode",
+		},
 	},
 	Action:          handlePhoneNumbersMessagingUpdate,
 	HideHelpCommand: true,

@@ -21,7 +21,7 @@ var aiAssistantsTestsCreate = requestflag.WithInnerFlags(cli.Command{
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "destination",
-			Usage:    "The target destination for the test conversation. Format depends on the channel: phone number for SMS/voice, webhook URL for web chat, etc.",
+			Usage:    "The target destination for the test conversation. Use the assistant ID for `web_chat` (the default channel), or an E.164 phone number for `phone_call`.",
 			Required: true,
 			BodyPath: "destination",
 		},

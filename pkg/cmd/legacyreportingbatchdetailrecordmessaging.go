@@ -140,10 +140,23 @@ var legacyReportingBatchDetailRecordsMessagingRetrieve = cli.Command{
 }
 
 var legacyReportingBatchDetailRecordsMessagingList = cli.Command{
-	Name:            "list",
-	Usage:           "Retrieves all MDR detailed report requests for the authenticated user",
-	Suggest:         true,
-	Flags:           []cli.Flag{},
+	Name:    "list",
+	Usage:   "Retrieves all MDR detailed report requests for the authenticated user",
+	Suggest: true,
+	Flags: []cli.Flag{
+		&requestflag.Flag[int64]{
+			Name:      "page-number",
+			QueryPath: "page[number]",
+		},
+		&requestflag.Flag[int64]{
+			Name:      "page-size",
+			QueryPath: "page[size]",
+		},
+		&requestflag.Flag[int64]{
+			Name:  "max-items",
+			Usage: "The maximum number of items to return (use -1 for unlimited).",
+		},
+	},
 	Action:          handleLegacyReportingBatchDetailRecordsMessagingList,
 	HideHelpCommand: true,
 }
@@ -265,24 +278,40 @@ func handleLegacyReportingBatchDetailRecordsMessagingList(ctx context.Context, c
 		return err
 	}
 
-	var res []byte
-	options = append(options, option.WithResponseBodyInto(&res))
-	_, err = client.Legacy.Reporting.BatchDetailRecords.Messaging.List(ctx, options...)
-	if err != nil {
-		return err
-	}
+	params := telnyx.LegacyReportingBatchDetailRecordMessagingListParams{}
 
-	obj := gjson.ParseBytes(res)
 	format := cmd.Root().String("format")
 	explicitFormat := cmd.Root().IsSet("format")
 	transform := cmd.Root().String("transform")
-	return ShowJSON(obj, ShowJSONOpts{
-		ExplicitFormat: explicitFormat,
-		Format:         format,
-		RawOutput:      cmd.Root().Bool("raw-output"),
-		Title:          "legacy:reporting:batch-detail-records:messaging list",
-		Transform:      transform,
-	})
+	if format == "raw" {
+		var res []byte
+		options = append(options, option.WithResponseBodyInto(&res))
+		_, err = client.Legacy.Reporting.BatchDetailRecords.Messaging.List(ctx, params, options...)
+		if err != nil {
+			return err
+		}
+		obj := gjson.ParseBytes(res)
+		return ShowJSON(obj, ShowJSONOpts{
+			ExplicitFormat: explicitFormat,
+			Format:         format,
+			RawOutput:      cmd.Root().Bool("raw-output"),
+			Title:          "legacy:reporting:batch-detail-records:messaging list",
+			Transform:      transform,
+		})
+	} else {
+		iter := client.Legacy.Reporting.BatchDetailRecords.Messaging.ListAutoPaging(ctx, params, options...)
+		maxItems := int64(-1)
+		if cmd.IsSet("max-items") {
+			maxItems = cmd.Value("max-items").(int64)
+		}
+		return ShowJSONIterator(iter, maxItems, ShowJSONOpts{
+			ExplicitFormat: explicitFormat,
+			Format:         format,
+			RawOutput:      cmd.Root().Bool("raw-output"),
+			Title:          "legacy:reporting:batch-detail-records:messaging list",
+			Transform:      transform,
+		})
+	}
 }
 
 func handleLegacyReportingBatchDetailRecordsMessagingDelete(ctx context.Context, cmd *cli.Command) error {

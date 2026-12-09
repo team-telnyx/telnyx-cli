@@ -52,10 +52,19 @@ var legacyReportingBatchDetailRecordsSpeechToTextRetrieve = cli.Command{
 }
 
 var legacyReportingBatchDetailRecordsSpeechToTextList = cli.Command{
-	Name:            "list",
-	Usage:           "Retrieves all Speech to Text batch report requests for the authenticated user",
-	Suggest:         true,
-	Flags:           []cli.Flag{},
+	Name:    "list",
+	Usage:   "Retrieves all Speech to Text batch report requests for the authenticated user",
+	Suggest: true,
+	Flags: []cli.Flag{
+		&requestflag.Flag[int64]{
+			Name:      "page-number",
+			QueryPath: "page[number]",
+		},
+		&requestflag.Flag[int64]{
+			Name:      "page-size",
+			QueryPath: "page[size]",
+		},
+	},
 	Action:          handleLegacyReportingBatchDetailRecordsSpeechToTextList,
 	HideHelpCommand: true,
 }
@@ -177,9 +186,11 @@ func handleLegacyReportingBatchDetailRecordsSpeechToTextList(ctx context.Context
 		return err
 	}
 
+	params := telnyx.LegacyReportingBatchDetailRecordSpeechToTextListParams{}
+
 	var res []byte
 	options = append(options, option.WithResponseBodyInto(&res))
-	_, err = client.Legacy.Reporting.BatchDetailRecords.SpeechToText.List(ctx, options...)
+	_, err = client.Legacy.Reporting.BatchDetailRecords.SpeechToText.List(ctx, params, options...)
 	if err != nil {
 		return err
 	}
