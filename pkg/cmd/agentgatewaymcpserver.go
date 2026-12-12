@@ -15,9 +15,10 @@ import (
 )
 
 var agentGatewaysMcpServersCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Adds an MCP server. The instance serves its tools at `{gateway_url}/mcp`, each\nnamed with the server's `name` and a hyphen, to the keys granted the server and,\nwith `open_to_every_key`, to every key. The instance must be `ready`; otherwise\nthe request answers `409`.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Adds an MCP server. The instance serves its tools at `{gateway_url}/mcp`, each\nnamed with the server's `name` and a hyphen, to the keys granted the server and,\nwith `open_to_every_key`, to every key. The instance must be `ready`; otherwise\nthe request answers `409`.",
+	Description: "Adds an MCP server. The instance serves its tools at `{gateway_url}/mcp`, each\nnamed with the server's `name` and a hyphen, to the keys granted the server and,\nwith `open_to_every_key`, to every key. The instance must be `ready`; otherwise\nthe request answers `409`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "instance-id",
@@ -74,9 +75,10 @@ var agentGatewaysMcpServersCreate = cli.Command{
 }
 
 var agentGatewaysMcpServersUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Changes an MCP server's settings. A field left out stays as it is. `auth` is\nreplaced whole, `tools: []` exposes every tool, and `static_headers: {}` clears\nthe headers. The instance must be `ready`; otherwise the request answers `409`.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Changes an MCP server's settings. A field left out stays as it is. `auth` is\nreplaced whole, `tools: []` exposes every tool, and `static_headers: {}` clears\nthe headers. The instance must be `ready`; otherwise the request answers `409`.",
+	Description: "Changes an MCP server's settings. A field left out stays as it is. `auth` is\nreplaced whole, `tools: []` exposes every tool, and `static_headers: {}` clears\nthe headers. The instance must be `ready`; otherwise the request answers `409`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "instance-id",
@@ -136,9 +138,10 @@ var agentGatewaysMcpServersUpdate = cli.Command{
 }
 
 var agentGatewaysMcpServersList = cli.Command{
-	Name:    "list",
-	Usage:   "Lists the MCP servers the instance serves at `{gateway_url}/mcp`, without their\ncredentials. The instance must be `ready`; otherwise the request answers `409`.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists the MCP servers the instance serves at `{gateway_url}/mcp`, without their\ncredentials. The instance must be `ready`; otherwise the request answers `409`.",
+	Description: "Lists the MCP servers the instance serves at `{gateway_url}/mcp`, without their\ncredentials. The instance must be `ready`; otherwise the request answers `409`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "instance-id",
@@ -151,9 +154,10 @@ var agentGatewaysMcpServersList = cli.Command{
 }
 
 var agentGatewaysMcpServersDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Removes an MCP server and returns it as it was. Its `id` stays in the tool\npermissions that name it until they are next set. The instance must be `ready`;\notherwise the request answers `409`.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Removes an MCP server and returns it as it was. Its `id` stays in the tool\npermissions that name it until they are next set. The instance must be `ready`;\notherwise the request answers `409`.",
+	Description: "Removes an MCP server and returns it as it was. Its `id` stays in the tool\npermissions that name it until they are next set. The instance must be `ready`;\notherwise the request answers `409`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "instance-id",

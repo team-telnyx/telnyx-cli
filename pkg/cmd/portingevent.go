@@ -15,9 +15,10 @@ import (
 )
 
 var portingEventsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details of a single porting event, including its type and payload.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details of a single porting event, including its type and payload.",
+	Description: "Returns the details of a single porting event, including its type and payload.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -30,9 +31,10 @@ var portingEventsRetrieve = cli.Command{
 }
 
 var portingEventsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of porting-related events on your account, such as\nstatus changes on porting orders. Supports filtering and is useful for auditing\nor reconciling webhook deliveries.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of porting-related events on your account, such as\nstatus changes on porting orders. Supports filtering and is useful for auditing\nor reconciling webhook deliveries.",
+	Description: "Returns a paginated list of porting-related events on your account, such as\nstatus changes on porting orders. Supports filtering and is useful for auditing\nor reconciling webhook deliveries.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -75,9 +77,10 @@ var portingEventsList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var portingEventsRepublish = cli.Command{
-	Name:    "republish",
-	Usage:   "Republishes the specified porting event, triggering re-delivery of the\ncorresponding webhook to your account.",
-	Suggest: true,
+	Name:        "republish",
+	Usage:       "Republishes the specified porting event, triggering re-delivery of the\ncorresponding webhook to your account.",
+	Description: "Republishes the specified porting event, triggering re-delivery of the\ncorresponding webhook to your account.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

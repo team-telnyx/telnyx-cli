@@ -15,9 +15,10 @@ import (
 )
 
 var whatsappBusinessAccountsSettingsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns account-level settings for the specified WhatsApp Business Account.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns account-level settings for the specified WhatsApp Business Account.",
+	Description: "Returns account-level settings for the specified WhatsApp Business Account.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -30,9 +31,10 @@ var whatsappBusinessAccountsSettingsRetrieve = cli.Command{
 }
 
 var whatsappBusinessAccountsSettingsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates the supplied account-level settings for the specified WhatsApp Business\nAccount.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the supplied account-level settings for the specified WhatsApp Business\nAccount.",
+	Description: "Updates the supplied account-level settings for the specified WhatsApp Business\nAccount.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

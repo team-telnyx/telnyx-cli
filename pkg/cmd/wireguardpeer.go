@@ -16,9 +16,10 @@ import (
 )
 
 var wireguardPeersCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Create a new WireGuard Peer. Current limitation of 5 peers per interface can be\ncreated.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Create a new WireGuard Peer. Current limitation of 5 peers per interface can be\ncreated.",
+	Description: "Create a new WireGuard Peer. Current limitation of 5 peers per interface can be\ncreated.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:     "body",
@@ -31,9 +32,10 @@ var wireguardPeersCreate = cli.Command{
 }
 
 var wireguardPeersRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details of a single WireGuard peer by its identifier.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details of a single WireGuard peer by its identifier.",
+	Description: "Returns the details of a single WireGuard peer by its identifier.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -46,9 +48,10 @@ var wireguardPeersRetrieve = cli.Command{
 }
 
 var wireguardPeersUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates the specified WireGuard peer and returns the updated peer.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the specified WireGuard peer and returns the updated peer.",
+	Description: "Updates the specified WireGuard peer and returns the updated peer.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -66,9 +69,10 @@ var wireguardPeersUpdate = cli.Command{
 }
 
 var wireguardPeersList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of your WireGuard peers, with support for filtering.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of your WireGuard peers, with support for filtering.",
+	Description: "Returns a paginated list of your WireGuard peers, with support for filtering.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -101,9 +105,10 @@ var wireguardPeersList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var wireguardPeersDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes the specified WireGuard peer from its interface.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes the specified WireGuard peer from its interface.",
+	Description: "Deletes the specified WireGuard peer from its interface.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -116,9 +121,10 @@ var wireguardPeersDelete = cli.Command{
 }
 
 var wireguardPeersRetrieveConfig = cli.Command{
-	Name:    "retrieve-config",
-	Usage:   "Retrieve Wireguard config template for Peer",
-	Suggest: true,
+	Name:        "retrieve-config",
+	Usage:       "Retrieve Wireguard config template for Peer",
+	Description: "Retrieve Wireguard config template for Peer",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

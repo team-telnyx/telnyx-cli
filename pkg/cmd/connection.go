@@ -15,9 +15,10 @@ import (
 )
 
 var connectionsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieves the high-level details of an existing connection. To retrieve specific\nauthentication information, use the endpoint for the specific connection type.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieves the high-level details of an existing connection. To retrieve specific\nauthentication information, use the endpoint for the specific connection type.",
+	Description: "Retrieves the high-level details of an existing connection. To retrieve specific\nauthentication information, use the endpoint for the specific connection type.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -30,9 +31,10 @@ var connectionsRetrieve = cli.Command{
 }
 
 var connectionsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns a list of your connections irrespective of type.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a list of your connections irrespective of type.",
+	Description: "Returns a list of your connections irrespective of type.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -81,9 +83,10 @@ var connectionsList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var connectionsListActiveCalls = cli.Command{
-	Name:    "list-active-calls",
-	Usage:   "Lists all active calls for given connection. Acceptable connections are either\nSIP connections with webhook_url or xml_request_url, call control or texml.\nReturned results are cursor paginated.",
-	Suggest: true,
+	Name:        "list-active-calls",
+	Usage:       "Lists all active calls for given connection. Acceptable connections are either\nSIP connections with webhook_url or xml_request_url, call control or texml.\nReturned results are cursor paginated.",
+	Description: "Lists all active calls for given connection. Acceptable connections are either\nSIP connections with webhook_url or xml_request_url, call control or texml.\nReturned results are cursor paginated.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "connection-id",
@@ -110,6 +113,7 @@ var connectionsListActiveCalls = cli.Command{
 var connectionsRetrieveCount = cli.Command{
 	Name:            "retrieve-count",
 	Usage:           "Returns the number of connections associated with the authenticated user,\ngrouped by connection type, together with the connection limits that apply to\nthe user. Forward-only connections are excluded from the counts.",
+	Description:     "Returns the number of connections associated with the authenticated user,\ngrouped by connection type, together with the connection limits that apply to\nthe user. Forward-only connections are excluded from the counts.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleConnectionsRetrieveCount,

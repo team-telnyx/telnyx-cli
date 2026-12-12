@@ -14,9 +14,10 @@ import (
 )
 
 var artifactDownloadsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Downloads the artifact content. The signed URL (with expires and sig query\nparams) is obtained from the artifact metadata endpoint.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Downloads the artifact content. The signed URL (with expires and sig query\nparams) is obtained from the artifact metadata endpoint.",
+	Description: "Downloads the artifact content. The signed URL (with expires and sig query\nparams) is obtained from the artifact metadata endpoint.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "artifact-id",

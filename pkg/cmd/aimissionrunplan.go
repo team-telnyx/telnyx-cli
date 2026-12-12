@@ -15,9 +15,10 @@ import (
 )
 
 var aiMissionsRunsPlanCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Creates the initial plan for the specified run from the provided steps and\nreturns the created plan steps. Progress is subsequently reported by updating\nindividual steps.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates the initial plan for the specified run from the provided steps and\nreturns the created plan steps. Progress is subsequently reported by updating\nindividual steps.",
+	Description: "Creates the initial plan for the specified run from the provided steps and\nreturns the created plan steps. Progress is subsequently reported by updating\nindividual steps.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "mission-id",
@@ -63,9 +64,10 @@ var aiMissionsRunsPlanCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var aiMissionsRunsPlanRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the plan for the specified run, including all plan steps and their\nstatuses, so you can see how the mission was decomposed and how far execution\nhas progressed.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the plan for the specified run, including all plan steps and their\nstatuses, so you can see how the mission was decomposed and how far execution\nhas progressed.",
+	Description: "Returns the plan for the specified run, including all plan steps and their\nstatuses, so you can see how the mission was decomposed and how far execution\nhas progressed.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "mission-id",
@@ -83,9 +85,10 @@ var aiMissionsRunsPlanRetrieve = cli.Command{
 }
 
 var aiMissionsRunsPlanAddStepsToPlan = requestflag.WithInnerFlags(cli.Command{
-	Name:    "add-steps-to-plan",
-	Usage:   "Add one or more steps to an existing plan",
-	Suggest: true,
+	Name:        "add-steps-to-plan",
+	Usage:       "Add one or more steps to an existing plan",
+	Description: "Add one or more steps to an existing plan",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "mission-id",
@@ -131,9 +134,10 @@ var aiMissionsRunsPlanAddStepsToPlan = requestflag.WithInnerFlags(cli.Command{
 })
 
 var aiMissionsRunsPlanGetStepDetails = cli.Command{
-	Name:    "get-step-details",
-	Usage:   "Returns the details of a single plan step within a run's plan, including its\nstatus.",
-	Suggest: true,
+	Name:        "get-step-details",
+	Usage:       "Returns the details of a single plan step within a run's plan, including its\nstatus.",
+	Description: "Returns the details of a single plan step within a run's plan, including its\nstatus.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "mission-id",
@@ -156,9 +160,10 @@ var aiMissionsRunsPlanGetStepDetails = cli.Command{
 }
 
 var aiMissionsRunsPlanUpdateStep = cli.Command{
-	Name:    "update-step",
-	Usage:   "Updates the status of a single plan step and returns the updated step. Typically\ncalled by the executing agent as it works through the plan.",
-	Suggest: true,
+	Name:        "update-step",
+	Usage:       "Updates the status of a single plan step and returns the updated step. Typically\ncalled by the executing agent as it works through the plan.",
+	Description: "Updates the status of a single plan step and returns the updated step. Typically\ncalled by the executing agent as it works through the plan.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "mission-id",

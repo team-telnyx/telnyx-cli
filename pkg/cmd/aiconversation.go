@@ -15,9 +15,10 @@ import (
 )
 
 var aiConversationsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new AI conversation, the container for messages exchanged with an\nassistant, and returns the created conversation.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new AI conversation, the container for messages exchanged with an\nassistant, and returns the created conversation.",
+	Description: "Creates a new AI conversation, the container for messages exchanged with an\nassistant, and returns the created conversation.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:     "metadata",
@@ -38,9 +39,10 @@ var aiConversationsCreate = cli.Command{
 }
 
 var aiConversationsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve a specific AI conversation by its ID.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve a specific AI conversation by its ID.",
+	Description: "Retrieve a specific AI conversation by its ID.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "conversation-id",
@@ -53,9 +55,10 @@ var aiConversationsRetrieve = cli.Command{
 }
 
 var aiConversationsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Update metadata for a specific conversation.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Update metadata for a specific conversation.",
+	Description: "Update metadata for a specific conversation.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "conversation-id",
@@ -73,9 +76,10 @@ var aiConversationsUpdate = cli.Command{
 }
 
 var aiConversationsList = cli.Command{
-	Name:    "list",
-	Usage:   "Retrieve a list of all AI conversations configured by the user. Supports\n[PostgREST-style query parameters](https://postgrest.org/en/stable/api.html#horizontal-filtering-rows)\nfor filtering. Examples are included for the standard metadata fields, but you\ncan filter on any field in the metadata JSON object. For example, to filter by a\ncustom field `metadata->custom_field`, use `metadata->custom_field=eq.value`.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Retrieve a list of all AI conversations configured by the user. Supports\n[PostgREST-style query parameters](https://postgrest.org/en/stable/api.html#horizontal-filtering-rows)\nfor filtering. Examples are included for the standard metadata fields, but you\ncan filter on any field in the metadata JSON object. For example, to filter by a\ncustom field `metadata->custom_field`, use `metadata->custom_field=eq.value`.",
+	Description: "Retrieve a list of all AI conversations configured by the user. Supports\n[PostgREST-style query parameters](https://postgrest.org/en/stable/api.html#horizontal-filtering-rows)\nfor filtering. Examples are included for the standard metadata fields, but you\ncan filter on any field in the metadata JSON object. For example, to filter by a\ncustom field `metadata->custom_field`, use `metadata->custom_field=eq.value`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -148,9 +152,10 @@ var aiConversationsList = cli.Command{
 }
 
 var aiConversationsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Delete a specific conversation by its ID. Permanently deletes the conversation\nand its associated data: the conversation's messages, its insight generation\nresults, any conversation memories, and its webhook request logs. Recordings are\nnot deleted — recordings are managed separately through the /v2/recordings\nendpoints. This action cannot be undone.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Delete a specific conversation by its ID. Permanently deletes the conversation\nand its associated data: the conversation's messages, its insight generation\nresults, any conversation memories, and its webhook request logs. Recordings are\nnot deleted — recordings are managed separately through the /v2/recordings\nendpoints. This action cannot be undone.",
+	Description: "Delete a specific conversation by its ID. Permanently deletes the conversation\nand its associated data: the conversation's messages, its insight generation\nresults, any conversation memories, and its webhook request logs. Recordings are\nnot deleted — recordings are managed separately through the /v2/recordings\nendpoints. This action cannot be undone.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "conversation-id",
@@ -163,9 +168,10 @@ var aiConversationsDelete = cli.Command{
 }
 
 var aiConversationsAddMessage = cli.Command{
-	Name:    "add-message",
-	Usage:   "Add a new message to the conversation. Used to insert a new messages to a\nconversation manually ( without using chat endpoint )",
-	Suggest: true,
+	Name:        "add-message",
+	Usage:       "Add a new message to the conversation. Used to insert a new messages to a\nconversation manually ( without using chat endpoint )",
+	Description: "Add a new message to the conversation. Used to insert a new messages to a\nconversation manually ( without using chat endpoint )",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "conversation-id",
@@ -217,9 +223,10 @@ var aiConversationsAddMessage = cli.Command{
 }
 
 var aiConversationsDeleteDelete = cli.Command{
-	Name:    "delete-delete",
-	Usage:   "Delete one insight generation request for a conversation. Generation results are\nstored per conversation and per insight template; deleting a request permanently\nremoves the stored result but does not stop insight generation from running\nagain. To remove every insight result for the conversation, delete the\nconversation itself. A successful delete returns an empty response.",
-	Suggest: true,
+	Name:        "delete-delete",
+	Usage:       "Delete one insight generation request for a conversation. Generation results are\nstored per conversation and per insight template; deleting a request permanently\nremoves the stored result but does not stop insight generation from running\nagain. To remove every insight result for the conversation, delete the\nconversation itself. A successful delete returns an empty response.",
+	Description: "Delete one insight generation request for a conversation. Generation results are\nstored per conversation and per insight template; deleting a request permanently\nremoves the stored result but does not stop insight generation from running\nagain. To remove every insight result for the conversation, delete the\nconversation itself. A successful delete returns an empty response.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "conversation-id",
@@ -237,9 +244,10 @@ var aiConversationsDeleteDelete = cli.Command{
 }
 
 var aiConversationsRetrieveConversationsInsights = cli.Command{
-	Name:    "retrieve-conversations-insights",
-	Usage:   "Retrieve insights for a specific conversation",
-	Suggest: true,
+	Name:        "retrieve-conversations-insights",
+	Usage:       "Retrieve insights for a specific conversation",
+	Description: "Retrieve insights for a specific conversation",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "conversation-id",

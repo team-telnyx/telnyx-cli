@@ -15,9 +15,10 @@ import (
 )
 
 var iamRolesStatementsCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Adds one statement to a role. A statement has an effect, `allow` unless it says\n`deny`, and a list of actions: exact action IDs, wildcards such as\n`number_order.*`, or `*`. Every entry must match the catalog, and there is no\nupper limit on the number of entries. A role can hold both an allow and a deny,\nsuch as an allow of `number.*` and a deny of `number.delete`. A statement can\nalso carry `conditions.ip`, a list of IPv4 or IPv6 addresses or CIDR ranges, and\nthen applies only to requests from those addresses. A change applies to new\nrequests within five seconds.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Adds one statement to a role. A statement has an effect, `allow` unless it says\n`deny`, and a list of actions: exact action IDs, wildcards such as\n`number_order.*`, or `*`. Every entry must match the catalog, and there is no\nupper limit on the number of entries. A role can hold both an allow and a deny,\nsuch as an allow of `number.*` and a deny of `number.delete`. A statement can\nalso carry `conditions.ip`, a list of IPv4 or IPv6 addresses or CIDR ranges, and\nthen applies only to requests from those addresses. A change applies to new\nrequests within five seconds.",
+	Description: "Adds one statement to a role. A statement has an effect, `allow` unless it says\n`deny`, and a list of actions: exact action IDs, wildcards such as\n`number_order.*`, or `*`. Every entry must match the catalog, and there is no\nupper limit on the number of entries. A role can hold both an allow and a deny,\nsuch as an allow of `number.*` and a deny of `number.delete`. A statement can\nalso carry `conditions.ip`, a list of IPv4 or IPv6 addresses or CIDR ranges, and\nthen applies only to requests from those addresses. A change applies to new\nrequests within five seconds.\n\nOnly the organization owner can call this endpoint. Its action is\n`iam_roles.update`. Other users and service account tokens get `403`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "role-id",
@@ -55,9 +56,10 @@ var iamRolesStatementsCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var iamRolesStatementsUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Replaces a statement's effect, actions, and conditions. `effect` and `actions`\nare required, and leaving out `conditions` clears them. A change applies to new\nrequests within five seconds.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Replaces a statement's effect, actions, and conditions. `effect` and `actions`\nare required, and leaving out `conditions` clears them. A change applies to new\nrequests within five seconds.",
+	Description: "Replaces a statement's effect, actions, and conditions. `effect` and `actions`\nare required, and leaving out `conditions` clears them. A change applies to new\nrequests within five seconds.\n\nOnly the organization owner can call this endpoint. Its action is\n`iam_roles.update`. Other users and service account tokens get `403`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "role-id",
@@ -100,9 +102,10 @@ var iamRolesStatementsUpdate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var iamRolesStatementsList = cli.Command{
-	Name:    "list",
-	Usage:   "Lists a role's statements, oldest first.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists a role's statements, oldest first.",
+	Description: "Lists a role's statements, oldest first.\n\nOnly the organization owner can call this endpoint. Its action is\n`iam_roles.read`. Other users and service account tokens get `403`.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "role-id",
@@ -131,9 +134,10 @@ var iamRolesStatementsList = cli.Command{
 }
 
 var iamRolesStatementsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes one statement from a role. A role without statements allows nothing.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes one statement from a role. A role without statements allows nothing.",
+	Description: "Deletes one statement from a role. A role without statements allows nothing.\n\nOnly the organization owner can call this endpoint. Its action is\n`iam_roles.update`. Other users and service account tokens get `403`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "role-id",

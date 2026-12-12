@@ -15,9 +15,10 @@ import (
 )
 
 var iamServiceAccountsTokensActionsActivate = cli.Command{
-	Name:    "activate",
-	Usage:   "Sets a token to `active`. The service account must be active. A token\nauthenticates while it is `active`, its service account is `active`, and it has\nnot expired.",
-	Suggest: true,
+	Name:        "activate",
+	Usage:       "Sets a token to `active`. The service account must be active. A token\nauthenticates while it is `active`, its service account is `active`, and it has\nnot expired.",
+	Description: "Sets a token to `active`. The service account must be active. A token\nauthenticates while it is `active`, its service account is `active`, and it has\nnot expired.\n\nOnly the organization owner can call this endpoint. Its action is\n`service_account_tokens.activate`. Other users and service account tokens get\n`403`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -35,9 +36,10 @@ var iamServiceAccountsTokensActionsActivate = cli.Command{
 }
 
 var iamServiceAccountsTokensActionsDeactivate = cli.Command{
-	Name:    "deactivate",
-	Usage:   "Sets a token to `inactive`, so it stops authenticating until it is activated\nagain. The service account must be active. To stop every token of a service\naccount at once, disable the service account.",
-	Suggest: true,
+	Name:        "deactivate",
+	Usage:       "Sets a token to `inactive`, so it stops authenticating until it is activated\nagain. The service account must be active. To stop every token of a service\naccount at once, disable the service account.",
+	Description: "Sets a token to `inactive`, so it stops authenticating until it is activated\nagain. The service account must be active. To stop every token of a service\naccount at once, disable the service account.\n\nOnly the organization owner can call this endpoint. Its action is\n`service_account_tokens.deactivate`. Other users and service account tokens get\n`403`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

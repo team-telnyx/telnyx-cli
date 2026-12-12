@@ -15,9 +15,10 @@ import (
 )
 
 var messagesRcsGenerateDeeplink = cli.Command{
-	Name:    "generate-deeplink",
-	Usage:   "Generate a deeplink URL that can be used to start an RCS conversation with a\nspecific agent.",
-	Suggest: true,
+	Name:        "generate-deeplink",
+	Usage:       "Generate a deeplink URL that can be used to start an RCS conversation with a\nspecific agent.",
+	Description: "Generate a deeplink URL that can be used to start an RCS conversation with a\nspecific agent.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "agent-id",
@@ -40,9 +41,10 @@ var messagesRcsGenerateDeeplink = cli.Command{
 }
 
 var messagesRcsSend = requestflag.WithInnerFlags(cli.Command{
-	Name:    "send",
-	Usage:   "Queues an outbound RCS message through the selected RCS agent. Check recipient\ncapabilities before sending features that require RCS support.",
-	Suggest: true,
+	Name:        "send",
+	Usage:       "Queues an outbound RCS message through the selected RCS agent. Check recipient\ncapabilities before sending features that require RCS support.",
+	Description: "Queues an outbound RCS message through the selected RCS agent. Check recipient\ncapabilities before sending features that require RCS support.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "agent-id",
@@ -79,6 +81,11 @@ var messagesRcsSend = requestflag.WithInnerFlags(cli.Command{
 			Name:     "type",
 			Usage:    `Message type - must be set to "RCS"`,
 			BodyPath: "type",
+		},
+		&requestflag.Flag[string]{
+			Name:     "webhook-failover-url",
+			Usage:    "The failover URL where webhooks related to this message will be sent if the primary `webhook_url` is unreachable.",
+			BodyPath: "webhook_failover_url",
 		},
 		&requestflag.Flag[string]{
 			Name:     "webhook-url",

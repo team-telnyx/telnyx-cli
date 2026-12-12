@@ -15,9 +15,10 @@ import (
 )
 
 var legacyReportingBatchDetailRecordsMessagingCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new MDR detailed report request with the specified filters",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new MDR detailed report request with the specified filters",
+	Description: "Creates a new MDR detailed report request with the specified filters",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[any]{
 			Name:     "end-time",
@@ -125,9 +126,10 @@ var legacyReportingBatchDetailRecordsMessagingCreate = requestflag.WithInnerFlag
 })
 
 var legacyReportingBatchDetailRecordsMessagingRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieves a specific MDR detailed report request by ID",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieves a specific MDR detailed report request by ID",
+	Description: "Retrieves a specific MDR detailed report request by ID",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -140,18 +142,33 @@ var legacyReportingBatchDetailRecordsMessagingRetrieve = cli.Command{
 }
 
 var legacyReportingBatchDetailRecordsMessagingList = cli.Command{
-	Name:            "list",
-	Usage:           "Retrieves all MDR detailed report requests for the authenticated user",
-	Suggest:         true,
-	Flags:           []cli.Flag{},
+	Name:        "list",
+	Usage:       "Retrieves all MDR detailed report requests for the authenticated user",
+	Description: "Retrieves all MDR detailed report requests for the authenticated user\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
+	Flags: []cli.Flag{
+		&requestflag.Flag[int64]{
+			Name:      "page-number",
+			QueryPath: "page[number]",
+		},
+		&requestflag.Flag[int64]{
+			Name:      "page-size",
+			QueryPath: "page[size]",
+		},
+		&requestflag.Flag[int64]{
+			Name:  "max-items",
+			Usage: "The maximum number of items to return (use -1 for unlimited).",
+		},
+	},
 	Action:          handleLegacyReportingBatchDetailRecordsMessagingList,
 	HideHelpCommand: true,
 }
 
 var legacyReportingBatchDetailRecordsMessagingDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes a specific MDR detailed report request by ID",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes a specific MDR detailed report request by ID",
+	Description: "Deletes a specific MDR detailed report request by ID",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -265,24 +282,40 @@ func handleLegacyReportingBatchDetailRecordsMessagingList(ctx context.Context, c
 		return err
 	}
 
-	var res []byte
-	options = append(options, option.WithResponseBodyInto(&res))
-	_, err = client.Legacy.Reporting.BatchDetailRecords.Messaging.List(ctx, options...)
-	if err != nil {
-		return err
-	}
+	params := telnyx.LegacyReportingBatchDetailRecordMessagingListParams{}
 
-	obj := gjson.ParseBytes(res)
 	format := cmd.Root().String("format")
 	explicitFormat := cmd.Root().IsSet("format")
 	transform := cmd.Root().String("transform")
-	return ShowJSON(obj, ShowJSONOpts{
-		ExplicitFormat: explicitFormat,
-		Format:         format,
-		RawOutput:      cmd.Root().Bool("raw-output"),
-		Title:          "legacy:reporting:batch-detail-records:messaging list",
-		Transform:      transform,
-	})
+	if format == "raw" {
+		var res []byte
+		options = append(options, option.WithResponseBodyInto(&res))
+		_, err = client.Legacy.Reporting.BatchDetailRecords.Messaging.List(ctx, params, options...)
+		if err != nil {
+			return err
+		}
+		obj := gjson.ParseBytes(res)
+		return ShowJSON(obj, ShowJSONOpts{
+			ExplicitFormat: explicitFormat,
+			Format:         format,
+			RawOutput:      cmd.Root().Bool("raw-output"),
+			Title:          "legacy:reporting:batch-detail-records:messaging list",
+			Transform:      transform,
+		})
+	} else {
+		iter := client.Legacy.Reporting.BatchDetailRecords.Messaging.ListAutoPaging(ctx, params, options...)
+		maxItems := int64(-1)
+		if cmd.IsSet("max-items") {
+			maxItems = cmd.Value("max-items").(int64)
+		}
+		return ShowJSONIterator(iter, maxItems, ShowJSONOpts{
+			ExplicitFormat: explicitFormat,
+			Format:         format,
+			RawOutput:      cmd.Root().Bool("raw-output"),
+			Title:          "legacy:reporting:batch-detail-records:messaging list",
+			Transform:      transform,
+		})
+	}
 }
 
 func handleLegacyReportingBatchDetailRecordsMessagingDelete(ctx context.Context, cmd *cli.Command) error {

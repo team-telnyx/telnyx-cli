@@ -15,9 +15,10 @@ import (
 )
 
 var recordingsActionsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently deletes a list of call recordings.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently deletes a list of call recordings.",
+	Description: "Permanently deletes a list of call recordings.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[[]string]{
 			Name:     "id",

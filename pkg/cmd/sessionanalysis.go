@@ -15,9 +15,10 @@ import (
 )
 
 var sessionAnalysisRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieves a full session analysis tree for a given event, including costs, child\nevents, and product linkages.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieves a full session analysis tree for a given event, including costs, child\nevents, and product linkages.",
+	Description: "Retrieves a full session analysis tree for a given event, including costs, child\nevents, and product linkages.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "record-type",

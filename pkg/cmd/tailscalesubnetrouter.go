@@ -15,9 +15,10 @@ import (
 )
 
 var tailscaleSubnetRoutersCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a Tailscale Subnet Router on a Network and enrolls it in the user's\ntailnet with the auth key. The response returns the router with `status`\n`provisioning`. Poll `GET /tailscale_subnet_routers/{id}` until it is\n`provisioned`. Then approve its routes in the tailnet, unless an auto-approver\ncovers them.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a Tailscale Subnet Router on a Network and enrolls it in the user's\ntailnet with the auth key. The response returns the router with `status`\n`provisioning`. Poll `GET /tailscale_subnet_routers/{id}` until it is\n`provisioned`. Then approve its routes in the tailnet, unless an auto-approver\ncovers them.",
+	Description: "Creates a Tailscale Subnet Router on a Network and enrolls it in the user's\ntailnet with the auth key. The response returns the router with `status`\n`provisioning`. Poll `GET /tailscale_subnet_routers/{id}` until it is\n`provisioned`. Then approve its routes in the tailnet, unless an auto-approver\ncovers them.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[[]string]{
 			Name:     "advertised-route",
@@ -55,9 +56,10 @@ var tailscaleSubnetRoutersCreate = cli.Command{
 }
 
 var tailscaleSubnetRoutersRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details of a single Tailscale Subnet Router by its identifier,\nincluding its enrollment state.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details of a single Tailscale Subnet Router by its identifier,\nincluding its enrollment state.",
+	Description: "Returns the details of a single Tailscale Subnet Router by its identifier,\nincluding its enrollment state.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -70,9 +72,10 @@ var tailscaleSubnetRoutersRetrieve = cli.Command{
 }
 
 var tailscaleSubnetRoutersUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Renames the router, changes its advertised routes, or retries a failed\nenrollment. Any change queues a new provisioning run and returns the router with\n`status` `provisioning`. The router keeps its machine identity on the tailnet.\nSend an empty object to retry a `failed` router with its stored auth key.\nInclude a new `auth_key` only while the router has never enrolled. The router's\nNetwork and region cannot change: create a new router instead.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Renames the router, changes its advertised routes, or retries a failed\nenrollment. Any change queues a new provisioning run and returns the router with\n`status` `provisioning`. The router keeps its machine identity on the tailnet.\nSend an empty object to retry a `failed` router with its stored auth key.\nInclude a new `auth_key` only while the router has never enrolled. The router's\nNetwork and region cannot change: create a new router instead.",
+	Description: "Renames the router, changes its advertised routes, or retries a failed\nenrollment. Any change queues a new provisioning run and returns the router with\n`status` `provisioning`. The router keeps its machine identity on the tailnet.\nSend an empty object to retry a `failed` router with its stored auth key.\nInclude a new `auth_key` only while the router has never enrolled. The router's\nNetwork and region cannot change: create a new router instead.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -100,9 +103,10 @@ var tailscaleSubnetRoutersUpdate = cli.Command{
 }
 
 var tailscaleSubnetRoutersList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of the Tailscale Subnet Routers on the account, with\nsupport for filtering by Network.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of the Tailscale Subnet Routers on the account, with\nsupport for filtering by Network.",
+	Description: "Returns a paginated list of the Tailscale Subnet Routers on the account, with\nsupport for filtering by Network.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -135,9 +139,10 @@ var tailscaleSubnetRoutersList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var tailscaleSubnetRoutersDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Removes the router from the Network and logs it out of the tailnet. The response\nreturns the router with `status` `deleting`. The record disappears once removal\ncompletes. A machine entry can remain in the tailnet's admin console until it is\nremoved there.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Removes the router from the Network and logs it out of the tailnet. The response\nreturns the router with `status` `deleting`. The record disappears once removal\ncompletes. A machine entry can remain in the tailnet's admin console until it is\nremoved there.",
+	Description: "Removes the router from the Network and logs it out of the tailnet. The response\nreturns the router with `status` `deleting`. The record disappears once removal\ncompletes. A machine entry can remain in the tailnet's admin console until it is\nremoved there.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

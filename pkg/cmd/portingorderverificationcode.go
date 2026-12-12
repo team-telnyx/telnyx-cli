@@ -15,9 +15,10 @@ import (
 )
 
 var portingOrdersVerificationCodesList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns a list of verification codes for a porting order.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a list of verification codes for a porting order.",
+	Description: "Returns a list of verification codes for a porting order.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -67,9 +68,10 @@ var portingOrdersVerificationCodesList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var portingOrdersVerificationCodesSend = cli.Command{
-	Name:    "send",
-	Usage:   "Send the verification code for all porting phone numbers.",
-	Suggest: true,
+	Name:        "send",
+	Usage:       "Send the verification code for all porting phone numbers.",
+	Description: "Send the verification code for all porting phone numbers.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -91,9 +93,10 @@ var portingOrdersVerificationCodesSend = cli.Command{
 }
 
 var portingOrdersVerificationCodesVerify = requestflag.WithInnerFlags(cli.Command{
-	Name:    "verify",
-	Usage:   "Verifies the verification code for a list of phone numbers.",
-	Suggest: true,
+	Name:        "verify",
+	Usage:       "Verifies the verification code for a list of phone numbers.",
+	Description: "Verifies the verification code for a list of phone numbers.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

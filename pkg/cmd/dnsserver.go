@@ -15,9 +15,10 @@ import (
 )
 
 var dnsServersCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Creates a DNS server on a Network and queues deployment. Every server serves\n`private.telnyxcompute.com` plus its additional zones. Names outside served and\nforwarded zones go to the configured forwarders, or to public resolvers when\nforwarders are empty. Poll the server until its status is `provisioned` before\nuse.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a DNS server on a Network and queues deployment. Every server serves\n`private.telnyxcompute.com` plus its additional zones. Names outside served and\nforwarded zones go to the configured forwarders, or to public resolvers when\nforwarders are empty. Poll the server until its status is `provisioned` before\nuse.",
+	Description: "Creates a DNS server on a Network and queues deployment. Every server serves\n`private.telnyxcompute.com` plus its additional zones. Names outside served and\nforwarded zones go to the configured forwarders, or to public resolvers when\nforwarders are empty. Poll the server until its status is `provisioned` before\nuse.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "name",
@@ -74,9 +75,10 @@ var dnsServersCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var dnsServersRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the DNS server configuration, address, and deployment status. A server\noutside the account returns HTTP 404.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the DNS server configuration, address, and deployment status. A server\noutside the account returns HTTP 404.",
+	Description: "Returns the DNS server configuration, address, and deployment status. A server\noutside the account returns HTTP 404.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -89,9 +91,10 @@ var dnsServersRetrieve = cli.Command{
 }
 
 var dnsServersUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Updates the name, zones, forwarders, or forward zones and queues deployment.\nEach supplied list replaces the stored list. Send an empty object `{}` to retry\na failed deployment with the stored configuration. Updates require status\n`provisioned` or `failed`. The Network and region cannot change.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the name, zones, forwarders, or forward zones and queues deployment.\nEach supplied list replaces the stored list. Send an empty object `{}` to retry\na failed deployment with the stored configuration. Updates require status\n`provisioned` or `failed`. The Network and region cannot change.",
+	Description: "Updates the name, zones, forwarders, or forward zones and queues deployment.\nEach supplied list replaces the stored list. Send an empty object `{}` to retry\na failed deployment with the stored configuration. Updates require status\n`provisioned` or `failed`. The Network and region cannot change.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -137,9 +140,10 @@ var dnsServersUpdate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var dnsServersList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of DNS servers on the account. Filter by Network to\nfind its resolvers.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of DNS servers on the account. Filter by Network to\nfind its resolvers.",
+	Description: "Returns a paginated list of DNS servers on the account. Filter by Network to\nfind its resolvers.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -172,9 +176,10 @@ var dnsServersList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var dnsServersDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Queues removal and returns the server with status `deleting`. The record\ndisappears after removal completes. Deletion returns HTTP 409 if the server\naddress is a Tailscale router's only advertised route. Add another route or\ndelete that router first.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Queues removal and returns the server with status `deleting`. The record\ndisappears after removal completes. Deletion returns HTTP 409 if the server\naddress is a Tailscale router's only advertised route. Add another route or\ndelete that router first.",
+	Description: "Queues removal and returns the server with status `deleting`. The record\ndisappears after removal completes. Deletion returns HTTP 409 if the server\naddress is a Tailscale router's only advertised route. Add another route or\ndelete that router first.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

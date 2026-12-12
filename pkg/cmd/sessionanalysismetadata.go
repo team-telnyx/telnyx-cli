@@ -17,6 +17,7 @@ import (
 var sessionAnalysisMetadataRetrieve = cli.Command{
 	Name:            "retrieve",
 	Usage:           "Returns all available record types and supported query parameters for session\nanalysis.",
+	Description:     "Returns all available record types and supported query parameters for session\nanalysis.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleSessionAnalysisMetadataRetrieve,
@@ -24,9 +25,10 @@ var sessionAnalysisMetadataRetrieve = cli.Command{
 }
 
 var sessionAnalysisMetadataRetrieveRecordType = cli.Command{
-	Name:    "retrieve-record-type",
-	Usage:   "Returns detailed metadata for a specific record type, including relationships\nand examples.",
-	Suggest: true,
+	Name:        "retrieve-record-type",
+	Usage:       "Returns detailed metadata for a specific record type, including relationships\nand examples.",
+	Description: "Returns detailed metadata for a specific record type, including relationships\nand examples.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "record-type",

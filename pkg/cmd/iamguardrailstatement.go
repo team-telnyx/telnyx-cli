@@ -15,9 +15,10 @@ import (
 )
 
 var iamGuardrailStatementsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Adds one statement to the organization's guardrail. A statement has an effect,\n`allow` unless it says `deny`, and a list of actions: exact action IDs,\nwildcards such as `number.*`, or `*`. Every entry must match the catalog. Start\nwith an allow of `*` and add denies.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Adds one statement to the organization's guardrail. A statement has an effect,\n`allow` unless it says `deny`, and a list of actions: exact action IDs,\nwildcards such as `number.*`, or `*`. Every entry must match the catalog. Start\nwith an allow of `*` and add denies.",
+	Description: "Adds one statement to the organization's guardrail. A statement has an effect,\n`allow` unless it says `deny`, and a list of actions: exact action IDs,\nwildcards such as `number.*`, or `*`. Every entry must match the catalog. Start\nwith an allow of `*` and add denies.\n\nWhile the organization has enabled IAM, every request in it must pass the\nguardrail, the organization owner's included: a guardrail statement must allow\nthe request's action, and none may deny it. The seven actions a signed-in user\nalways keeps are exempt, except for the owner. An organization without\nstatements has no guardrail. The guardrail only takes away: it never allows more\nthan roles and API key scopes allow. A request sent into a managed organization\nwith `X-Managed-Account-Id` must pass the managed organization's guardrail\ninstead of the sender's own, when the managed organization has enabled IAM,\nwhether or not the sender's organization has. The sender's own guardrail still\ndecides `managed_account.impersonate`.\n\nA change that would leave the guardrail not allowing `iam_guardrail.update`\nanswers `422`, so the first statement must allow it, for example with an allow\nof `*`.\n\nIts action is `iam_guardrail.update`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[[]string]{
 			Name:     "action",
@@ -37,9 +38,10 @@ var iamGuardrailStatementsCreate = cli.Command{
 }
 
 var iamGuardrailStatementsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Replaces a guardrail statement's effect and actions. Both are required.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Replaces a guardrail statement's effect and actions. Both are required.",
+	Description: "Replaces a guardrail statement's effect and actions. Both are required.\n\nA change that would leave the guardrail not allowing `iam_guardrail.update`\nanswers `422`, so the first statement must allow it, for example with an allow\nof `*`.\n\nIts action is `iam_guardrail.update`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "statement-id",
@@ -64,9 +66,10 @@ var iamGuardrailStatementsUpdate = cli.Command{
 }
 
 var iamGuardrailStatementsList = cli.Command{
-	Name:    "list",
-	Usage:   "Lists the statements of the organization's guardrail, oldest first. An\norganization without statements has no guardrail.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists the statements of the organization's guardrail, oldest first. An\norganization without statements has no guardrail.",
+	Description: "Lists the statements of the organization's guardrail, oldest first. An\norganization without statements has no guardrail.\n\nIts action is `iam_guardrail.read`.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",
@@ -90,9 +93,10 @@ var iamGuardrailStatementsList = cli.Command{
 }
 
 var iamGuardrailStatementsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes one statement from the organization's guardrail. A guardrail left\nwithout statements has no effect.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes one statement from the organization's guardrail. A guardrail left\nwithout statements has no effect.",
+	Description: "Deletes one statement from the organization's guardrail. A guardrail left\nwithout statements has no effect.\n\nA change that would leave the guardrail not allowing `iam_guardrail.update`\nanswers `422`, so the first statement must allow it, for example with an allow\nof `*`.\n\nIts action is `iam_guardrail.update`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "statement-id",

@@ -15,9 +15,10 @@ import (
 )
 
 var addressesActionsAcceptSuggestions = cli.Command{
-	Name:    "accept-suggestions",
-	Usage:   "Accept the validated address suggestion for this address, replacing the original\nvalues, and finish uploading the numbers associated with it to Microsoft for\nOperator Connect.",
-	Suggest: true,
+	Name:        "accept-suggestions",
+	Usage:       "Accept the validated address suggestion for this address, replacing the original\nvalues, and finish uploading the numbers associated with it to Microsoft for\nOperator Connect.",
+	Description: "Accept the validated address suggestion for this address, replacing the original\nvalues, and finish uploading the numbers associated with it to Microsoft for\nOperator Connect.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "address-uuid",
@@ -35,9 +36,10 @@ var addressesActionsAcceptSuggestions = cli.Command{
 }
 
 var addressesActionsValidate = cli.Command{
-	Name:    "validate",
-	Usage:   "Validates an address for emergency services.",
-	Suggest: true,
+	Name:        "validate",
+	Usage:       "Validates an address for emergency services.",
+	Description: "Validates an address for emergency services.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "country-code",

@@ -15,9 +15,10 @@ import (
 )
 
 var aiMissionsToolsCreateTool = cli.Command{
-	Name:    "create-tool",
-	Usage:   "Adds a new tool to the specified mission, defining an action agents can invoke\nduring runs of this mission.",
-	Suggest: true,
+	Name:        "create-tool",
+	Usage:       "Adds a new tool to the specified mission, defining an action agents can invoke\nduring runs of this mission.",
+	Description: "Adds a new tool to the specified mission, defining an action agents can invoke\nduring runs of this mission.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "mission-id",
@@ -30,9 +31,10 @@ var aiMissionsToolsCreateTool = cli.Command{
 }
 
 var aiMissionsToolsDeleteTool = cli.Command{
-	Name:    "delete-tool",
-	Usage:   "Removes the specified tool from the mission so agents can no longer invoke it in\nsubsequent runs.",
-	Suggest: true,
+	Name:        "delete-tool",
+	Usage:       "Removes the specified tool from the mission so agents can no longer invoke it in\nsubsequent runs.",
+	Description: "Removes the specified tool from the mission so agents can no longer invoke it in\nsubsequent runs.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "mission-id",
@@ -50,9 +52,10 @@ var aiMissionsToolsDeleteTool = cli.Command{
 }
 
 var aiMissionsToolsGetTool = cli.Command{
-	Name:    "get-tool",
-	Usage:   "Returns the definition of a single tool configured on the specified mission.",
-	Suggest: true,
+	Name:        "get-tool",
+	Usage:       "Returns the definition of a single tool configured on the specified mission.",
+	Description: "Returns the definition of a single tool configured on the specified mission.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "mission-id",
@@ -70,9 +73,10 @@ var aiMissionsToolsGetTool = cli.Command{
 }
 
 var aiMissionsToolsListTools = cli.Command{
-	Name:    "list-tools",
-	Usage:   "Returns the tools configured on the specified mission. Tools define the actions\nagents may invoke while executing the mission's runs.",
-	Suggest: true,
+	Name:        "list-tools",
+	Usage:       "Returns the tools configured on the specified mission. Tools define the actions\nagents may invoke while executing the mission's runs.",
+	Description: "Returns the tools configured on the specified mission. Tools define the actions\nagents may invoke while executing the mission's runs.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "mission-id",
@@ -85,9 +89,10 @@ var aiMissionsToolsListTools = cli.Command{
 }
 
 var aiMissionsToolsUpdateTool = cli.Command{
-	Name:    "update-tool",
-	Usage:   "Replaces the definition of the specified tool on this mission.",
-	Suggest: true,
+	Name:        "update-tool",
+	Usage:       "Replaces the definition of the specified tool on this mission.",
+	Description: "Replaces the definition of the specified tool on this mission.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "mission-id",

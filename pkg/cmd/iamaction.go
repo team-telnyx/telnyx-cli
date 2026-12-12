@@ -15,9 +15,10 @@ import (
 )
 
 var iamActionsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns one action of the catalog and the operations it covers.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns one action of the catalog and the operations it covers.",
+	Description: "Returns one action of the catalog and the operations it covers.\n\nOnly the organization owner can call this endpoint. Its action is\n`actions.read`. Other users and service account tokens get `403`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -30,9 +31,10 @@ var iamActionsRetrieve = cli.Command{
 }
 
 var iamActionsList = cli.Command{
-	Name:    "list",
-	Usage:   "Lists the actions that routes declare and statements allow or deny, with the\noperations each action covers. The catalog is the same for every organization.\nSearch it by action ID, description, or path, or filter it by product or by the\npath of an operation.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists the actions that routes declare and statements allow or deny, with the\noperations each action covers. The catalog is the same for every organization.\nSearch it by action ID, description, or path, or filter it by product or by the\npath of an operation.",
+	Description: "Lists the actions that routes declare and statements allow or deny, with the\noperations each action covers. The catalog is the same for every organization.\nSearch it by action ID, description, or path, or filter it by product or by the\npath of an operation.\n\nOnly the organization owner can call this endpoint. Its action is\n`actions.read`. Other users and service account tokens get `403`.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "filter-path",

@@ -15,9 +15,10 @@ import (
 )
 
 var iamRolesCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a role with a name and an optional description. The name must be unique\nin the organization, without regard to case. A new role allows nothing until it\nhas a statement. Add statements with `POST /v2/iam/roles/{role_id}/statements`,\nand give the role to users and service accounts with `POST /v2/iam/grants`.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a role with a name and an optional description. The name must be unique\nin the organization, without regard to case. A new role allows nothing until it\nhas a statement. Add statements with `POST /v2/iam/roles/{role_id}/statements`,\nand give the role to users and service accounts with `POST /v2/iam/grants`.",
+	Description: "Creates a role with a name and an optional description. The name must be unique\nin the organization, without regard to case. A new role allows nothing until it\nhas a statement. Add statements with `POST /v2/iam/roles/{role_id}/statements`,\nand give the role to users and service accounts with `POST /v2/iam/grants`.\n\nOnly the organization owner can call this endpoint. Its action is\n`iam_roles.create`. Other users and service account tokens get `403`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "name",
@@ -36,9 +37,10 @@ var iamRolesCreate = cli.Command{
 }
 
 var iamRolesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns one of the organization's roles. A role of another organization answers\n`404`.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns one of the organization's roles. A role of another organization answers\n`404`.",
+	Description: "Returns one of the organization's roles. A role of another organization answers\n`404`.\n\nOnly the organization owner can call this endpoint. Its action is\n`iam_roles.read`. Other users and service account tokens get `403`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -51,9 +53,10 @@ var iamRolesRetrieve = cli.Command{
 }
 
 var iamRolesUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Changes a role's name, its description, or both. A field left out keeps its\nvalue. What a role allows is changed through its statements.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Changes a role's name, its description, or both. A field left out keeps its\nvalue. What a role allows is changed through its statements.",
+	Description: "Changes a role's name, its description, or both. A field left out keeps its\nvalue. What a role allows is changed through its statements.\n\nOnly the organization owner can call this endpoint. Its action is\n`iam_roles.update`. Other users and service account tokens get `403`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -76,9 +79,10 @@ var iamRolesUpdate = cli.Command{
 }
 
 var iamRolesList = cli.Command{
-	Name:    "list",
-	Usage:   "Lists the organization's roles, newest first.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists the organization's roles, newest first.",
+	Description: "Lists the organization's roles, newest first.\n\nOnly the organization owner can call this endpoint. Its action is\n`iam_roles.read`. Other users and service account tokens get `403`.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",
@@ -102,9 +106,10 @@ var iamRolesList = cli.Command{
 }
 
 var iamRolesDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes a role and its statements. A role that is still granted to a user or a\nservice account cannot be deleted and answers `409`, so revoke its grants first.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes a role and its statements. A role that is still granted to a user or a\nservice account cannot be deleted and answers `409`, so revoke its grants first.",
+	Description: "Deletes a role and its statements. A role that is still granted to a user or a\nservice account cannot be deleted and answers `409`, so revoke its grants first.\n\nOnly the organization owner can call this endpoint. Its action is\n`iam_roles.delete`. Other users and service account tokens get `403`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

@@ -15,9 +15,10 @@ import (
 )
 
 var aiAssistantsTestsRunsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieves detailed information about a specific test run execution",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieves detailed information about a specific test run execution",
+	Description: "Retrieves detailed information about a specific test run execution",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "test-id",
@@ -35,9 +36,10 @@ var aiAssistantsTestsRunsRetrieve = cli.Command{
 }
 
 var aiAssistantsTestsRunsList = cli.Command{
-	Name:    "list",
-	Usage:   "Retrieves paginated execution history for a specific assistant test with\nfiltering options",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Retrieves paginated execution history for a specific assistant test with\nfiltering options",
+	Description: "Retrieves paginated execution history for a specific assistant test with\nfiltering options\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "test-id",
@@ -67,9 +69,10 @@ var aiAssistantsTestsRunsList = cli.Command{
 }
 
 var aiAssistantsTestsRunsTrigger = cli.Command{
-	Name:    "trigger",
-	Usage:   "Initiates immediate execution of a specific assistant test",
-	Suggest: true,
+	Name:        "trigger",
+	Usage:       "Initiates immediate execution of a specific assistant test",
+	Description: "Initiates immediate execution of a specific assistant test",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "test-id",

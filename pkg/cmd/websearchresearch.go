@@ -15,9 +15,10 @@ import (
 )
 
 var webSearchResearchCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Starts a deep research task that runs multiple searches, reads sources, and\nsynthesizes an answer with citations.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Starts a deep research task that runs multiple searches, reads sources, and\nsynthesizes an answer with citations.",
+	Description: "Starts a deep research task that runs multiple searches, reads sources, and\nsynthesizes an answer with citations.\n\n## Synchronous mode (default)\n\nWhen `background` is `false` or omitted, the request blocks until the research\ncompletes and returns the answer with citations. This can take up to 120 seconds\ndepending on `research_effort`.\n\n## Asynchronous mode\n\nWhen `background` is `true`, the request returns immediately with a `task_id`\nand `status: pending`. Poll `GET /web_search/research/{task_id}` to check when\nthe research completes and retrieve the answer.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "query",
@@ -46,9 +47,10 @@ var webSearchResearchCreate = cli.Command{
 }
 
 var webSearchResearchRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Polls the status of a previously started asynchronous research task. When the\nstatus is `completed`, the response includes the answer and citations. When the\nstatus is `failed`, the response includes an error message.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Polls the status of a previously started asynchronous research task. When the\nstatus is `completed`, the response includes the answer and citations. When the\nstatus is `failed`, the response includes an error message.",
+	Description: "Polls the status of a previously started asynchronous research task. When the\nstatus is `completed`, the response includes the answer and citations. When the\nstatus is `failed`, the response includes an error message.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "task-id",

@@ -15,9 +15,10 @@ import (
 )
 
 var storageCloudfsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a CloudFS filesystem. Provisioning is synchronous — typically a few\nseconds, up to a few minutes — and the filesystem is returned with status\n`ready`, together with its S3 bucket and metadata connection details. This\nresponse is the only time the filesystem's `meta_token` — and the\ncredential-bearing `meta_url` — are returned; store them securely. If the token\nis lost, issue a new one with the rotate-meta-token action. Names are unique\nwithin your organization: creating with an existing name returns a `422`.\nRequests are idempotent: retrying with the same `Idempotency-Key` within 24\nhours replays the original response instead of creating another filesystem.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a CloudFS filesystem. Provisioning is synchronous — typically a few\nseconds, up to a few minutes — and the filesystem is returned with status\n`ready`, together with its S3 bucket and metadata connection details. This\nresponse is the only time the filesystem's `meta_token` — and the\ncredential-bearing `meta_url` — are returned; store them securely. If the token\nis lost, issue a new one with the rotate-meta-token action. Names are unique\nwithin your organization: creating with an existing name returns a `422`.\nRequests are idempotent: retrying with the same `Idempotency-Key` within 24\nhours replays the original response instead of creating another filesystem.",
+	Description: "Creates a CloudFS filesystem. Provisioning is synchronous — typically a few\nseconds, up to a few minutes — and the filesystem is returned with status\n`ready`, together with its S3 bucket and metadata connection details. This\nresponse is the only time the filesystem's `meta_token` — and the\ncredential-bearing `meta_url` — are returned; store them securely. If the token\nis lost, issue a new one with the rotate-meta-token action. Names are unique\nwithin your organization: creating with an existing name returns a `422`.\nRequests are idempotent: retrying with the same `Idempotency-Key` within 24\nhours replays the original response instead of creating another filesystem.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "name",
@@ -42,9 +43,10 @@ var storageCloudfsCreate = cli.Command{
 }
 
 var storageCloudfsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieves a CloudFS filesystem by its ID. The returned `meta_url` omits the\ncredential — the metadata token is only ever returned by create and\nrotate-meta-token. A filesystem whose last lifecycle action failed includes a\ncustomer-safe `error` message.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieves a CloudFS filesystem by its ID. The returned `meta_url` omits the\ncredential — the metadata token is only ever returned by create and\nrotate-meta-token. A filesystem whose last lifecycle action failed includes a\ncustomer-safe `error` message.",
+	Description: "Retrieves a CloudFS filesystem by its ID. The returned `meta_url` omits the\ncredential — the metadata token is only ever returned by create and\nrotate-meta-token. A filesystem whose last lifecycle action failed includes a\ncustomer-safe `error` message.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -57,9 +59,10 @@ var storageCloudfsRetrieve = cli.Command{
 }
 
 var storageCloudfsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates a CloudFS filesystem. Only `name` can be changed; other fields are\nimmutable and unknown fields are rejected with a `400`. Renaming to a name that\nalready exists in your organization returns a `422`.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates a CloudFS filesystem. Only `name` can be changed; other fields are\nimmutable and unknown fields are rejected with a `400`. Renaming to a name that\nalready exists in your organization returns a `422`.",
+	Description: "Updates a CloudFS filesystem. Only `name` can be changed; other fields are\nimmutable and unknown fields are rejected with a `400`. Renaming to a name that\nalready exists in your organization returns a `422`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -77,9 +80,10 @@ var storageCloudfsUpdate = cli.Command{
 }
 
 var storageCloudfsList = cli.Command{
-	Name:    "list",
-	Usage:   "Lists the CloudFS filesystems for the authenticated user's organization. Results\nuse cursor-based pagination: fetch the next page by passing `meta.cursors.after`\nas `page[after]`, or follow the `meta.next` URL.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists the CloudFS filesystems for the authenticated user's organization. Results\nuse cursor-based pagination: fetch the next page by passing `meta.cursors.after`\nas `page[after]`, or follow the `meta.next` URL.",
+	Description: "Lists the CloudFS filesystems for the authenticated user's organization. Results\nuse cursor-based pagination: fetch the next page by passing `meta.cursors.after`\nas `page[after]`, or follow the `meta.next` URL.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "filter-name",
@@ -128,9 +132,10 @@ var storageCloudfsList = cli.Command{
 }
 
 var storageCloudfsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently deletes a CloudFS filesystem, removing its S3 bucket and its\nmetadata database. Deletion is synchronous: the response returns the\nfilesystem's final state with status `deleted`. There is no restore. A\nfilesystem that is still `provisioning` returns a `409`. If the filesystem still\ncontains data, the request may be rejected with a `409` — drain the bucket and\nretry.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently deletes a CloudFS filesystem, removing its S3 bucket and its\nmetadata database. Deletion is synchronous: the response returns the\nfilesystem's final state with status `deleted`. There is no restore. A\nfilesystem that is still `provisioning` returns a `409`. If the filesystem still\ncontains data, the request may be rejected with a `409` — drain the bucket and\nretry.",
+	Description: "Permanently deletes a CloudFS filesystem, removing its S3 bucket and its\nmetadata database. Deletion is synchronous: the response returns the\nfilesystem's final state with status `deleted`. There is no restore. A\nfilesystem that is still `provisioning` returns a `409`. If the filesystem still\ncontains data, the request may be rejected with a `409` — drain the bucket and\nretry.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

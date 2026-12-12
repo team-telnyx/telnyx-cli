@@ -16,9 +16,10 @@ import (
 )
 
 var aiClustersRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Fetch the results of a clustering task, including the discovered clusters.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Fetch the results of a clustering task, including the discovered clusters.",
+	Description: "Fetch the results of a clustering task, including the discovered clusters.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "task-id",
@@ -43,9 +44,10 @@ var aiClustersRetrieve = cli.Command{
 }
 
 var aiClustersList = cli.Command{
-	Name:    "list",
-	Usage:   "Retrieve a paginated list of clustering tasks and their statuses.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Retrieve a paginated list of clustering tasks and their statuses.",
+	Description: "Retrieve a paginated list of clustering tasks and their statuses.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",
@@ -65,9 +67,10 @@ var aiClustersList = cli.Command{
 }
 
 var aiClustersDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Delete a clustering task and its computed results.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Delete a clustering task and its computed results.",
+	Description: "Delete a clustering task and its computed results.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "task-id",
@@ -80,9 +83,10 @@ var aiClustersDelete = cli.Command{
 }
 
 var aiClustersCompute = cli.Command{
-	Name:    "compute",
-	Usage:   "Starts a background task to compute how the data in an\n[embedded storage bucket](https://developers.telnyx.com/api-reference/embeddings/embed-documents)\nis clustered. This helps identify common themes and patterns in the data.",
-	Suggest: true,
+	Name:        "compute",
+	Usage:       "Starts a background task to compute how the data in an\n[embedded storage bucket](https://developers.telnyx.com/api-reference/embeddings/embed-documents)\nis clustered. This helps identify common themes and patterns in the data.",
+	Description: "Starts a background task to compute how the data in an\n[embedded storage bucket](https://developers.telnyx.com/api-reference/embeddings/embed-documents)\nis clustered. This helps identify common themes and patterns in the data.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "bucket",
@@ -118,9 +122,10 @@ var aiClustersCompute = cli.Command{
 }
 
 var aiClustersFetchGraph = cli.Command{
-	Name:    "fetch-graph",
-	Usage:   "Fetch a visualization image of the clusters computed by a clustering task.",
-	Suggest: true,
+	Name:        "fetch-graph",
+	Usage:       "Fetch a visualization image of the clusters computed by a clustering task.",
+	Description: "Fetch a visualization image of the clusters computed by a clustering task.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "task-id",

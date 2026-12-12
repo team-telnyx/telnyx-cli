@@ -15,9 +15,10 @@ import (
 )
 
 var texmlAccountsCallsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns an individual call identified by its CallSid. This endpoint is\neventually consistent.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns an individual call identified by its CallSid. This endpoint is\neventually consistent.",
+	Description: "Returns an individual call identified by its CallSid. This endpoint is\neventually consistent.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "account-sid",
@@ -35,9 +36,10 @@ var texmlAccountsCallsRetrieve = cli.Command{
 }
 
 var texmlAccountsCallsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Update TeXML call. Please note that the keys present in the payload MUST BE\nformatted in CamelCase as specified in the example.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Update TeXML call. Please note that the keys present in the payload MUST BE\nformatted in CamelCase as specified in the example.",
+	Description: "Update TeXML call. Please note that the keys present in the payload MUST BE\nformatted in CamelCase as specified in the example.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "account-sid",
@@ -95,9 +97,10 @@ var texmlAccountsCallsUpdate = cli.Command{
 }
 
 var texmlAccountsCallsCalls = cli.Command{
-	Name:    "calls",
-	Usage:   "Initiate an outbound TeXML call. Telnyx will request TeXML from the XML Request\nURL configured for the TeXML Application in the Mission Control Portal.",
-	Suggest: true,
+	Name:        "calls",
+	Usage:       "Initiate an outbound TeXML call. Telnyx will request TeXML from the XML Request\nURL configured for the TeXML Application in the Mission Control Portal.",
+	Description: "Initiate an outbound TeXML call. Telnyx will request TeXML from the XML Request\nURL configured for the TeXML Application in the Mission Control Portal.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "account-sid",
@@ -115,9 +118,10 @@ var texmlAccountsCallsCalls = cli.Command{
 }
 
 var texmlAccountsCallsRetrieveCalls = cli.Command{
-	Name:    "retrieve-calls",
-	Usage:   "Returns multiple call resouces for an account. This endpoint is eventually\nconsistent.",
-	Suggest: true,
+	Name:        "retrieve-calls",
+	Usage:       "Returns multiple call resouces for an account. This endpoint is eventually\nconsistent.",
+	Description: "Returns multiple call resouces for an account. This endpoint is eventually\nconsistent.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "account-sid",
@@ -190,9 +194,10 @@ var texmlAccountsCallsRetrieveCalls = cli.Command{
 }
 
 var texmlAccountsCallsSiprecJson = cli.Command{
-	Name:    "siprec-json",
-	Usage:   "Starts siprec session with specified parameters for call idientified by\ncall_sid.",
-	Suggest: true,
+	Name:        "siprec-json",
+	Usage:       "Starts siprec session with specified parameters for call idientified by\ncall_sid.",
+	Description: "Starts siprec session with specified parameters for call idientified by\ncall_sid.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "account-sid",
@@ -257,9 +262,10 @@ var texmlAccountsCallsSiprecJson = cli.Command{
 }
 
 var texmlAccountsCallsStreamsJson = cli.Command{
-	Name:    "streams-json",
-	Usage:   "Starts streaming media from a call to a specific WebSocket address.",
-	Suggest: true,
+	Name:        "streams-json",
+	Usage:       "Starts streaming media from a call to a specific WebSocket address.",
+	Description: "Starts streaming media from a call to a specific WebSocket address.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "account-sid",

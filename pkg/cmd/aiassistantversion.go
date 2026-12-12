@@ -15,9 +15,10 @@ import (
 )
 
 var aiAssistantsVersionsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieves a specific version of an assistant by assistant_id and version_id",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieves a specific version of an assistant by assistant_id and version_id",
+	Description: "Retrieves a specific version of an assistant by assistant_id and version_id",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "assistant-id",
@@ -40,9 +41,10 @@ var aiAssistantsVersionsRetrieve = cli.Command{
 }
 
 var aiAssistantsVersionsUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Updates the configuration of a specific assistant version. Can not update main\nversion",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the configuration of a specific assistant version. Can not update main\nversion",
+	Description: "Updates the configuration of a specific assistant version. Can not update main\nversion",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "assistant-id",
@@ -61,7 +63,7 @@ var aiAssistantsVersionsUpdate = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[map[string]any]{
 			Name:     "avatar-settings",
-			Usage:    "Configuration for the Telnyx open-source avatar provider. Use a stock avatar or an organization-owned custom avatar returned by the Avatars API. Discover the available stock catalog with GET /v2/ai/avatars and filter[avatar_type]=stock; follow meta.total_pages to load every page.",
+			Usage:    "Configuration for the Telnyx open-source avatar provider. Use a stock avatar or an organization-owned custom avatar returned by the Avatars API. Discover the available stock catalog with GET /v2/ai/avatars and filter[avatar_type]=stock; follow meta.total_pages to load every page. Set exactly one non-null background selector: `background_id` for a preset, or `background_color` for a solid color. Omit the unused selector or set it to null. Both set, neither set, or an invalid color returns HTTP 400. Saved configurations return only the selected background field. The selected background is composited behind the avatar across the full video frame before video encoding; it applies when a new avatar session starts. Updating the saved configuration does not change an active session.",
 			BodyPath: "avatar_settings",
 		},
 		&requestflag.Flag[map[string]any]{
@@ -260,11 +262,6 @@ var aiAssistantsVersionsUpdate = requestflag.WithInnerFlags(cli.Command{
 			InnerField: "avatar_id",
 		},
 		&requestflag.InnerFlag[string]{
-			Name:       "avatar-settings.background-id",
-			Usage:      "The background to render.",
-			InnerField: "background_id",
-		},
-		&requestflag.InnerFlag[string]{
 			Name:       "avatar-settings.model",
 			Usage:      "Required avatar model identifier, separate from `avatar_id`. The supported value is `foxtrot-1`. Omission, null, and unsupported model identifiers are rejected.",
 			InnerField: "model",
@@ -273,6 +270,16 @@ var aiAssistantsVersionsUpdate = requestflag.WithInnerFlags(cli.Command{
 			Name:       "avatar-settings.provider",
 			Usage:      "Selects the Telnyx open-source avatar provider.",
 			InnerField: "provider",
+		},
+		&requestflag.InnerFlag[*string]{
+			Name:       "avatar-settings.background-color",
+			Usage:      "Solid background color to render behind the avatar, as an opaque sRGB value in `#RRGGBB` format such as `#1F1F1F`. Set either `background_color` or `background_id`, never both: use this field for a solid color, or `background_id` for a preset scene. Required when `background_id` is omitted or null. Omit this field or set it to null when `background_id` is set. Accepts uppercase or lowercase hexadecimal digits and returns the saved value in uppercase. Shorthand hex, alpha channels, color names, CSS functions, whitespace, and empty strings are not accepted.",
+			InnerField: "background_color",
+		},
+		&requestflag.InnerFlag[*string]{
+			Name:       "avatar-settings.background-id",
+			Usage:      "Preset background scene to render behind the avatar. Set either `background_id` or `background_color`, never both: use this field for a preset scene, or `background_color` for a solid color. Required when `background_color` is omitted or null. Omit this field or set it to null when `background_color` is set.",
+			InnerField: "background_id",
 		},
 	},
 	"conversation-flow": {
@@ -517,7 +524,7 @@ var aiAssistantsVersionsUpdate = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.InnerFlag[string]{
 			Name:       "privacy-settings.pii-redaction",
-			Usage:      "Controls redaction of personally identifiable information (PII) from the conversation history that is stored for this assistant. `disabled` (default) stores content as-is. `redact` replaces detected PII with `<PII:type/>` placeholders (e.g. `<PII:name/>`, `<PII:phone/>`) as the stored copies are written: message content (user, assistant, and tool-result messages) and tool-call arguments are redacted when written to conversation history, so the stored transcript, its read-back via the history API, and any insights generated from the stored messages contain the placeholders instead of the PII; response bodies returned by webhook tools are redacted too, as stored in the webhook logs — a per-conversation record separate from the transcript. In the Mission Control Portal this field appears as a \"PII Redaction\" on/off toggle, where Enabled corresponds to `redact`. Redaction runs when the stored copy is written, after the LLM has generated its reply: the live conversation is not redacted, the assistant's tools keep receiving the full (unredacted) values during the call, and the LLM still sees full content in its context window. Call recordings (including any recording layout configured under telephony settings) and the payloads of messages/webhooks delivered during the call are never redacted by this setting. To redact call recordings, use `telephony_settings.recording_settings.redaction`. The set of detected PII types (names, street addresses, phone numbers, email addresses, government identifiers like SSN and driver's license numbers, credit card and bank account numbers, IP addresses, dates of birth, and other identifiers unique to a person) is fixed by Telnyx and cannot be configured or extended per assistant. Assistants with `redact` cannot be used for SMS/WhatsApp messaging (that combination is rejected with a 400 error); voice and web chat are unaffected.",
+			Usage:      "Controls redaction of personally identifiable information (PII) from the conversation history that is stored for this assistant. `disabled` (default) stores content as-is. `redact` replaces detected PII with `<PII:type/>` placeholders (e.g. `<PII:name/>`, `<PII:phone/>`) as the stored copies are written: message content (user, assistant, and tool-result messages) and tool-call arguments are redacted when written to conversation history, so the stored transcript, its read-back via the history API, and any insights generated from the stored messages contain the placeholders instead of the PII; response bodies returned by webhook tools are redacted too, as stored in the webhook logs — a per-conversation record separate from the transcript. In the Mission Control Portal this field appears as a \"PII Redaction\" on/off toggle, where Enabled corresponds to `redact`. Redaction runs when the stored copy is written, after the LLM has generated its reply: the live conversation is not redacted, the assistant's tools keep receiving the full (unredacted) values during the call, and the LLM still sees full content in its context window. Call recordings (including any recording layout configured under telephony settings) and the payloads of messages/webhooks delivered during the call are never redacted by this setting. To redact call recordings, use `telephony_settings.recording_settings.redaction`. The set of detected PII types (names, street addresses, phone numbers, email addresses, government identifiers like SSN and driver's license numbers, credit card and bank account numbers, IP addresses, dates of birth, and other identifiers unique to a person) is fixed by Telnyx and cannot be configured or extended per assistant. Redaction applies to voice conversations only. Web chat and SMS/WhatsApp turns build the model's context from the stored history, so they are not redacted: web chat turns (the chat widget's `text-only` mode and the Assistant Chat endpoint) are stored as-is even when this is `redact`, and the insights generated from them keep the original values; assistants with `redact` cannot be used for SMS/WhatsApp messaging (that combination is rejected with a 400 error). Redaction runs only when a message is stored, so enabling it does not redact conversations stored earlier.",
 			InnerField: "pii_redaction",
 		},
 	},
@@ -563,8 +570,13 @@ var aiAssistantsVersionsUpdate = requestflag.WithInnerFlags(cli.Command{
 			InnerField: "recording_settings",
 		},
 		&requestflag.InnerFlag[bool]{
+			Name:       "telephony-settings.send-conversation-message-events",
+			Usage:      "Whether the assistant sends a [`call.conversation.messages_added`](/api-reference/callbacks/call-conversation-messages-added) webhook carrying only the messages added since the previous one, once per conversation turn. A lighter alternative to `send_message_history_updates`, which sends the full history each time. On TeXML the event is delivered as a callback with `CallStatus=conversation_messages_added` to the `conversationMessagesCallback` URL of `<AIAssistant>`, otherwise to the call's `StatusCallback` and every `StatusCallbacks` URL. Only sent when the assistant's data retention is enabled: the messages are reported as they are stored.",
+			InnerField: "send_conversation_message_events",
+		},
+		&requestflag.InnerFlag[bool]{
 			Name:       "telephony-settings.send-message-history-updates",
-			Usage:      "Whether the assistant sends a `call.ai_gather.message_history_updated` webhook with the full message history every time the conversation history changes. Leave unset to inherit the `send_message_history_updates` value from the `ai_assistant_start` or `gather_using_ai` command that started the conversation. Setting it here is authoritative: `true` turns the webhooks on even when the start command did not request them, and `false` turns them off even when it did. Messages exchanged during a private warm transfer acceptance phase are never included.",
+			Usage:      "Whether the assistant sends a `call.ai_gather.message_history_updated` webhook with the full message history every time the conversation history changes. Leave unset to inherit the `send_message_history_updates` value from the `ai_assistant_start` or `gather_using_ai` command that started the conversation. Setting it here is authoritative: `true` turns the webhooks on even when the start command did not request them, and `false` turns them off even when it did. Messages exchanged during a private warm transfer acceptance phase are never included. On TeXML the update is delivered as a callback with `CallStatus=message_history_updated` and the history in `MessageHistory`, to the `conversationMessagesCallback` URL of `<AIAssistant>`, otherwise to the call's `StatusCallback` and every `StatusCallbacks` URL.",
 			InnerField: "send_message_history_updates",
 		},
 		&requestflag.InnerFlag[bool]{
@@ -611,12 +623,12 @@ var aiAssistantsVersionsUpdate = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.InnerFlag[string]{
 			Name:       "transcription.language",
-			Usage:      "The language of the audio to be transcribed. If not set, or if set to `auto`, supported models will automatically detect the language. For `deepgram/flux`, supported values are: `auto` (Telnyx language detection controls the language hint), `multi` (no language hint), and language-specific hints `en`, `es`, `fr`, `de`, `hi`, `ru`, `pt`, `ja`, `it`, and `nl`. For `soniox/stt-rt-v4`, `soniox/stt-rt-v5`, and `soniox/stt-rt-v6`, `auto` omits the language hint and lets Soniox auto-detect; ISO 639-1 codes (e.g. `en`, `es`) bias detection toward that language; `settings.language_hints` can pin multiple languages at once instead. For `humain/realtime`, supported values are `ar`, `en`, `codeswitch` (Arabic/English code-switching), and `auto` (resolves server-side to code-switching). Unlike other models, `humain/realtime` does not fall back to `auto` when `language` is omitted — omitting it applies `en` instead. For `reson8/turns`, supported values are `auto` (or unset) for automatic language detection, and the language codes `nl`, `en`, `fr`, `fy`, `de`, `it`, `pl`, `pt`, `es`, and `sv` to fix the transcription language. For `cohere/ar-stt`, supported values are `ar` and `en`; unlike other models, this model does not auto-detect and defaults to `ar` when `language` is omitted. For `speechmatics/linden-1`, there is no auto-detect; set a code from Speechmatics' Realtime language list (67 language codes, including `es-bilingual-en` for Spanish and English bilingual, and the spelling and script variants `en-US`, `en-GB`, `en-AU`, `cmn-Hans`, and `cmn-Hant`; `en` alone uses the default spelling); unset defaults to `en`, while an explicit `auto`, `auto_beta`, or `multi` is rejected with a 400.",
+			Usage:      "The language of the audio to be transcribed. If not set, or if set to `auto`, supported models will automatically detect the language. For `deepgram/flux`, supported values are: `auto` (Telnyx language detection controls the language hint), `multi` (no language hint), and language-specific hints `en`, `es`, `fr`, `de`, `hi`, `ru`, `pt`, `ja`, `it`, and `nl`. For `soniox/stt-rt-v4`, `soniox/stt-rt-v5`, and `soniox/stt-rt-v6`, `auto` omits the language hint and lets Soniox auto-detect; ISO 639-1 codes (e.g. `en`, `es`) bias detection toward that language; `settings.language_hints` can pin multiple languages at once instead. For `humain/realtime`, supported values are `ar`, `en`, `codeswitch` (Arabic/English code-switching), and `auto` (resolves server-side to code-switching). Unlike other models, `humain/realtime` does not fall back to `auto` when `language` is omitted — omitting it applies `en` instead. For `reson8/turns`, supported values are `auto` (or unset) for automatic language detection, and the language codes `nl`, `en`, `fr`, `fy`, `de`, `it`, `pl`, `pt`, `es`, and `sv` to fix the transcription language. For `cohere/ar-stt`, supported values are `ar` and `en`; unlike other models, this model does not auto-detect and defaults to `ar` when `language` is omitted. For `speechmatics/linden-1`, there is no auto-detect; set a code from Speechmatics' Realtime language list (67 language codes, including `es-bilingual-en` for Spanish and English bilingual, and the spelling and script variants `en-US`, `en-GB`, `en-AU`, `cmn-Hans`, and `cmn-Hant`; `en` alone uses the default spelling); unset defaults to `en`, while an explicit `auto`, `auto_beta`, or `multi` is rejected with a 400. For `fish/transcribe-stream-2`, supported values are `auto` (the default) and `ar`, `cs`, `da`, `de`, `el`, `en`, `es`, `fa`, `fi`, `fr`, `hi`, `hu`, `id`, `it`, `ja`, `ko`, `mk`, `ms`, `nl`, `pl`, `pt`, `ro`, `ru`, `sv`, `th`, `tl`, `tr`, `vi`, `zh`; Fish Audio detects the language of each turn, so a code is validated but does not change recognition.",
 			InnerField: "language",
 		},
 		&requestflag.InnerFlag[string]{
 			Name:       "transcription.model",
-			Usage:      "The speech to text model to be used by the voice assistant. All Deepgram models are run on-premise.\n\n- `deepgram/flux` is optimized for turn-taking with multilingual language hints.\n- `deepgram/nova-3` is multilingual with automatic language detection.\n- `deepgram/nova-2` is Deepgram's previous-generation multilingual model.\n- `speechmatics/standard` is a Speechmatics model self-hosted by Telnyx; it supports a fixed set of language packs (including bilingual packs such as `ar_en`) and defaults to `en`.\n- `speechmatics/linden-1` (preview) is a vendor-hosted streaming model with no auto-detect; set `language` from Speechmatics' Realtime language list (defaults to `en`).\n- `azure/fast` is a multilingual Azure transcription model.\n- `assemblyai/universal-3-6-pro` (AssemblyAI Universal-3.6 Pro) is a multilingual streaming model with configurable turn detection. The legacy aliases `assemblyai/universal-3-5-pro` and `assemblyai/universal-streaming` are still accepted and run the same model.\n- `xai/grok-stt` is a multilingual Grok STT model.\n- `soniox/stt-rt-v4`, `soniox/stt-rt-v5`, and `soniox/stt-rt-v6` are multilingual streaming models with automatic language detection, configurable endpointing, term biasing (`context`), and `language_hints`.\n- `nvidia/parakeet-v3` is a multilingual transcription model with automatic language detection.\n- `omi-health/omi-med-stt-v1` is an English-only medical transcription model (Parakeet-based).\n- `humain/realtime` is a streaming model with native Arabic and Arabic/English code-switching support.\n- `reson8/turns` is a turn-based streaming model covering 10 European languages with automatic language detection.\n- `cohere/ar-stt` is a non-streaming Arabic and English transcription model.\n- `telnyx/basira` is a non-streaming Arabic transcription model.\n- Any other `model` is the name of a community STT engine published by another organization or registered by you (its default model is used), or `<engine>/<model>` for one of that engine's own models, called with your own key (`api_key_ref`, required). See [Community STT engines](/docs/voice/stt/community-engines) and the [Community STT Engines API](/api-reference/community-stt-engines/register-a-community-stt-engine).",
+			Usage:      "The speech to text model to be used by the voice assistant. All Deepgram models are run on-premise.\n\n- `deepgram/flux` is optimized for turn-taking with multilingual language hints.\n- `deepgram/nova-3` is multilingual with automatic language detection.\n- `deepgram/nova-2` is Deepgram's previous-generation multilingual model.\n- `speechmatics/standard` is a Speechmatics model self-hosted by Telnyx; it supports a fixed set of language packs (including bilingual packs such as `ar_en`) and defaults to `en`.\n- `speechmatics/linden-1` (preview) is a vendor-hosted streaming model with no auto-detect; set `language` from Speechmatics' Realtime language list (defaults to `en`).\n- `azure/fast` is a multilingual Azure transcription model.\n- `assemblyai/stt-3-7-realtime-agent` (AssemblyAI STT-3.7 Realtime Agent) is a multilingual streaming model with configurable turn detection. The legacy aliases `assemblyai/universal-3-6-pro`, `assemblyai/universal-3-5-pro`, and `assemblyai/universal-streaming` are still accepted and run the same model.\n- `xai/grok-stt` is a multilingual Grok STT model.\n- `soniox/stt-rt-v4`, `soniox/stt-rt-v5`, and `soniox/stt-rt-v6` are multilingual streaming models with automatic language detection, configurable endpointing, term biasing (`context`), and `language_hints`.\n- `nvidia/parakeet-v3` is a multilingual transcription model with automatic language detection.\n- `omi-health/omi-med-stt-v1` is an English-only medical transcription model (Parakeet-based).\n- `humain/realtime` is a streaming model with native Arabic and Arabic/English code-switching support.\n- `reson8/turns` is a turn-based streaming model covering 10 European languages with automatic language detection.\n- `fish/transcribe-stream-2` is a vendor-hosted turn-based streaming model that detects the language of each turn across 29 languages.\n- `cohere/ar-stt` is a non-streaming Arabic and English transcription model.\n- `telnyx/basira` is a non-streaming Arabic transcription model.\n- Any other `model` is the name of a community STT engine published by another organization or registered by you (its default model is used), or `<engine>/<model>` for one of that engine's own models, called with your own key (`api_key_ref`, required). See [Community STT engines](/docs/voice/stt/community-engines) and the [Community STT Engines API](/api-reference/community-stt-engines/register-a-community-stt-engine).",
 			InnerField: "model",
 		},
 		&requestflag.InnerFlag[string]{
@@ -652,13 +664,18 @@ var aiAssistantsVersionsUpdate = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.InnerFlag[*string]{
 			Name:       "voice-settings.language",
-			Usage:      "Two-letter ISO 639-1 code of the language the voice speaks, for example `es`. Only applicable to Soniox voices, which speak every language of their model. When unset, the voice speaks English.",
+			Usage:      "Two-letter ISO 639-1 code of the language the voice synthesizes, for example `es`. Applies to Soniox and AssemblyAI voices, which speak every language of their model (AssemblyAI voices speak `en`, `es`, `de`, `fr`, `it`, `pt`). When unset, the voice synthesizes English.",
 			InnerField: "language",
 		},
-		&requestflag.InnerFlag[*string]{
+		&requestflag.InnerFlag[string]{
 			Name:       "voice-settings.language-boost",
-			Usage:      "Enhances recognition for specific languages and dialects during MiniMax TTS synthesis. Default is null (no boost). Set to 'auto' for automatic language detection. Only applicable when using MiniMax voices.",
+			Usage:      "Language hint for speech synthesis. Default is null (no hint). Set to `auto` for automatic language detection. Used by Telnyx Ultra (`Telnyx.Ultra.*`), Telnyx Qwen3TTS (`Telnyx.Qwen3TTS.*`) and MiniMax (`Minimax.*`) voices. The accepted values depend on the voice, and a value the voice does not support is rejected with a `400`. Telnyx Ultra accepts every listed value except `Afrikaans`, `Catalan`, `Chinese,Yue`, `Filipino`, `Nynorsk`, `Persian` and `Slovenian`; `Georgian`, `Kannada`, `Malayalam` and `Tagalog` are accepted only for Telnyx Ultra. Telnyx Qwen3TTS accepts `auto`, `Chinese`, `English`, `French`, `German`, `Italian`, `Japanese`, `Korean`, `Portuguese`, `Russian` and `Spanish`. MiniMax accepts every listed value except `Bengali`, `Georgian`, `Gujarati`, `Kannada`, `Malayalam`, `Marathi`, `Māori`, `Punjabi`, `Tagalog` and `Telugu`. For any other voice, the API accepts every listed value except the four that are Telnyx Ultra only; whether the hint has an effect depends on the voice provider. Supports dynamic variable templates like `{{caller_language}}`, resolved from the assistant's dynamic variables at fetch time.",
 			InnerField: "language_boost",
+		},
+		&requestflag.InnerFlag[any]{
+			Name:       "voice-settings.language-voices",
+			Usage:      "Per-language voice settings for AI Assistants: when the caller's language is detected, the assistant switches to the matching entry for the rest of the call. Each entry is a voice settings object plus the two-letter ISO 639-1 `language` it applies to; fields the entry leaves unset are inherited from these voice settings, and a detected language with no entry keeps these voice settings. Set `language_voices` only on the assistant's `voice_settings`, not on a conversation-flow node. Voice switching runs only while the transcription language is `auto`, `auto_beta`, or `multi`, and only detections at or above the runtime confidence gate (default 0.7) switch the voice. Entries cannot use OpenAI Live, PersonaPlex, NemotronLabs VoiceChat, or Grok voices, and the same restriction applies to the assistant's own voice: setting `language_voices` is rejected when the assistant's voice is one of these. An entry's `language` must be a language its voice speaks, and for Soniox and AssemblyAI voices it is also the synthesis language. At most 10 entries.",
+			InnerField: "language_voices",
 		},
 		&requestflag.InnerFlag[float64]{
 			Name:       "voice-settings.similarity-boost",
@@ -767,9 +784,10 @@ var aiAssistantsVersionsUpdate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var aiAssistantsVersionsList = cli.Command{
-	Name:    "list",
-	Usage:   "Retrieves all versions of a specific assistant with complete configuration and\nmetadata. An assistant keeps at most 10 versions, including the main version.\nWhen an update takes it past that limit, the oldest versions are permanently\ndeleted. The main version and any version referenced by a traffic distribution\nrule are never deleted this way.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Retrieves all versions of a specific assistant with complete configuration and\nmetadata. An assistant keeps at most 10 versions, including the main version.\nWhen an update takes it past that limit, the oldest versions are permanently\ndeleted. The main version and any version referenced by a traffic distribution\nrule are never deleted this way.",
+	Description: "Retrieves all versions of a specific assistant with complete configuration and\nmetadata. An assistant keeps at most 10 versions, including the main version.\nWhen an update takes it past that limit, the oldest versions are permanently\ndeleted. The main version and any version referenced by a traffic distribution\nrule are never deleted this way.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "assistant-id",
@@ -782,9 +800,10 @@ var aiAssistantsVersionsList = cli.Command{
 }
 
 var aiAssistantsVersionsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently removes a specific version of an assistant. Can not delete main\nversion",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently removes a specific version of an assistant. Can not delete main\nversion",
+	Description: "Permanently removes a specific version of an assistant. Can not delete main\nversion",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "assistant-id",
@@ -802,9 +821,10 @@ var aiAssistantsVersionsDelete = cli.Command{
 }
 
 var aiAssistantsVersionsPromote = cli.Command{
-	Name:    "promote",
-	Usage:   "Promotes a specific version to be the main/current version of the assistant.\nThis will delete any existing canary deploy configuration and send all live\nproduction traffic to this version.",
-	Suggest: true,
+	Name:        "promote",
+	Usage:       "Promotes a specific version to be the main/current version of the assistant.\nThis will delete any existing canary deploy configuration and send all live\nproduction traffic to this version.",
+	Description: "Promotes a specific version to be the main/current version of the assistant.\nThis will delete any existing canary deploy configuration and send all live\nproduction traffic to this version.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "assistant-id",

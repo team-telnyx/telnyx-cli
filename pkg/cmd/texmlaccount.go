@@ -15,9 +15,10 @@ import (
 )
 
 var texmlAccountsRetrieveRecordingsJson = cli.Command{
-	Name:    "retrieve-recordings-json",
-	Usage:   "Returns multiple recording resources for an account.",
-	Suggest: true,
+	Name:        "retrieve-recordings-json",
+	Usage:       "Returns multiple recording resources for an account.",
+	Description: "Returns multiple recording resources for an account.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "account-sid",
@@ -45,9 +46,10 @@ var texmlAccountsRetrieveRecordingsJson = cli.Command{
 }
 
 var texmlAccountsRetrieveTranscriptionsJson = cli.Command{
-	Name:    "retrieve-transcriptions-json",
-	Usage:   "Returns multiple recording transcription resources for an account.",
-	Suggest: true,
+	Name:        "retrieve-transcriptions-json",
+	Usage:       "Returns multiple recording transcription resources for an account.",
+	Description: "Returns multiple recording transcription resources for an account.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "account-sid",

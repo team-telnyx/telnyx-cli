@@ -136,6 +136,9 @@ func TestLegacyReportingBatchDetailRecordsVoiceList(t *testing.T) {
 			t,
 			"--api-key", "string",
 			"legacy:reporting:batch-detail-records:voice", "list",
+			"--max-items", "10",
+			"--page-number", "0",
+			"--page-size", "0",
 		)
 	})
 }

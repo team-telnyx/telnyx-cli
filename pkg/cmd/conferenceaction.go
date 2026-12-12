@@ -15,9 +15,10 @@ import (
 )
 
 var conferencesActionsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Update conference participant supervisor_role",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Update conference participant supervisor_role",
+	Description: "Update conference participant supervisor_role",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -57,9 +58,10 @@ var conferencesActionsUpdate = cli.Command{
 }
 
 var conferencesActionsEndConference = cli.Command{
-	Name:    "end-conference",
-	Usage:   "End a conference and terminate all active participants.",
-	Suggest: true,
+	Name:        "end-conference",
+	Usage:       "End a conference and terminate all active participants.",
+	Description: "End a conference and terminate all active participants.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -77,9 +79,10 @@ var conferencesActionsEndConference = cli.Command{
 }
 
 var conferencesActionsGatherDtmfAudio = cli.Command{
-	Name:    "gather-dtmf-audio",
-	Usage:   "Play an audio file to a specific conference participant and gather DTMF input.",
-	Suggest: true,
+	Name:        "gather-dtmf-audio",
+	Usage:       "Play an audio file to a specific conference participant and gather DTMF input.",
+	Description: "Play an audio file to a specific conference participant and gather DTMF input.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -181,9 +184,10 @@ var conferencesActionsGatherDtmfAudio = cli.Command{
 }
 
 var conferencesActionsHold = cli.Command{
-	Name:    "hold",
-	Usage:   "Hold a list of participants in a conference call",
-	Suggest: true,
+	Name:        "hold",
+	Usage:       "Hold a list of participants in a conference call",
+	Description: "Hold a list of participants in a conference call",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -216,9 +220,10 @@ var conferencesActionsHold = cli.Command{
 }
 
 var conferencesActionsJoin = cli.Command{
-	Name:    "join",
-	Usage:   "Join an existing call leg to a conference. Issue the Join Conference command\nwith the conference ID in the path and the `call_control_id` of the leg you wish\nto join to the conference as an attribute. The conference can have up to a\ncertain amount of active participants, as set by the `max_participants`\nparameter in conference creation request.",
-	Suggest: true,
+	Name:        "join",
+	Usage:       "Join an existing call leg to a conference. Issue the Join Conference command\nwith the conference ID in the path and the `call_control_id` of the leg you wish\nto join to the conference as an attribute. The conference can have up to a\ncertain amount of active participants, as set by the `max_participants`\nparameter in conference creation request.",
+	Description: "Join an existing call leg to a conference. Issue the Join Conference command\nwith the conference ID in the path and the `call_control_id` of the leg you wish\nto join to the conference as an attribute. The conference can have up to a\ncertain amount of active participants, as set by the `max_participants`\nparameter in conference creation request.\n\n**Expected Webhooks:**\n\n- `conference.participant.joined`\n- `conference.participant.left`",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -302,9 +307,10 @@ var conferencesActionsJoin = cli.Command{
 }
 
 var conferencesActionsLeave = cli.Command{
-	Name:    "leave",
-	Usage:   "Removes a call leg from a conference and moves it back to parked state.",
-	Suggest: true,
+	Name:        "leave",
+	Usage:       "Removes a call leg from a conference and moves it back to parked state.",
+	Description: "Removes a call leg from a conference and moves it back to parked state.\n\n**Expected Webhooks:**\n\n- `conference.participant.left`",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -338,9 +344,10 @@ var conferencesActionsLeave = cli.Command{
 }
 
 var conferencesActionsMute = cli.Command{
-	Name:    "mute",
-	Usage:   "Mute a list of participants in a conference call",
-	Suggest: true,
+	Name:        "mute",
+	Usage:       "Mute a list of participants in a conference call",
+	Description: "Mute a list of participants in a conference call",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -363,9 +370,10 @@ var conferencesActionsMute = cli.Command{
 }
 
 var conferencesActionsPlay = cli.Command{
-	Name:    "play",
-	Usage:   "Play audio to all or some participants on a conference call.",
-	Suggest: true,
+	Name:        "play",
+	Usage:       "Play audio to all or some participants on a conference call.",
+	Description: "Play audio to all or some participants on a conference call.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -402,9 +410,10 @@ var conferencesActionsPlay = cli.Command{
 }
 
 var conferencesActionsRecordPause = cli.Command{
-	Name:    "record-pause",
-	Usage:   "Pauses the active recording of the specified conference. Resume it later with\nthe record_resume action.",
-	Suggest: true,
+	Name:        "record-pause",
+	Usage:       "Pauses the active recording of the specified conference. Resume it later with\nthe record_resume action.",
+	Description: "Pauses the active recording of the specified conference. Resume it later with\nthe record_resume action.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -432,9 +441,10 @@ var conferencesActionsRecordPause = cli.Command{
 }
 
 var conferencesActionsRecordResume = cli.Command{
-	Name:    "record-resume",
-	Usage:   "Resumes a previously paused recording of the specified conference, continuing\ncapture from the point it was paused.",
-	Suggest: true,
+	Name:        "record-resume",
+	Usage:       "Resumes a previously paused recording of the specified conference, continuing\ncapture from the point it was paused.",
+	Description: "Resumes a previously paused recording of the specified conference, continuing\ncapture from the point it was paused.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -462,9 +472,10 @@ var conferencesActionsRecordResume = cli.Command{
 }
 
 var conferencesActionsRecordStart = cli.Command{
-	Name:    "record-start",
-	Usage:   "Start recording the conference. Recording will stop on conference end, or via\nthe Stop Recording command.",
-	Suggest: true,
+	Name:        "record-start",
+	Usage:       "Start recording the conference. Recording will stop on conference end, or via\nthe Stop Recording command.",
+	Description: "Start recording the conference. Recording will stop on conference end, or via\nthe Stop Recording command.\n\n**Expected Webhooks:**\n\n- `conference.recording.saved`",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -519,9 +530,10 @@ var conferencesActionsRecordStart = cli.Command{
 }
 
 var conferencesActionsRecordStop = cli.Command{
-	Name:    "record-stop",
-	Usage:   "Stop recording the conference.",
-	Suggest: true,
+	Name:        "record-stop",
+	Usage:       "Stop recording the conference.",
+	Description: "Stop recording the conference.\n\n**Expected Webhooks:**\n\n- `conference.recording.saved`",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -554,9 +566,10 @@ var conferencesActionsRecordStop = cli.Command{
 }
 
 var conferencesActionsSendDtmf = cli.Command{
-	Name:    "send-dtmf",
-	Usage:   "Send DTMF tones to one or more conference participants.",
-	Suggest: true,
+	Name:        "send-dtmf",
+	Usage:       "Send DTMF tones to one or more conference participants.",
+	Description: "Send DTMF tones to one or more conference participants.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -591,9 +604,10 @@ var conferencesActionsSendDtmf = cli.Command{
 }
 
 var conferencesActionsSpeak = cli.Command{
-	Name:    "speak",
-	Usage:   "Convert text to speech and play it to all or some participants.",
-	Suggest: true,
+	Name:        "speak",
+	Usage:       "Convert text to speech and play it to all or some participants.",
+	Description: "Convert text to speech and play it to all or some participants.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -608,7 +622,7 @@ var conferencesActionsSpeak = cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:     "voice",
-			Usage:    "Specifies the voice used in speech synthesis.\n\n- Define voices using the format `<Provider>.<Model>.<VoiceId>`. Specifying only the provider will give default values for voice_id and model_id.\n\n **Supported Providers:**\n- **AWS:** Use `AWS.Polly.<VoiceId>` (e.g., `AWS.Polly.Joanna`). For neural voices, which provide more realistic, human-like speech, append `-Neural` to the `VoiceId` (e.g., `AWS.Polly.Joanna-Neural`). Check the [available voices](https://docs.aws.amazon.com/polly/latest/dg/available-voices.html) for compatibility.\n- **Azure:** Use `Azure.<VoiceId>` (e.g., `Azure.en-CA-ClaraNeural`, `Azure.en-US-BrianMultilingualNeural`, `Azure.en-US-Ava:DragonHDLatestNeural`). For a complete list of voices, go to [Azure Voice Gallery](https://speech.microsoft.com/portal/voicegallery). Use `voice_settings` to configure custom deployments, regions, or API keys.\n- **ElevenLabs:** Use `ElevenLabs.<ModelId>.<VoiceId>` (e.g., `ElevenLabs.eleven_multilingual_v2.21m00Tcm4TlvDq8ikWAM`). The `ModelId` part is optional. To use ElevenLabs, you must provide your ElevenLabs API key as an integration identifier secret in `\"voice_settings\": {\"api_key_ref\": \"<secret_identifier>\"}`. See [integration secrets documentation](https://developers.telnyx.com/api/secrets-manager/integration-secrets/create-integration-secret) for details. Check [available voices](https://elevenlabs.io/docs/api-reference/get-voices).\n- **Telnyx:** Use `Telnyx.<model_id>.<voice_id>` (e.g., `Telnyx.KokoroTTS.af`). Use `voice_settings` to configure voice_speed and other synthesis parameters. `Bayan` provides Arabic (multiple dialects) and English voices (e.g., `Telnyx.Bayan.Ahmed`, `Telnyx.Bayan.Amanda`). `Sukhan` provides Urdu voices (e.g., `Telnyx.Sukhan.urdu-professor`); `voice_speed` is not supported.\n- **Minimax:** Use `Minimax.<ModelId>.<VoiceId>` (e.g., `Minimax.speech-02-hd.Wise_Woman`). Supported models: `speech-02-turbo`, `speech-02-hd`, `speech-2.6-turbo`, `speech-2.8-turbo`. Use `voice_settings` to configure speed, volume, pitch, and language_boost.\n- **Resemble:** Use `Resemble.<ModelId>.<VoiceId>` (e.g., `Resemble.Turbo.Aaron_en-US`). Supported models: `Pro`, `Turbo`, `Urdu`. `<VoiceId>` is a stock voice name or the ID of a Resemble voice clone. Use `voice_settings` to configure precision, sample_rate, and format.\n- **Inworld:** Use `Inworld.<ModelId>.<VoiceId>` (e.g., `Inworld.Mini.Loretta`, `Inworld.Max.Oliver`, `Inworld.TTS2.Loretta`). Supported models: `Mini`, `Max`, `TTS2`. Use `voice_settings` to configure `delivery_mode` (`STABLE`, `BALANCED`, `CREATIVE`), supported by `TTS2` only.\n- **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g., `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.\n- **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`). Supported model: `tts-rt-v2`. Browse the catalog via the [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices). Every voice speaks all supported languages; set `language` to the two-letter ISO 639-1 code of the text, for example `it`. SSML is not supported. Use `voice_settings` to configure `speed` (0.7 to 1.3) and `reduce_silence`.\n- **xAI:** Use `xAI.<VoiceId>` (e.g., `xAI.eve`). Available voices: `eve`, `ara`, `rex`, `sal`, `leo`.\n- **Humain:** Use `Humain.<VoiceId>` (e.g., `Humain.sara-ar`). Available voices: `sara-en`, `abdulaziz-en`, `sara-ar`, `abdulaziz-ar`, `nourah-ar`, `abdullah-ar`. Native Arabic (Saudi dialect) and English voices only — no `ModelId` segment.\n\nFor service_level basic, you may define the gender of the speaker (male or female).",
+			Usage:    "Specifies the voice used in speech synthesis.\n\n- Define voices using the format `<Provider>.<Model>.<VoiceId>`. Specifying only the provider will give default values for voice_id and model_id.\n\n **Supported Providers:**\n- **AWS:** Use `AWS.Polly.<VoiceId>` (e.g., `AWS.Polly.Joanna`). For neural voices, which provide more realistic, human-like speech, append `-Neural` to the `VoiceId` (e.g., `AWS.Polly.Joanna-Neural`). Check the [available voices](https://docs.aws.amazon.com/polly/latest/dg/available-voices.html) for compatibility.\n- **Azure:** Use `Azure.<VoiceId>` (e.g., `Azure.en-CA-ClaraNeural`, `Azure.en-US-BrianMultilingualNeural`, `Azure.en-US-Ava:DragonHDLatestNeural`). For a complete list of voices, go to [Azure Voice Gallery](https://speech.microsoft.com/portal/voicegallery). Use `voice_settings` to configure custom deployments, regions, or API keys.\n- **ElevenLabs:** Use `ElevenLabs.<ModelId>.<VoiceId>` (e.g., `ElevenLabs.eleven_multilingual_v2.21m00Tcm4TlvDq8ikWAM`). The `ModelId` part is optional. To use ElevenLabs, you must provide your ElevenLabs API key as an integration identifier secret in `\"voice_settings\": {\"api_key_ref\": \"<secret_identifier>\"}`. See [integration secrets documentation](https://developers.telnyx.com/api/secrets-manager/integration-secrets/create-integration-secret) for details. Check [available voices](https://elevenlabs.io/docs/api-reference/get-voices).\n- **Telnyx:** Use `Telnyx.<model_id>.<voice_id>` (e.g., `Telnyx.KokoroTTS.af`). Use `voice_settings` to configure voice_speed and other synthesis parameters. `Bayan` provides Arabic (multiple dialects) and English voices (e.g., `Telnyx.Bayan.Ahmed`, `Telnyx.Bayan.Amanda`). `Sukhan` provides Urdu voices (e.g., `Telnyx.Sukhan.urdu-professor`); `voice_speed` is not supported.\n- **Minimax:** Use `Minimax.<ModelId>.<VoiceId>` (e.g., `Minimax.speech-02-hd.Wise_Woman`). Supported models: `speech-02-turbo`, `speech-02-hd`, `speech-2.6-turbo`, `speech-2.8-turbo`. Use `voice_settings` to configure speed, volume, pitch, and language_boost.\n- **Resemble:** Use `Resemble.<ModelId>.<VoiceId>` (e.g., `Resemble.Turbo.Aaron_en-US`). Supported models: `Pro`, `Turbo`, `Urdu`. `<VoiceId>` is a stock voice name or the ID of a Resemble voice clone. Use `voice_settings` to configure precision, sample_rate, and format.\n- **Inworld:** Use `Inworld.<ModelId>.<VoiceId>` (e.g., `Inworld.Mini.Loretta`, `Inworld.Max.Oliver`, `Inworld.TTS2.Loretta`). Supported models: `Mini`, `Max`, `TTS2`. Use `voice_settings` to configure `delivery_mode` (`STABLE`, `BALANCED`, `CREATIVE`), supported by `TTS2` only.\n- **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g., `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s3-pro`, `s2.1-pro`, `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.\n- **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`). Supported model: `tts-rt-v2`. Browse the catalog via the [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices). Every voice speaks all supported languages; set `language` to the two-letter ISO 639-1 code of the text, for example `it`. SSML is not supported. Use `voice_settings` to configure `speed` (0.7 to 1.3) and `reduce_silence`.\n- **xAI:** Use `xAI.<VoiceId>` (e.g., `xAI.eve`). Available voices: `eve`, `ara`, `rex`, `sal`, `leo`.\n- **Humain:** Use `Humain.<VoiceId>` (e.g., `Humain.sara-ar`). Available voices: `sara-en`, `abdulaziz-en`, `sara-ar`, `abdulaziz-ar`, `nourah-ar`, `abdullah-ar`. Native Arabic (Saudi dialect) and English voices only — no `ModelId` segment.\n\nFor service_level basic, you may define the gender of the speaker (male or female).",
 			Required: true,
 			BodyPath: "voice",
 		},
@@ -649,9 +663,10 @@ var conferencesActionsSpeak = cli.Command{
 }
 
 var conferencesActionsStop = cli.Command{
-	Name:    "stop",
-	Usage:   "Stop audio being played to all or some participants on a conference call.",
-	Suggest: true,
+	Name:        "stop",
+	Usage:       "Stop audio being played to all or some participants on a conference call.",
+	Description: "Stop audio being played to all or some participants on a conference call.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -674,9 +689,10 @@ var conferencesActionsStop = cli.Command{
 }
 
 var conferencesActionsUnhold = cli.Command{
-	Name:    "unhold",
-	Usage:   "Unhold a list of participants in a conference call",
-	Suggest: true,
+	Name:        "unhold",
+	Usage:       "Unhold a list of participants in a conference call",
+	Description: "Unhold a list of participants in a conference call",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -700,9 +716,10 @@ var conferencesActionsUnhold = cli.Command{
 }
 
 var conferencesActionsUnmute = cli.Command{
-	Name:    "unmute",
-	Usage:   "Unmute a list of participants in a conference call",
-	Suggest: true,
+	Name:        "unmute",
+	Usage:       "Unmute a list of participants in a conference call",
+	Description: "Unmute a list of participants in a conference call",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

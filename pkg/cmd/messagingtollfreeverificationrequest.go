@@ -15,9 +15,10 @@ import (
 )
 
 var messagingTollfreeVerificationRequestsCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Submit a new tollfree verification request",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Submit a new tollfree verification request",
+	Description: "Submit a new tollfree verification request",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "additional-information",
@@ -222,9 +223,10 @@ var messagingTollfreeVerificationRequestsCreate = requestflag.WithInnerFlags(cli
 })
 
 var messagingTollfreeVerificationRequestsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Get a single verification request by its ID.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Get a single verification request by its ID.",
+	Description: "Get a single verification request by its ID.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -237,9 +239,10 @@ var messagingTollfreeVerificationRequestsRetrieve = cli.Command{
 }
 
 var messagingTollfreeVerificationRequestsUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Update an existing tollfree verification request. This is particularly useful\nwhen there are pending customer actions to be taken.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Update an existing tollfree verification request. This is particularly useful\nwhen there are pending customer actions to be taken.",
+	Description: "Update an existing tollfree verification request. This is particularly useful\nwhen there are pending customer actions to be taken.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -449,9 +452,10 @@ var messagingTollfreeVerificationRequestsUpdate = requestflag.WithInnerFlags(cli
 })
 
 var messagingTollfreeVerificationRequestsList = cli.Command{
-	Name:    "list",
-	Usage:   "Get a list of previously-submitted tollfree verification requests",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Get a list of previously-submitted tollfree verification requests",
+	Description: "Get a list of previously-submitted tollfree verification requests\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page",
@@ -500,9 +504,10 @@ var messagingTollfreeVerificationRequestsList = cli.Command{
 }
 
 var messagingTollfreeVerificationRequestsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Delete a verification request",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Delete a verification request",
+	Description: "Delete a verification request\n\nA request may only be deleted when when the request is in the \"rejected\" state.\n\n- `HTTP 200`: request successfully deleted\n- `HTTP 400`: request exists but can't be deleted (i.e. not rejected)\n- `HTTP 404`: request unknown or already deleted",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -511,33 +516,6 @@ var messagingTollfreeVerificationRequestsDelete = cli.Command{
 		},
 	},
 	Action:          handleMessagingTollfreeVerificationRequestsDelete,
-	HideHelpCommand: true,
-}
-
-var messagingTollfreeVerificationRequestsRetrieveStatusHistory = cli.Command{
-	Name:    "retrieve-status-history",
-	Usage:   "Get the history of status changes for a verification request.",
-	Suggest: true,
-	Flags: []cli.Flag{
-		&requestflag.Flag[string]{
-			Name:      "id",
-			Required:  true,
-			PathParam: "id",
-		},
-		&requestflag.Flag[int64]{
-			Name:      "page-number",
-			Usage:     "Page number to retrieve (1-based).",
-			Required:  true,
-			QueryPath: "page[number]",
-		},
-		&requestflag.Flag[int64]{
-			Name:      "page-size",
-			Usage:     "Number of items to return per page.",
-			Required:  true,
-			QueryPath: "page[size]",
-		},
-	},
-	Action:          handleMessagingTollfreeVerificationRequestsRetrieveStatusHistory,
 	HideHelpCommand: true,
 }
 
@@ -751,53 +729,4 @@ func handleMessagingTollfreeVerificationRequestsDelete(ctx context.Context, cmd 
 	}
 
 	return client.MessagingTollfree.Verification.Requests.Delete(ctx, cmd.Value("id").(string), options...)
-}
-
-func handleMessagingTollfreeVerificationRequestsRetrieveStatusHistory(ctx context.Context, cmd *cli.Command) error {
-	client := telnyx.NewClient(getDefaultRequestOptions(cmd)...)
-	unusedArgs := cmd.Args().Slice()
-	if !cmd.IsSet("id") && len(unusedArgs) > 0 {
-		cmd.Set("id", unusedArgs[0])
-		unusedArgs = unusedArgs[1:]
-	}
-	if len(unusedArgs) > 0 {
-		return fmt.Errorf("Unexpected extra arguments: %v", unusedArgs)
-	}
-
-	options, err := flagOptions(
-		cmd,
-		apiquery.NestedQueryFormatBrackets,
-		apiquery.ArrayQueryFormatComma,
-		EmptyBody,
-		false,
-	)
-	if err != nil {
-		return err
-	}
-
-	params := telnyx.MessagingTollfreeVerificationRequestGetStatusHistoryParams{}
-
-	var res []byte
-	options = append(options, option.WithResponseBodyInto(&res))
-	_, err = client.MessagingTollfree.Verification.Requests.GetStatusHistory(
-		ctx,
-		cmd.Value("id").(string),
-		params,
-		options...,
-	)
-	if err != nil {
-		return err
-	}
-
-	obj := gjson.ParseBytes(res)
-	format := cmd.Root().String("format")
-	explicitFormat := cmd.Root().IsSet("format")
-	transform := cmd.Root().String("transform")
-	return ShowJSON(obj, ShowJSONOpts{
-		ExplicitFormat: explicitFormat,
-		Format:         format,
-		RawOutput:      cmd.Root().Bool("raw-output"),
-		Title:          "messaging-tollfree:verification:requests retrieve-status-history",
-		Transform:      transform,
-	})
 }

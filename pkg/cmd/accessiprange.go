@@ -15,9 +15,10 @@ import (
 )
 
 var accessIPRangesCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Create a new access IP range on your account.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Create a new access IP range on your account.",
+	Description: "Create a new access IP range on your account.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "cidr-block",
@@ -34,9 +35,10 @@ var accessIPRangesCreate = cli.Command{
 }
 
 var accessIPRangesList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Retrieve a paginated list of access IP ranges configured on your account.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Retrieve a paginated list of access IP ranges configured on your account.",
+	Description: "Retrieve a paginated list of access IP ranges configured on your account.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -74,9 +76,10 @@ var accessIPRangesList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var accessIPRangesDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Delete an access IP range from your account.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Delete an access IP range from your account.",
+	Description: "Delete an access IP range from your account.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "access-ip-range-id",

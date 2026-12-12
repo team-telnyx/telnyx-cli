@@ -15,9 +15,10 @@ import (
 )
 
 var agentGatewaysPoliciesCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Creates a named set of guardrails. It applies from the next request on, to the\nrequests that name it in `policies` and to those its\n[attachments](https://developers.telnyx.com/api-reference/agent-gateway-policy-attachments/attach-a-policy)\nmatch.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a named set of guardrails. It applies from the next request on, to the\nrequests that name it in `policies` and to those its\n[attachments](https://developers.telnyx.com/api-reference/agent-gateway-policy-attachments/attach-a-policy)\nmatch.",
+	Description: "Creates a named set of guardrails. It applies from the next request on, to the\nrequests that name it in `policies` and to those its\n[attachments](https://developers.telnyx.com/api-reference/agent-gateway-policy-attachments/attach-a-policy)\nmatch.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "instance-id",
@@ -85,9 +86,10 @@ var agentGatewaysPoliciesCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var agentGatewaysPoliciesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns one policy, in its current version.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns one policy, in its current version.",
+	Description: "Returns one policy, in its current version.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "instance-id",
@@ -105,9 +107,10 @@ var agentGatewaysPoliciesRetrieve = cli.Command{
 }
 
 var agentGatewaysPoliciesUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Changes a policy, which publishes a new version of it. A field left out stays as\nit is; `guardrails` and `pipeline` are replaced whole, and `model: null` removes\nthe condition.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Changes a policy, which publishes a new version of it. A field left out stays as\nit is; `guardrails` and `pipeline` are replaced whole, and `model: null` removes\nthe condition.",
+	Description: "Changes a policy, which publishes a new version of it. A field left out stays as\nit is; `guardrails` and `pipeline` are replaced whole, and `model: null` removes\nthe condition.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "instance-id",
@@ -174,9 +177,10 @@ var agentGatewaysPoliciesUpdate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var agentGatewaysPoliciesList = cli.Command{
-	Name:    "list",
-	Usage:   "Lists the instance's policies, each in its current version.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists the instance's policies, each in its current version.",
+	Description: "Lists the instance's policies, each in its current version.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "instance-id",
@@ -189,9 +193,10 @@ var agentGatewaysPoliciesList = cli.Command{
 }
 
 var agentGatewaysPoliciesDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes a policy and every version of it, and returns it as it was. A policy\nthat an attachment names, or that another policy builds on, cannot be deleted.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes a policy and every version of it, and returns it as it was. A policy\nthat an attachment names, or that another policy builds on, cannot be deleted.",
+	Description: "Deletes a policy and every version of it, and returns it as it was. A policy\nthat an attachment names, or that another policy builds on, cannot be deleted.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "instance-id",

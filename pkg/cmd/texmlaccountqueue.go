@@ -15,9 +15,10 @@ import (
 )
 
 var texmlAccountsQueuesCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new queue resource for the account with the provided settings and\nreturns it.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new queue resource for the account with the provided settings and\nreturns it.",
+	Description: "Creates a new queue resource for the account with the provided settings and\nreturns it.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "account-sid",
@@ -40,9 +41,10 @@ var texmlAccountsQueuesCreate = cli.Command{
 }
 
 var texmlAccountsQueuesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns a single queue resource for the account by its QueueSid.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns a single queue resource for the account by its QueueSid.",
+	Description: "Returns a single queue resource for the account by its QueueSid.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "account-sid",
@@ -60,9 +62,10 @@ var texmlAccountsQueuesRetrieve = cli.Command{
 }
 
 var texmlAccountsQueuesUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates the specified queue resource's settings and returns the updated queue.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the specified queue resource's settings and returns the updated queue.",
+	Description: "Updates the specified queue resource's settings and returns the updated queue.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "account-sid",
@@ -85,9 +88,10 @@ var texmlAccountsQueuesUpdate = cli.Command{
 }
 
 var texmlAccountsQueuesList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of queue resources for the account, with support for\nfiltering by creation or update dates.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of queue resources for the account, with support for\nfiltering by creation or update dates.",
+	Description: "Returns a paginated list of queue resources for the account, with support for\nfiltering by creation or update dates.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "account-sid",
@@ -129,9 +133,10 @@ var texmlAccountsQueuesList = cli.Command{
 }
 
 var texmlAccountsQueuesDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently deletes the specified queue resource from the account.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently deletes the specified queue resource from the account.",
+	Description: "Permanently deletes the specified queue resource from the account.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "account-sid",

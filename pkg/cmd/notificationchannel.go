@@ -15,9 +15,10 @@ import (
 )
 
 var notificationChannelsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new notification channel defining where notifications are delivered,\nand returns the created channel.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new notification channel defining where notifications are delivered,\nand returns the created channel.",
+	Description: "Creates a new notification channel defining where notifications are delivered,\nand returns the created channel.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "channel-destination",
@@ -40,9 +41,10 @@ var notificationChannelsCreate = cli.Command{
 }
 
 var notificationChannelsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details of a single notification channel by its identifier.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details of a single notification channel by its identifier.",
+	Description: "Returns the details of a single notification channel by its identifier.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -54,40 +56,11 @@ var notificationChannelsRetrieve = cli.Command{
 	HideHelpCommand: true,
 }
 
-var notificationChannelsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates the specified notification channel and returns the updated channel.",
-	Suggest: true,
-	Flags: []cli.Flag{
-		&requestflag.Flag[string]{
-			Name:      "notification-channel-id",
-			Required:  true,
-			PathParam: "id",
-		},
-		&requestflag.Flag[string]{
-			Name:     "channel-destination",
-			Usage:    "The destination associated with the channel type.",
-			BodyPath: "channel_destination",
-		},
-		&requestflag.Flag[string]{
-			Name:     "channel-type-id",
-			Usage:    "A Channel Type ID",
-			BodyPath: "channel_type_id",
-		},
-		&requestflag.Flag[string]{
-			Name:     "notification-profile-id",
-			Usage:    "A UUID reference to the associated Notification Profile.",
-			BodyPath: "notification_profile_id",
-		},
-	},
-	Action:          handleNotificationChannelsUpdate,
-	HideHelpCommand: true,
-}
-
 var notificationChannelsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of your notification channels, the destinations that\nreceive notifications.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of your notification channels, the destinations that\nreceive notifications.",
+	Description: "Returns a paginated list of your notification channels, the destinations that\nreceive notifications.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -139,9 +112,10 @@ var notificationChannelsList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var notificationChannelsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes the specified notification channel so notifications are no longer\ndelivered to it.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes the specified notification channel so notifications are no longer\ndelivered to it.",
+	Description: "Deletes the specified notification channel so notifications are no longer\ndelivered to it.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -232,55 +206,6 @@ func handleNotificationChannelsRetrieve(ctx context.Context, cmd *cli.Command) e
 		Format:         format,
 		RawOutput:      cmd.Root().Bool("raw-output"),
 		Title:          "notification-channels retrieve",
-		Transform:      transform,
-	})
-}
-
-func handleNotificationChannelsUpdate(ctx context.Context, cmd *cli.Command) error {
-	client := telnyx.NewClient(getDefaultRequestOptions(cmd)...)
-	unusedArgs := cmd.Args().Slice()
-	if !cmd.IsSet("notification-channel-id") && len(unusedArgs) > 0 {
-		cmd.Set("notification-channel-id", unusedArgs[0])
-		unusedArgs = unusedArgs[1:]
-	}
-	if len(unusedArgs) > 0 {
-		return fmt.Errorf("Unexpected extra arguments: %v", unusedArgs)
-	}
-
-	options, err := flagOptions(
-		cmd,
-		apiquery.NestedQueryFormatBrackets,
-		apiquery.ArrayQueryFormatComma,
-		ApplicationJSON,
-		false,
-	)
-	if err != nil {
-		return err
-	}
-
-	params := telnyx.NotificationChannelUpdateParams{}
-
-	var res []byte
-	options = append(options, option.WithResponseBodyInto(&res))
-	_, err = client.NotificationChannels.Update(
-		ctx,
-		cmd.Value("notification-channel-id").(string),
-		params,
-		options...,
-	)
-	if err != nil {
-		return err
-	}
-
-	obj := gjson.ParseBytes(res)
-	format := cmd.Root().String("format")
-	explicitFormat := cmd.Root().IsSet("format")
-	transform := cmd.Root().String("transform")
-	return ShowJSON(obj, ShowJSONOpts{
-		ExplicitFormat: explicitFormat,
-		Format:         format,
-		RawOutput:      cmd.Root().Bool("raw-output"),
-		Title:          "notification-channels update",
 		Transform:      transform,
 	})
 }

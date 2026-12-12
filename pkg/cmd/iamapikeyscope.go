@@ -15,9 +15,10 @@ import (
 )
 
 var iamAPIKeysScopesCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Adds one scope statement to an API key of any user of the organization, the\nowner's own keys included. A scope narrows what the key may do and never adds to\nit. A request with the key needs an allow from the user's roles and an allow\nfrom the scope, and a deny in the scope refuses its actions. For the\norganization owner, who holds no roles, the scope alone narrows the key.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Adds one scope statement to an API key of any user of the organization, the\nowner's own keys included. A scope narrows what the key may do and never adds to\nit. A request with the key needs an allow from the user's roles and an allow\nfrom the scope, and a deny in the scope refuses its actions. For the\norganization owner, who holds no roles, the scope alone narrows the key.",
+	Description: "Adds one scope statement to an API key of any user of the organization, the\nowner's own keys included. A scope narrows what the key may do and never adds to\nit. A request with the key needs an allow from the user's roles and an allow\nfrom the scope, and a deny in the scope refuses its actions. For the\norganization owner, who holds no roles, the scope alone narrows the key.\n\nA scope statement has an effect, `allow` unless it says `deny`, and a list of\nactions: exact action IDs, wildcards such as `number_order.*`, or `*`. Scopes\napply only while the organization has enabled IAM. While IAM is disabled, a\nscoped key does whatever its user may do. A change applies to new requests\nwithin five seconds.\n\nOnly the organization owner can call this endpoint. Its action is\n`organization_api_keys.update`. Other users and service account tokens get\n`403`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -42,9 +43,10 @@ var iamAPIKeysScopesCreate = cli.Command{
 }
 
 var iamAPIKeysScopesUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Replaces a scope statement's effect and actions. Both are required. A change\napplies to new requests within five seconds.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Replaces a scope statement's effect and actions. Both are required. A change\napplies to new requests within five seconds.",
+	Description: "Replaces a scope statement's effect and actions. Both are required. A change\napplies to new requests within five seconds.\n\nOnly the organization owner can call this endpoint. Its action is\n`organization_api_keys.update`. Other users and service account tokens get\n`403`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -74,9 +76,10 @@ var iamAPIKeysScopesUpdate = cli.Command{
 }
 
 var iamAPIKeysScopesList = cli.Command{
-	Name:    "list",
-	Usage:   "Lists the scope statements of an API key, oldest first. A key without scope\nstatements may do everything its user may do.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists the scope statements of an API key, oldest first. A key without scope\nstatements may do everything its user may do.",
+	Description: "Lists the scope statements of an API key, oldest first. A key without scope\nstatements may do everything its user may do.\n\nOnly the organization owner can call this endpoint. Its action is\n`organization_api_keys.read`. Other users and service account tokens get `403`.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -105,9 +108,10 @@ var iamAPIKeysScopesList = cli.Command{
 }
 
 var iamAPIKeysScopesDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes one scope statement. A key left without scope statements is no longer\nnarrowed.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes one scope statement. A key left without scope statements is no longer\nnarrowed.",
+	Description: "Deletes one scope statement. A key left without scope statements is no longer\nnarrowed.\n\nOnly the organization owner can call this endpoint. Its action is\n`organization_api_keys.update`. Other users and service account tokens get\n`403`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

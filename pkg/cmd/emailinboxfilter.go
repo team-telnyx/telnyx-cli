@@ -15,9 +15,10 @@ import (
 )
 
 var emailInboxesFiltersList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns the inbox's sender allowlist and blocklist. Entries are normalized to\nlowercase. A blocklist match takes precedence over an allowlist match; when both\nlists are empty, all senders are accepted.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns the inbox's sender allowlist and blocklist. Entries are normalized to\nlowercase. A blocklist match takes precedence over an allowlist match; when both\nlists are empty, all senders are accepted.",
+	Description: "Returns the inbox's sender allowlist and blocklist. Entries are normalized to\nlowercase. A blocklist match takes precedence over an allowlist match; when both\nlists are empty, all senders are accepted.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "inbox-id",
@@ -30,9 +31,10 @@ var emailInboxesFiltersList = cli.Command{
 }
 
 var emailInboxesFiltersAdd = cli.Command{
-	Name:    "add",
-	Usage:   "Adds entries to either the allowlist or blocklist. The operation is an\nidempotent set union: entries already present remain unchanged.",
-	Suggest: true,
+	Name:        "add",
+	Usage:       "Adds entries to either the allowlist or blocklist. The operation is an\nidempotent set union: entries already present remain unchanged.",
+	Description: "Adds entries to either the allowlist or blocklist. The operation is an\nidempotent set union: entries already present remain unchanged.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "inbox-id",
@@ -56,9 +58,10 @@ var emailInboxesFiltersAdd = cli.Command{
 }
 
 var emailInboxesFiltersDeleteAll = cli.Command{
-	Name:    "delete-all",
-	Usage:   "Removes entries from either the allowlist or blocklist. The operation is\nidempotent: removing an entry that is not present still returns the current\nfilter lists.",
-	Suggest: true,
+	Name:        "delete-all",
+	Usage:       "Removes entries from either the allowlist or blocklist. The operation is\nidempotent: removing an entry that is not present still returns the current\nfilter lists.",
+	Description: "Removes entries from either the allowlist or blocklist. The operation is\nidempotent: removing an entry that is not present still returns the current\nfilter lists.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "inbox-id",
@@ -82,9 +85,10 @@ var emailInboxesFiltersDeleteAll = cli.Command{
 }
 
 var emailInboxesFiltersReplace = cli.Command{
-	Name:    "replace",
-	Usage:   "Replaces both sender filter lists atomically. Omitting either list clears that\nlist. Use `POST` or `DELETE` for incremental changes.",
-	Suggest: true,
+	Name:        "replace",
+	Usage:       "Replaces both sender filter lists atomically. Omitting either list clears that\nlist. Use `POST` or `DELETE` for incremental changes.",
+	Description: "Replaces both sender filter lists atomically. Omitting either list clears that\nlist. Use `POST` or `DELETE` for incremental changes.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "inbox-id",

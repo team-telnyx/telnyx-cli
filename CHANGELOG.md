@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.41.0](https://github.com/team-telnyx/telnyx-cli/compare/v0.40.0...v0.41.0) (2026-12-12)
+
+
+### Features
+
+* promote from staging 1d5721a ([b8c6926](https://github.com/team-telnyx/telnyx-cli/commit/b8c692654f7e24fd3756c2de5d79f26a455f765a))
+
+
+### Bug Fixes
+
+* **ci:** preserve next README through release synchronization ([#112](https://github.com/team-telnyx/telnyx-cli/issues/112)) ([9d2312f](https://github.com/team-telnyx/telnyx-cli/commit/9d2312f19bab054844bb517480fe7dd6ad6ac14c))
+
 ## [0.40.0](https://github.com/team-telnyx/telnyx-cli/compare/v0.39.0...v0.40.0) (2026-12-03)
 
 

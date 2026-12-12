@@ -15,9 +15,10 @@ import (
 )
 
 var portingOrdersActionsActivate = cli.Command{
-	Name:    "activate",
-	Usage:   "Activate each number in a porting order asynchronously. This operation is\nlimited to US FastPort orders only.",
-	Suggest: true,
+	Name:        "activate",
+	Usage:       "Activate each number in a porting order asynchronously. This operation is\nlimited to US FastPort orders only.",
+	Description: "Activate each number in a porting order asynchronously. This operation is\nlimited to US FastPort orders only.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -30,9 +31,10 @@ var portingOrdersActionsActivate = cli.Command{
 }
 
 var portingOrdersActionsCancel = cli.Command{
-	Name:    "cancel",
-	Usage:   "Requests cancellation of the porting order and returns the updated order.",
-	Suggest: true,
+	Name:        "cancel",
+	Usage:       "Requests cancellation of the porting order and returns the updated order.",
+	Description: "Requests cancellation of the porting order and returns the updated order.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -45,9 +47,10 @@ var portingOrdersActionsCancel = cli.Command{
 }
 
 var portingOrdersActionsConfirm = cli.Command{
-	Name:    "confirm",
-	Usage:   "Confirms the porting order and submits it for processing. Make sure all required\ninformation and documents are attached before confirming.",
-	Suggest: true,
+	Name:        "confirm",
+	Usage:       "Confirms the porting order and submits it for processing. Make sure all required\ninformation and documents are attached before confirming.",
+	Description: "Confirms the porting order and submits it for processing. Make sure all required\ninformation and documents are attached before confirming.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -60,9 +63,10 @@ var portingOrdersActionsConfirm = cli.Command{
 }
 
 var portingOrdersActionsShare = cli.Command{
-	Name:    "share",
-	Usage:   "Creates a sharing token for a porting order. The token can be used to share the\nporting order with non-Telnyx users.",
-	Suggest: true,
+	Name:        "share",
+	Usage:       "Creates a sharing token for a porting order. The token can be used to share the\nporting order with non-Telnyx users.",
+	Description: "Creates a sharing token for a porting order. The token can be used to share the\nporting order with non-Telnyx users.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

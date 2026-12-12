@@ -64,32 +64,6 @@ func TestAIMemoryNamespacesProfilesIngest(t *testing.T) {
 	})
 }
 
-func TestAIMemoryNamespacesProfilesPreview(t *testing.T) {
-	t.Skip("Mock server tests are disabled")
-	t.Run("regular flags", func(t *testing.T) {
-		mocktest.TestRunMockTestWithFlags(
-			t,
-			"--api-key", "string",
-			"ai:memory:namespaces:profiles", "preview",
-			"--namespace", "namespace",
-			"--profile-id", "profile_id",
-			"--instructions", "Lead with billing status. Prefer plain language over jargon.",
-		)
-	})
-
-	t.Run("piping data", func(t *testing.T) {
-		// Test piping YAML data over stdin
-		pipeData := []byte("instructions: Lead with billing status. Prefer plain language over jargon.")
-		mocktest.TestRunMockTestWithPipeAndFlags(
-			t, pipeData,
-			"--api-key", "string",
-			"ai:memory:namespaces:profiles", "preview",
-			"--namespace", "namespace",
-			"--profile-id", "profile_id",
-		)
-	})
-}
-
 func TestAIMemoryNamespacesProfilesRecall(t *testing.T) {
 	t.Skip("Mock server tests are disabled")
 	t.Run("regular flags", func(t *testing.T) {

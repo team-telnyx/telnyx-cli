@@ -15,9 +15,10 @@ import (
 )
 
 var aiMemoryNamespacesProfilesMemoriesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "One memory by its id, as `recall` and the listing return it, together with what\nit came from. A fact names its `source_id`: read it with\n`GET .../sources/{source_id}` to see what was stored. A memory derived from\nother memories names them in `derived_from` instead; read each of those to reach\nits source.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "One memory by its id, as `recall` and the listing return it, together with what\nit came from. A fact names its `source_id`: read it with\n`GET .../sources/{source_id}` to see what was stored. A memory derived from\nother memories names them in `derived_from` instead; read each of those to reach\nits source.",
+	Description: "One memory by its id, as `recall` and the listing return it, together with what\nit came from. A fact names its `source_id`: read it with\n`GET .../sources/{source_id}` to see what was stored. A memory derived from\nother memories names them in `derived_from` instead; read each of those to reach\nits source.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "namespace",
@@ -43,9 +44,10 @@ var aiMemoryNamespacesProfilesMemoriesRetrieve = cli.Command{
 }
 
 var aiMemoryNamespacesProfilesMemoriesList = cli.Command{
-	Name:    "list",
-	Usage:   "Everything stored under one profile, unranked -- ask `recall` for the memories\nthat answer a question. A profile that holds nothing is an empty page rather\nthan a 404: profiles exist by being written to. Each memory names the\n`source_id` it was extracted from, or null for a memory derived from other\nmemories -- which can read almost the same as the fact it restates. A\n`source_id` narrows the listing to the memories extracted from that source, and\na `session_id` to those extracted from the session, which is the same thing\nnamed another way; pass one or the other. Neither is everything the source led\nto: a memory derived from several sources belongs to no single one and appears\nonly in the unfiltered listing. A memory written while the listing is paged\nshifts the pages after it, so an entry can be repeated or missed at a page\nboundary.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Everything stored under one profile, unranked -- ask `recall` for the memories\nthat answer a question. A profile that holds nothing is an empty page rather\nthan a 404: profiles exist by being written to. Each memory names the\n`source_id` it was extracted from, or null for a memory derived from other\nmemories -- which can read almost the same as the fact it restates. A\n`source_id` narrows the listing to the memories extracted from that source, and\na `session_id` to those extracted from the session, which is the same thing\nnamed another way; pass one or the other. Neither is everything the source led\nto: a memory derived from several sources belongs to no single one and appears\nonly in the unfiltered listing. A memory written while the listing is paged\nshifts the pages after it, so an entry can be repeated or missed at a page\nboundary.",
+	Description: "Everything stored under one profile, unranked -- ask `recall` for the memories\nthat answer a question. A profile that holds nothing is an empty page rather\nthan a 404: profiles exist by being written to. Each memory names the\n`source_id` it was extracted from, or null for a memory derived from other\nmemories -- which can read almost the same as the fact it restates. A\n`source_id` narrows the listing to the memories extracted from that source, and\na `session_id` to those extracted from the session, which is the same thing\nnamed another way; pass one or the other. Neither is everything the source led\nto: a memory derived from several sources belongs to no single one and appears\nonly in the unfiltered listing. A memory written while the listing is paged\nshifts the pages after it, so an entry can be repeated or missed at a page\nboundary.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "namespace",

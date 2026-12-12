@@ -15,9 +15,10 @@ import (
 )
 
 var aiTestsTestFrameworkV1ResultsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the specified test run batch, optionally with per-run detail.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the specified test run batch, optionally with per-run detail.",
+	Description: "Returns the specified test run batch, optionally with per-run detail.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "id",
@@ -30,9 +31,10 @@ var aiTestsTestFrameworkV1ResultsRetrieve = cli.Command{
 }
 
 var aiTestsTestFrameworkV1ResultsList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of test run batches in your organization, optionally\nfiltered by test agent, search text, or scenarios.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of test run batches in your organization, optionally\nfiltered by test agent, search text, or scenarios.",
+	Description: "Returns a paginated list of test run batches in your organization, optionally\nfiltered by test agent, search text, or scenarios.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "agent-id",
@@ -67,9 +69,10 @@ var aiTestsTestFrameworkV1ResultsList = cli.Command{
 }
 
 var aiTestsTestFrameworkV1ResultsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes the specified test run batch.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes the specified test run batch.",
+	Description: "Deletes the specified test run batch.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "id",
@@ -82,9 +85,10 @@ var aiTestsTestFrameworkV1ResultsDelete = cli.Command{
 }
 
 var aiTestsTestFrameworkV1ResultsRerun = cli.Command{
-	Name:    "rerun",
-	Usage:   "Re-executes the scenarios of the specified test run batch and creates a new run\nbatch.",
-	Suggest: true,
+	Name:        "rerun",
+	Usage:       "Re-executes the scenarios of the specified test run batch and creates a new run\nbatch.",
+	Description: "Re-executes the scenarios of the specified test run batch and creates a new run\nbatch.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "id",

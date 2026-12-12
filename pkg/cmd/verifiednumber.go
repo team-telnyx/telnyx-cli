@@ -15,9 +15,10 @@ import (
 )
 
 var verifiedNumbersCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Initiates phone number verification procedure. Supports DTMF extension dialing\nfor voice calls to numbers behind IVR systems.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Initiates phone number verification procedure. Supports DTMF extension dialing\nfor voice calls to numbers behind IVR systems.",
+	Description: "Initiates phone number verification procedure. Supports DTMF extension dialing\nfor voice calls to numbers behind IVR systems.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "phone-number",
@@ -41,9 +42,10 @@ var verifiedNumbersCreate = cli.Command{
 }
 
 var verifiedNumbersRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve the details of a verified number on your account.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve the details of a verified number on your account.",
+	Description: "Retrieve the details of a verified number on your account.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "phone-number",
@@ -57,9 +59,10 @@ var verifiedNumbersRetrieve = cli.Command{
 }
 
 var verifiedNumbersList = cli.Command{
-	Name:    "list",
-	Usage:   "Gets a paginated list of Verified Numbers.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Gets a paginated list of Verified Numbers.",
+	Description: "Gets a paginated list of Verified Numbers.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",
@@ -79,9 +82,10 @@ var verifiedNumbersList = cli.Command{
 }
 
 var verifiedNumbersDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Remove a verified number from your account.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Remove a verified number from your account.",
+	Description: "Remove a verified number from your account.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "phone-number",

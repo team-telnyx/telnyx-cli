@@ -15,9 +15,10 @@ import (
 )
 
 var rcsBrandsCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Creates an editable RCS brand draft. Creating the draft does not begin external\nreview.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates an editable RCS brand draft. Creating the draft does not begin external\nreview.",
+	Description: "Creates an editable RCS brand draft. Creating the draft does not begin external\nreview.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:     "addresses",
@@ -91,9 +92,10 @@ var rcsBrandsCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var rcsBrandsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieves an RCS brand and its current lifecycle status.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieves an RCS brand and its current lifecycle status.",
+	Description: "Retrieves an RCS brand and its current lifecycle status.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -106,9 +108,10 @@ var rcsBrandsRetrieve = cli.Command{
 }
 
 var rcsBrandsUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Updates one or more fields on a brand while its status is `CREATED`, `REJECTED`,\nor `FAILED`. Updating a `REJECTED` or `FAILED` brand must change at least one\nfield. It clears the failure reason and returns the brand to `CREATED` so it can\nbe submitted again. A brand in any other status cannot be changed.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates one or more fields on a brand while its status is `CREATED`, `REJECTED`,\nor `FAILED`. Updating a `REJECTED` or `FAILED` brand must change at least one\nfield. It clears the failure reason and returns the brand to `CREATED` so it can\nbe submitted again. A brand in any other status cannot be changed.",
+	Description: "Updates one or more fields on a brand while its status is `CREATED`, `REJECTED`,\nor `FAILED`. Updating a `REJECTED` or `FAILED` brand must change at least one\nfield. It clears the failure reason and returns the brand to `CREATED` so it can\nbe submitted again. A brand in any other status cannot be changed.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -180,6 +183,7 @@ var rcsBrandsUpdate = requestflag.WithInnerFlags(cli.Command{
 var rcsBrandsList = cli.Command{
 	Name:            "list",
 	Usage:           "Lists RCS brands owned by the authenticated organization.",
+	Description:     "Lists RCS brands owned by the authenticated organization.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleRcsBrandsList,
@@ -187,9 +191,10 @@ var rcsBrandsList = cli.Command{
 }
 
 var rcsBrandsSubmit = cli.Command{
-	Name:    "submit",
-	Usage:   "Starts asynchronous provider provisioning and external review for a brand.\nRepeating this request for an in-progress brand returns its current state\nwithout creating new work.",
-	Suggest: true,
+	Name:        "submit",
+	Usage:       "Starts asynchronous provider provisioning and external review for a brand.\nRepeating this request for an in-progress brand returns its current state\nwithout creating new work.",
+	Description: "Starts asynchronous provider provisioning and external review for a brand.\nRepeating this request for an in-progress brand returns its current state\nwithout creating new work.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

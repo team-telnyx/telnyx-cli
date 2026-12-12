@@ -15,9 +15,10 @@ import (
 )
 
 var networksDefaultGatewayCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a default gateway on the specified network, directing the network's\noutbound traffic through the chosen gateway.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a default gateway on the specified network, directing the network's\noutbound traffic through the chosen gateway.",
+	Description: "Creates a default gateway on the specified network, directing the network's\noutbound traffic through the chosen gateway.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "network-identifier",
@@ -35,9 +36,10 @@ var networksDefaultGatewayCreate = cli.Command{
 }
 
 var networksDefaultGatewayRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the status of the default gateway configured on the specified network.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the status of the default gateway configured on the specified network.",
+	Description: "Returns the status of the default gateway configured on the specified network.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -50,9 +52,10 @@ var networksDefaultGatewayRetrieve = cli.Command{
 }
 
 var networksDefaultGatewayDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Removes the default gateway from the specified network.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Removes the default gateway from the specified network.",
+	Description: "Removes the default gateway from the specified network.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

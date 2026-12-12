@@ -48,35 +48,6 @@ func TestNotificationChannelsRetrieve(t *testing.T) {
 	})
 }
 
-func TestNotificationChannelsUpdate(t *testing.T) {
-	t.Skip("Mock server tests are disabled")
-	t.Run("regular flags", func(t *testing.T) {
-		mocktest.TestRunMockTestWithFlags(
-			t,
-			"--api-key", "string",
-			"notification-channels", "update",
-			"--notification-channel-id", "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-			"--channel-destination", "+13125550000",
-			"--channel-type-id", "sms",
-			"--notification-profile-id", "12455643-3cf1-4683-ad23-1cd32f7d5e0a",
-		)
-	})
-
-	t.Run("piping data", func(t *testing.T) {
-		// Test piping YAML data over stdin
-		pipeData := []byte("" +
-			"channel_destination: '+13125550000'\n" +
-			"channel_type_id: sms\n" +
-			"notification_profile_id: 12455643-3cf1-4683-ad23-1cd32f7d5e0a\n")
-		mocktest.TestRunMockTestWithPipeAndFlags(
-			t, pipeData,
-			"--api-key", "string",
-			"notification-channels", "update",
-			"--notification-channel-id", "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-		)
-	})
-}
-
 func TestNotificationChannelsList(t *testing.T) {
 	t.Skip("Mock server tests are disabled")
 	t.Run("regular flags", func(t *testing.T) {

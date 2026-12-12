@@ -15,9 +15,10 @@ import (
 )
 
 var queuesCallsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve an existing call from an existing queue",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve an existing call from an existing queue",
+	Description: "Retrieve an existing call from an existing queue",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "queue-name",
@@ -35,9 +36,10 @@ var queuesCallsRetrieve = cli.Command{
 }
 
 var queuesCallsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Update queued call's keep_after_hangup flag",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Update queued call's keep_after_hangup flag",
+	Description: "Update queued call's keep_after_hangup flag",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "queue-name",
@@ -60,9 +62,10 @@ var queuesCallsUpdate = cli.Command{
 }
 
 var queuesCallsList = cli.Command{
-	Name:    "list",
-	Usage:   "Retrieve the list of calls in an existing queue",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Retrieve the list of calls in an existing queue",
+	Description: "Retrieve the list of calls in an existing queue\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "queue-name",
@@ -87,9 +90,10 @@ var queuesCallsList = cli.Command{
 }
 
 var queuesCallsRemove = cli.Command{
-	Name:    "remove",
-	Usage:   "Removes an inactive call from a queue. If the call is no longer active, use this\ncommand to remove it from the queue.",
-	Suggest: true,
+	Name:        "remove",
+	Usage:       "Removes an inactive call from a queue. If the call is no longer active, use this\ncommand to remove it from the queue.",
+	Description: "Removes an inactive call from a queue. If the call is no longer active, use this\ncommand to remove it from the queue.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "queue-name",

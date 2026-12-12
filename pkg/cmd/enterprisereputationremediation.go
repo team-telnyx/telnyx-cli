@@ -15,9 +15,10 @@ import (
 )
 
 var enterprisesReputationRemediationCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Submit a batch of phone numbers belonging to this enterprise for reputation\nremediation. The request is accepted asynchronously: this endpoint returns `202`\nwith the persisted request id, then the request transitions through processing\nstates until completion. Use the GET endpoints to poll status and per-number\nresults.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Submit a batch of phone numbers belonging to this enterprise for reputation\nremediation. The request is accepted asynchronously: this endpoint returns `202`\nwith the persisted request id, then the request transitions through processing\nstates until completion. Use the GET endpoints to poll status and per-number\nresults.",
+	Description: "Submit a batch of phone numbers belonging to this enterprise for reputation\nremediation. The request is accepted asynchronously: this endpoint returns `202`\nwith the persisted request id, then the request transitions through processing\nstates until completion. Use the GET endpoints to poll status and per-number\nresults.\n\nEach phone number must be in E.164 format and belong to this enterprise. A\nnumber that already has an in-flight remediation request is rejected.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "enterprise-id",
@@ -52,9 +53,10 @@ var enterprisesReputationRemediationCreate = cli.Command{
 }
 
 var enterprisesReputationRemediationRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve the full detail of a remediation request, including current status,\nper-number results (once available), and submission metadata.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve the full detail of a remediation request, including current status,\nper-number results (once available), and submission metadata.",
+	Description: "Retrieve the full detail of a remediation request, including current status,\nper-number results (once available), and submission metadata.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "enterprise-id",
@@ -72,9 +74,10 @@ var enterprisesReputationRemediationRetrieve = cli.Command{
 }
 
 var enterprisesReputationRemediationList = cli.Command{
-	Name:    "list",
-	Usage:   "Paginated list of remediation requests for this enterprise. List items omit\nper-number results and webhook URLs to keep the response small; call GET by id\nfor full detail. Supports JSON:API pagination and optional filters on status and\ncreated-at range.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Paginated list of remediation requests for this enterprise. List items omit\nper-number results and webhook URLs to keep the response small; call GET by id\nfor full detail. Supports JSON:API pagination and optional filters on status and\ncreated-at range.",
+	Description: "Paginated list of remediation requests for this enterprise. List items omit\nper-number results and webhook URLs to keep the response small; call GET by id\nfor full detail. Supports JSON:API pagination and optional filters on status and\ncreated-at range.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "enterprise-id",
