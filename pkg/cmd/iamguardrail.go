@@ -14,6 +14,7 @@ import (
 var iamGuardrailDeleteAll = cli.Command{
 	Name:            "delete-all",
 	Usage:           "Deletes every statement of the organization's guardrail, so the organization has\nno guardrail.",
+	Description:     "Deletes every statement of the organization's guardrail, so the organization has\nno guardrail.\n\nIts action is `iam_guardrail.update`.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleIamGuardrailDeleteAll,

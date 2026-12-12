@@ -15,9 +15,10 @@ import (
 )
 
 var pricingProductsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns pricing entries for a single product. Most products return standard rate\nentries with fields like rate, unit, country_iso, direction, and tiers.\nInference products return model-specific fields (model, input_rate, output_rate,\ncached_input_rate) with tiered pricing. Some products use rate decks\n(pricing_type: rate_deck) where rates are determined dynamically.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns pricing entries for a single product. Most products return standard rate\nentries with fields like rate, unit, country_iso, direction, and tiers.\nInference products return model-specific fields (model, input_rate, output_rate,\ncached_input_rate) with tiered pricing. Some products use rate decks\n(pricing_type: rate_deck) where rates are determined dynamically.",
+	Description: "Returns pricing entries for a single product. Most products return standard rate\nentries with fields like rate, unit, country_iso, direction, and tiers.\nInference products return model-specific fields (model, input_rate, output_rate,\ncached_input_rate) with tiered pricing. Some products use rate decks\n(pricing_type: rate_deck) where rates are determined dynamically.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "slug",
@@ -51,9 +52,10 @@ var pricingProductsRetrieve = cli.Command{
 }
 
 var pricingProductsList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns the full product catalog with pagination. Each entry contains a slug,\ndisplay name, and description. Use the slug to fetch per-product pricing via GET\n/pricing/products/{slug}.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns the full product catalog with pagination. Each entry contains a slug,\ndisplay name, and description. Use the slug to fetch per-product pricing via GET\n/pricing/products/{slug}.",
+	Description: "Returns the full product catalog with pagination. Each entry contains a slug,\ndisplay name, and description. Use the slug to fetch per-product pricing via GET\n/pricing/products/{slug}.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",

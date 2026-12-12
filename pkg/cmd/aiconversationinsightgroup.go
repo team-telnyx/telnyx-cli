@@ -15,9 +15,10 @@ import (
 )
 
 var aiConversationsInsightGroupsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details of a single insight template group, including the insight\ntemplates assigned to it.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details of a single insight template group, including the insight\ntemplates assigned to it.",
+	Description: "Returns the details of a single insight template group, including the insight\ntemplates assigned to it.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "group-id",
@@ -31,9 +32,10 @@ var aiConversationsInsightGroupsRetrieve = cli.Command{
 }
 
 var aiConversationsInsightGroupsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates the specified insight template group and returns the updated group.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the specified insight template group and returns the updated group.",
+	Description: "Updates the specified insight template group and returns the updated group.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "group-id",
@@ -59,9 +61,10 @@ var aiConversationsInsightGroupsUpdate = cli.Command{
 }
 
 var aiConversationsInsightGroupsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently deletes the specified insight template group by its ID.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently deletes the specified insight template group by its ID.",
+	Description: "Permanently deletes the specified insight template group by its ID.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "group-id",
@@ -75,9 +78,10 @@ var aiConversationsInsightGroupsDelete = cli.Command{
 }
 
 var aiConversationsInsightGroupsInsightGroups = cli.Command{
-	Name:    "insight-groups",
-	Usage:   "Creates a new insight template group for organizing related insight templates,\nand returns the created group.",
-	Suggest: true,
+	Name:        "insight-groups",
+	Usage:       "Creates a new insight template group for organizing related insight templates,\nand returns the created group.",
+	Description: "Creates a new insight template group for organizing related insight templates,\nand returns the created group.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "name",
@@ -103,9 +107,10 @@ var aiConversationsInsightGroupsInsightGroups = cli.Command{
 }
 
 var aiConversationsInsightGroupsRetrieveInsightGroups = cli.Command{
-	Name:    "retrieve-insight-groups",
-	Usage:   "Returns a paginated list of your insight template groups. Groups organize\nrelated insight templates that are applied together when analyzing\nconversations.",
-	Suggest: true,
+	Name:        "retrieve-insight-groups",
+	Usage:       "Returns a paginated list of your insight template groups. Groups organize\nrelated insight templates that are applied together when analyzing\nconversations.",
+	Description: "Returns a paginated list of your insight template groups. Groups organize\nrelated insight templates that are applied together when analyzing\nconversations.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",

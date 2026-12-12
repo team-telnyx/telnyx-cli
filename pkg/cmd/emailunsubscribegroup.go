@@ -15,9 +15,10 @@ import (
 )
 
 var emailUnsubscribeGroupsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates an account-owned unsubscribe group for associating email categories with\nseparate recipient suppression lists.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates an account-owned unsubscribe group for associating email categories with\nseparate recipient suppression lists.",
+	Description: "Creates an account-owned unsubscribe group for associating email categories with\nseparate recipient suppression lists.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "name",
@@ -34,9 +35,10 @@ var emailUnsubscribeGroupsCreate = cli.Command{
 }
 
 var emailUnsubscribeGroupsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the account-owned unsubscribe group identified by ID.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the account-owned unsubscribe group identified by ID.",
+	Description: "Returns the account-owned unsubscribe group identified by ID.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -49,9 +51,10 @@ var emailUnsubscribeGroupsRetrieve = cli.Command{
 }
 
 var emailUnsubscribeGroupsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Partial update (only `name` / `description`). `PUT` is not routed.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Partial update (only `name` / `description`). `PUT` is not routed.",
+	Description: "Partial update (only `name` / `description`). `PUT` is not routed.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -72,9 +75,10 @@ var emailUnsubscribeGroupsUpdate = cli.Command{
 }
 
 var emailUnsubscribeGroupsList = cli.Command{
-	Name:    "list",
-	Usage:   "Offset pagination only (`page[number]` default 1, `page[size]` default 25, max\n100). No `sort`/`filter`/cursor — ordering fixed `desc created_at, desc id`.\nUses the shared `QueryParser.parse_offset/1` — a malformed `page` (e.g. flat\n`?page=1` instead of `?page[number]=1`) returns `400` (code `10015`), consistent\nwith `GET /v2/email_blocks`. `meta` includes `total_pages`.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Offset pagination only (`page[number]` default 1, `page[size]` default 25, max\n100). No `sort`/`filter`/cursor — ordering fixed `desc created_at, desc id`.\nUses the shared `QueryParser.parse_offset/1` — a malformed `page` (e.g. flat\n`?page=1` instead of `?page[number]=1`) returns `400` (code `10015`), consistent\nwith `GET /v2/email_blocks`. `meta` includes `total_pages`.",
+	Description: "Offset pagination only (`page[number]` default 1, `page[size]` default 25, max\n100). No `sort`/`filter`/cursor — ordering fixed `desc created_at, desc id`.\nUses the shared `QueryParser.parse_offset/1` — a malformed `page` (e.g. flat\n`?page=1` instead of `?page[number]=1`) returns `400` (code `10015`), consistent\nwith `GET /v2/email_blocks`. `meta` includes `total_pages`.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",
@@ -98,9 +102,10 @@ var emailUnsubscribeGroupsList = cli.Command{
 }
 
 var emailUnsubscribeGroupsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "If the group has 0 active suppressions, hard-deletes the row. With `force=true`,\nsoft-deletes all active suppressions first (status → `removed`, `group_id`\ncleared, `removed` audit event per block) in a single transaction, then\nhard-deletes the group. Without `force` and active suppressions present → `409`.\nAudit trail is preserved. `force` only accepts the string `\"true\"` or boolean\n`true`; all other values are false.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "If the group has 0 active suppressions, hard-deletes the row. With `force=true`,\nsoft-deletes all active suppressions first (status → `removed`, `group_id`\ncleared, `removed` audit event per block) in a single transaction, then\nhard-deletes the group. Without `force` and active suppressions present → `409`.\nAudit trail is preserved. `force` only accepts the string `\"true\"` or boolean\n`true`; all other values are false.",
+	Description: "If the group has 0 active suppressions, hard-deletes the row. With `force=true`,\nsoft-deletes all active suppressions first (status → `removed`, `group_id`\ncleared, `removed` audit event per block) in a single transaction, then\nhard-deletes the group. Without `force` and active suppressions present → `409`.\nAudit trail is preserved. `force` only accepts the string `\"true\"` or boolean\n`true`; all other values are false.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

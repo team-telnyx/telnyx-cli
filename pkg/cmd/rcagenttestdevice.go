@@ -15,9 +15,10 @@ import (
 )
 
 var rcsAgentsTestDevicesCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Adds an RCS-capable test number after provider agent creation. Repeating the\nrequest for a number already attached to the agent returns the existing test\ndevice.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Adds an RCS-capable test number after provider agent creation. Repeating the\nrequest for a number already attached to the agent returns the existing test\ndevice.",
+	Description: "Adds an RCS-capable test number after provider agent creation. Repeating the\nrequest for a number already attached to the agent returns the existing test\ndevice.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -35,9 +36,10 @@ var rcsAgentsTestDevicesCreate = cli.Command{
 }
 
 var rcsAgentsTestDevicesList = cli.Command{
-	Name:    "list",
-	Usage:   "Lists test devices attached to an RCS agent.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists test devices attached to an RCS agent.",
+	Description: "Lists test devices attached to an RCS agent.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -50,9 +52,10 @@ var rcsAgentsTestDevicesList = cli.Command{
 }
 
 var rcsAgentsTestDevicesDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Removes a test device from an RCS agent and its provider registration.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Removes a test device from an RCS agent and its provider registration.",
+	Description: "Removes a test device from an RCS agent and its provider registration.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

@@ -15,9 +15,10 @@ import (
 )
 
 var simCardsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details regarding a specific SIM card.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details regarding a specific SIM card.",
+	Description: "Returns the details regarding a specific SIM card.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -42,9 +43,10 @@ var simCardsRetrieve = cli.Command{
 }
 
 var simCardsUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Updates the specified SIM card's attributes and returns the updated SIM card.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the specified SIM card's attributes and returns the updated SIM card.",
+	Description: "Updates the specified SIM card's attributes and returns the updated SIM card.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "sim-card-id",
@@ -105,9 +107,10 @@ var simCardsUpdate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var simCardsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Get all SIM cards belonging to the user that match the given filters.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Get all SIM cards belonging to the user that match the given filters.",
+	Description: "Get all SIM cards belonging to the user that match the given filters.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -148,6 +151,11 @@ var simCardsList = requestflag.WithInnerFlags(cli.Command{
 }, map[string][]requestflag.HasOuterFlag{
 	"filter": {
 		&requestflag.InnerFlag[string]{
+			Name:       "filter.enterprise",
+			Usage:      "When true, returns only SIM cards on the enterprise organization EID whitelist. When false or omitted, applies no enterprise filtering.",
+			InnerField: "enterprise",
+		},
+		&requestflag.InnerFlag[string]{
 			Name:       "filter.iccid",
 			Usage:      "A search string to partially match for the SIM card's ICCID.",
 			InnerField: "iccid",
@@ -171,9 +179,10 @@ var simCardsList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var simCardsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "The SIM card will be decommissioned, removed from your account and you will stop\nbeing charged.<br />The SIM card won't be able to connect to the network after\nthe deletion is completed, thus making it impossible to consume data.<br/>\nTransitioning to the disabled state may take a period of time. Until the\ntransition is completed, the SIM card status will be disabling\n<code>disabling</code>.<br />In order to re-enable the SIM card, you will need\nto re-register it.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "The SIM card will be decommissioned, removed from your account and you will stop\nbeing charged.<br />The SIM card won't be able to connect to the network after\nthe deletion is completed, thus making it impossible to consume data.<br/>\nTransitioning to the disabled state may take a period of time. Until the\ntransition is completed, the SIM card status will be disabling\n<code>disabling</code>.<br />In order to re-enable the SIM card, you will need\nto re-register it.",
+	Description: "The SIM card will be decommissioned, removed from your account and you will stop\nbeing charged.<br />The SIM card won't be able to connect to the network after\nthe deletion is completed, thus making it impossible to consume data.<br/>\nTransitioning to the disabled state may take a period of time. Until the\ntransition is completed, the SIM card status will be disabling\n<code>disabling</code>.<br />In order to re-enable the SIM card, you will need\nto re-register it.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -192,9 +201,10 @@ var simCardsDelete = cli.Command{
 }
 
 var simCardsGetActivationCode = cli.Command{
-	Name:    "get-activation-code",
-	Usage:   "It returns the activation code for an eSIM.<br/><br/> This API is only available\nfor eSIMs. If the given SIM is a physical SIM card, or has already been\ninstalled, an error will be returned.",
-	Suggest: true,
+	Name:        "get-activation-code",
+	Usage:       "It returns the activation code for an eSIM.<br/><br/> This API is only available\nfor eSIMs. If the given SIM is a physical SIM card, or has already been\ninstalled, an error will be returned.",
+	Description: "It returns the activation code for an eSIM.<br/><br/> This API is only available\nfor eSIMs. If the given SIM is a physical SIM card, or has already been\ninstalled, an error will be returned.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -207,9 +217,10 @@ var simCardsGetActivationCode = cli.Command{
 }
 
 var simCardsGetDeviceDetails = cli.Command{
-	Name:    "get-device-details",
-	Usage:   "It returns the device details where a SIM card is currently being used.",
-	Suggest: true,
+	Name:        "get-device-details",
+	Usage:       "It returns the device details where a SIM card is currently being used.",
+	Description: "It returns the device details where a SIM card is currently being used.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -222,9 +233,10 @@ var simCardsGetDeviceDetails = cli.Command{
 }
 
 var simCardsGetPublicIP = cli.Command{
-	Name:    "get-public-ip",
-	Usage:   "It returns the public IP requested for a SIM card.",
-	Suggest: true,
+	Name:        "get-public-ip",
+	Usage:       "It returns the public IP requested for a SIM card.",
+	Description: "It returns the public IP requested for a SIM card.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -237,9 +249,10 @@ var simCardsGetPublicIP = cli.Command{
 }
 
 var simCardsListWirelessConnectivityLogs = cli.Command{
-	Name:    "list-wireless-connectivity-logs",
-	Usage:   "This API allows listing a paginated collection of Wireless Connectivity Logs\nassociated with a SIM Card, for troubleshooting purposes.",
-	Suggest: true,
+	Name:        "list-wireless-connectivity-logs",
+	Usage:       "This API allows listing a paginated collection of Wireless Connectivity Logs\nassociated with a SIM Card, for troubleshooting purposes.",
+	Description: "This API allows listing a paginated collection of Wireless Connectivity Logs\nassociated with a SIM Card, for troubleshooting purposes.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

@@ -15,9 +15,10 @@ import (
 )
 
 var computeFuncsList = cli.Command{
-	Name:    "list",
-	Usage:   "List functions for the authenticated organization. Each function includes its\npersisted function-scoped bindings. Actor bindings expose actor_type and\nenv_name, allowing clients to identify every function attached to a Stateful\nActor type.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "List functions for the authenticated organization. Each function includes its\npersisted function-scoped bindings. Actor bindings expose actor_type and\nenv_name, allowing clients to identify every function attached to a Stateful\nActor type.",
+	Description: "List functions for the authenticated organization. Each function includes its\npersisted function-scoped bindings. Actor bindings expose actor_type and\nenv_name, allowing clients to identify every function attached to a Stateful\nActor type.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",
@@ -41,9 +42,10 @@ var computeFuncsList = cli.Command{
 }
 
 var computeFuncsRetrieveLogs = cli.Command{
-	Name:    "retrieve-logs",
-	Usage:   "Returns logs oldest first. `type=runtime` (default) returns function\nstdout/stderr. `type=invocations` returns one platform-generated record per HTTP\nrequest served.",
-	Suggest: true,
+	Name:        "retrieve-logs",
+	Usage:       "Returns logs oldest first. `type=runtime` (default) returns function\nstdout/stderr. `type=invocations` returns one platform-generated record per HTTP\nrequest served.",
+	Description: "Returns logs oldest first. `type=runtime` (default) returns function\nstdout/stderr. `type=invocations` returns one platform-generated record per HTTP\nrequest served.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -77,9 +79,10 @@ var computeFuncsRetrieveLogs = cli.Command{
 }
 
 var computeFuncsRetrieveMetricAggregates = cli.Command{
-	Name:    "retrieve-metric-aggregates",
-	Usage:   "Returns aggregate request, latency, CPU, memory, and resource-limit metrics for\na function over the requested window.",
-	Suggest: true,
+	Name:        "retrieve-metric-aggregates",
+	Usage:       "Returns aggregate request, latency, CPU, memory, and resource-limit metrics for\na function over the requested window.",
+	Description: "Returns aggregate request, latency, CPU, memory, and resource-limit metrics for\na function over the requested window.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -124,9 +127,10 @@ var computeFuncsRetrieveMetricAggregates = cli.Command{
 }
 
 var computeFuncsRetrieveRevisions = cli.Command{
-	Name:    "retrieve-revisions",
-	Usage:   "Lists a function's ship history newest first, including per-ship failure stage\nand reason when recorded.",
-	Suggest: true,
+	Name:        "retrieve-revisions",
+	Usage:       "Lists a function's ship history newest first, including per-ship failure stage\nand reason when recorded.",
+	Description: "Lists a function's ship history newest first, including per-ship failure stage\nand reason when recorded.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -149,9 +153,10 @@ var computeFuncsRetrieveRevisions = cli.Command{
 }
 
 var computeFuncsRetrieveShipInspection = cli.Command{
-	Name:    "retrieve-ship-inspection",
-	Usage:   "Returns the latest ship outcome. The stage is `none` on success, `pending` while\nbuilding, or a failure stage such as `build`, `platform`, `pre_build`, `deploy`,\nor `security_review`. This stage-neutral customer-facing path is an alias over\nthe same inspection resource as `build_log_inspection`.",
-	Suggest: true,
+	Name:        "retrieve-ship-inspection",
+	Usage:       "Returns the latest ship outcome. The stage is `none` on success, `pending` while\nbuilding, or a failure stage such as `build`, `platform`, `pre_build`, `deploy`,\nor `security_review`. This stage-neutral customer-facing path is an alias over\nthe same inspection resource as `build_log_inspection`.",
+	Description: "Returns the latest ship outcome. The stage is `none` on success, `pending` while\nbuilding, or a failure stage such as `build`, `platform`, `pre_build`, `deploy`,\nor `security_review`. This stage-neutral customer-facing path is an alias over\nthe same inspection resource as `build_log_inspection`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

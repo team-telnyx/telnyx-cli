@@ -15,9 +15,10 @@ import (
 )
 
 var phoneNumbersMessagingRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the messaging product and messaging-profile assignment for the specified\nphone number.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the messaging product and messaging-profile assignment for the specified\nphone number.",
+	Description: "Returns the messaging product and messaging-profile assignment for the specified\nphone number.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -30,9 +31,10 @@ var phoneNumbersMessagingRetrieve = cli.Command{
 }
 
 var phoneNumbersMessagingUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates the messaging product, messaging profile, or both for the specified\nphone number.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the messaging product, messaging profile, or both for the specified\nphone number.",
+	Description: "Updates the messaging product, messaging profile, or both for the specified\nphone number.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -54,15 +56,21 @@ var phoneNumbersMessagingUpdate = cli.Command{
 			Usage:    "Tags to set on this phone number.",
 			BodyPath: "tags",
 		},
+		&requestflag.Flag[bool]{
+			Name:     "test-mode",
+			Usage:    "If true, one can send test messages from this number to the verified phone number.",
+			BodyPath: "test_mode",
+		},
 	},
 	Action:          handlePhoneNumbersMessagingUpdate,
 	HideHelpCommand: true,
 }
 
 var phoneNumbersMessagingList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns phone numbers with their current messaging product and messaging-profile\nassignments.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns phone numbers with their current messaging product and messaging-profile\nassignments.",
+	Description: "Returns phone numbers with their current messaging product and messaging-profile\nassignments.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "filter-messaging-profile-id",

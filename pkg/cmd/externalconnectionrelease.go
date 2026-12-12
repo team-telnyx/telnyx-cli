@@ -15,9 +15,10 @@ import (
 )
 
 var externalConnectionsReleasesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Return the details of a Release request and its phone numbers.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Return the details of a Release request and its phone numbers.",
+	Description: "Return the details of a Release request and its phone numbers.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -35,9 +36,10 @@ var externalConnectionsReleasesRetrieve = cli.Command{
 }
 
 var externalConnectionsReleasesList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns a list of your Releases for the given external connection. These are\nautomatically created when you change the `connection_id` of a phone number that\nis currently on Microsoft Teams.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a list of your Releases for the given external connection. These are\nautomatically created when you change the `connection_id` of a phone number that\nis currently on Microsoft Teams.",
+	Description: "Returns a list of your Releases for the given external connection. These are\nautomatically created when you change the `connection_id` of a phone number that\nis currently on Microsoft Teams.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

@@ -15,9 +15,10 @@ import (
 )
 
 var externalConnectionsUploadsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new Upload request to Microsoft teams with the included phone numbers.\nOnly one of civic_address_id or location_id must be provided, not both. The\nmaximum allowed phone numbers for the numbers_ids array is 1000.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new Upload request to Microsoft teams with the included phone numbers.\nOnly one of civic_address_id or location_id must be provided, not both. The\nmaximum allowed phone numbers for the numbers_ids array is 1000.",
+	Description: "Creates a new Upload request to Microsoft teams with the included phone numbers.\nOnly one of civic_address_id or location_id must be provided, not both. The\nmaximum allowed phone numbers for the numbers_ids array is 1000.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -54,9 +55,10 @@ var externalConnectionsUploadsCreate = cli.Command{
 }
 
 var externalConnectionsUploadsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Return the details of an Upload request and its phone numbers.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Return the details of an Upload request and its phone numbers.",
+	Description: "Return the details of an Upload request and its phone numbers.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -74,9 +76,10 @@ var externalConnectionsUploadsRetrieve = cli.Command{
 }
 
 var externalConnectionsUploadsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns a list of your Upload requests for the given external connection.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a list of your Upload requests for the given external connection.",
+	Description: "Returns a list of your Upload requests for the given external connection.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -125,9 +128,10 @@ var externalConnectionsUploadsList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var externalConnectionsUploadsPendingCount = cli.Command{
-	Name:    "pending-count",
-	Usage:   "Returns the count of all pending upload requests for the given external\nconnection.",
-	Suggest: true,
+	Name:        "pending-count",
+	Usage:       "Returns the count of all pending upload requests for the given external\nconnection.",
+	Description: "Returns the count of all pending upload requests for the given external\nconnection.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -140,9 +144,10 @@ var externalConnectionsUploadsPendingCount = cli.Command{
 }
 
 var externalConnectionsUploadsRefreshStatus = cli.Command{
-	Name:    "refresh-status",
-	Usage:   "Forces a recheck of the status of all pending Upload requests for the given\nexternal connection in the background.",
-	Suggest: true,
+	Name:        "refresh-status",
+	Usage:       "Forces a recheck of the status of all pending Upload requests for the given\nexternal connection in the background.",
+	Description: "Forces a recheck of the status of all pending Upload requests for the given\nexternal connection in the background.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -155,9 +160,10 @@ var externalConnectionsUploadsRefreshStatus = cli.Command{
 }
 
 var externalConnectionsUploadsRetry = cli.Command{
-	Name:    "retry",
-	Usage:   "If there were any errors during the upload process, this endpoint will retry the\nupload request. In some cases this will reattempt the existing upload request,\nin other cases it may create a new upload request. Please check the ticket_id in\nthe response to determine if a new upload request was created.",
-	Suggest: true,
+	Name:        "retry",
+	Usage:       "If there were any errors during the upload process, this endpoint will retry the\nupload request. In some cases this will reattempt the existing upload request,\nin other cases it may create a new upload request. Please check the ticket_id in\nthe response to determine if a new upload request was created.",
+	Description: "If there were any errors during the upload process, this endpoint will retry the\nupload request. In some cases this will reattempt the existing upload request,\nin other cases it may create a new upload request. Please check the ticket_id in\nthe response to determine if a new upload request was created.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

@@ -15,9 +15,10 @@ import (
 )
 
 var paymentCreateStoredPaymentTransaction = cli.Command{
-	Name:    "create-stored-payment-transaction",
-	Usage:   "Create a transaction that charges a stored payment method on the account.",
-	Suggest: true,
+	Name:        "create-stored-payment-transaction",
+	Usage:       "Create a transaction that charges a stored payment method on the account.",
+	Description: "Create a transaction that charges a stored payment method on the account.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "amount",

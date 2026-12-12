@@ -16,6 +16,7 @@ import (
 var termsOfServiceNumberReputationAgree = cli.Command{
 	Name:            "agree",
 	Usage:           "Records the authenticated user's agreement to the current Phone Number\nReputation ToS. No body required. Idempotent.",
+	Description:     "Records the authenticated user's agreement to the current Phone Number\nReputation ToS. No body required. Idempotent.\n\nPrerequisite for using any of the `/v2/.../reputation/*` endpoints.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleTermsOfServiceNumberReputationAgree,

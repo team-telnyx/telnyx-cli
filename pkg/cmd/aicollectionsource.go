@@ -15,9 +15,10 @@ import (
 )
 
 var aiCollectionsSourcesCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Attaches a new content source to the specified collection and returns the\ncreated source. The source's content is ingested and embedded so it becomes\nsearchable within the collection.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Attaches a new content source to the specified collection and returns the\ncreated source. The source's content is ingested and embedded so it becomes\nsearchable within the collection.",
+	Description: "Attaches a new content source to the specified collection and returns the\ncreated source. The source's content is ingested and embedded so it becomes\nsearchable within the collection.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "uuid",
@@ -41,9 +42,10 @@ var aiCollectionsSourcesCreate = cli.Command{
 }
 
 var aiCollectionsSourcesList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns the sources attached to a collection.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns the sources attached to a collection.",
+	Description: "Returns the sources attached to a collection.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "uuid",
@@ -56,9 +58,10 @@ var aiCollectionsSourcesList = cli.Command{
 }
 
 var aiCollectionsSourcesDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Removes a single source from a collection.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Removes a single source from a collection.",
+	Description: "Removes a single source from a collection.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "uuid",
@@ -76,9 +79,10 @@ var aiCollectionsSourcesDelete = cli.Command{
 }
 
 var aiCollectionsSourcesReplace = requestflag.WithInnerFlags(cli.Command{
-	Name:    "replace",
-	Usage:   "Replaces the collection's entire source set. The response `meta` reports which\nsources were added, retained, and removed.",
-	Suggest: true,
+	Name:        "replace",
+	Usage:       "Replaces the collection's entire source set. The response `meta` reports which\nsources were added, retained, and removed.",
+	Description: "Replaces the collection's entire source set. The response `meta` reports which\nsources were added, retained, and removed.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "uuid",

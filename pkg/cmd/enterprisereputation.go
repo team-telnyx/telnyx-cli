@@ -15,9 +15,10 @@ import (
 )
 
 var enterprisesReputationRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Phone Number Reputation tracks how your outbound caller-IDs are perceived (spam\nrisk, engagement, etc.) across the call-screening ecosystem. This endpoint reads\nthe enterprise-level settings: whether the product is enabled, the refresh\ncadence, and the stored Letter of Authorization document id.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Phone Number Reputation tracks how your outbound caller-IDs are perceived (spam\nrisk, engagement, etc.) across the call-screening ecosystem. This endpoint reads\nthe enterprise-level settings: whether the product is enabled, the refresh\ncadence, and the stored Letter of Authorization document id.",
+	Description: "Phone Number Reputation tracks how your outbound caller-IDs are perceived (spam\nrisk, engagement, etc.) across the call-screening ecosystem. This endpoint reads\nthe enterprise-level settings: whether the product is enabled, the refresh\ncadence, and the stored Letter of Authorization document id.\n\nReturns `404` if reputation has never been enabled for this enterprise.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "enterprise-id",
@@ -30,9 +31,10 @@ var enterprisesReputationRetrieve = cli.Command{
 }
 
 var enterprisesReputationDisable = cli.Command{
-	Name:    "disable",
-	Usage:   "Disable Phone Number Reputation. All registered numbers are de-registered as a\ncascade. The enterprise itself is unaffected. Returns `204` on success, `404` if\nreputation is not enabled for this enterprise.",
-	Suggest: true,
+	Name:        "disable",
+	Usage:       "Disable Phone Number Reputation. All registered numbers are de-registered as a\ncascade. The enterprise itself is unaffected. Returns `204` on success, `404` if\nreputation is not enabled for this enterprise.",
+	Description: "Disable Phone Number Reputation. All registered numbers are de-registered as a\ncascade. The enterprise itself is unaffected. Returns `204` on success, `404` if\nreputation is not enabled for this enterprise.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "enterprise-id",
@@ -45,9 +47,10 @@ var enterprisesReputationDisable = cli.Command{
 }
 
 var enterprisesReputationEnable = cli.Command{
-	Name:    "enable",
-	Usage:   "Activate Phone Number Reputation for the given enterprise. Requires an uploaded\nLetter of Authorization document (the `loa_document_id` references the Telnyx\nDocuments API) and a refresh-frequency selection. After activation, individual\nphone numbers can be registered via `POST .../reputation/numbers`.",
-	Suggest: true,
+	Name:        "enable",
+	Usage:       "Activate Phone Number Reputation for the given enterprise. Requires an uploaded\nLetter of Authorization document (the `loa_document_id` references the Telnyx\nDocuments API) and a refresh-frequency selection. After activation, individual\nphone numbers can be registered via `POST .../reputation/numbers`.",
+	Description: "Activate Phone Number Reputation for the given enterprise. Requires an uploaded\nLetter of Authorization document (the `loa_document_id` references the Telnyx\nDocuments API) and a refresh-frequency selection. After activation, individual\nphone numbers can be registered via `POST .../reputation/numbers`.\n\n**Prerequisite**: the calling user must have agreed to the Phone Number\nReputation Terms of Service (`POST /terms_of_service/number_reputation/agree`).\n\nFailure modes:\n\n- `403` - Phone Number Reputation Terms of Service not accepted.\n- `404` - enterprise does not exist or does not belong to your account.\n- `400` - reputation already enabled for this enterprise.\n- `422` - `loa_document_id` missing or `check_frequency` invalid.\n\n**Pricing:** This is a billable action. See https://telnyx.com/pricing/numbers\nfor current pricing.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "enterprise-id",
@@ -71,9 +74,10 @@ var enterprisesReputationEnable = cli.Command{
 }
 
 var enterprisesReputationUpdateFrequency = cli.Command{
-	Name:    "update-frequency",
-	Usage:   "Update how often Telnyx refreshes the reputation data for this enterprise's\nregistered numbers. The new frequency takes effect on the next scheduled\nrefresh.",
-	Suggest: true,
+	Name:        "update-frequency",
+	Usage:       "Update how often Telnyx refreshes the reputation data for this enterprise's\nregistered numbers. The new frequency takes effect on the next scheduled\nrefresh.",
+	Description: "Update how often Telnyx refreshes the reputation data for this enterprise's\nregistered numbers. The new frequency takes effect on the next scheduled\nrefresh.\n\nThe enterprise's reputation must be in `approved` status. A request made while\nthe status is `pending` is rejected with `400 Bad Request`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "enterprise-id",
@@ -92,9 +96,10 @@ var enterprisesReputationUpdateFrequency = cli.Command{
 }
 
 var enterprisesReputationUpdateWebhook = cli.Command{
-	Name:    "update-webhook",
-	Usage:   "Set the HTTPS URL that receives number-ownership events for this enterprise:\n`number_reputation.number.flagged`, `number_reputation.number.removed` and\n`number_reputation.external_verification.status_changed`. Send\n`webhook_url: null` to stop receiving them.",
-	Suggest: true,
+	Name:        "update-webhook",
+	Usage:       "Set the HTTPS URL that receives number-ownership events for this enterprise:\n`number_reputation.number.flagged`, `number_reputation.number.removed` and\n`number_reputation.external_verification.status_changed`. Send\n`webhook_url: null` to stop receiving them.",
+	Description: "Set the HTTPS URL that receives number-ownership events for this enterprise:\n`number_reputation.number.flagged`, `number_reputation.number.removed` and\n`number_reputation.external_verification.status_changed`. Send\n`webhook_url: null` to stop receiving them.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "enterprise-id",

@@ -15,9 +15,10 @@ import (
 )
 
 var messagingHostedNumberOrdersActionsUploadFile = cli.Command{
-	Name:    "upload-file",
-	Usage:   "Uploads a supporting document to the specified hosted-messaging order.",
-	Suggest: true,
+	Name:        "upload-file",
+	Usage:       "Uploads a supporting document to the specified hosted-messaging order.",
+	Description: "Uploads a supporting document to the specified hosted-messaging order.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

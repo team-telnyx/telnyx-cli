@@ -15,9 +15,10 @@ import (
 )
 
 var numberBlockOrdersCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates an order for a block of consecutive phone numbers and returns the\ncreated order. Track fulfillment through the order's status.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates an order for a block of consecutive phone numbers and returns the\ncreated order. Track fulfillment through the order's status.",
+	Description: "Creates an order for a block of consecutive phone numbers and returns the\ncreated order. Track fulfillment through the order's status.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:     "range",
@@ -52,9 +53,10 @@ var numberBlockOrdersCreate = cli.Command{
 }
 
 var numberBlockOrdersRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Get an existing phone number block order.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Get an existing phone number block order.",
+	Description: "Get an existing phone number block order.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "number-block-order-id",
@@ -67,9 +69,10 @@ var numberBlockOrdersRetrieve = cli.Command{
 }
 
 var numberBlockOrdersList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Get a paginated list of number block orders.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Get a paginated list of number block orders.",
+	Description: "Get a paginated list of number block orders.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",

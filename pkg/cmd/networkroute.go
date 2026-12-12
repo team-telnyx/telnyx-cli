@@ -15,9 +15,10 @@ import (
 )
 
 var networkRoutesCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Adds a route to a Network. Traffic on the Network to an address in `cidr` goes\nvia `next_hop`. With a tunnel as the next hop, functions on the Network reach\nthe CIDR through the tunnel without a redeploy. With a WireGuard peer as the\nnext hop, the peer routes the CIDR as a subnet router. A Network holds each CIDR\nonce.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Adds a route to a Network. Traffic on the Network to an address in `cidr` goes\nvia `next_hop`. With a tunnel as the next hop, functions on the Network reach\nthe CIDR through the tunnel without a redeploy. With a WireGuard peer as the\nnext hop, the peer routes the CIDR as a subnet router. A Network holds each CIDR\nonce.",
+	Description: "Adds a route to a Network. Traffic on the Network to an address in `cidr` goes\nvia `next_hop`. With a tunnel as the next hop, functions on the Network reach\nthe CIDR through the tunnel without a redeploy. With a WireGuard peer as the\nnext hop, the peer routes the CIDR as a subnet router. A Network holds each CIDR\nonce.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "cidr",
@@ -56,9 +57,10 @@ var networkRoutesCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var networkRoutesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieves a route and its status.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieves a route and its status.",
+	Description: "Retrieves a route and its status.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -71,9 +73,10 @@ var networkRoutesRetrieve = cli.Command{
 }
 
 var networkRoutesList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Lists the routes of the account's Networks. A Network's list is its effective\nroute table: the routes added with `POST /network_routes` (`origin` `static`)\nand the routes that its attachments install (`origin` `attachment`). Lookup is\nlongest prefix within the Network.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists the routes of the account's Networks. A Network's list is its effective\nroute table: the routes added with `POST /network_routes` (`origin` `static`)\nand the routes that its attachments install (`origin` `attachment`). Lookup is\nlongest prefix within the Network.",
+	Description: "Lists the routes of the account's Networks. A Network's list is its effective\nroute table: the routes added with `POST /network_routes` (`origin` `static`)\nand the routes that its attachments install (`origin` `attachment`). Lookup is\nlongest prefix within the Network.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -137,9 +140,10 @@ var networkRoutesList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var networkRoutesDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes a route that was added with `POST /network_routes`. Traffic to its CIDR\nstops going via the next hop at once. Routes that an attachment installs\n(`origin` `attachment`) leave with the attachment and cannot be deleted here.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes a route that was added with `POST /network_routes`. Traffic to its CIDR\nstops going via the next hop at once. Routes that an attachment installs\n(`origin` `attachment`) leave with the attachment and cannot be deleted here.",
+	Description: "Deletes a route that was added with `POST /network_routes`. Traffic to its CIDR\nstops going via the next hop at once. Routes that an attachment installs\n(`origin` `attachment`) leave with the attachment and cannot be deleted here.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

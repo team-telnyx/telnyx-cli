@@ -15,9 +15,10 @@ import (
 )
 
 var wirelessDetailRecordsReportsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Asynchronously create a report containing Wireless Detail Records (WDRs) for the\nSIM cards that consumed wireless data in the given time period.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Asynchronously create a report containing Wireless Detail Records (WDRs) for the\nSIM cards that consumed wireless data in the given time period.",
+	Description: "Asynchronously create a report containing Wireless Detail Records (WDRs) for the\nSIM cards that consumed wireless data in the given time period.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "end-time",
@@ -35,9 +36,10 @@ var wirelessDetailRecordsReportsCreate = cli.Command{
 }
 
 var wirelessDetailRecordsReportsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns a single Wireless Detail Record (WDR) report by its identifier,\nincluding its parameters and current status.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns a single Wireless Detail Record (WDR) report by its identifier,\nincluding its parameters and current status.",
+	Description: "Returns a single Wireless Detail Record (WDR) report by its identifier,\nincluding its parameters and current status.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -50,9 +52,10 @@ var wirelessDetailRecordsReportsRetrieve = cli.Command{
 }
 
 var wirelessDetailRecordsReportsList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns the WDR Reports that match the given parameters.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns the WDR Reports that match the given parameters.",
+	Description: "Returns the WDR Reports that match the given parameters.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",
@@ -72,9 +75,10 @@ var wirelessDetailRecordsReportsList = cli.Command{
 }
 
 var wirelessDetailRecordsReportsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently deletes the specified Wireless Detail Record (WDR) report.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently deletes the specified Wireless Detail Record (WDR) report.",
+	Description: "Permanently deletes the specified Wireless Detail Record (WDR) report.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

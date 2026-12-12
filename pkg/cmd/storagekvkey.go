@@ -17,9 +17,10 @@ import (
 )
 
 var storageKvsKeysRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the raw stored value for a key. The response body is the value exactly\nas it was written; the `Content-Type` header echoes the value's stored content\ntype (defaults to `application/octet-stream`).",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the raw stored value for a key. The response body is the value exactly\nas it was written; the `Content-Type` header echoes the value's stored content\ntype (defaults to `application/octet-stream`).",
+	Description: "Returns the raw stored value for a key. The response body is the value exactly\nas it was written; the `Content-Type` header echoes the value's stored content\ntype (defaults to `application/octet-stream`).",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -42,9 +43,10 @@ var storageKvsKeysRetrieve = cli.Command{
 }
 
 var storageKvsKeysUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Creates or replaces the value for a key. The request body is stored verbatim as\nthe value — no base64, no JSON envelope — up to 1 MiB. The request's\n`Content-Type` header is stored with the value and echoed back on retrieval.\nReturns `201` when the key is created and `200` when an existing key is updated.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Creates or replaces the value for a key. The request body is stored verbatim as\nthe value — no base64, no JSON envelope — up to 1 MiB. The request's\n`Content-Type` header is stored with the value and echoed back on retrieval.\nReturns `201` when the key is created and `200` when an existing key is updated.",
+	Description: "Creates or replaces the value for a key. The request body is stored verbatim as\nthe value — no base64, no JSON envelope — up to 1 MiB. The request's\n`Content-Type` header is stored with the value and echoed back on retrieval.\nReturns `201` when the key is created and `200` when an existing key is updated.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -74,9 +76,10 @@ var storageKvsKeysUpdate = cli.Command{
 }
 
 var storageKvsKeysList = cli.Command{
-	Name:    "list",
-	Usage:   "Lists the keys in a namespace. Returns key names and metadata only, never\nvalues. Results are paginated with `limit` and an opaque `cursor`.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists the keys in a namespace. Returns key names and metadata only, never\nvalues. Results are paginated with `limit` and an opaque `cursor`.",
+	Description: "Lists the keys in a namespace. Returns key names and metadata only, never\nvalues. Results are paginated with `limit` and an opaque `cursor`.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -109,9 +112,10 @@ var storageKvsKeysList = cli.Command{
 }
 
 var storageKvsKeysDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes a key. Idempotent: deleting a key that does not exist still succeeds.\nThe namespace itself must exist and be provisioned.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes a key. Idempotent: deleting a key that does not exist still succeeds.\nThe namespace itself must exist and be provisioned.",
+	Description: "Deletes a key. Idempotent: deleting a key that does not exist still succeeds.\nThe namespace itself must exist and be provisioned.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

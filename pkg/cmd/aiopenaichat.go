@@ -15,9 +15,10 @@ import (
 )
 
 var aiOpenAIChatCreateCompletion = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create-completion",
-	Usage:   "Chat with a language model. This endpoint is consistent with the\n[OpenAI Chat Completions API](https://platform.openai.com/docs/api-reference/chat)\nand may be used with the OpenAI JS or Python SDK by setting the base URL to\n`https://api.telnyx.com/v2/ai/openai`.",
-	Suggest: true,
+	Name:        "create-completion",
+	Usage:       "Chat with a language model. This endpoint is consistent with the\n[OpenAI Chat Completions API](https://platform.openai.com/docs/api-reference/chat)\nand may be used with the OpenAI JS or Python SDK by setting the base URL to\n`https://api.telnyx.com/v2/ai/openai`.",
+	Description: "Chat with a language model. This endpoint is consistent with the\n[OpenAI Chat Completions API](https://platform.openai.com/docs/api-reference/chat)\nand may be used with the OpenAI JS or Python SDK by setting the base URL to\n`https://api.telnyx.com/v2/ai/openai`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[[]map[string]any]{
 			Name:     "message",

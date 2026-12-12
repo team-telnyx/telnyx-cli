@@ -16,6 +16,7 @@ import (
 var aiTestsTestFrameworkV1RetrievePersonalities = cli.Command{
 	Name:            "retrieve-personalities",
 	Usage:           "Returns the catalogue of test personalities available to your organization. A\npersonality describes how a simulated caller speaks: prompt, language, accent,\nvoice, interruption level, and call-behaviour settings.",
+	Description:     "Returns the catalogue of test personalities available to your organization. A\npersonality describes how a simulated caller speaks: prompt, language, accent,\nvoice, interruption level, and call-behaviour settings.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleAITestsTestFrameworkV1RetrievePersonalities,

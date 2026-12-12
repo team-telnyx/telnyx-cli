@@ -15,9 +15,10 @@ import (
 )
 
 var agentGatewaysTeamsToolPermissionsCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Replaces the grant whole and returns it. Every server must be one of the\ninstance's MCP servers or APIs, named once. A key reaches the servers granted to\nit or to its team, and the servers open to every key; when both grant, only the\nservers in both. The instance must be `ready`; otherwise the request answers\n`409`.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Replaces the grant whole and returns it. Every server must be one of the\ninstance's MCP servers or APIs, named once. A key reaches the servers granted to\nit or to its team, and the servers open to every key; when both grant, only the\nservers in both. The instance must be `ready`; otherwise the request answers\n`409`.",
+	Description: "Replaces the grant whole and returns it. Every server must be one of the\ninstance's MCP servers or APIs, named once. A key reaches the servers granted to\nit or to its team, and the servers open to every key; when both grant, only the\nservers in both. The instance must be `ready`; otherwise the request answers\n`409`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "instance-id",
@@ -54,9 +55,10 @@ var agentGatewaysTeamsToolPermissionsCreate = requestflag.WithInnerFlags(cli.Com
 })
 
 var agentGatewaysTeamsToolPermissionsList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns the MCP servers and APIs the team's keys may use, and the tools within\neach. `servers: []` means none. The instance must be `ready`; otherwise the\nrequest answers `409`.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns the MCP servers and APIs the team's keys may use, and the tools within\neach. `servers: []` means none. The instance must be `ready`; otherwise the\nrequest answers `409`.",
+	Description: "Returns the MCP servers and APIs the team's keys may use, and the tools within\neach. `servers: []` means none. The instance must be `ready`; otherwise the\nrequest answers `409`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "instance-id",

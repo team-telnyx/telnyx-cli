@@ -266,7 +266,6 @@ func TestPortingOrdersRetrieveRequirements(t *testing.T) {
 			t,
 			"--api-key", "string",
 			"porting-orders", "retrieve-requirements",
-			"--max-items", "10",
 			"--id", "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 			"--page-number", "0",
 			"--page-size", "0",

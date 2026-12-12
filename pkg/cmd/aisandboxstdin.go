@@ -15,9 +15,10 @@ import (
 )
 
 var aiSandboxesStdinClose = cli.Command{
-	Name:    "close",
-	Usage:   "Sends EOF to the stdin of the sandbox's main process, as the attach WebSocket's\n`stdin_eof` message does: the process sees it once the input already accepted\nhas been written. Disconnecting from the attach WebSocket never sends EOF.\nClosing it twice changes nothing.",
-	Suggest: true,
+	Name:        "close",
+	Usage:       "Sends EOF to the stdin of the sandbox's main process, as the attach WebSocket's\n`stdin_eof` message does: the process sees it once the input already accepted\nhas been written. Disconnecting from the attach WebSocket never sends EOF.\nClosing it twice changes nothing.",
+	Description: "Sends EOF to the stdin of the sandbox's main process, as the attach WebSocket's\n`stdin_eof` message does: the process sees it once the input already accepted\nhas been written. Disconnecting from the attach WebSocket never sends EOF.\nClosing it twice changes nothing.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "sandbox-id",

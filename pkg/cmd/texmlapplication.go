@@ -15,9 +15,10 @@ import (
 )
 
 var texmlApplicationsCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Creates a TeXML application, which defines the voice URLs and settings used to\nserve TeXML instructions for calls, and returns the created application.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a TeXML application, which defines the voice URLs and settings used to\nserve TeXML instructions for calls, and returns the created application.",
+	Description: "Creates a TeXML application, which defines the voice URLs and settings used to\nserve TeXML instructions for calls, and returns the created application.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "friendly-name",
@@ -77,7 +78,7 @@ var texmlApplicationsCreate = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:     "status-callback",
-			Usage:    "URL for Telnyx to send requests to containing information about call progress events.",
+			Usage:    "URL for Telnyx to send requests to containing information about call progress events. This URL has no dedicated fallback parameter. If delivery fails, Telnyx uses `voice_fallback_url`, the fallback URL shared with TeXML instruction requests.",
 			BodyPath: "status_callback",
 		},
 		&requestflag.Flag[string]{
@@ -93,7 +94,7 @@ var texmlApplicationsCreate = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:     "voice-fallback-url",
-			Usage:    "URL to which Telnyx will deliver your XML Translator webhooks if we get an error response from your voice_url.",
+			Usage:    "Fallback URL for the TeXML Application. Telnyx delivers XML Translator webhooks to this URL when `voice_url` returns an error response. Call progress event callbacks share this fallback: Telnyx also uses this URL when delivery to `status_callback` fails. `status_callback` has no separate fallback parameter, so independent failover destinations for TeXML instructions and call progress callbacks are not available. The endpoint at this URL must handle both request types.",
 			BodyPath: "voice_fallback_url",
 		},
 		&requestflag.Flag[string]{
@@ -143,9 +144,10 @@ var texmlApplicationsCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var texmlApplicationsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieves the details of an existing TeXML Application.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieves the details of an existing TeXML Application.",
+	Description: "Retrieves the details of an existing TeXML Application.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -158,9 +160,10 @@ var texmlApplicationsRetrieve = cli.Command{
 }
 
 var texmlApplicationsUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Updates settings of an existing TeXML Application.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates settings of an existing TeXML Application.",
+	Description: "Updates settings of an existing TeXML Application.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -225,7 +228,7 @@ var texmlApplicationsUpdate = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:     "status-callback",
-			Usage:    "URL for Telnyx to send requests to containing information about call progress events.",
+			Usage:    "URL for Telnyx to send requests to containing information about call progress events. This URL has no dedicated fallback parameter. If delivery fails, Telnyx uses `voice_fallback_url`, the fallback URL shared with TeXML instruction requests.",
 			BodyPath: "status_callback",
 		},
 		&requestflag.Flag[string]{
@@ -241,7 +244,7 @@ var texmlApplicationsUpdate = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:     "voice-fallback-url",
-			Usage:    "URL to which Telnyx will deliver your XML Translator webhooks if we get an error response from your voice_url.",
+			Usage:    "Fallback URL for the TeXML Application. Telnyx delivers XML Translator webhooks to this URL when `voice_url` returns an error response. Call progress event callbacks share this fallback: Telnyx also uses this URL when delivery to `status_callback` fails. `status_callback` has no separate fallback parameter, so independent failover destinations for TeXML instructions and call progress callbacks are not available. The endpoint at this URL must handle both request types.",
 			BodyPath: "voice_fallback_url",
 		},
 		&requestflag.Flag[string]{
@@ -291,9 +294,10 @@ var texmlApplicationsUpdate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var texmlApplicationsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns a list of your TeXML Applications.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a list of your TeXML Applications.",
+	Description: "Returns a list of your TeXML Applications.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -337,9 +341,10 @@ var texmlApplicationsList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var texmlApplicationsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently deletes the specified TeXML application from your account.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently deletes the specified TeXML application from your account.",
+	Description: "Permanently deletes the specified TeXML application from your account.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

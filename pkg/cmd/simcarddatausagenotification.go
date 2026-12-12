@@ -15,9 +15,10 @@ import (
 )
 
 var simCardDataUsageNotificationsCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new SIM card data usage notification.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new SIM card data usage notification.",
+	Description: "Creates a new SIM card data usage notification.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "sim-card-id",
@@ -49,9 +50,10 @@ var simCardDataUsageNotificationsCreate = requestflag.WithInnerFlags(cli.Command
 })
 
 var simCardDataUsageNotificationsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Get a single SIM Card Data Usage Notification.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Get a single SIM Card Data Usage Notification.",
+	Description: "Get a single SIM Card Data Usage Notification.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -64,9 +66,10 @@ var simCardDataUsageNotificationsRetrieve = cli.Command{
 }
 
 var simCardDataUsageNotificationsUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Updates information for a SIM Card Data Usage Notification.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates information for a SIM Card Data Usage Notification.",
+	Description: "Updates information for a SIM Card Data Usage Notification.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "sim-card-data-usage-notification-id",
@@ -101,9 +104,10 @@ var simCardDataUsageNotificationsUpdate = requestflag.WithInnerFlags(cli.Command
 })
 
 var simCardDataUsageNotificationsList = cli.Command{
-	Name:    "list",
-	Usage:   "Lists a paginated collection of SIM card data usage notifications. It enables\nexploring the collection using specific filters.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists a paginated collection of SIM card data usage notifications. It enables\nexploring the collection using specific filters.",
+	Description: "Lists a paginated collection of SIM card data usage notifications. It enables\nexploring the collection using specific filters.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "filter-sim-card-id",
@@ -132,9 +136,10 @@ var simCardDataUsageNotificationsList = cli.Command{
 }
 
 var simCardDataUsageNotificationsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Delete the SIM Card Data Usage Notification.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Delete the SIM Card Data Usage Notification.",
+	Description: "Delete the SIM Card Data Usage Notification.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

@@ -15,9 +15,10 @@ import (
 )
 
 var emailDomainsWebhooksCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a webhook endpoint subscribed to a specific allowlist of event types.\nBoth `email.*` events (published by email-api) and `email_domain.*` events\n(published by this service) flow through the same webhooks.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a webhook endpoint subscribed to a specific allowlist of event types.\nBoth `email.*` events (published by email-api) and `email_domain.*` events\n(published by this service) flow through the same webhooks.",
+	Description: "Creates a webhook endpoint subscribed to a specific allowlist of event types.\nBoth `email.*` events (published by email-api) and `email_domain.*` events\n(published by this service) flow through the same webhooks.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "domain-id",
@@ -42,9 +43,10 @@ var emailDomainsWebhooksCreate = cli.Command{
 }
 
 var emailDomainsWebhooksRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the webhook subscription identified by ID within the specified email\ndomain.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the webhook subscription identified by ID within the specified email\ndomain.",
+	Description: "Returns the webhook subscription identified by ID within the specified email\ndomain.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "domain-id",
@@ -62,9 +64,10 @@ var emailDomainsWebhooksRetrieve = cli.Command{
 }
 
 var emailDomainsWebhooksUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Update a webhook's URL and/or event subscription. A webhook is bound to its\ndomain — `domain_id` is not mutable.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Update a webhook's URL and/or event subscription. A webhook is bound to its\ndomain — `domain_id` is not mutable.",
+	Description: "Update a webhook's URL and/or event subscription. A webhook is bound to its\ndomain — `domain_id` is not mutable.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "domain-id",
@@ -90,9 +93,10 @@ var emailDomainsWebhooksUpdate = cli.Command{
 }
 
 var emailDomainsWebhooksList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of webhook subscriptions scoped to the email domain.\nResults can be sorted by creation time.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of webhook subscriptions scoped to the email domain.\nResults can be sorted by creation time.",
+	Description: "Returns a paginated list of webhook subscriptions scoped to the email domain.\nResults can be sorted by creation time.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "domain-id",
@@ -126,9 +130,10 @@ var emailDomainsWebhooksList = cli.Command{
 }
 
 var emailDomainsWebhooksDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes the webhook subscription identified by ID within the specified email\ndomain and returns the deleted subscription.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes the webhook subscription identified by ID within the specified email\ndomain and returns the deleted subscription.",
+	Description: "Deletes the webhook subscription identified by ID within the specified email\ndomain and returns the deleted subscription.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "domain-id",

@@ -15,9 +15,10 @@ import (
 )
 
 var aiAssistantsToolsAdd = cli.Command{
-	Name:    "add",
-	Usage:   "Attach an existing tool to an AI assistant.",
-	Suggest: true,
+	Name:        "add",
+	Usage:       "Attach an existing tool to an AI assistant.",
+	Description: "Attach an existing tool to an AI assistant.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "assistant-id",
@@ -35,9 +36,10 @@ var aiAssistantsToolsAdd = cli.Command{
 }
 
 var aiAssistantsToolsRemove = cli.Command{
-	Name:    "remove",
-	Usage:   "Detaches the specified tool from the AI assistant so the assistant can no longer\ninvoke it.",
-	Suggest: true,
+	Name:        "remove",
+	Usage:       "Detaches the specified tool from the AI assistant so the assistant can no longer\ninvoke it.",
+	Description: "Detaches the specified tool from the AI assistant so the assistant can no longer\ninvoke it.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "assistant-id",
@@ -55,9 +57,10 @@ var aiAssistantsToolsRemove = cli.Command{
 }
 
 var aiAssistantsToolsTest = cli.Command{
-	Name:    "test",
-	Usage:   "Executes a test invocation of the specified webhook tool for the assistant and\nreturns the outcome, so you can verify the webhook's behavior before relying on\nit in conversations.",
-	Suggest: true,
+	Name:        "test",
+	Usage:       "Executes a test invocation of the specified webhook tool for the assistant and\nreturns the outcome, so you can verify the webhook's behavior before relying on\nit in conversations.",
+	Description: "Executes a test invocation of the specified webhook tool for the assistant and\nreturns the outcome, so you can verify the webhook's behavior before relying on\nit in conversations.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "assistant-id",

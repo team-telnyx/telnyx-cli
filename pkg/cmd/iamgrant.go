@@ -15,9 +15,10 @@ import (
 )
 
 var iamGrantsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Gives one of the organization's roles to a user or a service account of the\norganization. A grant cannot name the organization owner, who holds no roles. A\nprincipal holds at most 10 grants, and a role it already holds cannot be granted\nagain. Once the organization has enabled IAM, the granted roles decide what the\nprincipal may do. A change applies to new requests within five seconds.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Gives one of the organization's roles to a user or a service account of the\norganization. A grant cannot name the organization owner, who holds no roles. A\nprincipal holds at most 10 grants, and a role it already holds cannot be granted\nagain. Once the organization has enabled IAM, the granted roles decide what the\nprincipal may do. A change applies to new requests within five seconds.",
+	Description: "Gives one of the organization's roles to a user or a service account of the\norganization. A grant cannot name the organization owner, who holds no roles. A\nprincipal holds at most 10 grants, and a role it already holds cannot be granted\nagain. Once the organization has enabled IAM, the granted roles decide what the\nprincipal may do. A change applies to new requests within five seconds.\n\nOnly the organization owner can call this endpoint. Its action is\n`iam_grants.create`. Other users and service account tokens get `403`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "principal-id",
@@ -43,9 +44,10 @@ var iamGrantsCreate = cli.Command{
 }
 
 var iamGrantsList = cli.Command{
-	Name:    "list",
-	Usage:   "Lists the organization's grants, newest first. Filter by role to see who holds\nit, or by principal to see the roles a user or a service account holds.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists the organization's grants, newest first. Filter by role to see who holds\nit, or by principal to see the roles a user or a service account holds.",
+	Description: "Lists the organization's grants, newest first. Filter by role to see who holds\nit, or by principal to see the roles a user or a service account holds.\n\nOnly the organization owner can call this endpoint. Its action is\n`iam_grants.read`. Other users and service account tokens get `403`.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "filter-principal-id",
@@ -84,9 +86,10 @@ var iamGrantsList = cli.Command{
 }
 
 var iamGrantsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Revokes a grant, so the principal no longer holds the role. While IAM is\nenabled, a user or a service account left without grants is refused every\naction, apart from the seven actions a user signed in with a session or an OAuth\ntoken always keeps: `account_levels.read`, `in_app_notification.read`,\n`organization.read`, `self.read`, `self.update`, `whoami.read`, and\n`workspace.read`. A change applies to new requests within five seconds.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Revokes a grant, so the principal no longer holds the role. While IAM is\nenabled, a user or a service account left without grants is refused every\naction, apart from the seven actions a user signed in with a session or an OAuth\ntoken always keeps: `account_levels.read`, `in_app_notification.read`,\n`organization.read`, `self.read`, `self.update`, `whoami.read`, and\n`workspace.read`. A change applies to new requests within five seconds.",
+	Description: "Revokes a grant, so the principal no longer holds the role. While IAM is\nenabled, a user or a service account left without grants is refused every\naction, apart from the seven actions a user signed in with a session or an OAuth\ntoken always keeps: `account_levels.read`, `in_app_notification.read`,\n`organization.read`, `self.read`, `self.update`, `whoami.read`, and\n`workspace.read`. A change applies to new requests within five seconds.\n\nOnly the organization owner can call this endpoint. Its action is\n`iam_grants.delete`. Other users and service account tokens get `403`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

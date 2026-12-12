@@ -15,9 +15,10 @@ import (
 )
 
 var textToSpeechGenerateSpeech = requestflag.WithInnerFlags(cli.Command{
-	Name:    "generate-speech",
-	Usage:   "Generate synthesized speech audio from text input. Returns audio in the\nrequested format (binary audio stream, base64-encoded JSON, or an audio URL for\nlater retrieval).",
-	Suggest: true,
+	Name:        "generate-speech",
+	Usage:       "Generate synthesized speech audio from text input. Returns audio in the\nrequested format (binary audio stream, base64-encoded JSON, or an audio URL for\nlater retrieval).",
+	Description: "Generate synthesized speech audio from text input. Returns audio in the\nrequested format (binary audio stream, base64-encoded JSON, or an audio URL for\nlater retrieval).\n\nAuthentication is provided via the standard `Authorization: Bearer <API_KEY>`\nheader.\n\nThe `voice` parameter provides a convenient shorthand to specify provider,\nmodel, and voice in a single string (e.g. `Telnyx.Ultra.<voice_id>`).\nAlternatively, specify `provider` explicitly along with provider-specific\nparameters.\n\nSupported providers: `aws`, `telnyx`, `azure`, `elevenlabs`, `minimax`,\n`resemble`, `xai`, `humain`, `soniox`.\n\nThe Telnyx `Ultra` model supports 44 languages with emotion control, speed\nadjustment, and volume control. Use the `telnyx` provider-specific parameters to\nconfigure these features.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:     "aws",
@@ -341,9 +342,10 @@ var textToSpeechGenerateSpeech = requestflag.WithInnerFlags(cli.Command{
 })
 
 var textToSpeechListVoices = cli.Command{
-	Name:    "list-voices",
-	Usage:   "Retrieve a list of available voices from one or all TTS providers. When\n`provider` is specified, returns voices for that provider only. Otherwise,\nreturns voices from all providers.",
-	Suggest: true,
+	Name:        "list-voices",
+	Usage:       "Retrieve a list of available voices from one or all TTS providers. When\n`provider` is specified, returns voices for that provider only. Otherwise,\nreturns voices from all providers.",
+	Description: "Retrieve a list of available voices from one or all TTS providers. When\n`provider` is specified, returns voices for that provider only. Otherwise,\nreturns voices from all providers.\n\nSome providers (ElevenLabs) require an API key to list voices.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "api-key",
@@ -361,9 +363,10 @@ var textToSpeechListVoices = cli.Command{
 }
 
 var textToSpeechRetrieveSpeech = cli.Command{
-	Name:    "retrieve-speech",
-	Usage:   "Open a WebSocket connection to stream text and receive synthesized audio in real\ntime. Authentication is provided via the standard\n`Authorization: Bearer <API_KEY>` header. Send JSON frames with text to\nsynthesize; receive JSON frames containing base64-encoded audio chunks.",
-	Suggest: true,
+	Name:        "retrieve-speech",
+	Usage:       "Open a WebSocket connection to stream text and receive synthesized audio in real\ntime. Authentication is provided via the standard\n`Authorization: Bearer <API_KEY>` header. Send JSON frames with text to\nsynthesize; receive JSON frames containing base64-encoded audio chunks.",
+	Description: "Open a WebSocket connection to stream text and receive synthesized audio in real\ntime. Authentication is provided via the standard\n`Authorization: Bearer <API_KEY>` header. Send JSON frames with text to\nsynthesize; receive JSON frames containing base64-encoded audio chunks.\n\nSupported providers: `aws`, `telnyx`, `azure`, `minimax`, `resemble`,\n`elevenlabs`, `xai`, `humain`, `soniox`.\n\n**Connection flow:**\n\n1. Open WebSocket with query parameters specifying provider, voice, and model.\n2. Send an initial handshake message `{\"text\": \" \"}` (single space) with\n   optional `voice_settings` to initialize the session.\n3. Send text messages as `{\"text\": \"Hello world\"}`.\n4. Receive audio chunks as JSON frames with base64-encoded audio.\n5. A final frame with `isFinal: true` indicates the end of audio for the current\n   text.\n\nTo interrupt and restart synthesis mid-stream, send `{\"force\": true}` — the\ncurrent worker is stopped and a new one is started.\n\n**Note:** The Telnyx `Ultra` model is not available over WebSocket. Use the HTTP\nPOST `/text-to-speech/speech` endpoint instead.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "audio-format",

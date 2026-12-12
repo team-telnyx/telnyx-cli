@@ -15,9 +15,10 @@ import (
 )
 
 var networkCoverageList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "List all locations and the interfaces that region supports",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "List all locations and the interfaces that region supports",
+	Description: "List all locations and the interfaces that region supports\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",

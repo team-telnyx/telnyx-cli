@@ -15,9 +15,10 @@ import (
 )
 
 var callsActionsAddAIAssistantMessages = cli.Command{
-	Name:    "add-ai-assistant-messages",
-	Usage:   "Add messages to the conversation started by an AI assistant on the call.",
-	Suggest: true,
+	Name:        "add-ai-assistant-messages",
+	Usage:       "Add messages to the conversation started by an AI assistant on the call.",
+	Description: "Add messages to the conversation started by an AI assistant on the call.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -51,9 +52,10 @@ var callsActionsAddAIAssistantMessages = cli.Command{
 }
 
 var callsActionsAnswer = requestflag.WithInnerFlags(cli.Command{
-	Name:    "answer",
-	Usage:   "Answer an incoming call. You must issue this command before executing subsequent\ncommands on an incoming call.",
-	Suggest: true,
+	Name:        "answer",
+	Usage:       "Answer an incoming call. You must issue this command before executing subsequent\ncommands on an incoming call.",
+	Description: "Answer an incoming call. You must issue this command before executing subsequent\ncommands on an incoming call.\n\nTo answer with an AI assistant, include `assistant.id` and any per-call\noverrides in the `assistant` object. Telnyx attempts to warm up the assistant\nbefore answering the call, then starts the assistant automatically when the call\nis answered. Do not also send `ai_assistant_start` for this flow. The HTTP\nsuccess response can arrive before the call is answered; use the `call.answered`\nwebhook to track the answer. If warm-up fails, Telnyx falls back to starting the\nassistant after answering.\n\nWhen `assistant.id` is supplied, obtain the conversation ID from\n`data.payload.conversation_id` in the\n[call.conversation.created](/api-reference/callbacks/call-conversation-created)\nwebhook and correlate it using `data.payload.call_control_id`. The `answer` HTTP\nresponse does not include `conversation_id`. The created event is emitted during\nassistant startup and does not indicate that the assistant is ready to speak.\n\nSet the assistant voice with `assistant.voice_settings.voice` and speech-to-text\nsettings with `assistant.transcription`. You can reuse one stored assistant with\ndifferent per-call settings. Warm-up prepares assistant configuration and\ndependencies; it does not wait for the greeting audio to be ready or guarantee\nzero silence after answer. A plain `answer` followed by `ai_assistant_start`\nperforms assistant startup after the call has already been answered.\n\n**Expected Webhooks:**\n\n- `call.answered`\n- `call.conversation.created` when the requested assistant conversation is\n  created\n- `call.hold` and `call.unhold` if the call is held/unheld\n- `call.deepfake_detection.result` if `deepfake_detection` was enabled\n- `call.deepfake_detection.error` if `deepfake_detection` was enabled and an\n  error occurred\n- `streaming.started`, `streaming.stopped` or `streaming.failed` if `stream_url`\n  was set\n\nWhen the `record` parameter is set to `record-from-answer`, the response will\ninclude a `recording_id` field.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -187,7 +189,7 @@ var callsActionsAnswer = requestflag.WithInnerFlags(cli.Command{
 		&requestflag.Flag[string]{
 			Name:     "stream-bidirectional-target-legs",
 			Usage:    "Specifies which call legs should receive the bidirectional stream audio.",
-			Default:  "opposite",
+			Default:  "self",
 			BodyPath: "stream_bidirectional_target_legs",
 		},
 		&requestflag.Flag[string]{
@@ -402,7 +404,7 @@ var callsActionsAnswer = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.InnerFlag[string]{
 			Name:       "conversation-relay-config.voice",
-			Usage:      "The voice to be used by the voice assistant. Currently we support ElevenLabs, Telnyx and AWS voices.\n\n **Supported Providers:**\n- **AWS:** Use `AWS.Polly.<VoiceId>` (e.g., `AWS.Polly.Joanna`). For neural voices, which provide more realistic, human-like speech, append `-Neural` to the `VoiceId` (e.g., `AWS.Polly.Joanna-Neural`). Check the [available voices](https://docs.aws.amazon.com/polly/latest/dg/available-voices.html) for compatibility.\n- **Azure:** Use `Azure.<VoiceId>` (e.g., `Azure.en-CA-ClaraNeural`, `Azure.en-CA-LiamNeural`, `Azure.en-US-BrianMultilingualNeural`, `Azure.en-US-Ava:DragonHDLatestNeural`). For a complete list of voices, go to [Azure Voice Gallery](https://speech.microsoft.com/portal/voicegallery).\n- **ElevenLabs:** Use `ElevenLabs.<ModelId>.<VoiceId>` (e.g., `ElevenLabs.BaseModel.John`). The `ModelId` part is optional. To use ElevenLabs, you must provide your ElevenLabs API key as an integration secret under `\"voice_settings\": {\"api_key_ref\": \"<secret_id>\"}`. See [integration secrets documentation](https://developers.telnyx.com/api/secrets-manager/integration-secrets/create-integration-secret) for details. Check [available voices](https://elevenlabs.io/docs/api-reference/get-voices).\n - **Telnyx:** Use `Telnyx.<model_id>.<voice_id>`\n- **Inworld:** Use `Inworld.<ModelId>.<VoiceId>` (e.g., `Inworld.Mini.Loretta`, `Inworld.Max.Oliver`, `Inworld.TTS2.Loretta`). Supported models: `Mini`, `Max`, `TTS2`.\n- **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g., `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.\n- **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`). Supported model: `tts-rt-v2`. Browse the catalog via the [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices). Every voice speaks all supported languages; set `language` to the two-letter ISO 639-1 code of the text, for example `it`. SSML is not supported. Use `voice_settings` to configure `speed` (0.7 to 1.3) and `reduce_silence`.\n- **xAI:** Use `xAI.<VoiceId>` (e.g., `xAI.eve`). Available voices: `eve`, `ara`, `rex`, `sal`, `leo`.\n- **Humain:** Use `Humain.<VoiceId>` (e.g., `Humain.sara-ar`). Available voices: `sara-en`, `abdulaziz-en`, `sara-ar`, `abdulaziz-ar`, `nourah-ar`, `abdullah-ar`. Native Arabic (Saudi dialect) and English voices only — no `ModelId` segment.",
+			Usage:      "The voice to be used by the voice assistant. Currently we support ElevenLabs, Telnyx and AWS voices.\n\n **Supported Providers:**\n- **AWS:** Use `AWS.Polly.<VoiceId>` (e.g., `AWS.Polly.Joanna`). For neural voices, which provide more realistic, human-like speech, append `-Neural` to the `VoiceId` (e.g., `AWS.Polly.Joanna-Neural`). Check the [available voices](https://docs.aws.amazon.com/polly/latest/dg/available-voices.html) for compatibility.\n- **Azure:** Use `Azure.<VoiceId>` (e.g., `Azure.en-CA-ClaraNeural`, `Azure.en-CA-LiamNeural`, `Azure.en-US-BrianMultilingualNeural`, `Azure.en-US-Ava:DragonHDLatestNeural`). For a complete list of voices, go to [Azure Voice Gallery](https://speech.microsoft.com/portal/voicegallery).\n- **ElevenLabs:** Use `ElevenLabs.<ModelId>.<VoiceId>` (e.g., `ElevenLabs.BaseModel.John`). The `ModelId` part is optional. To use ElevenLabs, you must provide your ElevenLabs API key as an integration secret under `\"voice_settings\": {\"api_key_ref\": \"<secret_id>\"}`. See [integration secrets documentation](https://developers.telnyx.com/api/secrets-manager/integration-secrets/create-integration-secret) for details. Check [available voices](https://elevenlabs.io/docs/api-reference/get-voices).\n - **Telnyx:** Use `Telnyx.<model_id>.<voice_id>`\n- **Inworld:** Use `Inworld.<ModelId>.<VoiceId>` (e.g., `Inworld.Mini.Loretta`, `Inworld.Max.Oliver`, `Inworld.TTS2.Loretta`). Supported models: `Mini`, `Max`, `TTS2`.\n- **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g., `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s3-pro`, `s2.1-pro`, `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.\n- **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`). Supported model: `tts-rt-v2`. Browse the catalog via the [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices). Every voice speaks all supported languages; set `language` to the two-letter ISO 639-1 code of the text, for example `it`. SSML is not supported. Use `voice_settings` to configure `speed` (0.7 to 1.3) and `reduce_silence`.\n- **xAI:** Use `xAI.<VoiceId>` (e.g., `xAI.eve`). Available voices: `eve`, `ara`, `rex`, `sal`, `leo`.\n- **Humain:** Use `Humain.<VoiceId>` (e.g., `Humain.sara-ar`). Available voices: `sara-en`, `abdulaziz-en`, `sara-ar`, `abdulaziz-ar`, `nourah-ar`, `abdullah-ar`. Native Arabic (Saudi dialect) and English voices only — no `ModelId` segment.",
 			InnerField: "voice",
 		},
 		&requestflag.InnerFlag[map[string]any]{
@@ -504,9 +506,10 @@ var callsActionsAnswer = requestflag.WithInnerFlags(cli.Command{
 })
 
 var callsActionsBridge = cli.Command{
-	Name:    "bridge",
-	Usage:   "Bridge two call control calls.",
-	Suggest: true,
+	Name:        "bridge",
+	Usage:       "Bridge two call control calls.",
+	Description: "Bridge two call control calls.\n\n**Expected Webhooks:**\n\n- `call.bridged` for Leg A\n- `call.bridged` for Leg B",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id-to-bridge",
@@ -516,7 +519,6 @@ var callsActionsBridge = cli.Command{
 		&requestflag.Flag[string]{
 			Name:     "call-control-id-to-bridge-with",
 			Usage:    "The Call Control ID of the call you want to bridge with, can't be used together with queue parameter or video_room_id parameter.",
-			Required: true,
 			BodyPath: "call_control_id",
 		},
 		&requestflag.Flag[string]{
@@ -634,9 +636,10 @@ var callsActionsBridge = cli.Command{
 }
 
 var callsActionsEnqueue = cli.Command{
-	Name:    "enqueue",
-	Usage:   "Places the call into a queue, where it waits until it is removed or bridged to\nanother leg. Queue behavior is configured through the request body.",
-	Suggest: true,
+	Name:        "enqueue",
+	Usage:       "Places the call into a queue, where it waits until it is removed or bridged to\nanother leg. Queue behavior is configured through the request body.",
+	Description: "Places the call into a queue, where it waits until it is removed or bridged to\nanother leg. Queue behavior is configured through the request body.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -682,9 +685,10 @@ var callsActionsEnqueue = cli.Command{
 }
 
 var callsActionsGather = cli.Command{
-	Name:    "gather",
-	Usage:   "Gather DTMF signals to build interactive menus.",
-	Suggest: true,
+	Name:        "gather",
+	Usage:       "Gather DTMF signals to build interactive menus.",
+	Description: "Gather DTMF signals to build interactive menus.\n\nYou can pass a list of valid digits. The `Answer` command must be issued before\nthe `gather` command.\n\n**Expected Webhooks:**\n\n- `call.dtmf.received` (you may receive many of these webhooks)\n- `call.gather.ended`",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -754,9 +758,10 @@ var callsActionsGather = cli.Command{
 }
 
 var callsActionsGatherUsingAI = requestflag.WithInnerFlags(cli.Command{
-	Name:    "gather-using-ai",
-	Usage:   "Gather parameters defined in the request payload using a voice assistant.",
-	Suggest: true,
+	Name:        "gather-using-ai",
+	Usage:       "Gather parameters defined in the request payload using a voice assistant.",
+	Description: "Gather parameters defined in the request payload using a voice assistant.\n\nYou can pass parameters described as a JSON Schema object and the voice\nassistant will attempt to gather these informations.\n\n**Expected Webhooks:**\n\n- [`call.conversation.created`](/api-reference/callbacks/call-conversation-created)\n  includes `conversation_id` during startup\n- `call.ai_gather.ended`\n- `call.conversation.ended`\n- `call.ai_gather.partial_results` (if `send_partial_results` is set to `true`)\n- `call.ai_gather.message_history_updated` (if `send_message_history_updates` is\n  set to `true`)",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -810,6 +815,11 @@ var callsActionsGatherUsingAI = requestflag.WithInnerFlags(cli.Command{
 			Usage:    "The message history you want the voice assistant to be aware of, this can be useful to keep the context of the conversation, or to pass additional information to the voice assistant.",
 			BodyPath: "message_history",
 		},
+		&requestflag.Flag[string]{
+			Name:     "pronunciation-dict-id",
+			Usage:    "The ID of a pronunciation dictionary to use for this gather.",
+			BodyPath: "pronunciation_dict_id",
+		},
 		&requestflag.Flag[bool]{
 			Name:     "send-message-history-updates",
 			Usage:    "Default is `false`. If set to `true`, the voice assistant will send updates to the message history via the `call.ai_gather.message_history_updated` callback in real time as the message history is updated.",
@@ -819,6 +829,11 @@ var callsActionsGatherUsingAI = requestflag.WithInnerFlags(cli.Command{
 			Name:     "send-partial-results",
 			Usage:    "Default is `false`. If set to `true`, the voice assistant will send partial results via the `call.ai_gather.partial_results` callback in real time as individual fields are gathered. If set to `false`, the voice assistant will only send the final result via the `call.ai_gather.ended` callback.",
 			BodyPath: "send_partial_results",
+		},
+		&requestflag.Flag[int64]{
+			Name:     "timeout-millis",
+			Usage:    "Override the time to wait for the user response (in milliseconds).",
+			BodyPath: "timeout_millis",
 		},
 		&requestflag.Flag[map[string]any]{
 			Name:     "transcription",
@@ -833,7 +848,7 @@ var callsActionsGatherUsingAI = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:     "voice",
-			Usage:    "The voice to be used by the voice assistant. Currently we support ElevenLabs, Telnyx and AWS voices.\n\n **Supported Providers:**\n- **AWS:** Use `AWS.Polly.<VoiceId>` (e.g., `AWS.Polly.Joanna`). For neural voices, which provide more realistic, human-like speech, append `-Neural` to the `VoiceId` (e.g., `AWS.Polly.Joanna-Neural`). Check the [available voices](https://docs.aws.amazon.com/polly/latest/dg/available-voices.html) for compatibility.\n- **Azure:** Use `Azure.<VoiceId>` (e.g., `Azure.en-CA-ClaraNeural`, `Azure.en-CA-LiamNeural`, `Azure.en-US-BrianMultilingualNeural`, `Azure.en-US-Ava:DragonHDLatestNeural`). For a complete list of voices, go to [Azure Voice Gallery](https://speech.microsoft.com/portal/voicegallery).\n- **ElevenLabs:** Use `ElevenLabs.<ModelId>.<VoiceId>` (e.g., `ElevenLabs.BaseModel.John`). The `ModelId` part is optional. To use ElevenLabs, you must provide your ElevenLabs API key as an integration secret under `\"voice_settings\": {\"api_key_ref\": \"<secret_id>\"}`. See [integration secrets documentation](https://developers.telnyx.com/api/secrets-manager/integration-secrets/create-integration-secret) for details. Check [available voices](https://elevenlabs.io/docs/api-reference/get-voices).\n - **Telnyx:** Use `Telnyx.<model_id>.<voice_id>`\n- **Inworld:** Use `Inworld.<ModelId>.<VoiceId>` (e.g., `Inworld.Mini.Loretta`, `Inworld.Max.Oliver`, `Inworld.TTS2.Loretta`). Supported models: `Mini`, `Max`, `TTS2`.\n- **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g., `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.\n- **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`). Supported model: `tts-rt-v2`. Browse the catalog via the [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices). Every voice speaks all supported languages; set `language` to the two-letter ISO 639-1 code of the text, for example `it`. SSML is not supported. Use `voice_settings` to configure `speed` (0.7 to 1.3) and `reduce_silence`.\n- **xAI:** Use `xAI.<VoiceId>` (e.g., `xAI.eve`). Available voices: `eve`, `ara`, `rex`, `sal`, `leo`.\n- **Humain:** Use `Humain.<VoiceId>` (e.g., `Humain.sara-ar`). Available voices: `sara-en`, `abdulaziz-en`, `sara-ar`, `abdulaziz-ar`, `nourah-ar`, `abdullah-ar`. Native Arabic (Saudi dialect) and English voices only — no `ModelId` segment.",
+			Usage:    "The voice to be used by the voice assistant. Currently we support ElevenLabs, Telnyx and AWS voices.\n\n **Supported Providers:**\n- **AWS:** Use `AWS.Polly.<VoiceId>` (e.g., `AWS.Polly.Joanna`). For neural voices, which provide more realistic, human-like speech, append `-Neural` to the `VoiceId` (e.g., `AWS.Polly.Joanna-Neural`). Check the [available voices](https://docs.aws.amazon.com/polly/latest/dg/available-voices.html) for compatibility.\n- **Azure:** Use `Azure.<VoiceId>` (e.g., `Azure.en-CA-ClaraNeural`, `Azure.en-CA-LiamNeural`, `Azure.en-US-BrianMultilingualNeural`, `Azure.en-US-Ava:DragonHDLatestNeural`). For a complete list of voices, go to [Azure Voice Gallery](https://speech.microsoft.com/portal/voicegallery).\n- **ElevenLabs:** Use `ElevenLabs.<ModelId>.<VoiceId>` (e.g., `ElevenLabs.BaseModel.John`). The `ModelId` part is optional. To use ElevenLabs, you must provide your ElevenLabs API key as an integration secret under `\"voice_settings\": {\"api_key_ref\": \"<secret_id>\"}`. See [integration secrets documentation](https://developers.telnyx.com/api/secrets-manager/integration-secrets/create-integration-secret) for details. Check [available voices](https://elevenlabs.io/docs/api-reference/get-voices).\n - **Telnyx:** Use `Telnyx.<model_id>.<voice_id>`\n- **Inworld:** Use `Inworld.<ModelId>.<VoiceId>` (e.g., `Inworld.Mini.Loretta`, `Inworld.Max.Oliver`, `Inworld.TTS2.Loretta`). Supported models: `Mini`, `Max`, `TTS2`.\n- **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g., `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s3-pro`, `s2.1-pro`, `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.\n- **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`). Supported model: `tts-rt-v2`. Browse the catalog via the [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices). Every voice speaks all supported languages; set `language` to the two-letter ISO 639-1 code of the text, for example `it`. SSML is not supported. Use `voice_settings` to configure `speed` (0.7 to 1.3) and `reduce_silence`.\n- **xAI:** Use `xAI.<VoiceId>` (e.g., `xAI.eve`). Available voices: `eve`, `ara`, `rex`, `sal`, `leo`.\n- **Humain:** Use `Humain.<VoiceId>` (e.g., `Humain.sara-ar`). Available voices: `sara-en`, `abdulaziz-en`, `sara-ar`, `abdulaziz-ar`, `nourah-ar`, `abdullah-ar`. Native Arabic (Saudi dialect) and English voices only — no `ModelId` segment.",
 			Default:  "Telnyx.KokoroTTS.af",
 			BodyPath: "voice",
 		},
@@ -895,21 +910,22 @@ var callsActionsGatherUsingAI = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.InnerFlag[string]{
 			Name:       "transcription.language",
-			Usage:      "The language of the audio to be transcribed. If not set, or if set to `auto`, supported models will automatically detect the language. Supported and meaningful values depend on the selected transcription `model`. For `deepgram/flux`, supported values are: `auto` (Telnyx language detection controls the language hint), `multi` (no language hint), and language-specific hints `en`, `es`, `fr`, `de`, `hi`, `ru`, `pt`, `ja`, `it`, and `nl`. For `soniox/stt-rt-v4` and `soniox/stt-rt-v6`, `auto` omits the language hint and lets Soniox auto-detect; ISO 639-1 codes (e.g. `en`, `es`) bias detection toward that language. For `assemblyai/universal-3-6-pro` (and its legacy aliases `assemblyai/universal-3-5-pro` and `assemblyai/universal-streaming`), `auto` (or unset) enables native multilingual code-switching; language codes (`en`, `es`, `de`, `fr`, `pt`, `it`, `tr`, `nl`, `sv`, `no`, `da`, `fi`, `hi`, `vi`, `ar`, `he`, `ja`, `zh`, `ur`, `ru`, `ko`, `ca`, `gl`, `ro`, `et`, `fa`, `yue`, `af`, `mr`, `zu`, `xh`, `nn`) bias the session to that language. For `humain/realtime`, supported values are `ar`, `en`, `codeswitch` (Arabic/English code-switching), and `auto` (resolves server-side to code-switching). Unlike other models, `humain/realtime` does not fall back to `auto` when `language` is omitted — omitting it applies `en` instead. For `reson8/turns`, supported values are `auto` (or unset) for automatic language detection, and the language codes `nl`, `en`, `fr`, `fy`, `de`, `it`, `pl`, `pt`, `es`, and `sv` to fix the transcription language. For `cohere/ar-stt`, supported values are `ar` and `en`; unlike other models, this model does not auto-detect and defaults to `ar` when `language` is omitted. For `speechmatics/linden-1`, there is no auto-detect; set a code from Speechmatics' Realtime language list (see `SpeechmaticsTranscriptionLanguage`); unset defaults to `en`, while an explicit `auto`, `auto_beta`, or `multi` is rejected (unlike `speechmatics/standard`, which defaults to `en`).",
+			Usage:      "The language of the audio to be transcribed. If not set, or if set to `auto`, supported models will automatically detect the language. Supported and meaningful values depend on the selected transcription `model`. For `deepgram/flux`, supported values are: `auto` (Telnyx language detection controls the language hint), `multi` (no language hint), and language-specific hints `en`, `es`, `fr`, `de`, `hi`, `ru`, `pt`, `ja`, `it`, and `nl`. For `soniox/stt-rt-v4` and `soniox/stt-rt-v6`, `auto` omits the language hint and lets Soniox auto-detect; ISO 639-1 codes (e.g. `en`, `es`) bias detection toward that language. For `assemblyai/stt-3-7-realtime-agent` (and its legacy aliases `assemblyai/universal-3-6-pro`, `assemblyai/universal-3-5-pro`, and `assemblyai/universal-streaming`), `auto` (or unset) enables native multilingual code-switching; language codes (`en`, `es`, `de`, `fr`, `pt`, `it`, `tr`, `nl`, `sv`, `no`, `da`, `fi`, `hi`, `vi`, `ar`, `he`, `ja`, `zh`, `ur`, `ru`, `ko`, `ca`, `gl`, `ro`, `et`, `fa`, `yue`, `af`, `mr`, `zu`, `xh`, `nn`) bias the session to that language. For `humain/realtime`, supported values are `ar`, `en`, `codeswitch` (Arabic/English code-switching), and `auto` (resolves server-side to code-switching). Unlike other models, `humain/realtime` does not fall back to `auto` when `language` is omitted — omitting it applies `en` instead. For `reson8/turns`, supported values are `auto` (or unset) for automatic language detection, and the language codes `nl`, `en`, `fr`, `fy`, `de`, `it`, `pl`, `pt`, `es`, and `sv` to fix the transcription language. For `cohere/ar-stt`, supported values are `ar` and `en`; unlike other models, this model does not auto-detect and defaults to `ar` when `language` is omitted. For `speechmatics/linden-1`, there is no auto-detect; set a code from Speechmatics' Realtime language list (see `SpeechmaticsTranscriptionLanguage`); unset defaults to `en`, while an explicit `auto`, `auto_beta`, or `multi` is rejected (unlike `speechmatics/standard`, which defaults to `en`). For `fish/transcribe-stream-2`, supported values are `auto` (or unset) and `ar`, `cs`, `da`, `de`, `el`, `en`, `es`, `fa`, `fi`, `fr`, `hi`, `hu`, `id`, `it`, `ja`, `ko`, `mk`, `ms`, `nl`, `pl`, `pt`, `ro`, `ru`, `sv`, `th`, `tl`, `tr`, `vi`, `zh`; Fish Audio detects the language of each turn, so a code is validated but does not change recognition.",
 			InnerField: "language",
 		},
 		&requestflag.InnerFlag[string]{
 			Name:       "transcription.model",
-			Usage:      "The speech to text model to be used by the voice assistant. Supported models include:\n\n- `deepgram/flux` (or `flux`) for live streaming turn-taking.\n- `deepgram/nova-3` and `deepgram/nova-2` for live streaming transcription.\n- `speechmatics/standard` and `speechmatics/enhanced` for live streaming transcription.\n- `speechmatics/linden-1` (preview, vendor-hosted) for live streaming transcription; no auto-detect, so set `language` from Speechmatics' Realtime language list (defaults to `en`).\n- `assemblyai/universal-3-6-pro` (AssemblyAI Universal-3.6 Pro) for live streaming transcription. The legacy aliases `assemblyai/universal-3-5-pro` and `assemblyai/universal-streaming` are still accepted and run the same Universal-3.6 Pro model.\n- `xai/grok-stt` for live streaming transcription.\n- `soniox/stt-rt-v4` and `soniox/stt-rt-v6` for live streaming multilingual transcription with automatic language detection.\n- `nvidia/parakeet-v3` for multilingual transcription with automatic language detection.\n- `omi-health/omi-med-stt-v1` for English-only medical transcription (Parakeet-based).\n- `humain/realtime` for live streaming transcription with native Arabic and Arabic/English code-switching support.\n- `reson8/turns` for live streaming turn-based transcription of 10 European languages with automatic language detection.\n- `cohere/ar-stt` for non-streaming Arabic and English transcription.\n- `azure/fast` and `azure/realtime`; Azure models require `region`, and unsupported regions require `api_key_ref`.\n- `google/latest_long` for non-streaming multilingual transcription.\n- `distil-whisper/distil-large-v2` for lower-latency English-only non-streaming transcription.\n- `openai/whisper-large-v3-turbo` for multilingual non-streaming transcription with automatic language detection.\n- Any other `model` is the name of a community STT engine published by another organization or registered by you (its default model is used), or `<engine>/<model>` for one of that engine's own models, called with your own key (`api_key_ref`, required). See [Community STT engines](/docs/voice/stt/community-engines).",
+			Usage:      "The speech to text model to be used by the voice assistant. Supported models include:\n\n- `deepgram/flux` (or `flux`) for live streaming turn-taking.\n- `deepgram/nova-3` and `deepgram/nova-2` for live streaming transcription.\n- `speechmatics/standard` and `speechmatics/enhanced` for live streaming transcription.\n- `speechmatics/linden-1` (preview, vendor-hosted) for live streaming transcription; no auto-detect, so set `language` from Speechmatics' Realtime language list (defaults to `en`).\n- `assemblyai/stt-3-7-realtime-agent` (AssemblyAI STT-3.7 Realtime Agent) for live streaming transcription. The legacy aliases `assemblyai/universal-3-6-pro`, `assemblyai/universal-3-5-pro`, and `assemblyai/universal-streaming` are still accepted and run the same STT-3.7 Realtime Agent model.\n- `xai/grok-stt` for live streaming transcription.\n- `soniox/stt-rt-v4` and `soniox/stt-rt-v6` for live streaming multilingual transcription with automatic language detection.\n- `nvidia/parakeet-v3` for multilingual transcription with automatic language detection.\n- `omi-health/omi-med-stt-v1` for English-only medical transcription (Parakeet-based).\n- `humain/realtime` for live streaming transcription with native Arabic and Arabic/English code-switching support.\n- `reson8/turns` for live streaming turn-based transcription of 10 European languages with automatic language detection.\n- `fish/transcribe-stream-2` for live streaming turn-based transcription with automatic language detection across 29 languages.\n- `cohere/ar-stt` for non-streaming Arabic and English transcription.\n- `azure/fast` and `azure/realtime`; Azure models require `region`, and unsupported regions require `api_key_ref`.\n- `google/latest_long` for non-streaming multilingual transcription.\n- `distil-whisper/distil-large-v2` for lower-latency English-only non-streaming transcription.\n- `openai/whisper-large-v3-turbo` for multilingual non-streaming transcription with automatic language detection.\n- Any other `model` is the name of a community STT engine published by another organization or registered by you (its default model is used), or `<engine>/<model>` for one of that engine's own models, called with your own key (`api_key_ref`, required). See [Community STT engines](/docs/voice/stt/community-engines).",
 			InnerField: "model",
 		},
 	},
 })
 
 var callsActionsGatherUsingAudio = cli.Command{
-	Name:    "gather-using-audio",
-	Usage:   "Play an audio file on the call until the required DTMF signals are gathered to\nbuild interactive menus.",
-	Suggest: true,
+	Name:        "gather-using-audio",
+	Usage:       "Play an audio file on the call until the required DTMF signals are gathered to\nbuild interactive menus.",
+	Description: "Play an audio file on the call until the required DTMF signals are gathered to\nbuild interactive menus.\n\nYou can pass a list of valid digits along with an 'invalid_audio_url', which\nwill be played back at the beginning of each prompt. Playback will be\ninterrupted when a DTMF signal is received. The\n`Answer command must be issued before the `gather_using_audio` command.\n\n**Expected Webhooks:**\n\n- `call.playback.started`\n- `call.playback.ended`\n- `call.dtmf.received` (you may receive many of these webhooks)\n- `call.gather.ended`",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -994,9 +1010,10 @@ var callsActionsGatherUsingAudio = cli.Command{
 }
 
 var callsActionsGatherUsingSpeak = cli.Command{
-	Name:    "gather-using-speak",
-	Usage:   "Convert text to speech and play it on the call until the required DTMF signals\nare gathered to build interactive menus.",
-	Suggest: true,
+	Name:        "gather-using-speak",
+	Usage:       "Convert text to speech and play it on the call until the required DTMF signals\nare gathered to build interactive menus.",
+	Description: "Convert text to speech and play it on the call until the required DTMF signals\nare gathered to build interactive menus.\n\nYou can pass a list of valid digits along with an 'invalid_payload', which will\nbe played back at the beginning of each prompt. Speech will be interrupted when\na DTMF signal is received. The `Answer` command must be issued before the\n`gather_using_speak` command.\n\n**Expected Webhooks:**\n\n- `call.dtmf.received` (you may receive many of these webhooks)\n- `call.gather.ended`",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -1011,7 +1028,7 @@ var callsActionsGatherUsingSpeak = cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:     "voice",
-			Usage:    "Specifies the voice used in speech synthesis.\n\n- Define voices using the format `<Provider>.<Model>.<VoiceId>`. Specifying only the provider will give default values for voice_id and model_id.\n\n **Supported Providers:**\n- **AWS:** Use `AWS.Polly.<VoiceId>` (e.g., `AWS.Polly.Joanna`). For neural voices, which provide more realistic, human-like speech, append `-Neural` to the `VoiceId` (e.g., `AWS.Polly.Joanna-Neural`). Check the [available voices](https://docs.aws.amazon.com/polly/latest/dg/available-voices.html) for compatibility.\n- **Azure:** Use `Azure.<VoiceId>` (e.g., `Azure.en-CA-ClaraNeural`, `Azure.en-US-BrianMultilingualNeural`, `Azure.en-US-Ava:DragonHDLatestNeural`). For a complete list of voices, go to [Azure Voice Gallery](https://speech.microsoft.com/portal/voicegallery). Use `voice_settings` to configure custom deployments, regions, or API keys.\n- **ElevenLabs:** Use `ElevenLabs.<ModelId>.<VoiceId>` (e.g., `ElevenLabs.eleven_multilingual_v2.21m00Tcm4TlvDq8ikWAM`). The `ModelId` part is optional. To use ElevenLabs, you must provide your ElevenLabs API key as an integration identifier secret in `\"voice_settings\": {\"api_key_ref\": \"<secret_identifier>\"}`. See [integration secrets documentation](https://developers.telnyx.com/api/secrets-manager/integration-secrets/create-integration-secret) for details. Check [available voices](https://elevenlabs.io/docs/api-reference/get-voices).\n- **Telnyx:** Use `Telnyx.<model_id>.<voice_id>` (e.g., `Telnyx.KokoroTTS.af`). Use `voice_settings` to configure voice_speed and other synthesis parameters. `Bayan` provides Arabic (multiple dialects) and English voices (e.g., `Telnyx.Bayan.Ahmed`, `Telnyx.Bayan.Amanda`). `Sukhan` provides Urdu voices (e.g., `Telnyx.Sukhan.urdu-professor`); `voice_speed` is not supported.\n- **Minimax:** Use `Minimax.<ModelId>.<VoiceId>` (e.g., `Minimax.speech-02-hd.Wise_Woman`). Supported models: `speech-02-turbo`, `speech-02-hd`, `speech-2.6-turbo`, `speech-2.8-turbo`. Use `voice_settings` to configure speed, volume, pitch, and language_boost.\n- **Resemble:** Use `Resemble.<ModelId>.<VoiceId>` (e.g., `Resemble.Turbo.Aaron_en-US`). Supported models: `Pro`, `Turbo`, `Urdu`. `<VoiceId>` is a stock voice name or the ID of a Resemble voice clone. Use `voice_settings` to configure precision, sample_rate, and format.\n- **Inworld:** Use `Inworld.<ModelId>.<VoiceId>` (e.g., `Inworld.Mini.Loretta`, `Inworld.Max.Oliver`, `Inworld.TTS2.Loretta`). Supported models: `Mini`, `Max`, `TTS2`. Use `voice_settings` to configure `delivery_mode` (`STABLE`, `BALANCED`, `CREATIVE`), supported by `TTS2` only.\n- **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g., `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.\n- **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`). Supported model: `tts-rt-v2`. Browse the catalog via the [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices). Every voice speaks all supported languages; set `language` to the two-letter ISO 639-1 code of the text, for example `it`. SSML is not supported. Use `voice_settings` to configure `speed` (0.7 to 1.3) and `reduce_silence`.\n- **xAI:** Use `xAI.<VoiceId>` (e.g., `xAI.eve`). Available voices: `eve`, `ara`, `rex`, `sal`, `leo`.\n- **Humain:** Use `Humain.<VoiceId>` (e.g., `Humain.sara-ar`). Available voices: `sara-en`, `abdulaziz-en`, `sara-ar`, `abdulaziz-ar`, `nourah-ar`, `abdullah-ar`. Native Arabic (Saudi dialect) and English voices only — no `ModelId` segment.\n\nFor service_level basic, you may define the gender of the speaker (male or female).",
+			Usage:    "Specifies the voice used in speech synthesis.\n\n- Define voices using the format `<Provider>.<Model>.<VoiceId>`. Specifying only the provider will give default values for voice_id and model_id.\n\n **Supported Providers:**\n- **AWS:** Use `AWS.Polly.<VoiceId>` (e.g., `AWS.Polly.Joanna`). For neural voices, which provide more realistic, human-like speech, append `-Neural` to the `VoiceId` (e.g., `AWS.Polly.Joanna-Neural`). Check the [available voices](https://docs.aws.amazon.com/polly/latest/dg/available-voices.html) for compatibility.\n- **Azure:** Use `Azure.<VoiceId>` (e.g., `Azure.en-CA-ClaraNeural`, `Azure.en-US-BrianMultilingualNeural`, `Azure.en-US-Ava:DragonHDLatestNeural`). For a complete list of voices, go to [Azure Voice Gallery](https://speech.microsoft.com/portal/voicegallery). Use `voice_settings` to configure custom deployments, regions, or API keys.\n- **ElevenLabs:** Use `ElevenLabs.<ModelId>.<VoiceId>` (e.g., `ElevenLabs.eleven_multilingual_v2.21m00Tcm4TlvDq8ikWAM`). The `ModelId` part is optional. To use ElevenLabs, you must provide your ElevenLabs API key as an integration identifier secret in `\"voice_settings\": {\"api_key_ref\": \"<secret_identifier>\"}`. See [integration secrets documentation](https://developers.telnyx.com/api/secrets-manager/integration-secrets/create-integration-secret) for details. Check [available voices](https://elevenlabs.io/docs/api-reference/get-voices).\n- **Telnyx:** Use `Telnyx.<model_id>.<voice_id>` (e.g., `Telnyx.KokoroTTS.af`). Use `voice_settings` to configure voice_speed and other synthesis parameters. `Bayan` provides Arabic (multiple dialects) and English voices (e.g., `Telnyx.Bayan.Ahmed`, `Telnyx.Bayan.Amanda`). `Sukhan` provides Urdu voices (e.g., `Telnyx.Sukhan.urdu-professor`); `voice_speed` is not supported.\n- **Minimax:** Use `Minimax.<ModelId>.<VoiceId>` (e.g., `Minimax.speech-02-hd.Wise_Woman`). Supported models: `speech-02-turbo`, `speech-02-hd`, `speech-2.6-turbo`, `speech-2.8-turbo`. Use `voice_settings` to configure speed, volume, pitch, and language_boost.\n- **Resemble:** Use `Resemble.<ModelId>.<VoiceId>` (e.g., `Resemble.Turbo.Aaron_en-US`). Supported models: `Pro`, `Turbo`, `Urdu`. `<VoiceId>` is a stock voice name or the ID of a Resemble voice clone. Use `voice_settings` to configure precision, sample_rate, and format.\n- **Inworld:** Use `Inworld.<ModelId>.<VoiceId>` (e.g., `Inworld.Mini.Loretta`, `Inworld.Max.Oliver`, `Inworld.TTS2.Loretta`). Supported models: `Mini`, `Max`, `TTS2`. Use `voice_settings` to configure `delivery_mode` (`STABLE`, `BALANCED`, `CREATIVE`), supported by `TTS2` only.\n- **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g., `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s3-pro`, `s2.1-pro`, `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.\n- **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`). Supported model: `tts-rt-v2`. Browse the catalog via the [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices). Every voice speaks all supported languages; set `language` to the two-letter ISO 639-1 code of the text, for example `it`. SSML is not supported. Use `voice_settings` to configure `speed` (0.7 to 1.3) and `reduce_silence`.\n- **xAI:** Use `xAI.<VoiceId>` (e.g., `xAI.eve`). Available voices: `eve`, `ara`, `rex`, `sal`, `leo`.\n- **Humain:** Use `Humain.<VoiceId>` (e.g., `Humain.sara-ar`). Available voices: `sara-en`, `abdulaziz-en`, `sara-ar`, `abdulaziz-ar`, `nourah-ar`, `abdullah-ar`. Native Arabic (Saudi dialect) and English voices only — no `ModelId` segment.\n\nFor service_level basic, you may define the gender of the speaker (male or female).",
 			Required: true,
 			BodyPath: "voice",
 		},
@@ -1100,9 +1117,10 @@ var callsActionsGatherUsingSpeak = cli.Command{
 }
 
 var callsActionsHangup = requestflag.WithInnerFlags(cli.Command{
-	Name:    "hangup",
-	Usage:   "Hang up the call.",
-	Suggest: true,
+	Name:        "hangup",
+	Usage:       "Hang up the call.",
+	Description: "Hang up the call.\n\n**Expected Webhooks:**\n\n- `call.hangup`\n- `call.recording.saved`",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -1148,9 +1166,10 @@ var callsActionsHangup = requestflag.WithInnerFlags(cli.Command{
 })
 
 var callsActionsJoinAIAssistant = requestflag.WithInnerFlags(cli.Command{
-	Name:    "join-ai-assistant",
-	Usage:   "Add a participant to an existing AI assistant conversation. Use this command to\nbring an additional call leg into a running AI conversation.",
-	Suggest: true,
+	Name:        "join-ai-assistant",
+	Usage:       "Add a participant to an existing AI assistant conversation. Use this command to\nbring an additional call leg into a running AI conversation.",
+	Description: "Add a participant to an existing AI assistant conversation. Use this command to\nbring an additional call leg into a running AI conversation.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -1207,9 +1226,10 @@ var callsActionsJoinAIAssistant = requestflag.WithInnerFlags(cli.Command{
 })
 
 var callsActionsLeaveQueue = cli.Command{
-	Name:    "leave-queue",
-	Usage:   "Removes the call from the queue it is currently waiting in. The call remains\nactive and can be directed with further call commands.",
-	Suggest: true,
+	Name:        "leave-queue",
+	Usage:       "Removes the call from the queue it is currently waiting in. The call remains\nactive and can be directed with further call commands.",
+	Description: "Removes the call from the queue it is currently waiting in. The call remains\nactive and can be directed with further call commands.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -1232,9 +1252,10 @@ var callsActionsLeaveQueue = cli.Command{
 }
 
 var callsActionsPauseRecording = cli.Command{
-	Name:    "pause-recording",
-	Usage:   "Pause recording the call. Recording can be resumed via Resume recording command.",
-	Suggest: true,
+	Name:        "pause-recording",
+	Usage:       "Pause recording the call. Recording can be resumed via Resume recording command.",
+	Description: "Pause recording the call. Recording can be resumed via Resume recording command.\n\n**Expected Webhooks:**\n\nThere are no webhooks associated with this command.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -1262,9 +1283,10 @@ var callsActionsPauseRecording = cli.Command{
 }
 
 var callsActionsPay = requestflag.WithInnerFlags(cli.Command{
-	Name:    "pay",
-	Usage:   "Collect payment details from the caller using DTMF and either charge or tokenize\nthe payment method through a configured Pay connector. Pay pauses active call\nrecordings while sensitive payment details are collected.",
-	Suggest: true,
+	Name:        "pay",
+	Usage:       "Collect payment details from the caller using DTMF and either charge or tokenize\nthe payment method through a configured Pay connector. Pay pauses active call\nrecordings while sensitive payment details are collected.",
+	Description: "Collect payment details from the caller using DTMF and either charge or tokenize\nthe payment method through a configured Pay connector. Pay pauses active call\nrecordings while sensitive payment details are collected.\n\nWhen `payment_token` is supplied, the DTMF collection steps are skipped and the\nexisting token is sent to the connector.\n\n**Expected Webhooks:**\n\n- `call.payment.progress`\n- `call.payment.completed`\n- `call.speak.failed` (only when a prompt cannot be played)\n\n**Test mode card numbers:** `4111111111111111` (Visa), `5555555555554444`\n(Mastercard), `378282246310005` (American Express), `6011111111111117`\n(Discover), `3065930009020004` (Diners Club), `3566002020360505` (JCB),\n`6200000000000005` (UnionPay), and `6771798021000008` (Maestro). Test-mode\nconnectors reject other card numbers before contacting the configured processor.\nThe UnionPay and Maestro numbers are accepted for processor testing, but Pay\ncurrently does not emit a card type for them.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -1438,9 +1460,10 @@ var callsActionsPay = requestflag.WithInnerFlags(cli.Command{
 })
 
 var callsActionsRefer = requestflag.WithInnerFlags(cli.Command{
-	Name:    "refer",
-	Usage:   "Initiate a SIP Refer on a Call Control call. You can initiate a SIP Refer at any\npoint in the duration of a call.",
-	Suggest: true,
+	Name:        "refer",
+	Usage:       "Initiate a SIP Refer on a Call Control call. You can initiate a SIP Refer at any\npoint in the duration of a call.",
+	Description: "Initiate a SIP Refer on a Call Control call. You can initiate a SIP Refer at any\npoint in the duration of a call.\n\n**Expected Webhooks:**\n\n- `call.refer.started`\n- `call.refer.completed`\n- `call.refer.failed`",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -1514,9 +1537,10 @@ var callsActionsRefer = requestflag.WithInnerFlags(cli.Command{
 })
 
 var callsActionsReject = cli.Command{
-	Name:    "reject",
-	Usage:   "Reject an incoming call.",
-	Suggest: true,
+	Name:        "reject",
+	Usage:       "Reject an incoming call.",
+	Description: "Reject an incoming call.\n\n**Expected Webhooks:**\n\n- `call.hangup`",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -1545,9 +1569,10 @@ var callsActionsReject = cli.Command{
 }
 
 var callsActionsResumeRecording = cli.Command{
-	Name:    "resume-recording",
-	Usage:   "Resume recording the call.",
-	Suggest: true,
+	Name:        "resume-recording",
+	Usage:       "Resume recording the call.",
+	Description: "Resume recording the call.\n\n**Expected Webhooks:**\n\nThere are no webhooks associated with this command.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -1575,9 +1600,10 @@ var callsActionsResumeRecording = cli.Command{
 }
 
 var callsActionsSendDtmf = cli.Command{
-	Name:    "send-dtmf",
-	Usage:   "Sends DTMF tones from this leg. DTMF tones will be heard by the other end of the\ncall.",
-	Suggest: true,
+	Name:        "send-dtmf",
+	Usage:       "Sends DTMF tones from this leg. DTMF tones will be heard by the other end of the\ncall.",
+	Description: "Sends DTMF tones from this leg. DTMF tones will be heard by the other end of the\ncall.\n\n**Expected Webhooks:**\n\nThere are no webhooks associated with this command.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -1612,9 +1638,10 @@ var callsActionsSendDtmf = cli.Command{
 }
 
 var callsActionsSendSipInfo = cli.Command{
-	Name:    "send-sip-info",
-	Usage:   "Sends SIP info from this leg.",
-	Suggest: true,
+	Name:        "send-sip-info",
+	Usage:       "Sends SIP info from this leg.",
+	Description: "Sends SIP info from this leg.\n\n**Expected Webhooks:**\n\n- `call.sip_info.received` (to be received on the target call leg)",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -1649,9 +1676,10 @@ var callsActionsSendSipInfo = cli.Command{
 }
 
 var callsActionsSpeak = cli.Command{
-	Name:    "speak",
-	Usage:   "Convert text to speech and play it back on the call. If multiple speak text\ncommands are issued consecutively, the audio files will be placed in a queue\nawaiting playback.",
-	Suggest: true,
+	Name:        "speak",
+	Usage:       "Convert text to speech and play it back on the call. If multiple speak text\ncommands are issued consecutively, the audio files will be placed in a queue\nawaiting playback.",
+	Description: "Convert text to speech and play it back on the call. If multiple speak text\ncommands are issued consecutively, the audio files will be placed in a queue\nawaiting playback.\n\n**Expected Webhooks:**\n\n- `call.speak.started`\n- `call.speak.ended`",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -1666,7 +1694,7 @@ var callsActionsSpeak = cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:     "voice",
-			Usage:    "Specifies the voice used in speech synthesis.\n\n- Define voices using the format `<Provider>.<Model>.<VoiceId>`. Specifying only the provider will give default values for voice_id and model_id.\n\n **Supported Providers:**\n- **AWS:** Use `AWS.Polly.<VoiceId>` (e.g., `AWS.Polly.Joanna`). For neural voices, which provide more realistic, human-like speech, append `-Neural` to the `VoiceId` (e.g., `AWS.Polly.Joanna-Neural`). Check the [available voices](https://docs.aws.amazon.com/polly/latest/dg/available-voices.html) for compatibility.\n- **Azure:** Use `Azure.<VoiceId>` (e.g., `Azure.en-CA-ClaraNeural`, `Azure.en-US-BrianMultilingualNeural`, `Azure.en-US-Ava:DragonHDLatestNeural`). For a complete list of voices, go to [Azure Voice Gallery](https://speech.microsoft.com/portal/voicegallery). Use `voice_settings` to configure custom deployments, regions, or API keys.\n- **ElevenLabs:** Use `ElevenLabs.<ModelId>.<VoiceId>` (e.g., `ElevenLabs.eleven_multilingual_v2.21m00Tcm4TlvDq8ikWAM`). The `ModelId` part is optional. To use ElevenLabs, you must provide your ElevenLabs API key as an integration identifier secret in `\"voice_settings\": {\"api_key_ref\": \"<secret_identifier>\"}`. See [integration secrets documentation](https://developers.telnyx.com/api/secrets-manager/integration-secrets/create-integration-secret) for details. Check [available voices](https://elevenlabs.io/docs/api-reference/get-voices).\n- **Telnyx:** Use `Telnyx.<model_id>.<voice_id>` (e.g., `Telnyx.KokoroTTS.af`). Use `voice_settings` to configure voice_speed and other synthesis parameters. `Bayan` provides Arabic (multiple dialects) and English voices (e.g., `Telnyx.Bayan.Ahmed`, `Telnyx.Bayan.Amanda`). `Sukhan` provides Urdu voices (e.g., `Telnyx.Sukhan.urdu-professor`); `voice_speed` is not supported.\n- **Minimax:** Use `Minimax.<ModelId>.<VoiceId>` (e.g., `Minimax.speech-02-hd.Wise_Woman`). Supported models: `speech-02-turbo`, `speech-02-hd`, `speech-2.6-turbo`, `speech-2.8-turbo`. Use `voice_settings` to configure speed, volume, pitch, and language_boost.\n- **Resemble:** Use `Resemble.<ModelId>.<VoiceId>` (e.g., `Resemble.Turbo.Aaron_en-US`). Supported models: `Pro`, `Turbo`, `Urdu`. `<VoiceId>` is a stock voice name or the ID of a Resemble voice clone. Use `voice_settings` to configure precision, sample_rate, and format.\n- **Inworld:** Use `Inworld.<ModelId>.<VoiceId>` (e.g., `Inworld.Mini.Loretta`, `Inworld.Max.Oliver`, `Inworld.TTS2.Loretta`). Supported models: `Mini`, `Max`, `TTS2`. Use `voice_settings` to configure `delivery_mode` (`STABLE`, `BALANCED`, `CREATIVE`), supported by `TTS2` only.\n- **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g., `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.\n- **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`). Supported model: `tts-rt-v2`. Browse the catalog via the [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices). Every voice speaks all supported languages; set `language` to the two-letter ISO 639-1 code of the text, for example `it`. SSML is not supported. Use `voice_settings` to configure `speed` (0.7 to 1.3) and `reduce_silence`.\n- **xAI:** Use `xAI.<VoiceId>` (e.g., `xAI.eve`). Available voices: `eve`, `ara`, `rex`, `sal`, `leo`.\n- **Humain:** Use `Humain.<VoiceId>` (e.g., `Humain.sara-ar`). Available voices: `sara-en`, `abdulaziz-en`, `sara-ar`, `abdulaziz-ar`, `nourah-ar`, `abdullah-ar`. Native Arabic (Saudi dialect) and English voices only — no `ModelId` segment.\n\nFor service_level basic, you may define the gender of the speaker (male or female).",
+			Usage:    "Specifies the voice used in speech synthesis.\n\n- Define voices using the format `<Provider>.<Model>.<VoiceId>`. Specifying only the provider will give default values for voice_id and model_id.\n\n **Supported Providers:**\n- **AWS:** Use `AWS.Polly.<VoiceId>` (e.g., `AWS.Polly.Joanna`). For neural voices, which provide more realistic, human-like speech, append `-Neural` to the `VoiceId` (e.g., `AWS.Polly.Joanna-Neural`). Check the [available voices](https://docs.aws.amazon.com/polly/latest/dg/available-voices.html) for compatibility.\n- **Azure:** Use `Azure.<VoiceId>` (e.g., `Azure.en-CA-ClaraNeural`, `Azure.en-US-BrianMultilingualNeural`, `Azure.en-US-Ava:DragonHDLatestNeural`). For a complete list of voices, go to [Azure Voice Gallery](https://speech.microsoft.com/portal/voicegallery). Use `voice_settings` to configure custom deployments, regions, or API keys.\n- **ElevenLabs:** Use `ElevenLabs.<ModelId>.<VoiceId>` (e.g., `ElevenLabs.eleven_multilingual_v2.21m00Tcm4TlvDq8ikWAM`). The `ModelId` part is optional. To use ElevenLabs, you must provide your ElevenLabs API key as an integration identifier secret in `\"voice_settings\": {\"api_key_ref\": \"<secret_identifier>\"}`. See [integration secrets documentation](https://developers.telnyx.com/api/secrets-manager/integration-secrets/create-integration-secret) for details. Check [available voices](https://elevenlabs.io/docs/api-reference/get-voices).\n- **Telnyx:** Use `Telnyx.<model_id>.<voice_id>` (e.g., `Telnyx.KokoroTTS.af`). Use `voice_settings` to configure voice_speed and other synthesis parameters. `Bayan` provides Arabic (multiple dialects) and English voices (e.g., `Telnyx.Bayan.Ahmed`, `Telnyx.Bayan.Amanda`). `Sukhan` provides Urdu voices (e.g., `Telnyx.Sukhan.urdu-professor`); `voice_speed` is not supported.\n- **Minimax:** Use `Minimax.<ModelId>.<VoiceId>` (e.g., `Minimax.speech-02-hd.Wise_Woman`). Supported models: `speech-02-turbo`, `speech-02-hd`, `speech-2.6-turbo`, `speech-2.8-turbo`. Use `voice_settings` to configure speed, volume, pitch, and language_boost.\n- **Resemble:** Use `Resemble.<ModelId>.<VoiceId>` (e.g., `Resemble.Turbo.Aaron_en-US`). Supported models: `Pro`, `Turbo`, `Urdu`. `<VoiceId>` is a stock voice name or the ID of a Resemble voice clone. Use `voice_settings` to configure precision, sample_rate, and format.\n- **Inworld:** Use `Inworld.<ModelId>.<VoiceId>` (e.g., `Inworld.Mini.Loretta`, `Inworld.Max.Oliver`, `Inworld.TTS2.Loretta`). Supported models: `Mini`, `Max`, `TTS2`. Use `voice_settings` to configure `delivery_mode` (`STABLE`, `BALANCED`, `CREATIVE`), supported by `TTS2` only.\n- **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g., `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s3-pro`, `s2.1-pro`, `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.\n- **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`). Supported model: `tts-rt-v2`. Browse the catalog via the [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices). Every voice speaks all supported languages; set `language` to the two-letter ISO 639-1 code of the text, for example `it`. SSML is not supported. Use `voice_settings` to configure `speed` (0.7 to 1.3) and `reduce_silence`.\n- **xAI:** Use `xAI.<VoiceId>` (e.g., `xAI.eve`). Available voices: `eve`, `ara`, `rex`, `sal`, `leo`.\n- **Humain:** Use `Humain.<VoiceId>` (e.g., `Humain.sara-ar`). Available voices: `sara-en`, `abdulaziz-en`, `sara-ar`, `abdulaziz-ar`, `nourah-ar`, `abdullah-ar`. Native Arabic (Saudi dialect) and English voices only — no `ModelId` segment.\n\nFor service_level basic, you may define the gender of the speaker (male or female).",
 			Required: true,
 			BodyPath: "voice",
 		},
@@ -1723,9 +1751,10 @@ var callsActionsSpeak = cli.Command{
 }
 
 var callsActionsStartAIAssistant = requestflag.WithInnerFlags(cli.Command{
-	Name:    "start-ai-assistant",
-	Usage:   "Start an AI assistant on the call.",
-	Suggest: true,
+	Name:        "start-ai-assistant",
+	Usage:       "Start an AI assistant on the call.",
+	Description: "Start an AI assistant on the call.\n\n**Expected Webhooks:**\n\n- [`call.conversation.created`](/api-reference/callbacks/call-conversation-created)\n  includes `conversation_id` during startup\n- `call.conversation.ended`\n- `call.conversation_insights.generated`\n- [`call.conversation.messages_added`](/api-reference/callbacks/call-conversation-messages-added)\n  (if the assistant has `telephony_settings.send_conversation_message_events`\n  enabled)\n- `call.ai_gather.message_history_updated` (if `send_message_history_updates` is\n  set to `true`, or the assistant has\n  `telephony_settings.send_message_history_updates` enabled)",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -1897,21 +1926,22 @@ var callsActionsStartAIAssistant = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.InnerFlag[string]{
 			Name:       "transcription.language",
-			Usage:      "The language of the audio to be transcribed. If not set, or if set to `auto`, supported models will automatically detect the language. Supported and meaningful values depend on the selected transcription `model`. For `deepgram/flux`, supported values are: `auto` (Telnyx language detection controls the language hint), `multi` (no language hint), and language-specific hints `en`, `es`, `fr`, `de`, `hi`, `ru`, `pt`, `ja`, `it`, and `nl`. For `soniox/stt-rt-v4` and `soniox/stt-rt-v6`, `auto` omits the language hint and lets Soniox auto-detect; ISO 639-1 codes (e.g. `en`, `es`) bias detection toward that language. For `assemblyai/universal-3-6-pro` (and its legacy aliases `assemblyai/universal-3-5-pro` and `assemblyai/universal-streaming`), `auto` (or unset) enables native multilingual code-switching; language codes (`en`, `es`, `de`, `fr`, `pt`, `it`, `tr`, `nl`, `sv`, `no`, `da`, `fi`, `hi`, `vi`, `ar`, `he`, `ja`, `zh`, `ur`, `ru`, `ko`, `ca`, `gl`, `ro`, `et`, `fa`, `yue`, `af`, `mr`, `zu`, `xh`, `nn`) bias the session to that language. For `humain/realtime`, supported values are `ar`, `en`, `codeswitch` (Arabic/English code-switching), and `auto` (resolves server-side to code-switching). Unlike other models, `humain/realtime` does not fall back to `auto` when `language` is omitted — omitting it applies `en` instead. For `reson8/turns`, supported values are `auto` (or unset) for automatic language detection, and the language codes `nl`, `en`, `fr`, `fy`, `de`, `it`, `pl`, `pt`, `es`, and `sv` to fix the transcription language. For `cohere/ar-stt`, supported values are `ar` and `en`; unlike other models, this model does not auto-detect and defaults to `ar` when `language` is omitted. For `speechmatics/linden-1`, there is no auto-detect; set a code from Speechmatics' Realtime language list (see `SpeechmaticsTranscriptionLanguage`); unset defaults to `en`, while an explicit `auto`, `auto_beta`, or `multi` is rejected (unlike `speechmatics/standard`, which defaults to `en`).",
+			Usage:      "The language of the audio to be transcribed. If not set, or if set to `auto`, supported models will automatically detect the language. Supported and meaningful values depend on the selected transcription `model`. For `deepgram/flux`, supported values are: `auto` (Telnyx language detection controls the language hint), `multi` (no language hint), and language-specific hints `en`, `es`, `fr`, `de`, `hi`, `ru`, `pt`, `ja`, `it`, and `nl`. For `soniox/stt-rt-v4` and `soniox/stt-rt-v6`, `auto` omits the language hint and lets Soniox auto-detect; ISO 639-1 codes (e.g. `en`, `es`) bias detection toward that language. For `assemblyai/stt-3-7-realtime-agent` (and its legacy aliases `assemblyai/universal-3-6-pro`, `assemblyai/universal-3-5-pro`, and `assemblyai/universal-streaming`), `auto` (or unset) enables native multilingual code-switching; language codes (`en`, `es`, `de`, `fr`, `pt`, `it`, `tr`, `nl`, `sv`, `no`, `da`, `fi`, `hi`, `vi`, `ar`, `he`, `ja`, `zh`, `ur`, `ru`, `ko`, `ca`, `gl`, `ro`, `et`, `fa`, `yue`, `af`, `mr`, `zu`, `xh`, `nn`) bias the session to that language. For `humain/realtime`, supported values are `ar`, `en`, `codeswitch` (Arabic/English code-switching), and `auto` (resolves server-side to code-switching). Unlike other models, `humain/realtime` does not fall back to `auto` when `language` is omitted — omitting it applies `en` instead. For `reson8/turns`, supported values are `auto` (or unset) for automatic language detection, and the language codes `nl`, `en`, `fr`, `fy`, `de`, `it`, `pl`, `pt`, `es`, and `sv` to fix the transcription language. For `cohere/ar-stt`, supported values are `ar` and `en`; unlike other models, this model does not auto-detect and defaults to `ar` when `language` is omitted. For `speechmatics/linden-1`, there is no auto-detect; set a code from Speechmatics' Realtime language list (see `SpeechmaticsTranscriptionLanguage`); unset defaults to `en`, while an explicit `auto`, `auto_beta`, or `multi` is rejected (unlike `speechmatics/standard`, which defaults to `en`). For `fish/transcribe-stream-2`, supported values are `auto` (or unset) and `ar`, `cs`, `da`, `de`, `el`, `en`, `es`, `fa`, `fi`, `fr`, `hi`, `hu`, `id`, `it`, `ja`, `ko`, `mk`, `ms`, `nl`, `pl`, `pt`, `ro`, `ru`, `sv`, `th`, `tl`, `tr`, `vi`, `zh`; Fish Audio detects the language of each turn, so a code is validated but does not change recognition.",
 			InnerField: "language",
 		},
 		&requestflag.InnerFlag[string]{
 			Name:       "transcription.model",
-			Usage:      "The speech to text model to be used by the voice assistant. Supported models include:\n\n- `deepgram/flux` (or `flux`) for live streaming turn-taking.\n- `deepgram/nova-3` and `deepgram/nova-2` for live streaming transcription.\n- `speechmatics/standard` and `speechmatics/enhanced` for live streaming transcription.\n- `speechmatics/linden-1` (preview, vendor-hosted) for live streaming transcription; no auto-detect, so set `language` from Speechmatics' Realtime language list (defaults to `en`).\n- `assemblyai/universal-3-6-pro` (AssemblyAI Universal-3.6 Pro) for live streaming transcription. The legacy aliases `assemblyai/universal-3-5-pro` and `assemblyai/universal-streaming` are still accepted and run the same Universal-3.6 Pro model.\n- `xai/grok-stt` for live streaming transcription.\n- `soniox/stt-rt-v4` and `soniox/stt-rt-v6` for live streaming multilingual transcription with automatic language detection.\n- `nvidia/parakeet-v3` for multilingual transcription with automatic language detection.\n- `omi-health/omi-med-stt-v1` for English-only medical transcription (Parakeet-based).\n- `humain/realtime` for live streaming transcription with native Arabic and Arabic/English code-switching support.\n- `reson8/turns` for live streaming turn-based transcription of 10 European languages with automatic language detection.\n- `cohere/ar-stt` for non-streaming Arabic and English transcription.\n- `azure/fast` and `azure/realtime`; Azure models require `region`, and unsupported regions require `api_key_ref`.\n- `google/latest_long` for non-streaming multilingual transcription.\n- `distil-whisper/distil-large-v2` for lower-latency English-only non-streaming transcription.\n- `openai/whisper-large-v3-turbo` for multilingual non-streaming transcription with automatic language detection.\n- Any other `model` is the name of a community STT engine published by another organization or registered by you (its default model is used), or `<engine>/<model>` for one of that engine's own models, called with your own key (`api_key_ref`, required). See [Community STT engines](/docs/voice/stt/community-engines).",
+			Usage:      "The speech to text model to be used by the voice assistant. Supported models include:\n\n- `deepgram/flux` (or `flux`) for live streaming turn-taking.\n- `deepgram/nova-3` and `deepgram/nova-2` for live streaming transcription.\n- `speechmatics/standard` and `speechmatics/enhanced` for live streaming transcription.\n- `speechmatics/linden-1` (preview, vendor-hosted) for live streaming transcription; no auto-detect, so set `language` from Speechmatics' Realtime language list (defaults to `en`).\n- `assemblyai/stt-3-7-realtime-agent` (AssemblyAI STT-3.7 Realtime Agent) for live streaming transcription. The legacy aliases `assemblyai/universal-3-6-pro`, `assemblyai/universal-3-5-pro`, and `assemblyai/universal-streaming` are still accepted and run the same STT-3.7 Realtime Agent model.\n- `xai/grok-stt` for live streaming transcription.\n- `soniox/stt-rt-v4` and `soniox/stt-rt-v6` for live streaming multilingual transcription with automatic language detection.\n- `nvidia/parakeet-v3` for multilingual transcription with automatic language detection.\n- `omi-health/omi-med-stt-v1` for English-only medical transcription (Parakeet-based).\n- `humain/realtime` for live streaming transcription with native Arabic and Arabic/English code-switching support.\n- `reson8/turns` for live streaming turn-based transcription of 10 European languages with automatic language detection.\n- `fish/transcribe-stream-2` for live streaming turn-based transcription with automatic language detection across 29 languages.\n- `cohere/ar-stt` for non-streaming Arabic and English transcription.\n- `azure/fast` and `azure/realtime`; Azure models require `region`, and unsupported regions require `api_key_ref`.\n- `google/latest_long` for non-streaming multilingual transcription.\n- `distil-whisper/distil-large-v2` for lower-latency English-only non-streaming transcription.\n- `openai/whisper-large-v3-turbo` for multilingual non-streaming transcription with automatic language detection.\n- Any other `model` is the name of a community STT engine published by another organization or registered by you (its default model is used), or `<engine>/<model>` for one of that engine's own models, called with your own key (`api_key_ref`, required). See [Community STT engines](/docs/voice/stt/community-engines).",
 			InnerField: "model",
 		},
 	},
 })
 
 var callsActionsStartConversationRelay = requestflag.WithInnerFlags(cli.Command{
-	Name:    "start-conversation-relay",
-	Usage:   "Start a Conversation Relay session on an active call. Conversation Relay\nconnects the call audio to your WebSocket so your application can exchange\nrealtime messages with the caller while Telnyx handles speech recognition and\ntext-to-speech. Only one AI Assistant or Conversation Relay session can be\nactive on a call at a time.",
-	Suggest: true,
+	Name:        "start-conversation-relay",
+	Usage:       "Start a Conversation Relay session on an active call. Conversation Relay\nconnects the call audio to your WebSocket so your application can exchange\nrealtime messages with the caller while Telnyx handles speech recognition and\ntext-to-speech. Only one AI Assistant or Conversation Relay session can be\nactive on a call at a time.",
+	Description: "Start a Conversation Relay session on an active call. Conversation Relay\nconnects the call audio to your WebSocket so your application can exchange\nrealtime messages with the caller while Telnyx handles speech recognition and\ntext-to-speech. Only one AI Assistant or Conversation Relay session can be\nactive on a call at a time.\n\n**Expected Webhooks:**\n\n- `call.conversation.ended` - Sent when the Conversation Relay session ends. If\n  the customer WebSocket disconnects, the webhook payload `reason` is\n  `customer_disconnect`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -2036,7 +2066,7 @@ var callsActionsStartConversationRelay = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:     "voice",
-			Usage:    "The voice to be used by the voice assistant. Currently we support ElevenLabs, Telnyx and AWS voices.\n\n **Supported Providers:**\n- **AWS:** Use `AWS.Polly.<VoiceId>` (e.g., `AWS.Polly.Joanna`). For neural voices, which provide more realistic, human-like speech, append `-Neural` to the `VoiceId` (e.g., `AWS.Polly.Joanna-Neural`). Check the [available voices](https://docs.aws.amazon.com/polly/latest/dg/available-voices.html) for compatibility.\n- **Azure:** Use `Azure.<VoiceId>` (e.g., `Azure.en-CA-ClaraNeural`, `Azure.en-CA-LiamNeural`, `Azure.en-US-BrianMultilingualNeural`, `Azure.en-US-Ava:DragonHDLatestNeural`). For a complete list of voices, go to [Azure Voice Gallery](https://speech.microsoft.com/portal/voicegallery).\n- **ElevenLabs:** Use `ElevenLabs.<ModelId>.<VoiceId>` (e.g., `ElevenLabs.BaseModel.John`). The `ModelId` part is optional. To use ElevenLabs, you must provide your ElevenLabs API key as an integration secret under `\"voice_settings\": {\"api_key_ref\": \"<secret_id>\"}`. See [integration secrets documentation](https://developers.telnyx.com/api/secrets-manager/integration-secrets/create-integration-secret) for details. Check [available voices](https://elevenlabs.io/docs/api-reference/get-voices).\n - **Telnyx:** Use `Telnyx.<model_id>.<voice_id>`\n- **Inworld:** Use `Inworld.<ModelId>.<VoiceId>` (e.g., `Inworld.Mini.Loretta`, `Inworld.Max.Oliver`, `Inworld.TTS2.Loretta`). Supported models: `Mini`, `Max`, `TTS2`.\n- **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g., `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s2.1-pro`, `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.\n- **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`). Supported model: `tts-rt-v2`. Browse the catalog via the [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices). Every voice speaks all supported languages; set `language` to the two-letter ISO 639-1 code of the text, for example `it`. SSML is not supported. Use `voice_settings` to configure `speed` (0.7 to 1.3) and `reduce_silence`.\n- **xAI:** Use `xAI.<VoiceId>` (e.g., `xAI.eve`). Available voices: `eve`, `ara`, `rex`, `sal`, `leo`.\n- **Humain:** Use `Humain.<VoiceId>` (e.g., `Humain.sara-ar`). Available voices: `sara-en`, `abdulaziz-en`, `sara-ar`, `abdulaziz-ar`, `nourah-ar`, `abdullah-ar`. Native Arabic (Saudi dialect) and English voices only — no `ModelId` segment.",
+			Usage:    "The voice to be used by the voice assistant. Currently we support ElevenLabs, Telnyx and AWS voices.\n\n **Supported Providers:**\n- **AWS:** Use `AWS.Polly.<VoiceId>` (e.g., `AWS.Polly.Joanna`). For neural voices, which provide more realistic, human-like speech, append `-Neural` to the `VoiceId` (e.g., `AWS.Polly.Joanna-Neural`). Check the [available voices](https://docs.aws.amazon.com/polly/latest/dg/available-voices.html) for compatibility.\n- **Azure:** Use `Azure.<VoiceId>` (e.g., `Azure.en-CA-ClaraNeural`, `Azure.en-CA-LiamNeural`, `Azure.en-US-BrianMultilingualNeural`, `Azure.en-US-Ava:DragonHDLatestNeural`). For a complete list of voices, go to [Azure Voice Gallery](https://speech.microsoft.com/portal/voicegallery).\n- **ElevenLabs:** Use `ElevenLabs.<ModelId>.<VoiceId>` (e.g., `ElevenLabs.BaseModel.John`). The `ModelId` part is optional. To use ElevenLabs, you must provide your ElevenLabs API key as an integration secret under `\"voice_settings\": {\"api_key_ref\": \"<secret_id>\"}`. See [integration secrets documentation](https://developers.telnyx.com/api/secrets-manager/integration-secrets/create-integration-secret) for details. Check [available voices](https://elevenlabs.io/docs/api-reference/get-voices).\n - **Telnyx:** Use `Telnyx.<model_id>.<voice_id>`\n- **Inworld:** Use `Inworld.<ModelId>.<VoiceId>` (e.g., `Inworld.Mini.Loretta`, `Inworld.Max.Oliver`, `Inworld.TTS2.Loretta`). Supported models: `Mini`, `Max`, `TTS2`.\n- **Fish Audio:** Use `FishAudio.<ModelId>.<VoiceId>` (e.g., `FishAudio.s2.1-pro.<reference_id>`). Supported models: `s3-pro`, `s2.1-pro`, `s2-pro`. `VoiceId` is a Fish Voice-Library reference ID.\n- **Soniox:** Use `Soniox.<ModelId>.<VoiceId>` (e.g., `Soniox.tts-rt-v2.Emma`). Supported model: `tts-rt-v2`. Browse the catalog via the [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices). Every voice speaks all supported languages; set `language` to the two-letter ISO 639-1 code of the text, for example `it`. SSML is not supported. Use `voice_settings` to configure `speed` (0.7 to 1.3) and `reduce_silence`.\n- **xAI:** Use `xAI.<VoiceId>` (e.g., `xAI.eve`). Available voices: `eve`, `ara`, `rex`, `sal`, `leo`.\n- **Humain:** Use `Humain.<VoiceId>` (e.g., `Humain.sara-ar`). Available voices: `sara-en`, `abdulaziz-en`, `sara-ar`, `abdulaziz-ar`, `nourah-ar`, `abdullah-ar`. Native Arabic (Saudi dialect) and English voices only — no `ModelId` segment.",
 			Default:  "Telnyx.KokoroTTS.af",
 			BodyPath: "voice",
 		},
@@ -2172,9 +2202,10 @@ var callsActionsStartConversationRelay = requestflag.WithInnerFlags(cli.Command{
 })
 
 var callsActionsStartForking = cli.Command{
-	Name:    "start-forking",
-	Usage:   "Call forking allows you to stream the media from a call to a specific target in\nrealtime. This stream can be used to enable realtime audio analysis to support a\nvariety of use cases, including fraud detection, or the creation of AI-generated\naudio responses. Requests must specify either the `target` attribute or the `rx`\nand `tx` attributes.",
-	Suggest: true,
+	Name:        "start-forking",
+	Usage:       "Call forking allows you to stream the media from a call to a specific target in\nrealtime. This stream can be used to enable realtime audio analysis to support a\nvariety of use cases, including fraud detection, or the creation of AI-generated\naudio responses. Requests must specify either the `target` attribute or the `rx`\nand `tx` attributes.",
+	Description: "Call forking allows you to stream the media from a call to a specific target in\nrealtime. This stream can be used to enable realtime audio analysis to support a\nvariety of use cases, including fraud detection, or the creation of AI-generated\naudio responses. Requests must specify either the `target` attribute or the `rx`\nand `tx` attributes.\n\n**Expected Webhooks:**\n\n- `call.fork.started`\n- `call.fork.stopped`",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -2213,9 +2244,10 @@ var callsActionsStartForking = cli.Command{
 }
 
 var callsActionsStartNoiseSuppression = requestflag.WithInnerFlags(cli.Command{
-	Name:    "start-noise-suppression",
-	Usage:   "Start noise suppression on an active call to reduce background noise.",
-	Suggest: true,
+	Name:        "start-noise-suppression",
+	Usage:       "Start noise suppression on an active call to reduce background noise.",
+	Description: "Start noise suppression on an active call to reduce background noise.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -2298,9 +2330,10 @@ var callsActionsStartNoiseSuppression = requestflag.WithInnerFlags(cli.Command{
 })
 
 var callsActionsStartPlayback = cli.Command{
-	Name:    "start-playback",
-	Usage:   "Play an audio file on the call. If multiple play audio commands are issued\nconsecutively, the audio files will be placed in a queue awaiting playback.",
-	Suggest: true,
+	Name:        "start-playback",
+	Usage:       "Play an audio file on the call. If multiple play audio commands are issued\nconsecutively, the audio files will be placed in a queue awaiting playback.",
+	Description: "Play an audio file on the call. If multiple play audio commands are issued\nconsecutively, the audio files will be placed in a queue awaiting playback.\n\n_Notes:_\n\n- When `overlay` is enabled, `target_legs` is limited to `self`.\n- A customer cannot Play Audio with `overlay=true` unless there is a Play Audio\n  with `overlay=false` actively playing.\n\n**Expected Webhooks:**\n\n- `call.playback.started`\n- `call.playback.ended`",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -2371,9 +2404,10 @@ var callsActionsStartPlayback = cli.Command{
 }
 
 var callsActionsStartRecording = cli.Command{
-	Name:    "start-recording",
-	Usage:   "Start recording the call. Recording will stop on call hang-up, or can be\ninitiated via the Stop Recording command.",
-	Suggest: true,
+	Name:        "start-recording",
+	Usage:       "Start recording the call. Recording will stop on call hang-up, or can be\ninitiated via the Stop Recording command.",
+	Description: "Start recording the call. Recording will stop on call hang-up, or can be\ninitiated via the Stop Recording command.\n\n**Expected Webhooks:**\n\n- `call.recording.saved`\n- `call.recording.transcription.saved`\n- `call.recording.error`",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -2409,7 +2443,7 @@ var callsActionsStartRecording = cli.Command{
 		},
 		&requestflag.Flag[int64]{
 			Name:     "max-length",
-			Usage:    "Defines the maximum length for the recording in seconds. The minimum value is 0. The maximum value is 14400. The default value is 0 (infinite)",
+			Usage:    "Defines the maximum length for the recording in seconds. The minimum value is 0. The maximum value is 43,200. The default value is 0 (infinite)",
 			Default:  0,
 			BodyPath: "max_length",
 		},
@@ -2426,7 +2460,7 @@ var callsActionsStartRecording = cli.Command{
 		},
 		&requestflag.Flag[[]string]{
 			Name:     "redaction",
-			Usage:    "Silences spoken details of the given kinds in the recording: `pci` (card number, expiry date, security code), `pii` (personal details such as names, phone numbers, addresses and other identifying numbers) and `phi` (health details such as medications, doses and conditions). Redaction works on English speech only. Redacted recordings are charged at the Deepgram speech-to-text rate.",
+			Usage:    "Silences spoken details of the given kinds in the recording: `pci` (card number, expiry date, security code), `pii` (personal details such as names, phone numbers, addresses and other identifying numbers) and `phi` (health details such as medications, doses and conditions). Redaction works on English speech only. Redacted recordings are charged at the Deepgram speech-to-text rate.\n\nNote: when redaction is enabled, transcription is forced on and requires a Deepgram transcription engine with an English transcription language.",
 			BodyPath: "redaction",
 		},
 		&requestflag.Flag[int64]{
@@ -2443,7 +2477,7 @@ var callsActionsStartRecording = cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:     "transcription-engine",
-			Usage:    "Engine to use for speech recognition. `A` - `Google`, `B` - `Telnyx`, `deepgram/nova-3` - `Deepgram Nova-3`. Note: `deepgram/nova-3` supports only `en` and `en-{Region}` languages. When `redaction` is set, leave this out or set a Deepgram engine.",
+			Usage:    "Engine to use for speech recognition. `A` - `Google`, `B` - `Telnyx`, `deepgram/nova-3` - `Deepgram Nova-3`, `nvidia/parakeet-v3` - `NVIDIA Parakeet`. Note: `deepgram/nova-3` supports only `en` and `en-{Region}` languages. When `redaction` is set, leave this out or set a Deepgram engine.",
 			Default:  "A",
 			BodyPath: "transcription_engine",
 		},
@@ -2455,7 +2489,7 @@ var callsActionsStartRecording = cli.Command{
 		},
 		&requestflag.Flag[int64]{
 			Name:     "transcription-max-speaker-count",
-			Usage:    "Defines maximum number of speakers in the conversation. Applies to `google` engine only.",
+			Usage:    "Defines maximum number of speakers in the conversation. Applies to `google` and `nvidia/parakeet-v3` engines only. With `nvidia/parakeet-v3`, it must be from 1 to 8.",
 			Default:  6,
 			BodyPath: "transcription_max_speaker_count",
 		},
@@ -2473,7 +2507,7 @@ var callsActionsStartRecording = cli.Command{
 		},
 		&requestflag.Flag[bool]{
 			Name:     "transcription-speaker-diarization",
-			Usage:    "Enables speaker diarization. Applies to `google` engine only.",
+			Usage:    "Enables speaker diarization. Applies to `google` and `nvidia/parakeet-v3` engines only.",
 			Default:  false,
 			BodyPath: "transcription_speaker_diarization",
 		},
@@ -2488,9 +2522,10 @@ var callsActionsStartRecording = cli.Command{
 }
 
 var callsActionsStartSiprec = cli.Command{
-	Name:    "start-siprec",
-	Usage:   "Start siprec session to configured in SIPREC connector SRS.",
-	Suggest: true,
+	Name:        "start-siprec",
+	Usage:       "Start siprec session to configured in SIPREC connector SRS.",
+	Description: "Start siprec session to configured in SIPREC connector SRS.\n\n**Expected Webhooks:**\n\n- `siprec.started`\n- `siprec.stopped`\n- `siprec.failed`",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -2541,9 +2576,10 @@ var callsActionsStartSiprec = cli.Command{
 }
 
 var callsActionsStartStreaming = requestflag.WithInnerFlags(cli.Command{
-	Name:    "start-streaming",
-	Usage:   "Start streaming the media from a call to a specific WebSocket address or\nDialogflow connection in near-realtime. Audio will be delivered as\nbase64-encoded RTP payload (raw audio), wrapped in JSON payloads.",
-	Suggest: true,
+	Name:        "start-streaming",
+	Usage:       "Start streaming the media from a call to a specific WebSocket address or\nDialogflow connection in near-realtime. Audio will be delivered as\nbase64-encoded RTP payload (raw audio), wrapped in JSON payloads.",
+	Description: "Start streaming the media from a call to a specific WebSocket address or\nDialogflow connection in near-realtime. Audio will be delivered as\nbase64-encoded RTP payload (raw audio), wrapped in JSON payloads.\n\nPlease find more details about media streaming messages specification under the\n[link](https://developers.telnyx.com/docs/voice/programmable-voice/media-streaming).\n\n**Expected Webhooks:**\n\n- `streaming.started`\n- `streaming.stopped`\n- `streaming.failed`",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -2607,7 +2643,7 @@ var callsActionsStartStreaming = requestflag.WithInnerFlags(cli.Command{
 		&requestflag.Flag[string]{
 			Name:     "stream-bidirectional-target-legs",
 			Usage:    "Specifies which call legs should receive the bidirectional stream audio.",
-			Default:  "opposite",
+			Default:  "self",
 			BodyPath: "stream_bidirectional_target_legs",
 		},
 		&requestflag.Flag[string]{
@@ -2658,9 +2694,10 @@ var callsActionsStartStreaming = requestflag.WithInnerFlags(cli.Command{
 })
 
 var callsActionsStartTranscription = cli.Command{
-	Name:    "start-transcription",
-	Usage:   "Start real-time transcription. Transcription will stop on call hang-up, or can\nbe initiated via the Transcription stop command.",
-	Suggest: true,
+	Name:        "start-transcription",
+	Usage:       "Start real-time transcription. Transcription will stop on call hang-up, or can\nbe initiated via the Transcription stop command.",
+	Description: "Start real-time transcription. Transcription will stop on call hang-up, or can\nbe initiated via the Transcription stop command.\n\n**Expected Webhooks:**\n\n- `call.transcription`",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -2700,9 +2737,10 @@ var callsActionsStartTranscription = cli.Command{
 }
 
 var callsActionsStopAIAssistant = cli.Command{
-	Name:    "stop-ai-assistant",
-	Usage:   "Stops the AI assistant currently engaged on the call. The call remains active\nand can continue with other call control commands.",
-	Suggest: true,
+	Name:        "stop-ai-assistant",
+	Usage:       "Stops the AI assistant currently engaged on the call. The call remains active\nand can continue with other call control commands.",
+	Description: "Stops the AI assistant currently engaged on the call. The call remains active\nand can continue with other call control commands.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -2725,9 +2763,10 @@ var callsActionsStopAIAssistant = cli.Command{
 }
 
 var callsActionsStopConversationRelay = cli.Command{
-	Name:    "stop-conversation-relay",
-	Usage:   "Stop the active Conversation Relay session on a call.",
-	Suggest: true,
+	Name:        "stop-conversation-relay",
+	Usage:       "Stop the active Conversation Relay session on a call.",
+	Description: "Stop the active Conversation Relay session on a call.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -2750,9 +2789,10 @@ var callsActionsStopConversationRelay = cli.Command{
 }
 
 var callsActionsStopForking = cli.Command{
-	Name:    "stop-forking",
-	Usage:   "Stop forking a call.",
-	Suggest: true,
+	Name:        "stop-forking",
+	Usage:       "Stop forking a call.",
+	Description: "Stop forking a call.\n\n**Expected Webhooks:**\n\n- `call.fork.stopped`",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -2781,9 +2821,10 @@ var callsActionsStopForking = cli.Command{
 }
 
 var callsActionsStopGather = cli.Command{
-	Name:    "stop-gather",
-	Usage:   "Stop current gather.",
-	Suggest: true,
+	Name:        "stop-gather",
+	Usage:       "Stop current gather.",
+	Description: "Stop current gather.\n\n**Expected Webhooks:**\n\n- `call.gather.ended`",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -2806,9 +2847,10 @@ var callsActionsStopGather = cli.Command{
 }
 
 var callsActionsStopNoiseSuppression = cli.Command{
-	Name:    "stop-noise-suppression",
-	Usage:   "Stop noise suppression previously started on an active call.",
-	Suggest: true,
+	Name:        "stop-noise-suppression",
+	Usage:       "Stop noise suppression previously started on an active call.",
+	Description: "Stop noise suppression previously started on an active call.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -2831,9 +2873,10 @@ var callsActionsStopNoiseSuppression = cli.Command{
 }
 
 var callsActionsStopPlayback = cli.Command{
-	Name:    "stop-playback",
-	Usage:   "Stop audio being played on the call.",
-	Suggest: true,
+	Name:        "stop-playback",
+	Usage:       "Stop audio being played on the call.",
+	Description: "Stop audio being played on the call.\n\n**Expected Webhooks:**\n\n- `call.playback.ended` or `call.speak.ended`",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -2868,9 +2911,10 @@ var callsActionsStopPlayback = cli.Command{
 }
 
 var callsActionsStopRecording = cli.Command{
-	Name:    "stop-recording",
-	Usage:   "Stop recording the call.",
-	Suggest: true,
+	Name:        "stop-recording",
+	Usage:       "Stop recording the call.",
+	Description: "Stop recording the call.\n\n**Expected Webhooks:**\n\n- `call.recording.saved`",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -2898,9 +2942,10 @@ var callsActionsStopRecording = cli.Command{
 }
 
 var callsActionsStopSiprec = cli.Command{
-	Name:    "stop-siprec",
-	Usage:   "Stop SIPREC session.",
-	Suggest: true,
+	Name:        "stop-siprec",
+	Usage:       "Stop SIPREC session.",
+	Description: "Stop SIPREC session.\n\n**Expected Webhooks:**\n\n- `siprec.stopped`",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -2923,9 +2968,10 @@ var callsActionsStopSiprec = cli.Command{
 }
 
 var callsActionsStopStreaming = cli.Command{
-	Name:    "stop-streaming",
-	Usage:   "Stop streaming a call to a WebSocket.",
-	Suggest: true,
+	Name:        "stop-streaming",
+	Usage:       "Stop streaming a call to a WebSocket.",
+	Description: "Stop streaming a call to a WebSocket.\n\n**Expected Webhooks:**\n\n- `streaming.stopped`",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -2953,9 +2999,10 @@ var callsActionsStopStreaming = cli.Command{
 }
 
 var callsActionsStopTranscription = cli.Command{
-	Name:    "stop-transcription",
-	Usage:   "Stops real-time transcription on the call. Transcription webhooks cease once the\ncommand takes effect; the call itself is unaffected.",
-	Suggest: true,
+	Name:        "stop-transcription",
+	Usage:       "Stops real-time transcription on the call. Transcription webhooks cease once the\ncommand takes effect; the call itself is unaffected.",
+	Description: "Stops real-time transcription on the call. Transcription webhooks cease once the\ncommand takes effect; the call itself is unaffected.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -2978,9 +3025,10 @@ var callsActionsStopTranscription = cli.Command{
 }
 
 var callsActionsSwitchSupervisorRole = cli.Command{
-	Name:    "switch-supervisor-role",
-	Usage:   "Switch the supervisor role for a bridged call. This allows switching between\ndifferent supervisor modes during an active call",
-	Suggest: true,
+	Name:        "switch-supervisor-role",
+	Usage:       "Switch the supervisor role for a bridged call. This allows switching between\ndifferent supervisor modes during an active call",
+	Description: "Switch the supervisor role for a bridged call. This allows switching between\ndifferent supervisor modes during an active call",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -2999,9 +3047,10 @@ var callsActionsSwitchSupervisorRole = cli.Command{
 }
 
 var callsActionsTransfer = requestflag.WithInnerFlags(cli.Command{
-	Name:    "transfer",
-	Usage:   "Transfer a call to a new destination. If the transfer is unsuccessful, a\n`call.hangup` webhook for the other call (Leg B) will be sent indicating that\nthe transfer could not be completed. The original call will remain active and\nmay be issued additional commands, potentially transfering the call to an\nalternate destination.",
-	Suggest: true,
+	Name:        "transfer",
+	Usage:       "Transfer a call to a new destination. If the transfer is unsuccessful, a\n`call.hangup` webhook for the other call (Leg B) will be sent indicating that\nthe transfer could not be completed. The original call will remain active and\nmay be issued additional commands, potentially transfering the call to an\nalternate destination.",
+	Description: "Transfer a call to a new destination. If the transfer is unsuccessful, a\n`call.hangup` webhook for the other call (Leg B) will be sent indicating that\nthe transfer could not be completed. The original call will remain active and\nmay be issued additional commands, potentially transfering the call to an\nalternate destination.\n\n**Expected Webhooks:**\n\n- `call.initiated`\n- `call.bridged` to Leg B\n- `call.answered` or `call.hangup`\n- `call.machine.detection.ended` if `answering_machine_detection` was requested\n- `call.machine.greeting.ended` if `answering_machine_detection` was requested\n  to detect the end of machine greeting\n- `call.machine.premium.detection.ended` if\n  `answering_machine_detection=premium` was requested\n- `call.machine.premium.greeting.ended` if `answering_machine_detection=premium`\n  was requested and a beep was detected\n- `call.machine.premium.call_screening.detected` if\n  `answering_machine_detection=premium_ios_call_screening_detection` was\n  requested and an Apple Call Screening tone was detected",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",
@@ -3148,12 +3197,6 @@ var callsActionsTransfer = requestflag.WithInnerFlags(cli.Command{
 			Usage:    "When set to `trim-silence`, silence will be removed from the beginning and end of the recording.",
 			BodyPath: "record_trim",
 		},
-		&requestflag.Flag[bool]{
-			Name:     "route-to-mobile",
-			Usage:    "When set to true, routes the call directly to the mobile device associated with the destination Telnyx Mobile number, bypassing Inbound Calls Interception configured in the Telnyx Portal under Mobile Numbers → select the number → Voice → Call Interception. Use this when transferring an intercepted call to the mobile device to prevent the call from being intercepted again. Defaults to false.",
-			Default:  false,
-			BodyPath: "route_to_mobile",
-		},
 		&requestflag.Flag[string]{
 			Name:     "send-digits-on-answer",
 			Usage:    "DTMF digits to send automatically after the transfer destination answers. Useful for reaching an extension behind an IVR (e.g. `\"200\"` to dial extension 200 once the called party picks up). Allowed characters: `0-9`, `A-D`, `w` (0.5s pause), `W` (1s pause), `*`, `#`. Maximum 64 characters. When omitted, no automatic DTMF is sent. May also be supplied inline by appending `,<digits>` to `to` (e.g. `to=+18004247767,200`); if both forms are present, this explicit field takes precedence.",
@@ -3198,7 +3241,7 @@ var callsActionsTransfer = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.Flag[int64]{
 			Name:     "time-limit-secs",
-			Usage:    "Sets the maximum duration of a Call Control Leg in seconds. If the time limit is reached, the call will hangup and a `call.hangup` webhook with a `hangup_cause` of `time_limit` will be sent. For example, by setting a time limit of 120 seconds, a Call Leg will be automatically terminated two minutes after being answered. The default time limit is 14400 seconds or 4 hours and this is also the maximum allowed call length.",
+			Usage:    "Sets the maximum duration of a Call Control Leg in seconds. If the time limit is reached, the call will hangup and a `call.hangup` webhook with a `hangup_cause` of `time_limit` will be sent. For example, by setting a time limit of 120 seconds, a Call Leg will be automatically terminated two minutes after being answered. The default time limit is 14,400 seconds (4 hours). The maximum allowed call length is 43,200 seconds (12 hours).",
 			Default:  14400,
 			BodyPath: "time_limit_secs",
 		},
@@ -3385,9 +3428,10 @@ var callsActionsTransfer = requestflag.WithInnerFlags(cli.Command{
 })
 
 var callsActionsUpdateClientState = cli.Command{
-	Name:    "update-client-state",
-	Usage:   "Updates the client state associated with the call. Client state is an opaque\nvalue echoed back in subsequent webhooks for the call, letting you correlate\nevents with your application's state.",
-	Suggest: true,
+	Name:        "update-client-state",
+	Usage:       "Updates the client state associated with the call. Client state is an opaque\nvalue echoed back in subsequent webhooks for the call, letting you correlate\nevents with your application's state.",
+	Description: "Updates the client state associated with the call. Client state is an opaque\nvalue echoed back in subsequent webhooks for the call, letting you correlate\nevents with your application's state.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",

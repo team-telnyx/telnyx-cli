@@ -15,9 +15,10 @@ import (
 )
 
 var emailInboxesThreadsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns a bounded page of inbound and outbound thread messages interleaved in\nchronological order using stable cursor pagination.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns a bounded page of inbound and outbound thread messages interleaved in\nchronological order using stable cursor pagination.",
+	Description: "Returns a bounded page of inbound and outbound thread messages interleaved in\nchronological order using stable cursor pagination.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "inbox-id",
@@ -46,9 +47,10 @@ var emailInboxesThreadsRetrieve = cli.Command{
 }
 
 var emailInboxesThreadsList = cli.Command{
-	Name:    "list",
-	Usage:   "Lists thread summaries newest first using stable cursor pagination.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists thread summaries newest first using stable cursor pagination.",
+	Description: "Lists thread summaries newest first using stable cursor pagination.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "inbox-id",

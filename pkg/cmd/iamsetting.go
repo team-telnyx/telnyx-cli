@@ -17,6 +17,7 @@ import (
 var iamSettingsList = cli.Command{
 	Name:            "list",
 	Usage:           "Returns whether the organization has enabled IAM. An organization starts with\nIAM disabled, and `updated_at` is `null` until its settings are first changed.",
+	Description:     "Returns whether the organization has enabled IAM. An organization starts with\nIAM disabled, and `updated_at` is `null` until its settings are first changed.\n\nOnly the organization owner can call this endpoint. Its action is\n`iam_settings.read`. Other users and service account tokens get `403`.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleIamSettingsList,
@@ -24,9 +25,10 @@ var iamSettingsList = cli.Command{
 }
 
 var iamSettingsPatchAll = cli.Command{
-	Name:    "patch-all",
-	Usage:   "Enables or disables IAM for the organization.",
-	Suggest: true,
+	Name:        "patch-all",
+	Usage:       "Enables or disables IAM for the organization.",
+	Description: "Enables or disables IAM for the organization.\n\nOnce IAM is enabled, the roles granted to each user and service account decide\nwhat it may do, and a user or a service account without a grant is refused every\naction. A user signed in with a session or an OAuth token always keeps seven\nactions that no role can remove: `account_levels.read`,\n`in_app_notification.read`, `organization.read`, `self.read`, `self.update`,\n`whoami.read`, and `workspace.read`. The organization owner holds no roles and\nis never refused for a missing grant. Once IAM is on, a scope on one of the\nowner's own API keys still narrows that key.\n\nWhile IAM is disabled, grants and API key scopes change nothing, and users and\nservice accounts keep their existing permissions. Roles, grants, and scopes stay\nas they are, so IAM can be enabled again without rewriting them. A change\napplies to new requests within five seconds.\n\nOnly the organization owner can call this endpoint. Its action is\n`iam_settings.update`. Other users and service account tokens get `403`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[bool]{
 			Name:     "enabled",
