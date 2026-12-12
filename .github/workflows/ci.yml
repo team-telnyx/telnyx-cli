@@ -55,6 +55,7 @@ jobs:
           python3 .github/scripts/test_classify_production_ci.py -v
           python3 .github/scripts/test_validate_next_provenance.py -v
           python3 .github/scripts/test_verify_cli_release.py -v
+          python3 .github/scripts/test_release_workflow_hardening.py -v
 
       - uses: ./.github/actions/setup-go
 
