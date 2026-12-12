@@ -15,9 +15,10 @@ import (
 )
 
 var messagingHostedNumbersRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve a specific messaging hosted number by its ID or phone number.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve a specific messaging hosted number by its ID or phone number.",
+	Description: "Retrieve a specific messaging hosted number by its ID or phone number.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -30,9 +31,10 @@ var messagingHostedNumbersRetrieve = cli.Command{
 }
 
 var messagingHostedNumbersUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Update the messaging settings for a hosted number.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Update the messaging settings for a hosted number.",
+	Description: "Update the messaging settings for a hosted number.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -60,9 +62,10 @@ var messagingHostedNumbersUpdate = cli.Command{
 }
 
 var messagingHostedNumbersList = cli.Command{
-	Name:    "list",
-	Usage:   "List all hosted numbers associated with the authenticated user.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "List all hosted numbers associated with the authenticated user.",
+	Description: "List all hosted numbers associated with the authenticated user.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "filter-messaging-profile-id",
@@ -106,9 +109,10 @@ var messagingHostedNumbersList = cli.Command{
 }
 
 var messagingHostedNumbersDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Removes the specified hosted number from Telnyx messaging management.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Removes the specified hosted number from Telnyx messaging management.",
+	Description: "Removes the specified hosted number from Telnyx messaging management.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

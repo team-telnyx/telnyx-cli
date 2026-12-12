@@ -15,9 +15,10 @@ import (
 )
 
 var agentGatewaysAPIsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Adds a REST API by its OpenAPI description. Each operation becomes a tool at\n`{gateway_url}/mcp`, named with the API's `name`, a hyphen, and the lowercased\n`operationId`. A description the gateway cannot fetch yields an API with no\ntools. The instance must be `ready`; otherwise the request answers `409`.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Adds a REST API by its OpenAPI description. Each operation becomes a tool at\n`{gateway_url}/mcp`, named with the API's `name`, a hyphen, and the lowercased\n`operationId`. A description the gateway cannot fetch yields an API with no\ntools. The instance must be `ready`; otherwise the request answers `409`.",
+	Description: "Adds a REST API by its OpenAPI description. Each operation becomes a tool at\n`{gateway_url}/mcp`, named with the API's `name`, a hyphen, and the lowercased\n`operationId`. A description the gateway cannot fetch yields an API with no\ntools. The instance must be `ready`; otherwise the request answers `409`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "instance-id",
@@ -73,9 +74,10 @@ var agentGatewaysAPIsCreate = cli.Command{
 }
 
 var agentGatewaysAPIsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Changes an API's settings. A field left out stays as it is, `\"base_url\": null`\nclears the base URL, and `auth` is replaced whole. The instance must be `ready`;\notherwise the request answers `409`.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Changes an API's settings. A field left out stays as it is, `\"base_url\": null`\nclears the base URL, and `auth` is replaced whole. The instance must be `ready`;\notherwise the request answers `409`.",
+	Description: "Changes an API's settings. A field left out stays as it is, `\"base_url\": null`\nclears the base URL, and `auth` is replaced whole. The instance must be `ready`;\notherwise the request answers `409`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "instance-id",
@@ -134,9 +136,10 @@ var agentGatewaysAPIsUpdate = cli.Command{
 }
 
 var agentGatewaysAPIsList = cli.Command{
-	Name:    "list",
-	Usage:   "Lists the REST APIs the instance serves as tools, without their credentials. The\ninstance must be `ready`; otherwise the request answers `409`.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists the REST APIs the instance serves as tools, without their credentials. The\ninstance must be `ready`; otherwise the request answers `409`.",
+	Description: "Lists the REST APIs the instance serves as tools, without their credentials. The\ninstance must be `ready`; otherwise the request answers `409`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "instance-id",
@@ -149,9 +152,10 @@ var agentGatewaysAPIsList = cli.Command{
 }
 
 var agentGatewaysAPIsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Removes an API and returns it as it was. An MCP server's `id` answers `404`. The\ninstance must be `ready`; otherwise the request answers `409`.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Removes an API and returns it as it was. An MCP server's `id` answers `404`. The\ninstance must be `ready`; otherwise the request answers `409`.",
+	Description: "Removes an API and returns it as it was. An MCP server's `id` answers `404`. The\ninstance must be `ready`; otherwise the request answers `409`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "instance-id",

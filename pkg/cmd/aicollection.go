@@ -15,9 +15,10 @@ import (
 )
 
 var aiCollectionsCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new collection scoped to your organization. Optionally attach sources\nand retrieval settings at creation time. If `slug` is omitted, one is derived\nfrom `name` and must be unique within your organization.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new collection scoped to your organization. Optionally attach sources\nand retrieval settings at creation time. If `slug` is omitted, one is derived\nfrom `name` and must be unique within your organization.",
+	Description: "Creates a new collection scoped to your organization. Optionally attach sources\nand retrieval settings at creation time. If `slug` is omitted, one is derived\nfrom `name` and must be unique within your organization.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "name",
@@ -75,9 +76,10 @@ var aiCollectionsCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var aiCollectionsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Fetches a single collection by its `slug`.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Fetches a single collection by its `slug`.",
+	Description: "Fetches a single collection by its `slug`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "slug",
@@ -90,9 +92,10 @@ var aiCollectionsRetrieve = cli.Command{
 }
 
 var aiCollectionsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates a collection's metadata (`name` and/or `description`). Sources and\nsettings are managed through their own sub-resources.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates a collection's metadata (`name` and/or `description`). Sources and\nsettings are managed through their own sub-resources.",
+	Description: "Updates a collection's metadata (`name` and/or `description`). Sources and\nsettings are managed through their own sub-resources.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "uuid",
@@ -113,9 +116,10 @@ var aiCollectionsUpdate = cli.Command{
 }
 
 var aiCollectionsList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of collections in your organization.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of collections in your organization.",
+	Description: "Returns a paginated list of collections in your organization.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",
@@ -139,9 +143,10 @@ var aiCollectionsList = cli.Command{
 }
 
 var aiCollectionsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Soft-deletes a collection. Its `slug` is freed and may be reused by a new\ncollection.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Soft-deletes a collection. Its `slug` is freed and may be reused by a new\ncollection.",
+	Description: "Soft-deletes a collection. Its `slug` is freed and may be reused by a new\ncollection.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "uuid",
@@ -154,9 +159,10 @@ var aiCollectionsDelete = cli.Command{
 }
 
 var aiCollectionsRetrieveByID = cli.Command{
-	Name:    "retrieve-by-id",
-	Usage:   "Fetches a single collection by its `uuid`.",
-	Suggest: true,
+	Name:        "retrieve-by-id",
+	Usage:       "Fetches a single collection by its `uuid`.",
+	Description: "Fetches a single collection by its `uuid`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "uuid",

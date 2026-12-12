@@ -15,9 +15,10 @@ import (
 )
 
 var whatsappBusinessAccountsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the configuration and status of the specified WhatsApp Business Account.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the configuration and status of the specified WhatsApp Business Account.",
+	Description: "Returns the configuration and status of the specified WhatsApp Business Account.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -30,9 +31,10 @@ var whatsappBusinessAccountsRetrieve = cli.Command{
 }
 
 var whatsappBusinessAccountsList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns WhatsApp Business Accounts linked to the authenticated Telnyx account.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns WhatsApp Business Accounts linked to the authenticated Telnyx account.",
+	Description: "Returns WhatsApp Business Accounts linked to the authenticated Telnyx account.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",
@@ -52,9 +54,10 @@ var whatsappBusinessAccountsList = cli.Command{
 }
 
 var whatsappBusinessAccountsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Unlinks and deletes the specified WhatsApp Business Account resource from\nTelnyx.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Unlinks and deletes the specified WhatsApp Business Account resource from\nTelnyx.",
+	Description: "Unlinks and deletes the specified WhatsApp Business Account resource from\nTelnyx.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

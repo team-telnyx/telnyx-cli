@@ -15,9 +15,10 @@ import (
 )
 
 var requirementTypesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details of a single requirement type by its identifier, describing a\nkind of documentation needed for regulatory purposes.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details of a single requirement type by its identifier, describing a\nkind of documentation needed for regulatory purposes.",
+	Description: "Returns the details of a single requirement type by its identifier, describing a\nkind of documentation needed for regulatory purposes.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -30,9 +31,10 @@ var requirementTypesRetrieve = cli.Command{
 }
 
 var requirementTypesList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "List all requirement types ordered by created_at descending",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "List all requirement types ordered by created_at descending",
+	Description: "List all requirement types ordered by created_at descending",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",

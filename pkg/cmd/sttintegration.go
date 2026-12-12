@@ -15,9 +15,10 @@ import (
 )
 
 var sttIntegrationsCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Register a WebSocket speech-to-text engine. The engine starts at `status: draft`\nand cannot serve other organizations' traffic until an admin approves it (your\nown organization can try it with its own key meanwhile). It is\n`visibility: private` unless you set `public`: a private engine can be used only\nby your organization, a public one by any organization once it is `active`. See\nthe [Community STT engines guide](/docs/voice/stt/community-engines) for the\nfull review flow.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Register a WebSocket speech-to-text engine. The engine starts at `status: draft`\nand cannot serve other organizations' traffic until an admin approves it (your\nown organization can try it with its own key meanwhile). It is\n`visibility: private` unless you set `public`: a private engine can be used only\nby your organization, a public one by any organization once it is `active`. See\nthe [Community STT engines guide](/docs/voice/stt/community-engines) for the\nfull review flow.",
+	Description: "Register a WebSocket speech-to-text engine. The engine starts at `status: draft`\nand cannot serve other organizations' traffic until an admin approves it (your\nown organization can try it with its own key meanwhile). It is\n`visibility: private` unless you set `public`: a private engine can be used only\nby your organization, a public one by any organization once it is `active`. See\nthe [Community STT engines guide](/docs/voice/stt/community-engines) for the\nfull review flow.\n\n`websocket_url` must be `wss://` with a real host; a plain `ws://` URL is\nrejected, and so is a credential embedded in it. Callers bring their own key for\nyour engine: Telnyx stores none, so there is nothing to register here. The\nengine needs at least one `models` entry.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[[]map[string]any]{
 			Name:     "model",
@@ -101,9 +102,10 @@ var sttIntegrationsCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var sttIntegrationsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve one of your own community STT engines by ID.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve one of your own community STT engines by ID.",
+	Description: "Retrieve one of your own community STT engines by ID.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -116,9 +118,10 @@ var sttIntegrationsRetrieve = cli.Command{
 }
 
 var sttIntegrationsUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Update one of your own community STT engines. `PATCH` behaves the same as `PUT`:\nonly the fields you send are changed. `name` cannot be changed after creation:\nit may be sent only if it equals the engine's current name, otherwise the\nrequest is rejected with a `422`. Changing `websocket_url`, any `supported_*`\nfield, `models` (including any model's `supported_languages`), `default_model`,\nor narrowing-to-public `visibility` invalidates an existing approval — the\nengine returns to `review_status: null` and must be re-reviewed, since what was\napproved is no longer what's being served.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Update one of your own community STT engines. `PATCH` behaves the same as `PUT`:\nonly the fields you send are changed. `name` cannot be changed after creation:\nit may be sent only if it equals the engine's current name, otherwise the\nrequest is rejected with a `422`. Changing `websocket_url`, any `supported_*`\nfield, `models` (including any model's `supported_languages`), `default_model`,\nor narrowing-to-public `visibility` invalidates an existing approval — the\nengine returns to `review_status: null` and must be re-reviewed, since what was\napproved is no longer what's being served.",
+	Description: "Update one of your own community STT engines. `PATCH` behaves the same as `PUT`:\nonly the fields you send are changed. `name` cannot be changed after creation:\nit may be sent only if it equals the engine's current name, otherwise the\nrequest is rejected with a `422`. Changing `websocket_url`, any `supported_*`\nfield, `models` (including any model's `supported_languages`), `default_model`,\nor narrowing-to-public `visibility` invalidates an existing approval — the\nengine returns to `review_status: null` and must be re-reviewed, since what was\napproved is no longer what's being served.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -203,9 +206,10 @@ var sttIntegrationsUpdate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var sttIntegrationsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "List every community STT engine your organization has registered, at any status\nor visibility. Use `GET /stt_integrations/discoverable` instead to also see\nother organizations' public, active engines.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "List every community STT engine your organization has registered, at any status\nor visibility. Use `GET /stt_integrations/discoverable` instead to also see\nother organizations' public, active engines.",
+	Description: "List every community STT engine your organization has registered, at any status\nor visibility. Use `GET /stt_integrations/discoverable` instead to also see\nother organizations' public, active engines.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "page",
@@ -240,9 +244,10 @@ var sttIntegrationsList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var sttIntegrationsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Delete one of your own community STT engines. The engine disappears from every\nlisting and lookup and can no longer serve traffic, but its `name` stays\nreserved for your organization: no other organization can register it, and you\ncan register it again later. An assistant or call still configured with that\nengine name cannot use it until an engine with that name exists again.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Delete one of your own community STT engines. The engine disappears from every\nlisting and lookup and can no longer serve traffic, but its `name` stays\nreserved for your organization: no other organization can register it, and you\ncan register it again later. An assistant or call still configured with that\nengine name cannot use it until an engine with that name exists again.",
+	Description: "Delete one of your own community STT engines. The engine disappears from every\nlisting and lookup and can no longer serve traffic, but its `name` stays\nreserved for your organization: no other organization can register it, and you\ncan register it again later. An assistant or call still configured with that\nengine name cannot use it until an engine with that name exists again.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -255,9 +260,10 @@ var sttIntegrationsDelete = cli.Command{
 }
 
 var sttIntegrationsDisable = cli.Command{
-	Name:    "disable",
-	Usage:   "Pause an `active` engine so it stops serving traffic, without deleting it.\nOwner-initiated and owner-reversible via `enable`. Only an `active` engine can\nbe disabled. While an engine is disabled, no organization can use it, including\nother organizations if it is `public`.",
-	Suggest: true,
+	Name:        "disable",
+	Usage:       "Pause an `active` engine so it stops serving traffic, without deleting it.\nOwner-initiated and owner-reversible via `enable`. Only an `active` engine can\nbe disabled. While an engine is disabled, no organization can use it, including\nother organizations if it is `public`.",
+	Description: "Pause an `active` engine so it stops serving traffic, without deleting it.\nOwner-initiated and owner-reversible via `enable`. Only an `active` engine can\nbe disabled. While an engine is disabled, no organization can use it, including\nother organizations if it is `public`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -270,9 +276,10 @@ var sttIntegrationsDisable = cli.Command{
 }
 
 var sttIntegrationsEnable = cli.Command{
-	Name:    "enable",
-	Usage:   "Resume a `disabled` engine. Only a `disabled` engine can be enabled — this\ncannot clear a Telnyx-initiated `suspended` status (an SLA or abuse action).\nContact support if your engine is suspended.",
-	Suggest: true,
+	Name:        "enable",
+	Usage:       "Resume a `disabled` engine. Only a `disabled` engine can be enabled — this\ncannot clear a Telnyx-initiated `suspended` status (an SLA or abuse action).\nContact support if your engine is suspended.",
+	Description: "Resume a `disabled` engine. Only a `disabled` engine can be enabled — this\ncannot clear a Telnyx-initiated `suspended` status (an SLA or abuse action).\nContact support if your engine is suspended.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -285,9 +292,10 @@ var sttIntegrationsEnable = cli.Command{
 }
 
 var sttIntegrationsReplace = requestflag.WithInnerFlags(cli.Command{
-	Name:    "replace",
-	Usage:   "Update one of your own community STT engines. Only the fields you send are\nchanged. `name` cannot be changed after creation: it may be sent only if it\nequals the engine's current name, otherwise the request is rejected with a\n`422`. Changing `websocket_url`, any `supported_*` field, `models` (including\nany model's `supported_languages`), `default_model`, or narrowing-to-public\n`visibility` invalidates an existing approval — the engine returns to\n`review_status: null` and must be re-reviewed, since what was approved is no\nlonger what's being served.",
-	Suggest: true,
+	Name:        "replace",
+	Usage:       "Update one of your own community STT engines. Only the fields you send are\nchanged. `name` cannot be changed after creation: it may be sent only if it\nequals the engine's current name, otherwise the request is rejected with a\n`422`. Changing `websocket_url`, any `supported_*` field, `models` (including\nany model's `supported_languages`), `default_model`, or narrowing-to-public\n`visibility` invalidates an existing approval — the engine returns to\n`review_status: null` and must be re-reviewed, since what was approved is no\nlonger what's being served.",
+	Description: "Update one of your own community STT engines. Only the fields you send are\nchanged. `name` cannot be changed after creation: it may be sent only if it\nequals the engine's current name, otherwise the request is rejected with a\n`422`. Changing `websocket_url`, any `supported_*` field, `models` (including\nany model's `supported_languages`), `default_model`, or narrowing-to-public\n`visibility` invalidates an existing approval — the engine returns to\n`review_status: null` and must be re-reviewed, since what was approved is no\nlonger what's being served.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -372,9 +380,10 @@ var sttIntegrationsReplace = requestflag.WithInnerFlags(cli.Command{
 })
 
 var sttIntegrationsRetrieveDiscoverable = requestflag.WithInnerFlags(cli.Command{
-	Name:    "retrieve-discoverable",
-	Usage:   "List every engine you own (any status or visibility), plus every other\norganization's engine that is `visibility: public` and `status: active`. Each\nentry is redacted to the fields needed to reference the engine — no owner\nidentifiers, contact details or review-workflow detail, even for your own rows.\nA row with `status: active` can be used: set `transcription.model` to the row's\n`name`, or to `<name>/<model>` for one of its models, and\n`transcription.api_key_ref` to your own key for the engine (see its\n`documentation_url`). Your own `draft` engine can be tried by your organization\nonly; your `disabled` and `suspended` engines are listed too, but cannot serve\ntraffic. Using another organization's engine sends your callers' audio to the\npublisher's server, so check its `data_retention_policy_url` first. The\npublisher can withdraw a public engine at any time (by making it private,\ndisabling or deleting it), after which calls that name it stop transcribing with\nit.",
-	Suggest: true,
+	Name:        "retrieve-discoverable",
+	Usage:       "List every engine you own (any status or visibility), plus every other\norganization's engine that is `visibility: public` and `status: active`. Each\nentry is redacted to the fields needed to reference the engine — no owner\nidentifiers, contact details or review-workflow detail, even for your own rows.\nA row with `status: active` can be used: set `transcription.model` to the row's\n`name`, or to `<name>/<model>` for one of its models, and\n`transcription.api_key_ref` to your own key for the engine (see its\n`documentation_url`). Your own `draft` engine can be tried by your organization\nonly; your `disabled` and `suspended` engines are listed too, but cannot serve\ntraffic. Using another organization's engine sends your callers' audio to the\npublisher's server, so check its `data_retention_policy_url` first. The\npublisher can withdraw a public engine at any time (by making it private,\ndisabling or deleting it), after which calls that name it stop transcribing with\nit.",
+	Description: "List every engine you own (any status or visibility), plus every other\norganization's engine that is `visibility: public` and `status: active`. Each\nentry is redacted to the fields needed to reference the engine — no owner\nidentifiers, contact details or review-workflow detail, even for your own rows.\nA row with `status: active` can be used: set `transcription.model` to the row's\n`name`, or to `<name>/<model>` for one of its models, and\n`transcription.api_key_ref` to your own key for the engine (see its\n`documentation_url`). Your own `draft` engine can be tried by your organization\nonly; your `disabled` and `suspended` engines are listed too, but cannot serve\ntraffic. Using another organization's engine sends your callers' audio to the\npublisher's server, so check its `data_retention_policy_url` first. The\npublisher can withdraw a public engine at any time (by making it private,\ndisabling or deleting it), after which calls that name it stop transcribing with\nit.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "page",

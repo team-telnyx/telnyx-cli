@@ -15,9 +15,10 @@ import (
 )
 
 var oauthGrantsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details of a single OAuth grant on your account by its ID.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details of a single OAuth grant on your account by its ID.",
+	Description: "Returns the details of a single OAuth grant on your account by its ID.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -30,9 +31,10 @@ var oauthGrantsRetrieve = cli.Command{
 }
 
 var oauthGrantsList = cli.Command{
-	Name:    "list",
-	Usage:   "Retrieve a paginated list of OAuth grants for the authenticated user",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Retrieve a paginated list of OAuth grants for the authenticated user",
+	Description: "Retrieve a paginated list of OAuth grants for the authenticated user\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",
@@ -56,9 +58,10 @@ var oauthGrantsList = cli.Command{
 }
 
 var oauthGrantsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Revokes the specified OAuth grant, withdrawing the access previously granted to\nthe client.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Revokes the specified OAuth grant, withdrawing the access previously granted to\nthe client.",
+	Description: "Revokes the specified OAuth grant, withdrawing the access previously granted to\nthe client.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

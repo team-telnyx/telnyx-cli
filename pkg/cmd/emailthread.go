@@ -15,9 +15,10 @@ import (
 )
 
 var emailThreadsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns a thread and a bounded page of its inbound and outbound messages,\ninterleaved in chronological order. The `inbox_id` returned by the list endpoint\nis required because a thread ID can occur in multiple inboxes. Only messages\nmatching that `(inbox_id, thread_id)` pair are returned. Threads outside the\naccount return an opaque 404.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns a thread and a bounded page of its inbound and outbound messages,\ninterleaved in chronological order. The `inbox_id` returned by the list endpoint\nis required because a thread ID can occur in multiple inboxes. Only messages\nmatching that `(inbox_id, thread_id)` pair are returned. Threads outside the\naccount return an opaque 404.",
+	Description: "Returns a thread and a bounded page of its inbound and outbound messages,\ninterleaved in chronological order. The `inbox_id` returned by the list endpoint\nis required because a thread ID can occur in multiple inboxes. Only messages\nmatching that `(inbox_id, thread_id)` pair are returned. Threads outside the\naccount return an opaque 404.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "thread-id",
@@ -47,9 +48,10 @@ var emailThreadsRetrieve = cli.Command{
 }
 
 var emailThreadsList = cli.Command{
-	Name:    "list",
-	Usage:   "Lists thread summaries for the whole account, newest first, using stable cursor\npagination. An agent operating many inboxes gets every conversation in one call\ninstead of one call per inbox. Each thread carries its own `inbox_id` so a reply\ncan be routed back to the right inbox. Use `filter[inbox_id]` (repeatable) to\nnarrow the result to specific inboxes. Because a thread ID can be delivered to\nmultiple inboxes, each result is identified by its `(inbox_id, id)` pair.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists thread summaries for the whole account, newest first, using stable cursor\npagination. An agent operating many inboxes gets every conversation in one call\ninstead of one call per inbox. Each thread carries its own `inbox_id` so a reply\ncan be routed back to the right inbox. Use `filter[inbox_id]` (repeatable) to\nnarrow the result to specific inboxes. Because a thread ID can be delivered to\nmultiple inboxes, each result is identified by its `(inbox_id, id)` pair.",
+	Description: "Lists thread summaries for the whole account, newest first, using stable cursor\npagination. An agent operating many inboxes gets every conversation in one call\ninstead of one call per inbox. Each thread carries its own `inbox_id` so a reply\ncan be routed back to the right inbox. Use `filter[inbox_id]` (repeatable) to\nnarrow the result to specific inboxes. Because a thread ID can be delivered to\nmultiple inboxes, each result is identified by its `(inbox_id, id)` pair.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[[]string]{
 			Name:      "filter-inbox-id",

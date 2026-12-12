@@ -15,9 +15,10 @@ import (
 )
 
 var webSearchCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Performs a real-time web search and returns structured, LLM-ready JSON results\nwith titles, URLs, descriptions, and snippets. Supports filtering by domain,\ncountry, safe search, freshness, and live crawl.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Performs a real-time web search and returns structured, LLM-ready JSON results\nwith titles, URLs, descriptions, and snippets. Supports filtering by domain,\ncountry, safe search, freshness, and live crawl.",
+	Description: "Performs a real-time web search and returns structured, LLM-ready JSON results\nwith titles, URLs, descriptions, and snippets. Supports filtering by domain,\ncountry, safe search, freshness, and live crawl.\n\n**Note:** `include_domains` and `exclude_domains` cannot be used in the same\nrequest. Use one or the other.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "query",
@@ -66,9 +67,10 @@ var webSearchCreate = cli.Command{
 }
 
 var webSearchContents = cli.Command{
-	Name:    "contents",
-	Usage:   "Retrieves clean HTML or Markdown content from a list of URLs. Supports up to 20\nURLs per request (public API limit). Specify which formats to return: `html`,\n`markdown`, `metadata`.",
-	Suggest: true,
+	Name:        "contents",
+	Usage:       "Retrieves clean HTML or Markdown content from a list of URLs. Supports up to 20\nURLs per request (public API limit). Specify which formats to return: `html`,\n`markdown`, `metadata`.",
+	Description: "Retrieves clean HTML or Markdown content from a list of URLs. Supports up to 20\nURLs per request (public API limit). Specify which formats to return: `html`,\n`markdown`, `metadata`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[[]string]{
 			Name:     "url",

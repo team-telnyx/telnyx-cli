@@ -15,9 +15,10 @@ import (
 )
 
 var messaging10dlcPhoneNumberCampaignsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Assigns a phone number to a 10DLC campaign. The assignment controls which\nregistered campaign is used for traffic from that number.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Assigns a phone number to a 10DLC campaign. The assignment controls which\nregistered campaign is used for traffic from that number.",
+	Description: "Assigns a phone number to a 10DLC campaign. The assignment controls which\nregistered campaign is used for traffic from that number.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "campaign-id",
@@ -37,9 +38,10 @@ var messaging10dlcPhoneNumberCampaignsCreate = cli.Command{
 }
 
 var messaging10dlcPhoneNumberCampaignsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve an individual phone number/campaign assignment by `phoneNumber`.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve an individual phone number/campaign assignment by `phoneNumber`.",
+	Description: "Retrieve an individual phone number/campaign assignment by `phoneNumber`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "phone-number",
@@ -52,9 +54,10 @@ var messaging10dlcPhoneNumberCampaignsRetrieve = cli.Command{
 }
 
 var messaging10dlcPhoneNumberCampaignsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Replaces the 10DLC campaign assignment for the specified phone number.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Replaces the 10DLC campaign assignment for the specified phone number.",
+	Description: "Replaces the 10DLC campaign assignment for the specified phone number.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "campaign-phone-number",
@@ -79,9 +82,10 @@ var messaging10dlcPhoneNumberCampaignsUpdate = cli.Command{
 }
 
 var messaging10dlcPhoneNumberCampaignsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns phone-number-to-campaign assignments for the authenticated account.\nApply the documented filters and pagination parameters to narrow the result set.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns phone-number-to-campaign assignments for the authenticated account.\nApply the documented filters and pagination parameters to narrow the result set.",
+	Description: "Returns phone-number-to-campaign assignments for the authenticated account.\nApply the documented filters and pagination parameters to narrow the result set.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -139,9 +143,10 @@ var messaging10dlcPhoneNumberCampaignsList = requestflag.WithInnerFlags(cli.Comm
 })
 
 var messaging10dlcPhoneNumberCampaignsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "This endpoint allows you to remove a campaign assignment from the supplied\n`phoneNumber`.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "This endpoint allows you to remove a campaign assignment from the supplied\n`phoneNumber`.",
+	Description: "This endpoint allows you to remove a campaign assignment from the supplied\n`phoneNumber`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "phone-number",

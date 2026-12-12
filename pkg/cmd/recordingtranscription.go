@@ -15,9 +15,10 @@ import (
 )
 
 var recordingTranscriptionsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieves the details of an existing recording transcription.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieves the details of an existing recording transcription.",
+	Description: "Retrieves the details of an existing recording transcription.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "recording-transcription-id",
@@ -30,9 +31,10 @@ var recordingTranscriptionsRetrieve = cli.Command{
 }
 
 var recordingTranscriptionsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns a list of your recording transcriptions.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a list of your recording transcriptions.",
+	Description: "Returns a list of your recording transcriptions.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -69,9 +71,10 @@ var recordingTranscriptionsList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var recordingTranscriptionsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently deletes a recording transcription.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently deletes a recording transcription.",
+	Description: "Permanently deletes a recording transcription.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "recording-transcription-id",

@@ -15,9 +15,10 @@ import (
 )
 
 var actionsPurchaseCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Purchases and registers the specified amount of eSIMs to the current user's\naccount.<br/><br/> If <code>sim_card_group_id</code> is provided, the eSIMs will\nbe associated with that group. Otherwise, the default group for the current user\nwill be used.<br/><br/>",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Purchases and registers the specified amount of eSIMs to the current user's\naccount.<br/><br/> If <code>sim_card_group_id</code> is provided, the eSIMs will\nbe associated with that group. Otherwise, the default group for the current user\nwill be used.<br/><br/>",
+	Description: "Purchases and registers the specified amount of eSIMs to the current user's\naccount.<br/><br/> If <code>sim_card_group_id</code> is provided, the eSIMs will\nbe associated with that group. Otherwise, the default group for the current user\nwill be used.<br/><br/>",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:     "amount",

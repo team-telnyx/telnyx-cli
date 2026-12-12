@@ -15,9 +15,10 @@ import (
 )
 
 var messagesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Note: This API endpoint can only retrieve messages that are no older than 10\ndays since their creation. If you require messages older than this, please\ngenerate an\n[MDR report.](https://developers.telnyx.com/api-reference/mdr-usage-reports/create-mdr-usage-report)",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Note: This API endpoint can only retrieve messages that are no older than 10\ndays since their creation. If you require messages older than this, please\ngenerate an\n[MDR report.](https://developers.telnyx.com/api-reference/mdr-usage-reports/create-mdr-usage-report)",
+	Description: "Note: This API endpoint can only retrieve messages that are no older than 10\ndays since their creation. If you require messages older than this, please\ngenerate an\n[MDR report.](https://developers.telnyx.com/api-reference/mdr-usage-reports/create-mdr-usage-report)",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -30,9 +31,10 @@ var messagesRetrieve = cli.Command{
 }
 
 var messagesCancelScheduled = cli.Command{
-	Name:    "cancel-scheduled",
-	Usage:   "Cancel a scheduled message that has not yet been sent. Only messages with\n`status=scheduled` and `send_at` more than a minute from now can be cancelled.",
-	Suggest: true,
+	Name:        "cancel-scheduled",
+	Usage:       "Cancel a scheduled message that has not yet been sent. Only messages with\n`status=scheduled` and `send_at` more than a minute from now can be cancelled.",
+	Description: "Cancel a scheduled message that has not yet been sent. Only messages with\n`status=scheduled` and `send_at` more than a minute from now can be cancelled.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -45,9 +47,10 @@ var messagesCancelScheduled = cli.Command{
 }
 
 var messagesRetrieveGroupMessages = cli.Command{
-	Name:    "retrieve-group-messages",
-	Usage:   "Retrieve all messages in a group MMS conversation by the group message ID.",
-	Suggest: true,
+	Name:        "retrieve-group-messages",
+	Usage:       "Retrieve all messages in a group MMS conversation by the group message ID.",
+	Description: "Retrieve all messages in a group MMS conversation by the group message ID.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "message-id",
@@ -60,9 +63,10 @@ var messagesRetrieveGroupMessages = cli.Command{
 }
 
 var messagesSend = cli.Command{
-	Name:    "send",
-	Usage:   "Send a message with a Phone Number, Alphanumeric Sender ID, Short Code or Number\nPool.",
-	Suggest: true,
+	Name:        "send",
+	Usage:       "Send a message with a Phone Number, Alphanumeric Sender ID, Short Code or Number\nPool.",
+	Description: "Send a message with a Phone Number, Alphanumeric Sender ID, Short Code or Number\nPool.\n\nThis endpoint allows you to send a message with any messaging resource. Current\nmessaging resources include: long-code, short-code, number-pool, and\nalphanumeric-sender-id.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "to",
@@ -154,9 +158,10 @@ var messagesSend = cli.Command{
 }
 
 var messagesSendGroupMms = cli.Command{
-	Name:    "send-group-mms",
-	Usage:   "Queues an MMS addressed to multiple recipients as a group conversation. Delivery\nevents are reported asynchronously through messaging webhooks.",
-	Suggest: true,
+	Name:        "send-group-mms",
+	Usage:       "Queues an MMS addressed to multiple recipients as a group conversation. Delivery\nevents are reported asynchronously through messaging webhooks.",
+	Description: "Queues an MMS addressed to multiple recipients as a group conversation. Delivery\nevents are reported asynchronously through messaging webhooks.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "from",
@@ -222,9 +227,10 @@ var messagesSendGroupMms = cli.Command{
 }
 
 var messagesSendLongCode = cli.Command{
-	Name:    "send-long-code",
-	Usage:   "Queues an outbound SMS or MMS using a long-code sender. Delivery progress and\nfinal disposition are reported asynchronously through messaging webhooks.",
-	Suggest: true,
+	Name:        "send-long-code",
+	Usage:       "Queues an outbound SMS or MMS using a long-code sender. Delivery progress and\nfinal disposition are reported asynchronously through messaging webhooks.",
+	Description: "Queues an outbound SMS or MMS using a long-code sender. Delivery progress and\nfinal disposition are reported asynchronously through messaging webhooks.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "from",
@@ -307,9 +313,10 @@ var messagesSendLongCode = cli.Command{
 }
 
 var messagesSendNumberPool = cli.Command{
-	Name:    "send-number-pool",
-	Usage:   "Queues an outbound message using a number pool. Telnyx selects an eligible\nsender from the pool according to its messaging profile configuration.",
-	Suggest: true,
+	Name:        "send-number-pool",
+	Usage:       "Queues an outbound message using a number pool. Telnyx selects an eligible\nsender from the pool according to its messaging profile configuration.",
+	Description: "Queues an outbound message using a number pool. Telnyx selects an eligible\nsender from the pool according to its messaging profile configuration.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "messaging-profile-id",
@@ -392,9 +399,10 @@ var messagesSendNumberPool = cli.Command{
 }
 
 var messagesSendShortCode = cli.Command{
-	Name:    "send-short-code",
-	Usage:   "Queues an outbound SMS or MMS using a short-code sender. Delivery progress and\nfinal disposition are reported asynchronously through messaging webhooks.",
-	Suggest: true,
+	Name:        "send-short-code",
+	Usage:       "Queues an outbound SMS or MMS using a short-code sender. Delivery progress and\nfinal disposition are reported asynchronously through messaging webhooks.",
+	Description: "Queues an outbound SMS or MMS using a short-code sender. Delivery progress and\nfinal disposition are reported asynchronously through messaging webhooks.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "from",
@@ -477,9 +485,10 @@ var messagesSendShortCode = cli.Command{
 }
 
 var messagesSendWithAlphanumericSender = cli.Command{
-	Name:    "send-with-alphanumeric-sender",
-	Usage:   "Send an SMS message using an alphanumeric sender ID. This is SMS only.",
-	Suggest: true,
+	Name:        "send-with-alphanumeric-sender",
+	Usage:       "Send an SMS message using an alphanumeric sender ID. This is SMS only.",
+	Description: "Send an SMS message using an alphanumeric sender ID. This is SMS only.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "from",
@@ -541,9 +550,10 @@ var messagesSendWithAlphanumericSender = cli.Command{
 }
 
 var messagesWhatsapp = requestflag.WithInnerFlags(cli.Command{
-	Name:    "whatsapp",
-	Usage:   "Sends a WhatsApp message using a Telnyx WhatsApp-enabled number. The message\nbody, interactive elements, media, location, and reaction content are specified\nin the `whatsapp_message` field. Delivery progress and final disposition are\nreported asynchronously through messaging webhooks.",
-	Suggest: true,
+	Name:        "whatsapp",
+	Usage:       "Sends a WhatsApp message using a Telnyx WhatsApp-enabled number. The message\nbody, interactive elements, media, location, and reaction content are specified\nin the `whatsapp_message` field. Delivery progress and final disposition are\nreported asynchronously through messaging webhooks.",
+	Description: "Sends a WhatsApp message using a Telnyx WhatsApp-enabled number. The message\nbody, interactive elements, media, location, and reaction content are specified\nin the `whatsapp_message` field. Delivery progress and final disposition are\nreported asynchronously through messaging webhooks.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "from",

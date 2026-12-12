@@ -15,9 +15,10 @@ import (
 )
 
 var aiMemoryNamespacesCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Create a namespace. An organization can have at most three, `default` among them\n— a fourth returns `403`.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Create a namespace. An organization can have at most three, `default` among them\n— a fourth returns `403`.",
+	Description: "Create a namespace. An organization can have at most three, `default` among them\n— a fourth returns `403`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "name",
@@ -31,9 +32,10 @@ var aiMemoryNamespacesCreate = cli.Command{
 }
 
 var aiMemoryNamespacesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Whether a write has finished. Both `ingest` and `remember` return an\n`operation_id`, and a memory is not recallable until its operation completes —\nextraction, embedding and consolidation all run first.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Whether a write has finished. Both `ingest` and `remember` return an\n`operation_id`, and a memory is not recallable until its operation completes —\nextraction, embedding and consolidation all run first.",
+	Description: "Whether a write has finished. Both `ingest` and `remember` return an\n`operation_id`, and a memory is not recallable until its operation completes —\nextraction, embedding and consolidation all run first.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "namespace",
@@ -53,6 +55,7 @@ var aiMemoryNamespacesRetrieve = cli.Command{
 var aiMemoryNamespacesList = cli.Command{
 	Name:            "list",
 	Usage:           "Every namespace in your organization, `default` among them.",
+	Description:     "Every namespace in your organization, `default` among them.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleAIMemoryNamespacesList,
@@ -60,9 +63,10 @@ var aiMemoryNamespacesList = cli.Command{
 }
 
 var aiMemoryNamespacesDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Delete a namespace and every profile and memory in it. `default` cannot be\ndeleted. This cannot be undone.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Delete a namespace and every profile and memory in it. `default` cannot be\ndeleted. This cannot be undone.",
+	Description: "Delete a namespace and every profile and memory in it. `default` cannot be\ndeleted. This cannot be undone.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "namespace",

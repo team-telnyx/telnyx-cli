@@ -15,9 +15,10 @@ import (
 )
 
 var emailInboxesCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates an inbox on an inbound-enabled domain. When `domain_id` is omitted,\nTelnyx allocates the account's shared inbound subdomain so the inbox is\nimmediately usable without customer DNS setup. When `username` is omitted, a\nunique username is generated.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates an inbox on an inbound-enabled domain. When `domain_id` is omitted,\nTelnyx allocates the account's shared inbound subdomain so the inbox is\nimmediately usable without customer DNS setup. When `username` is omitted, a\nunique username is generated.",
+	Description: "Creates an inbox on an inbound-enabled domain. When `domain_id` is omitted,\nTelnyx allocates the account's shared inbound subdomain so the inbox is\nimmediately usable without customer DNS setup. When `username` is omitted, a\nunique username is generated.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "domain-id",
@@ -35,9 +36,10 @@ var emailInboxesCreate = cli.Command{
 }
 
 var emailInboxesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns an account-scoped, non-deleted inbox. Missing and foreign inboxes are\nindistinguishable.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns an account-scoped, non-deleted inbox. Missing and foreign inboxes are\nindistinguishable.",
+	Description: "Returns an account-scoped, non-deleted inbox. Missing and foreign inboxes are\nindistinguishable.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -50,9 +52,10 @@ var emailInboxesRetrieve = cli.Command{
 }
 
 var emailInboxesList = cli.Command{
-	Name:    "list",
-	Usage:   "Lists the account's non-deleted inboxes newest first using stable cursor\npagination.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists the account's non-deleted inboxes newest first using stable cursor\npagination.",
+	Description: "Lists the account's non-deleted inboxes newest first using stable cursor\npagination.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "page-cursor",
@@ -75,9 +78,10 @@ var emailInboxesList = cli.Command{
 }
 
 var emailInboxesDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Soft-deletes an account-scoped inbox. Its address remains reserved and the inbox\nis no longer returned by list or get operations.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Soft-deletes an account-scoped inbox. Its address remains reserved and the inbox\nis no longer returned by list or get operations.",
+	Description: "Soft-deletes an account-scoped inbox. Its address remains reserved and the inbox\nis no longer returned by list or get operations.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

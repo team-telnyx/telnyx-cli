@@ -15,9 +15,10 @@ import (
 )
 
 var verificationsByPhoneNumberActionsVerify = cli.Command{
-	Name:    "verify",
-	Usage:   "Submits a verification code for the specified phone number and Verify profile.\nThe response indicates whether the code was accepted or rejected.",
-	Suggest: true,
+	Name:        "verify",
+	Usage:       "Submits a verification code for the specified phone number and Verify profile.\nThe response indicates whether the code was accepted or rejected.",
+	Description: "Submits a verification code for the specified phone number and Verify profile.\nThe response indicates whether the code was accepted or rejected.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "phone-number",

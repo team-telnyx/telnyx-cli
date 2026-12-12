@@ -15,9 +15,10 @@ import (
 )
 
 var notificationChannelsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new notification channel defining where notifications are delivered,\nand returns the created channel.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new notification channel defining where notifications are delivered,\nand returns the created channel.",
+	Description: "Creates a new notification channel defining where notifications are delivered,\nand returns the created channel.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "channel-destination",
@@ -40,9 +41,10 @@ var notificationChannelsCreate = cli.Command{
 }
 
 var notificationChannelsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details of a single notification channel by its identifier.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details of a single notification channel by its identifier.",
+	Description: "Returns the details of a single notification channel by its identifier.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -55,9 +57,10 @@ var notificationChannelsRetrieve = cli.Command{
 }
 
 var notificationChannelsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of your notification channels, the destinations that\nreceive notifications.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of your notification channels, the destinations that\nreceive notifications.",
+	Description: "Returns a paginated list of your notification channels, the destinations that\nreceive notifications.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -109,9 +112,10 @@ var notificationChannelsList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var notificationChannelsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes the specified notification channel so notifications are no longer\ndelivered to it.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes the specified notification channel so notifications are no longer\ndelivered to it.",
+	Description: "Deletes the specified notification channel so notifications are no longer\ndelivered to it.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

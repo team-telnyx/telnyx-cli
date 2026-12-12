@@ -15,9 +15,10 @@ import (
 )
 
 var faxesActionsCancel = cli.Command{
-	Name:    "cancel",
-	Usage:   "Cancel the outbound fax that is in one of the following states: `queued`,\n`media.processed`, `originated` or `sending`",
-	Suggest: true,
+	Name:        "cancel",
+	Usage:       "Cancel the outbound fax that is in one of the following states: `queued`,\n`media.processed`, `originated` or `sending`",
+	Description: "Cancel the outbound fax that is in one of the following states: `queued`,\n`media.processed`, `originated` or `sending`",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -30,9 +31,10 @@ var faxesActionsCancel = cli.Command{
 }
 
 var faxesActionsRefresh = cli.Command{
-	Name:    "refresh",
-	Usage:   "Refreshes the inbound fax's media_url when it has expired",
-	Suggest: true,
+	Name:        "refresh",
+	Usage:       "Refreshes the inbound fax's media_url when it has expired",
+	Description: "Refreshes the inbound fax's media_url when it has expired",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

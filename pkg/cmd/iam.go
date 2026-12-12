@@ -15,9 +15,10 @@ import (
 )
 
 var iamExplain = cli.Command{
-	Name:    "explain",
-	Usage:   "Returns what IAM decides for one action and one user or service account of the\norganization, from the principal's current grants, with the roles behind the\ndecision. Nothing is changed.",
-	Suggest: true,
+	Name:        "explain",
+	Usage:       "Returns what IAM decides for one action and one user or service account of the\norganization, from the principal's current grants, with the roles behind the\ndecision. Nothing is changed.",
+	Description: "Returns what IAM decides for one action and one user or service account of the\norganization, from the principal's current grants, with the roles behind the\ndecision. Nothing is changed.\n\nThe action is an exact action ID, and a wildcard or an unknown action answers\n`422`. Explain decides for the principal, not for a credential, so it does not\napply an API key's scope. While the organization has enabled IAM, explain\napplies the organization's guardrail, to the owner too. For a user other than\nthe owner and one of the seven actions a signed-in user always keeps, it answers\n`allow` whether or not IAM is enabled. Explain does not check that the principal\nexists, so an unknown ID is decided like a principal without grants.\n\nOnly the organization owner can call this endpoint. Its action is `iam.explain`.\nOther users and service account tokens get `403`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "action",
@@ -48,9 +49,10 @@ var iamExplain = cli.Command{
 }
 
 var iamRetrieveAccessLogs = cli.Command{
-	Name:    "retrieve-access-logs",
-	Usage:   "Lists the organization's requests that IAM allowed or denied, oldest first, with\nthe action each needed, the decision, the reason, and the roles behind it.\nRequests IAM does not decide are not listed. The organization owner's requests\nappear only when IAM refuses them, and an organization that has not enabled IAM\nhas entries only for the seven actions a signed-in user always keeps, apart from\nrequests sent into it from a manager organization.",
-	Suggest: true,
+	Name:        "retrieve-access-logs",
+	Usage:       "Lists the organization's requests that IAM allowed or denied, oldest first, with\nthe action each needed, the decision, the reason, and the roles behind it.\nRequests IAM does not decide are not listed. The organization owner's requests\nappear only when IAM refuses them, and an organization that has not enabled IAM\nhas entries only for the seven actions a signed-in user always keeps, apart from\nrequests sent into it from a manager organization.",
+	Description: "Lists the organization's requests that IAM allowed or denied, oldest first, with\nthe action each needed, the decision, the reason, and the roles behind it.\nRequests IAM does not decide are not listed. The organization owner's requests\nappear only when IAM refuses them, and an organization that has not enabled IAM\nhas entries only for the seven actions a signed-in user always keeps, apart from\nrequests sent into it from a manager organization.\n\nA request sent into a managed organization with `X-Managed-Account-Id` is\ndecided for its sender but listed in the managed organization's access logs,\nwith the managed organization's ID as `user_id`. For such a request, the\nsender's organization lists only a refused `managed_account.impersonate`.\n\nThe time range runs from `start_time` to `end_time` and spans at most 14 days.\n`end_time` defaults to now, and `start_time` to 14 days before `end_time`. Pages\nhold up to 500 entries, 249 by default. Pass `metadata.cursors.after` as\n`page[after]` to get the next page.\n\nOnly the organization owner can call this endpoint. Its action is\n`iam_access_logs.read`. Other users and service account tokens get `403`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[any]{
 			Name:      "end-time",
@@ -119,9 +121,10 @@ var iamRetrieveAccessLogs = cli.Command{
 }
 
 var iamSimulate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "simulate",
-	Usage:   "Decides a list of requests for a user or a service account as if it held exactly\nthe given roles instead of its current grants, whether or not the organization\nhas enabled IAM. Nothing is changed, so this is how a role is tested before it\nis granted. One decision comes back per request, in the same order.",
-	Suggest: true,
+	Name:        "simulate",
+	Usage:       "Decides a list of requests for a user or a service account as if it held exactly\nthe given roles instead of its current grants, whether or not the organization\nhas enabled IAM. Nothing is changed, so this is how a role is tested before it\nis granted. One decision comes back per request, in the same order.",
+	Description: "Decides a list of requests for a user or a service account as if it held exactly\nthe given roles instead of its current grants, whether or not the organization\nhas enabled IAM. Nothing is changed, so this is how a role is tested before it\nis granted. One decision comes back per request, in the same order.\n\nA simulate names 1 to 10 roles of the organization and 1 to 50 requests, each an\nexact action ID. A role of another organization, a wildcard, or an unknown\naction answers `422`. Simulate decides from the given roles only, so it applies\nneither an API key's scope nor the actions a signed-in user always keeps. It\napplies the organization's guardrail whether or not IAM is enabled, to the owner\ntoo. The organization owner holds no roles, so the given roles do not change the\nowner's decisions.\n\nOnly the organization owner can call this endpoint. Its action is\n`iam.simulate`. Other users and service account tokens get `403`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "principal-id",

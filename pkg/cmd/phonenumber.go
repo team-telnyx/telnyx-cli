@@ -15,9 +15,10 @@ import (
 )
 
 var phoneNumbersRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the detailed configuration and current state of the phone number\nidentified by `id`.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the detailed configuration and current state of the phone number\nidentified by `id`.",
+	Description: "Returns the detailed configuration and current state of the phone number\nidentified by `id`.\n\n### Get this number's emergency address\n\nIf `emergency_address_id` is set, use it with\n`GET /v2/addresses/{emergency_address_id}` to retrieve the address. The response\nalso includes `emergency_enabled` and `emergency_status`.\n\nSee\n[Retrieve an address](https://developers.telnyx.com/api-reference/addresses/retrieve-an-address).",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -30,9 +31,10 @@ var phoneNumbersRetrieve = cli.Command{
 }
 
 var phoneNumbersUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates the configurable settings of the specified phone number. The response\ncontains the complete updated phone-number representation.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the configurable settings of the specified phone number. The response\ncontains the complete updated phone-number representation.",
+	Description: "Updates the configurable settings of the specified phone number. The response\ncontains the complete updated phone-number representation.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "phone-number-id",
@@ -87,9 +89,10 @@ var phoneNumbersUpdate = cli.Command{
 }
 
 var phoneNumbersList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns phone numbers associated with the account. Results support pagination,\nsorting, and filters for number attributes, status, source, connections, billing\ngroups, emergency addresses, tags, and customer references.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns phone numbers associated with the account. Results support pagination,\nsorting, and filters for number attributes, status, source, connections, billing\ngroups, emergency addresses, tags, and customer references.",
+	Description: "Returns phone numbers associated with the account. Results support pagination,\nsorting, and filters for number attributes, status, source, connections, billing\ngroups, emergency addresses, tags, and customer references.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -258,9 +261,10 @@ var phoneNumbersList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var phoneNumbersDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes the specified phone number from the account. The response contains the\nphone number's final deleted representation.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes the specified phone number from the account. The response contains the\nphone number's final deleted representation.",
+	Description: "Deletes the specified phone number from the account. The response contains the\nphone number's final deleted representation.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -273,9 +277,10 @@ var phoneNumbersDelete = cli.Command{
 }
 
 var phoneNumbersSlimList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "slim-list",
-	Usage:   "List phone numbers, This endpoint is a lighter version of the /phone_numbers\nendpoint having higher performance and rate limit.",
-	Suggest: true,
+	Name:        "slim-list",
+	Usage:       "List phone numbers, This endpoint is a lighter version of the /phone_numbers\nendpoint having higher performance and rate limit.",
+	Description: "List phone numbers, This endpoint is a lighter version of the /phone_numbers\nendpoint having higher performance and rate limit.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",

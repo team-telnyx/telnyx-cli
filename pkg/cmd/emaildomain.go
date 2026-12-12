@@ -15,9 +15,10 @@ import (
 )
 
 var emailDomainsCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Registers a domain for email sending and optional inbound delivery. The response\nincludes the domain configuration and current verification state.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Registers a domain for email sending and optional inbound delivery. The response\nincludes the domain configuration and current verification state.",
+	Description: "Registers a domain for email sending and optional inbound delivery. The response\nincludes the domain configuration and current verification state.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "domain",
@@ -85,9 +86,10 @@ var emailDomainsCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var emailDomainsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Shared (`type: shared`) Telnyx-managed domains are included/readable for every\naccount, in addition to the account's own custom domains.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Shared (`type: shared`) Telnyx-managed domains are included/readable for every\naccount, in addition to the account's own custom domains.",
+	Description: "Shared (`type: shared`) Telnyx-managed domains are included/readable for every\naccount, in addition to the account's own custom domains.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -100,9 +102,10 @@ var emailDomainsRetrieve = cli.Command{
 }
 
 var emailDomainsUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Updates mutable settings for an existing email domain, including inbound\ndelivery and tracking configuration. Shared domains are read-only for non-owner\naccounts.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates mutable settings for an existing email domain, including inbound\ndelivery and tracking configuration. Shared domains are read-only for non-owner\naccounts.",
+	Description: "Updates mutable settings for an existing email domain, including inbound\ndelivery and tracking configuration. Shared domains are read-only for non-owner\naccounts.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -169,9 +172,10 @@ var emailDomainsUpdate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var emailDomainsList = cli.Command{
-	Name:    "list",
-	Usage:   "Shared (`type: shared`) Telnyx-managed domains are included/readable for every\naccount, in addition to the account's own custom domains.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Shared (`type: shared`) Telnyx-managed domains are included/readable for every\naccount, in addition to the account's own custom domains.",
+	Description: "Shared (`type: shared`) Telnyx-managed domains are included/readable for every\naccount, in addition to the account's own custom domains.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "filter-domain",
@@ -240,9 +244,10 @@ var emailDomainsList = cli.Command{
 }
 
 var emailDomainsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes an email domain configuration. Verified domains require `force=true`,\nand shared domains are read-only for non-owner accounts.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes an email domain configuration. Verified domains require `force=true`,\nand shared domains are read-only for non-owner accounts.",
+	Description: "Deletes an email domain configuration. Verified domains require `force=true`,\nand shared domains are read-only for non-owner accounts.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -261,9 +266,10 @@ var emailDomainsDelete = cli.Command{
 }
 
 var emailDomainsRetrieveDNSRecords = cli.Command{
-	Name:    "retrieve-dns-records",
-	Usage:   "Returns the DNS records Telnyx generated for domain ownership and DKIM\nverification, plus MX records when inbound delivery is enabled.",
-	Suggest: true,
+	Name:        "retrieve-dns-records",
+	Usage:       "Returns the DNS records Telnyx generated for domain ownership and DKIM\nverification, plus MX records when inbound delivery is enabled.",
+	Description: "Returns the DNS records Telnyx generated for domain ownership and DKIM\nverification, plus MX records when inbound delivery is enabled.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "domain-id",
@@ -276,9 +282,10 @@ var emailDomainsRetrieveDNSRecords = cli.Command{
 }
 
 var emailDomainsRetrieveHealth = cli.Command{
-	Name:    "retrieve-health",
-	Usage:   "Returns a summary of domain health including verification status and usability.",
-	Suggest: true,
+	Name:        "retrieve-health",
+	Usage:       "Returns a summary of domain health including verification status and usability.",
+	Description: "Returns a summary of domain health including verification status and usability.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -291,9 +298,10 @@ var emailDomainsRetrieveHealth = cli.Command{
 }
 
 var emailDomainsVerify = cli.Command{
-	Name:    "verify",
-	Usage:   "Checks the published DNS records against the records required for the email\ndomain and returns the latest verification results.",
-	Suggest: true,
+	Name:        "verify",
+	Usage:       "Checks the published DNS records against the records required for the email\ndomain and returns the latest verification results.",
+	Description: "Checks the published DNS records against the records required for the email\ndomain and returns the latest verification results.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "domain-id",

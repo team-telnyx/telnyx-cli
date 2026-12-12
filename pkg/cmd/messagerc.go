@@ -15,9 +15,10 @@ import (
 )
 
 var messagesRcsGenerateDeeplink = cli.Command{
-	Name:    "generate-deeplink",
-	Usage:   "Generate a deeplink URL that can be used to start an RCS conversation with a\nspecific agent.",
-	Suggest: true,
+	Name:        "generate-deeplink",
+	Usage:       "Generate a deeplink URL that can be used to start an RCS conversation with a\nspecific agent.",
+	Description: "Generate a deeplink URL that can be used to start an RCS conversation with a\nspecific agent.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "agent-id",
@@ -40,9 +41,10 @@ var messagesRcsGenerateDeeplink = cli.Command{
 }
 
 var messagesRcsSend = requestflag.WithInnerFlags(cli.Command{
-	Name:    "send",
-	Usage:   "Queues an outbound RCS message through the selected RCS agent. Check recipient\ncapabilities before sending features that require RCS support.",
-	Suggest: true,
+	Name:        "send",
+	Usage:       "Queues an outbound RCS message through the selected RCS agent. Check recipient\ncapabilities before sending features that require RCS support.",
+	Description: "Queues an outbound RCS message through the selected RCS agent. Check recipient\ncapabilities before sending features that require RCS support.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "agent-id",

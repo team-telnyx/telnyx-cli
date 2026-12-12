@@ -15,9 +15,10 @@ import (
 )
 
 var simCardGroupsCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new SIM card group and returns it. Groups let you apply shared\nsettings to a set of SIM cards.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new SIM card group and returns it. Groups let you apply shared\nsettings to a set of SIM cards.",
+	Description: "Creates a new SIM card group and returns it. Groups let you apply shared\nsettings to a set of SIM cards.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "name",
@@ -47,9 +48,10 @@ var simCardGroupsCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var simCardGroupsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details regarding a specific SIM card group",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details regarding a specific SIM card group",
+	Description: "Returns the details regarding a specific SIM card group",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -68,9 +70,10 @@ var simCardGroupsRetrieve = cli.Command{
 }
 
 var simCardGroupsUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Updates the specified SIM card group's attributes and returns the updated group.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the specified SIM card group's attributes and returns the updated group.",
+	Description: "Updates the specified SIM card group's attributes and returns the updated group.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -104,9 +107,10 @@ var simCardGroupsUpdate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var simCardGroupsList = cli.Command{
-	Name:    "list",
-	Usage:   "Get all SIM card groups belonging to the user that match the given filters.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Get all SIM card groups belonging to the user that match the given filters.",
+	Description: "Get all SIM card groups belonging to the user that match the given filters.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "filter-name",
@@ -145,9 +149,10 @@ var simCardGroupsList = cli.Command{
 }
 
 var simCardGroupsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently deletes the specified SIM card group from your account.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently deletes the specified SIM card group from your account.",
+	Description: "Permanently deletes the specified SIM card group from your account.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

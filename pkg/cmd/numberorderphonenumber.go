@@ -15,9 +15,10 @@ import (
 )
 
 var numberOrderPhoneNumbersRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Get an existing phone number in number order.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Get an existing phone number in number order.",
+	Description: "Get an existing phone number in number order.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "number-order-phone-number-id",
@@ -30,9 +31,10 @@ var numberOrderPhoneNumbersRetrieve = cli.Command{
 }
 
 var numberOrderPhoneNumbersList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Get a list of phone numbers associated to orders.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Get a list of phone numbers associated to orders.",
+	Description: "Get a list of phone numbers associated to orders.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -53,9 +55,10 @@ var numberOrderPhoneNumbersList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var numberOrderPhoneNumbersUpdateRequirementGroup = cli.Command{
-	Name:    "update-requirement-group",
-	Usage:   "Associates an existing requirement group with a phone number in a number order.\nThe response contains the updated number-order phone-number details.",
-	Suggest: true,
+	Name:        "update-requirement-group",
+	Usage:       "Associates an existing requirement group with a phone number in a number order.\nThe response contains the updated number-order phone-number details.",
+	Description: "Associates an existing requirement group with a phone number in a number order.\nThe response contains the updated number-order phone-number details.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -74,9 +77,10 @@ var numberOrderPhoneNumbersUpdateRequirementGroup = cli.Command{
 }
 
 var numberOrderPhoneNumbersUpdateRequirements = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update-requirements",
-	Usage:   "Updates requirements for a single phone number within a number order.",
-	Suggest: true,
+	Name:        "update-requirements",
+	Usage:       "Updates requirements for a single phone number within a number order.",
+	Description: "Updates requirements for a single phone number within a number order.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "number-order-phone-number-id",

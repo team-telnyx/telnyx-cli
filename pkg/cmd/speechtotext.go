@@ -15,9 +15,10 @@ import (
 )
 
 var speechToTextListProviders = cli.Command{
-	Name:    "list-providers",
-	Usage:   "Retrieve the canonical list of supported speech-to-text providers, models,\naccepted language codes, and the service types each model supports.",
-	Suggest: true,
+	Name:        "list-providers",
+	Usage:       "Retrieve the canonical list of supported speech-to-text providers, models,\naccepted language codes, and the service types each model supports.",
+	Description: "Retrieve the canonical list of supported speech-to-text providers, models,\naccepted language codes, and the service types each model supports.\n\nService types:\n\n- `streaming` — standalone WebSocket transcription via\n  `/speech-to-text/transcription`.\n- `file_based` — file-based transcription via `/ai/audio/transcriptions`.\n- `in_call` — live call transcription via Call Control `transcription_start`.\n- `ai_assistant` — STT configured on a Call Control AI Assistant via\n  voice-assistant `TranscriptionConfig` (covers both live-streaming and\n  non-streaming/batch models).\n\nUse this endpoint to discover which (provider, model) combinations are available\nfor the surface you need, and which language codes each accepts. `auto` in a\n`languages` array indicates the provider performs language detection.\n\nThe list also includes the\n[community STT engines](/docs/voice/stt/community-engines) your organization can\nuse: your own engines, including drafts, and every engine another organization\nhas published. They are marked `community: true`, with one entry per model:\n`provider` is the engine's name and `model` is `<engine>/<model>`. Community\nengines are offered on `streaming`, `in_call` and `ai_assistant`, not\n`file_based`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "provider",
@@ -35,9 +36,10 @@ var speechToTextListProviders = cli.Command{
 }
 
 var speechToTextRetrieveTranscription = cli.Command{
-	Name:    "retrieve-transcription",
-	Usage:   "Open a WebSocket connection to stream audio and receive transcriptions in\nreal-time. Authentication is provided via the standard\n`Authorization: Bearer <API_KEY>` header.",
-	Suggest: true,
+	Name:        "retrieve-transcription",
+	Usage:       "Open a WebSocket connection to stream audio and receive transcriptions in\nreal-time. Authentication is provided via the standard\n`Authorization: Bearer <API_KEY>` header.",
+	Description: "Open a WebSocket connection to stream audio and receive transcriptions in\nreal-time. Authentication is provided via the standard\n`Authorization: Bearer <API_KEY>` header.\n\nSupported engines: `Azure`, `Deepgram`, `Google`, `Telnyx`, `xAI`,\n`Speechmatics`, `Soniox`, `Parakeet`, `Humain`, `Reson8`, `Cohere`, `FishAudio`.\n\n**Connection flow:**\n\n1. Open WebSocket with query parameters specifying engine, input format, and\n   language.\n2. Send binary audio frames (mp3, wav, linear16, linear32, mulaw, or alaw\n   format, per `input_format`).\n3. Receive JSON transcript frames with `transcript`, `is_final`, and\n   `confidence` fields.\n4. Close connection when done.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "input-format",

@@ -15,9 +15,10 @@ import (
 )
 
 var messaging10dlcCampaignBuilderSubmit = cli.Command{
-	Name:    "submit",
-	Usage:   "Before creating a campaign, use the\n[Qualify By Usecase endpoint](https://developers.telnyx.com/api-reference/campaign/qualify-by-usecase)\nto ensure that the brand you want to assign a new campaign to is qualified for\nthe desired use case of that campaign. **Please note:** After campaign creation,\nyou'll only be able to edit the campaign's sample messages. Creating a campaign\nwill entail an upfront, non-refundable three month's cost that will depend on\nthe campaign's use case\n([see 10DLC Costs section for details](https://developers.telnyx.com/api-reference/campaign/get-campaign-cost)).",
-	Suggest: true,
+	Name:        "submit",
+	Usage:       "Before creating a campaign, use the\n[Qualify By Usecase endpoint](https://developers.telnyx.com/api-reference/campaign/qualify-by-usecase)\nto ensure that the brand you want to assign a new campaign to is qualified for\nthe desired use case of that campaign. **Please note:** After campaign creation,\nyou'll only be able to edit the campaign's sample messages. Creating a campaign\nwill entail an upfront, non-refundable three month's cost that will depend on\nthe campaign's use case\n([see 10DLC Costs section for details](https://developers.telnyx.com/api-reference/campaign/get-campaign-cost)).",
+	Description: "Before creating a campaign, use the\n[Qualify By Usecase endpoint](https://developers.telnyx.com/api-reference/campaign/qualify-by-usecase)\nto ensure that the brand you want to assign a new campaign to is qualified for\nthe desired use case of that campaign. **Please note:** After campaign creation,\nyou'll only be able to edit the campaign's sample messages. Creating a campaign\nwill entail an upfront, non-refundable three month's cost that will depend on\nthe campaign's use case\n([see 10DLC Costs section for details](https://developers.telnyx.com/api-reference/campaign/get-campaign-cost)).",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "brand-id",

@@ -15,9 +15,10 @@ import (
 )
 
 var texmlAccountsConferencesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns a single conference resource for the account by its ConferenceSid.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns a single conference resource for the account by its ConferenceSid.",
+	Description: "Returns a single conference resource for the account by its ConferenceSid.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "account-sid",
@@ -35,9 +36,10 @@ var texmlAccountsConferencesRetrieve = cli.Command{
 }
 
 var texmlAccountsConferencesUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates the specified conference resource, for example to modify its status, and\nreturns the updated conference.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the specified conference resource, for example to modify its status, and\nreturns the updated conference.",
+	Description: "Updates the specified conference resource, for example to modify its status, and\nreturns the updated conference.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "account-sid",
@@ -70,9 +72,10 @@ var texmlAccountsConferencesUpdate = cli.Command{
 }
 
 var texmlAccountsConferencesRetrieveConferences = cli.Command{
-	Name:    "retrieve-conferences",
-	Usage:   "Returns a paginated list of conference resources for the account, with support\nfor filtering by friendly name, status, and creation or update dates.",
-	Suggest: true,
+	Name:        "retrieve-conferences",
+	Usage:       "Returns a paginated list of conference resources for the account, with support\nfor filtering by friendly name, status, and creation or update dates.",
+	Description: "Returns a paginated list of conference resources for the account, with support\nfor filtering by friendly name, status, and creation or update dates.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "account-sid",
@@ -120,9 +123,10 @@ var texmlAccountsConferencesRetrieveConferences = cli.Command{
 }
 
 var texmlAccountsConferencesRetrieveRecordings = cli.Command{
-	Name:    "retrieve-recordings",
-	Usage:   "Returns the list of recordings made for the specified conference.",
-	Suggest: true,
+	Name:        "retrieve-recordings",
+	Usage:       "Returns the list of recordings made for the specified conference.",
+	Description: "Returns the list of recordings made for the specified conference.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "account-sid",
@@ -140,9 +144,10 @@ var texmlAccountsConferencesRetrieveRecordings = cli.Command{
 }
 
 var texmlAccountsConferencesRetrieveRecordingsJson = cli.Command{
-	Name:    "retrieve-recordings-json",
-	Usage:   "Returns recordings for a conference identified by conference_sid.",
-	Suggest: true,
+	Name:        "retrieve-recordings-json",
+	Usage:       "Returns recordings for a conference identified by conference_sid.",
+	Description: "Returns recordings for a conference identified by conference_sid.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "account-sid",

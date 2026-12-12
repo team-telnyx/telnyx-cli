@@ -15,9 +15,10 @@ import (
 )
 
 var enterprisesReputationNumbersRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve one registered number with its latest reputation snapshot. The\n`phone_number` path parameter is in E.164 format and must be URL-encoded (e.g.\n`%2B19493253498`).",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve one registered number with its latest reputation snapshot. The\n`phone_number` path parameter is in E.164 format and must be URL-encoded (e.g.\n`%2B19493253498`).",
+	Description: "Retrieve one registered number with its latest reputation snapshot. The\n`phone_number` path parameter is in E.164 format and must be URL-encoded (e.g.\n`%2B19493253498`).",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "enterprise-id",
@@ -41,9 +42,10 @@ var enterprisesReputationNumbersRetrieve = cli.Command{
 }
 
 var enterprisesReputationNumbersList = cli.Command{
-	Name:    "list",
-	Usage:   "Paginated list of phone numbers registered for reputation monitoring under this\nenterprise. The response includes the latest reputation snapshot per number\nwhere one has been collected.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Paginated list of phone numbers registered for reputation monitoring under this\nenterprise. The response includes the latest reputation snapshot per number\nwhere one has been collected.",
+	Description: "Paginated list of phone numbers registered for reputation monitoring under this\nenterprise. The response includes the latest reputation snapshot per number\nwhere one has been collected.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "enterprise-id",
@@ -92,9 +94,10 @@ var enterprisesReputationNumbersList = cli.Command{
 }
 
 var enterprisesReputationNumbersAssociate = cli.Command{
-	Name:    "associate",
-	Usage:   "Add up to 100 phone numbers to reputation monitoring on this enterprise. Each\nmust be in E.164 format (`+1NPANXXXXXX` for US/CA). A number in your Telnyx\nphone-number inventory is accepted as `source: telnyx`; a number that is not is\ntreated as hosted with another provider and must meet the requirements below.",
-	Suggest: true,
+	Name:        "associate",
+	Usage:       "Add up to 100 phone numbers to reputation monitoring on this enterprise. Each\nmust be in E.164 format (`+1NPANXXXXXX` for US/CA). A number in your Telnyx\nphone-number inventory is accepted as `source: telnyx`; a number that is not is\ntreated as hosted with another provider and must meet the requirements below.",
+	Description: "Add up to 100 phone numbers to reputation monitoring on this enterprise. Each\nmust be in E.164 format (`+1NPANXXXXXX` for US/CA). A number in your Telnyx\nphone-number inventory is accepted as `source: telnyx`; a number that is not is\ntreated as hosted with another provider and must meet the requirements below.\n\n**Prerequisite**: reputation must already be enabled on this enterprise (see\n`POST .../reputation`).\n\n**Pricing:** This is a billable action. See https://telnyx.com/pricing/numbers\nfor current pricing.\n\nA phone number that is not in your Telnyx inventory is treated as a number\nhosted with another provider (`source: external`). It must be a US local number,\nand the enterprise's ownership proof must be approved first\n(`POST /enterprises/{enterprise_id}/reputation/external_verification`);\notherwise the request fails with a 400 whose `detail` contains\n`external_verification_required`. Ownership of such numbers is checked every\nday.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "enterprise-id",
@@ -113,9 +116,10 @@ var enterprisesReputationNumbersAssociate = cli.Command{
 }
 
 var enterprisesReputationNumbersDisassociate = cli.Command{
-	Name:    "disassociate",
-	Usage:   "Stop tracking the reputation of this phone number. The number itself remains in\nyour inventory; only the reputation registration is removed.",
-	Suggest: true,
+	Name:        "disassociate",
+	Usage:       "Stop tracking the reputation of this phone number. The number itself remains in\nyour inventory; only the reputation registration is removed.",
+	Description: "Stop tracking the reputation of this phone number. The number itself remains in\nyour inventory; only the reputation registration is removed.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "enterprise-id",
@@ -133,9 +137,10 @@ var enterprisesReputationNumbersDisassociate = cli.Command{
 }
 
 var enterprisesReputationNumbersOwnershipConfirm = cli.Command{
-	Name:    "ownership-confirm",
-	Usage:   "Answer an ownership question about a phone number hosted with another provider.",
-	Suggest: true,
+	Name:        "ownership-confirm",
+	Usage:       "Answer an ownership question about a phone number hosted with another provider.",
+	Description: "Answer an ownership question about a phone number hosted with another provider.\n\nSend `still_own: true` to confirm you still own a number whose\n`ownership_status` is `pending_confirmation` or `flagged`; its status returns to\n`verified` and, after a carrier change, the new carrier becomes the one on\nrecord.\n\nSend `still_own: false` to report that you no longer own the number. It is\nremoved from Number Reputation immediately, whatever its current status, and the\nresponse shows it with `ownership_status: removed`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "enterprise-id",
@@ -164,9 +169,10 @@ var enterprisesReputationNumbersOwnershipConfirm = cli.Command{
 }
 
 var enterprisesReputationNumbersRefresh = cli.Command{
-	Name:    "refresh",
-	Usage:   "Immediately refresh the stored reputation data for the listed numbers. This is\nin addition to the periodic refresh determined by `check_frequency`. Up to 100\nnumbers per call. The response carries the kicked-off jobs; the actual refresh\nruns asynchronously.",
-	Suggest: true,
+	Name:        "refresh",
+	Usage:       "Immediately refresh the stored reputation data for the listed numbers. This is\nin addition to the periodic refresh determined by `check_frequency`. Up to 100\nnumbers per call. The response carries the kicked-off jobs; the actual refresh\nruns asynchronously.",
+	Description: "Immediately refresh the stored reputation data for the listed numbers. This is\nin addition to the periodic refresh determined by `check_frequency`. Up to 100\nnumbers per call. The response carries the kicked-off jobs; the actual refresh\nruns asynchronously.\n\n**Pricing:** Forcing a refresh performs live reputation lookups, which are\nbillable. See https://telnyx.com/pricing/numbers for current pricing.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "enterprise-id",
@@ -185,9 +191,10 @@ var enterprisesReputationNumbersRefresh = cli.Command{
 }
 
 var enterprisesReputationNumbersRetrieveOwnership = cli.Command{
-	Name:    "retrieve-ownership",
-	Usage:   "Get the ownership status of a phone number, when it was last checked, the\ncarrier recorded as its baseline, and the history of ownership events.",
-	Suggest: true,
+	Name:        "retrieve-ownership",
+	Usage:       "Get the ownership status of a phone number, when it was last checked, the\ncarrier recorded as its baseline, and the history of ownership events.",
+	Description: "Get the ownership status of a phone number, when it was last checked, the\ncarrier recorded as its baseline, and the history of ownership events.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "enterprise-id",

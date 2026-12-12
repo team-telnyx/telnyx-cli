@@ -15,9 +15,10 @@ import (
 )
 
 var numberLookupRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns information about the provided phone number.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns information about the provided phone number.",
+	Description: "Returns information about the provided phone number.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "phone-number",

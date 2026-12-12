@@ -15,9 +15,10 @@ import (
 )
 
 var siprecConnectorsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new SIPREC connector configuration.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new SIPREC connector configuration.",
+	Description: "Creates a new SIPREC connector configuration.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "host",
@@ -48,9 +49,10 @@ var siprecConnectorsCreate = cli.Command{
 }
 
 var siprecConnectorsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns details of a stored SIPREC connector.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns details of a stored SIPREC connector.",
+	Description: "Returns details of a stored SIPREC connector.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "connector-name",
@@ -63,9 +65,10 @@ var siprecConnectorsRetrieve = cli.Command{
 }
 
 var siprecConnectorsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes the stored SIPREC connector with the specified connector name.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes the stored SIPREC connector with the specified connector name.",
+	Description: "Deletes the stored SIPREC connector with the specified connector name.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "connector-name",

@@ -15,9 +15,10 @@ import (
 )
 
 var messaging10dlcCampaignBuilderBrandQualifyByUsecase = cli.Command{
-	Name:    "qualify-by-usecase",
-	Usage:   "This endpoint allows you to see whether or not the supplied brand is suitable\nfor your desired campaign use case.",
-	Suggest: true,
+	Name:        "qualify-by-usecase",
+	Usage:       "This endpoint allows you to see whether or not the supplied brand is suitable\nfor your desired campaign use case.",
+	Description: "This endpoint allows you to see whether or not the supplied brand is suitable\nfor your desired campaign use case.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "brand-id",

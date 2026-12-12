@@ -15,9 +15,10 @@ import (
 )
 
 var roomRecordingsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the recording identified by `room_recording_id`, including its room,\nsession, participant, status, media details, lifecycle timestamps, and download\nURL.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the recording identified by `room_recording_id`, including its room,\nsession, participant, status, media details, lifecycle timestamps, and download\nURL.",
+	Description: "Returns the recording identified by `room_recording_id`, including its room,\nsession, participant, status, media details, lifecycle timestamps, and download\nURL.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "room-recording-id",
@@ -30,9 +31,10 @@ var roomRecordingsRetrieve = cli.Command{
 }
 
 var roomRecordingsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of room recordings. Filter recordings by room, session,\nparticipant, recording type, status, duration, or start and end dates.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of room recordings. Filter recordings by room, session,\nparticipant, recording type, status, duration, or start and end dates.",
+	Description: "Returns a paginated list of room recordings. Filter recordings by room, session,\nparticipant, recording type, status, duration, or start and end dates.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -98,9 +100,10 @@ var roomRecordingsList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var roomRecordingsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Synchronously deletes the specified video room recording. The recording's media\nis removed permanently.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Synchronously deletes the specified video room recording. The recording's media\nis removed permanently.",
+	Description: "Synchronously deletes the specified video room recording. The recording's media\nis removed permanently.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "room-recording-id",
@@ -113,9 +116,10 @@ var roomRecordingsDelete = cli.Command{
 }
 
 var roomRecordingsDeleteBulk = requestflag.WithInnerFlags(cli.Command{
-	Name:    "delete-bulk",
-	Usage:   "Deletes the room recordings that match the supplied filters and returns the\nnumber of recordings affected. Filters support room, session, participant,\nrecording type, status, duration, and start or end dates.",
-	Suggest: true,
+	Name:        "delete-bulk",
+	Usage:       "Deletes the room recordings that match the supplied filters and returns the\nnumber of recordings affected. Filters support room, session, participant,\nrecording type, status, duration, and start or end dates.",
+	Description: "Deletes the room recordings that match the supplied filters and returns the\nnumber of recordings affected. Filters support room, session, participant,\nrecording type, status, duration, and start or end dates.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",

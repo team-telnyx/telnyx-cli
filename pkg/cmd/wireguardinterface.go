@@ -15,9 +15,10 @@ import (
 )
 
 var wireguardInterfacesCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Create a new WireGuard Interface. Current limitation of 10 interfaces per user\ncan be created.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Create a new WireGuard Interface. Current limitation of 10 interfaces per user\ncan be created.",
+	Description: "Create a new WireGuard Interface. Current limitation of 10 interfaces per user\ncan be created.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:     "body",
@@ -30,9 +31,10 @@ var wireguardInterfacesCreate = cli.Command{
 }
 
 var wireguardInterfacesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details of a single WireGuard interface by its identifier.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details of a single WireGuard interface by its identifier.",
+	Description: "Returns the details of a single WireGuard interface by its identifier.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -45,9 +47,10 @@ var wireguardInterfacesRetrieve = cli.Command{
 }
 
 var wireguardInterfacesList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of the WireGuard interfaces on your account, with\nsupport for filtering.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of the WireGuard interfaces on your account, with\nsupport for filtering.",
+	Description: "Returns a paginated list of the WireGuard interfaces on your account, with\nsupport for filtering.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -80,9 +83,10 @@ var wireguardInterfacesList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var wireguardInterfacesDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes the specified WireGuard interface from its network.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes the specified WireGuard interface from its network.",
+	Description: "Deletes the specified WireGuard interface from its network.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

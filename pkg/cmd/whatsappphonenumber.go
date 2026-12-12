@@ -15,9 +15,10 @@ import (
 )
 
 var whatsappPhoneNumbersList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns WhatsApp phone numbers linked to the authenticated Telnyx account.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns WhatsApp phone numbers linked to the authenticated Telnyx account.",
+	Description: "Returns WhatsApp phone numbers linked to the authenticated Telnyx account.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",
@@ -37,9 +38,10 @@ var whatsappPhoneNumbersList = cli.Command{
 }
 
 var whatsappPhoneNumbersDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Removes the specified phone number from Telnyx WhatsApp management.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Removes the specified phone number from Telnyx WhatsApp management.",
+	Description: "Removes the specified phone number from Telnyx WhatsApp management.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "phone-number",
@@ -52,9 +54,10 @@ var whatsappPhoneNumbersDelete = cli.Command{
 }
 
 var whatsappPhoneNumbersGet = cli.Command{
-	Name:    "get",
-	Usage:   "Retrieve a list of the phone numbers registered for WhatsApp on your account.",
-	Suggest: true,
+	Name:        "get",
+	Usage:       "Retrieve a list of the phone numbers registered for WhatsApp on your account.",
+	Description: "Retrieve a list of the phone numbers registered for WhatsApp on your account.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",
@@ -70,9 +73,10 @@ var whatsappPhoneNumbersGet = cli.Command{
 }
 
 var whatsappPhoneNumbersResendVerification = cli.Command{
-	Name:    "resend-verification",
-	Usage:   "Requests a new verification code for the specified WhatsApp phone number.",
-	Suggest: true,
+	Name:        "resend-verification",
+	Usage:       "Requests a new verification code for the specified WhatsApp phone number.",
+	Description: "Requests a new verification code for the specified WhatsApp phone number.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "phone-number",
@@ -91,9 +95,10 @@ var whatsappPhoneNumbersResendVerification = cli.Command{
 }
 
 var whatsappPhoneNumbersRetrieveConversationWindow = cli.Command{
-	Name:    "retrieve-conversation-window",
-	Usage:   "Returns whether the 24-hour conversation window is currently open for a given\nsource/destination pair. If window_active is false, only template messages may\nbe sent.",
-	Suggest: true,
+	Name:        "retrieve-conversation-window",
+	Usage:       "Returns whether the 24-hour conversation window is currently open for a given\nsource/destination pair. If window_active is false, only template messages may\nbe sent.",
+	Description: "Returns whether the 24-hour conversation window is currently open for a given\nsource/destination pair. If window_active is false, only template messages may\nbe sent.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "phone-number",
@@ -112,9 +117,10 @@ var whatsappPhoneNumbersRetrieveConversationWindow = cli.Command{
 }
 
 var whatsappPhoneNumbersRetrievePhoneNumber = cli.Command{
-	Name:    "retrieve-phone-number",
-	Usage:   "Returns one WhatsApp phone number linked to the authenticated Telnyx account.\nFor a coexistence number in the `syncing` state, the response includes\n`sync_progress`.",
-	Suggest: true,
+	Name:        "retrieve-phone-number",
+	Usage:       "Returns one WhatsApp phone number linked to the authenticated Telnyx account.\nFor a coexistence number in the `syncing` state, the response includes\n`sync_progress`.",
+	Description: "Returns one WhatsApp phone number linked to the authenticated Telnyx account.\nFor a coexistence number in the `syncing` state, the response includes\n`sync_progress`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "phone-number",
@@ -127,9 +133,10 @@ var whatsappPhoneNumbersRetrievePhoneNumber = cli.Command{
 }
 
 var whatsappPhoneNumbersVerify = cli.Command{
-	Name:    "verify",
-	Usage:   "Submits the verification code received for the specified WhatsApp phone number.",
-	Suggest: true,
+	Name:        "verify",
+	Usage:       "Submits the verification code received for the specified WhatsApp phone number.",
+	Description: "Submits the verification code received for the specified WhatsApp phone number.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "phone-number",

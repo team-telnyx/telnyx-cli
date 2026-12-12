@@ -15,9 +15,10 @@ import (
 )
 
 var x402CreditAccountPaymentsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns a single x402 payment transaction by ID. The transaction must belong to\nthe authenticated user; organization sub-users must have read permission on\ntransactions. Returns 404 if the transaction does not exist or belongs to\nanother user.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns a single x402 payment transaction by ID. The transaction must belong to\nthe authenticated user; organization sub-users must have read permission on\ntransactions. Returns 404 if the transaction does not exist or belongs to\nanother user.",
+	Description: "Returns a single x402 payment transaction by ID. The transaction must belong to\nthe authenticated user; organization sub-users must have read permission on\ntransactions. Returns 404 if the transaction does not exist or belongs to\nanother user.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -30,9 +31,10 @@ var x402CreditAccountPaymentsRetrieve = cli.Command{
 }
 
 var x402CreditAccountPaymentsList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of the authenticated user's x402 payment transactions,\nnewest first. Organization sub-users must have read permission on transactions;\nwithout it the list is empty.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of the authenticated user's x402 payment transactions,\nnewest first. Organization sub-users must have read permission on transactions;\nwithout it the list is empty.",
+	Description: "Returns a paginated list of the authenticated user's x402 payment transactions,\nnewest first. Organization sub-users must have read permission on transactions;\nwithout it the list is empty.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",

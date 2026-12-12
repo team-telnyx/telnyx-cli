@@ -15,9 +15,10 @@ import (
 )
 
 var aiAssistantsInstructionsEnhance = cli.Command{
-	Name:    "enhance",
-	Usage:   "Enhance an assistant's instructions using an LLM. The endpoint reads the\nassistant's current instructions and tools, then streams back improved\ninstructions as they are generated.",
-	Suggest: true,
+	Name:        "enhance",
+	Usage:       "Enhance an assistant's instructions using an LLM. The endpoint reads the\nassistant's current instructions and tools, then streams back improved\ninstructions as they are generated.",
+	Description: "Enhance an assistant's instructions using an LLM. The endpoint reads the\nassistant's current instructions and tools, then streams back improved\ninstructions as they are generated.\n\nOptionally provide an `enhancement_prompt` to steer the changes (for example,\n\"make the instructions more concise\" or \"add error handling guidance\"). When\nomitted, the assistant's existing instructions are used as the basis for the\nenhancement.\n\nThe enhancement focuses on tool-calling reliability, clarity and precision,\ncompleteness and error handling, tool schema alignment, and conversation flow\nstructure.\n\nThe response is streamed as `text/plain` using chunked transfer encoding;\nconsume the body incrementally to render the enhanced instructions as they\narrive.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "assistant-id",

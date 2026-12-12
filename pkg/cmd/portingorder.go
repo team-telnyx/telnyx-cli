@@ -16,9 +16,10 @@ import (
 )
 
 var portingOrdersCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new porting order to bring phone numbers from another carrier to\nTelnyx. Complete the order's requirements and then confirm it to submit the\nport.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new porting order to bring phone numbers from another carrier to\nTelnyx. Complete the order's requirements and then confirm it to submit the\nport.",
+	Description: "Creates a new porting order to bring phone numbers from another carrier to\nTelnyx. Complete the order's requirements and then confirm it to submit the\nport.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[[]string]{
 			Name:     "phone-number",
@@ -42,9 +43,10 @@ var portingOrdersCreate = cli.Command{
 }
 
 var portingOrdersRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieves the details of an existing porting order.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieves the details of an existing porting order.",
+	Description: "Retrieves the details of an existing porting order.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -63,9 +65,10 @@ var portingOrdersRetrieve = cli.Command{
 }
 
 var portingOrdersUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Edits the details of an existing porting order.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Edits the details of an existing porting order.",
+	Description: "Edits the details of an existing porting order.\n\nAny or all of a porting orders attributes may be included in the resource object\nincluded in a PATCH request.\n\nIf a request does not include all of the attributes for a resource, the system\nwill interpret the missing attributes as if they were included with their\ncurrent values. To explicitly set something to null, it must be included in the\nrequest with a null value.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -233,9 +236,10 @@ var portingOrdersUpdate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var portingOrdersList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of your porting orders. Supports filtering and sorting,\nand can optionally include the phone numbers attached to each order.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of your porting orders. Supports filtering and sorting,\nand can optionally include the phone numbers attached to each order.",
+	Description: "Returns a paginated list of your porting orders. Supports filtering and sorting,\nand can optionally include the phone numbers attached to each order.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -312,9 +316,10 @@ var portingOrdersList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var portingOrdersDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes an existing porting order. This operation is restrict to porting orders\nin draft state.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes an existing porting order. This operation is restrict to porting orders\nin draft state.",
+	Description: "Deletes an existing porting order. This operation is restrict to porting orders\nin draft state.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -327,9 +332,10 @@ var portingOrdersDelete = cli.Command{
 }
 
 var portingOrdersRetrieveAllowedFocWindows = cli.Command{
-	Name:    "retrieve-allowed-foc-windows",
-	Usage:   "Returns a list of allowed FOC dates for a porting order.",
-	Suggest: true,
+	Name:        "retrieve-allowed-foc-windows",
+	Usage:       "Returns a list of allowed FOC dates for a porting order.",
+	Description: "Returns a list of allowed FOC dates for a porting order.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -344,6 +350,7 @@ var portingOrdersRetrieveAllowedFocWindows = cli.Command{
 var portingOrdersRetrieveExceptionTypes = cli.Command{
 	Name:            "retrieve-exception-types",
 	Usage:           "Returns a list of all possible exception types for a porting order.",
+	Description:     "Returns a list of all possible exception types for a porting order.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handlePortingOrdersRetrieveExceptionTypes,
@@ -351,9 +358,10 @@ var portingOrdersRetrieveExceptionTypes = cli.Command{
 }
 
 var portingOrdersRetrieveLoaTemplate = cli.Command{
-	Name:    "retrieve-loa-template",
-	Usage:   "Downloads the Letter of Authorization (LOA) template document for this porting\norder, optionally rendered with a specific LOA configuration.",
-	Suggest: true,
+	Name:        "retrieve-loa-template",
+	Usage:       "Downloads the Letter of Authorization (LOA) template document for this porting\norder, optionally rendered with a specific LOA configuration.",
+	Description: "Downloads the Letter of Authorization (LOA) template document for this porting\norder, optionally rendered with a specific LOA configuration.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -376,9 +384,10 @@ var portingOrdersRetrieveLoaTemplate = cli.Command{
 }
 
 var portingOrdersRetrieveRequirements = cli.Command{
-	Name:    "retrieve-requirements",
-	Usage:   "Returns a list of all requirements based on country/number type for this porting\norder.",
-	Suggest: true,
+	Name:        "retrieve-requirements",
+	Usage:       "Returns a list of all requirements based on country/number type for this porting\norder.",
+	Description: "Returns a list of all requirements based on country/number type for this porting\norder.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -399,9 +408,10 @@ var portingOrdersRetrieveRequirements = cli.Command{
 }
 
 var portingOrdersRetrieveSubRequest = cli.Command{
-	Name:    "retrieve-sub-request",
-	Usage:   "Retrieve the associated V1 sub_request_id and port_request_id",
-	Suggest: true,
+	Name:        "retrieve-sub-request",
+	Usage:       "Retrieve the associated V1 sub_request_id and port_request_id",
+	Description: "Retrieve the associated V1 sub_request_id and port_request_id",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

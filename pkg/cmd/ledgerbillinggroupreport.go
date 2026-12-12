@@ -15,9 +15,10 @@ import (
 )
 
 var ledgerBillingGroupReportsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Create a ledger billing group report, which aggregates ledger activity by\nbilling group.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Create a ledger billing group report, which aggregates ledger activity by\nbilling group.",
+	Description: "Create a ledger billing group report, which aggregates ledger activity by\nbilling group.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:     "month",
@@ -35,9 +36,10 @@ var ledgerBillingGroupReportsCreate = cli.Command{
 }
 
 var ledgerBillingGroupReportsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve the details and status of a previously created ledger billing group\nreport.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve the details and status of a previously created ledger billing group\nreport.",
+	Description: "Retrieve the details and status of a previously created ledger billing group\nreport.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

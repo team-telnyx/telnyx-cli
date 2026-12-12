@@ -15,9 +15,10 @@ import (
 )
 
 var commentsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a comment associated with a supported number-order record. The response\ncontains the created comment.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a comment associated with a supported number-order record. The response\ncontains the created comment.",
+	Description: "Creates a comment associated with a supported number-order record. The response\ncontains the created comment.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "body",
@@ -38,9 +39,10 @@ var commentsCreate = cli.Command{
 }
 
 var commentsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the comment identified by `id`, including its associated record and\ncomment metadata.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the comment identified by `id`, including its associated record and\ncomment metadata.",
+	Description: "Returns the comment identified by `id`, including its associated record and\ncomment metadata.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -53,9 +55,10 @@ var commentsRetrieve = cli.Command{
 }
 
 var commentsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns comments associated with number-order records. Results can be filtered\nby record type and record ID and include pagination metadata.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns comments associated with number-order records. Results can be filtered\nby record type and record ID and include pagination metadata.",
+	Description: "Returns comments associated with number-order records. Results can be filtered\nby record type and record ID and include pagination metadata.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -81,9 +84,10 @@ var commentsList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var commentsMarkAsRead = cli.Command{
-	Name:    "mark-as-read",
-	Usage:   "Marks the specified comment as read. The response contains the updated read\nstate for the comment.",
-	Suggest: true,
+	Name:        "mark-as-read",
+	Usage:       "Marks the specified comment as read. The response contains the updated read\nstate for the comment.",
+	Description: "Marks the specified comment as read. The response contains the updated read\nstate for the comment.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

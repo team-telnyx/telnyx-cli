@@ -15,9 +15,10 @@ import (
 )
 
 var legacyReportingBatchDetailRecordsMessagingCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new MDR detailed report request with the specified filters",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new MDR detailed report request with the specified filters",
+	Description: "Creates a new MDR detailed report request with the specified filters",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[any]{
 			Name:     "end-time",
@@ -125,9 +126,10 @@ var legacyReportingBatchDetailRecordsMessagingCreate = requestflag.WithInnerFlag
 })
 
 var legacyReportingBatchDetailRecordsMessagingRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieves a specific MDR detailed report request by ID",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieves a specific MDR detailed report request by ID",
+	Description: "Retrieves a specific MDR detailed report request by ID",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -140,9 +142,10 @@ var legacyReportingBatchDetailRecordsMessagingRetrieve = cli.Command{
 }
 
 var legacyReportingBatchDetailRecordsMessagingList = cli.Command{
-	Name:    "list",
-	Usage:   "Retrieves all MDR detailed report requests for the authenticated user",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Retrieves all MDR detailed report requests for the authenticated user",
+	Description: "Retrieves all MDR detailed report requests for the authenticated user\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",
@@ -162,9 +165,10 @@ var legacyReportingBatchDetailRecordsMessagingList = cli.Command{
 }
 
 var legacyReportingBatchDetailRecordsMessagingDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes a specific MDR detailed report request by ID",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes a specific MDR detailed report request by ID",
+	Description: "Deletes a specific MDR detailed report request by ID",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

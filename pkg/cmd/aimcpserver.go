@@ -15,9 +15,10 @@ import (
 )
 
 var aiMcpServersCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new MCP server configuration on your account and returns the created\nserver.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new MCP server configuration on your account and returns the created\nserver.",
+	Description: "Creates a new MCP server configuration on your account and returns the created\nserver.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "name",
@@ -78,9 +79,10 @@ var aiMcpServersCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var aiMcpServersRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve details for a specific MCP server.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve details for a specific MCP server.",
+	Description: "Retrieve details for a specific MCP server.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "mcp-server-id",
@@ -93,9 +95,10 @@ var aiMcpServersRetrieve = cli.Command{
 }
 
 var aiMcpServersUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Updates the specified MCP server's configuration and returns the updated server.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the specified MCP server's configuration and returns the updated server.",
+	Description: "Updates the specified MCP server's configuration and returns the updated server.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "mcp-server-id",
@@ -162,9 +165,10 @@ var aiMcpServersUpdate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var aiMcpServersList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of the MCP servers configured on your account, with\noptional filtering by type or URL.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of the MCP servers configured on your account, with\noptional filtering by type or URL.",
+	Description: "Returns a paginated list of the MCP servers configured on your account, with\noptional filtering by type or URL.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",
@@ -198,9 +202,10 @@ var aiMcpServersList = cli.Command{
 }
 
 var aiMcpServersDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently deletes the specified MCP server configuration from your account.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently deletes the specified MCP server configuration from your account.",
+	Description: "Permanently deletes the specified MCP server configuration from your account.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "mcp-server-id",

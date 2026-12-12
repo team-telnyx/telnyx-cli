@@ -15,9 +15,10 @@ import (
 )
 
 var emailMessagesCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Queues, schedules, or sandbox-sends an email message. The legacy `/v2/emails`\nPOST route is a backward-compatible alias for this operation.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Queues, schedules, or sandbox-sends an email message. The legacy `/v2/emails`\nPOST route is a backward-compatible alias for this operation.",
+	Description: "Queues, schedules, or sandbox-sends an email message. The legacy `/v2/emails`\nPOST route is a backward-compatible alias for this operation.\n\n`subject` is required unless `template_id` is supplied. When using\n`template_id`, do not also provide `subject`, `html_body`, or `text_body`; the\ntemplate is rendered with `template_variables`.\n\nNote: template lookup failures (not found, wrong account) return 400, not 404.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[any]{
 			Name:     "from",
@@ -193,9 +194,10 @@ var emailMessagesCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var emailMessagesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "The legacy `/v2/emails/{id}` GET route is a backward-compatible alias for this\noperation.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "The legacy `/v2/emails/{id}` GET route is a backward-compatible alias for this\noperation.",
+	Description: "The legacy `/v2/emails/{id}` GET route is a backward-compatible alias for this\noperation.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -208,9 +210,10 @@ var emailMessagesRetrieve = cli.Command{
 }
 
 var emailMessagesList = cli.Command{
-	Name:    "list",
-	Usage:   "Lists messages sorted newest first by `created_at desc, id desc`. Tags and\nmetadata filters compose with cursor pagination. The legacy `/v2/emails` GET\nroute is a backward-compatible alias for this operation.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists messages sorted newest first by `created_at desc, id desc`. Tags and\nmetadata filters compose with cursor pagination. The legacy `/v2/emails` GET\nroute is a backward-compatible alias for this operation.",
+	Description: "Lists messages sorted newest first by `created_at desc, id desc`. Tags and\nmetadata filters compose with cursor pagination. The legacy `/v2/emails` GET\nroute is a backward-compatible alias for this operation.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "filter-metadata",
@@ -243,9 +246,10 @@ var emailMessagesList = cli.Command{
 }
 
 var emailMessagesDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently deletes an account-scoped email message, its events, its durable\nrecipients, and unshared attachment objects. Returns 404 when the message does\nnot exist in the authenticated account. The legacy `/v2/emails/{id}` DELETE\nroute is a backward-compatible alias.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently deletes an account-scoped email message, its events, its durable\nrecipients, and unshared attachment objects. Returns 404 when the message does\nnot exist in the authenticated account. The legacy `/v2/emails/{id}` DELETE\nroute is a backward-compatible alias.",
+	Description: "Permanently deletes an account-scoped email message, its events, its durable\nrecipients, and unshared attachment objects. Returns 404 when the message does\nnot exist in the authenticated account. The legacy `/v2/emails/{id}` DELETE\nroute is a backward-compatible alias.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -258,9 +262,10 @@ var emailMessagesDelete = cli.Command{
 }
 
 var emailMessagesBatch = requestflag.WithInnerFlags(cli.Command{
-	Name:    "batch",
-	Usage:   "Creates up to 1,000 email messages in a single request. Request-wide admission\nchecks run first and can reject the whole batch before message creation. After\nthose checks pass, each message is validated and sent independently; item-level\nfailures do not affect other messages, and the processed batch returns 207\nMulti-Status. Per-message failures include validation errors; when a template\nhas `strict_variables` enabled, a missing required variable produces a per-item\n`unprocessable_entity` error naming that variable while the other messages\ncontinue.",
-	Suggest: true,
+	Name:        "batch",
+	Usage:       "Creates up to 1,000 email messages in a single request. Request-wide admission\nchecks run first and can reject the whole batch before message creation. After\nthose checks pass, each message is validated and sent independently; item-level\nfailures do not affect other messages, and the processed batch returns 207\nMulti-Status. Per-message failures include validation errors; when a template\nhas `strict_variables` enabled, a missing required variable produces a per-item\n`unprocessable_entity` error naming that variable while the other messages\ncontinue.",
+	Description: "Creates up to 1,000 email messages in a single request. Request-wide admission\nchecks run first and can reject the whole batch before message creation. After\nthose checks pass, each message is validated and sent independently; item-level\nfailures do not affect other messages, and the processed batch returns 207\nMulti-Status. Per-message failures include validation errors; when a template\nhas `strict_variables` enabled, a missing required variable produces a per-item\n`unprocessable_entity` error naming that variable while the other messages\ncontinue.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[[]map[string]any]{
 			Name:     "message",
@@ -389,9 +394,10 @@ var emailMessagesBatch = requestflag.WithInnerFlags(cli.Command{
 })
 
 var emailMessagesDeleteAll = cli.Command{
-	Name:    "delete-all",
-	Usage:   "Permanently deletes every email in the authenticated account sent from or to the\nsupplied address, including retained events whose parent message has expired.\nEvents and durable recipients are deleted immediately with each message. The\noperation never searches or reports matches in another account. The legacy\n`/v2/emails` DELETE route is a backward-compatible alias.",
-	Suggest: true,
+	Name:        "delete-all",
+	Usage:       "Permanently deletes every email in the authenticated account sent from or to the\nsupplied address, including retained events whose parent message has expired.\nEvents and durable recipients are deleted immediately with each message. The\noperation never searches or reports matches in another account. The legacy\n`/v2/emails` DELETE route is a backward-compatible alias.",
+	Description: "Permanently deletes every email in the authenticated account sent from or to the\nsupplied address, including retained events whose parent message has expired.\nEvents and durable recipients are deleted immediately with each message. The\noperation never searches or reports matches in another account. The legacy\n`/v2/emails` DELETE route is a backward-compatible alias.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "address",
@@ -405,9 +411,10 @@ var emailMessagesDeleteAll = cli.Command{
 }
 
 var emailMessagesDeleteSchedule = cli.Command{
-	Name:    "delete-schedule",
-	Usage:   "Cancels a scheduled email and returns it with status `cancelled`. The legacy\n`/v2/emails/{id}/schedule` DELETE route is an alias.",
-	Suggest: true,
+	Name:        "delete-schedule",
+	Usage:       "Cancels a scheduled email and returns it with status `cancelled`. The legacy\n`/v2/emails/{id}/schedule` DELETE route is an alias.",
+	Description: "Cancels a scheduled email and returns it with status `cancelled`. The legacy\n`/v2/emails/{id}/schedule` DELETE route is an alias.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "email-id",
@@ -420,9 +427,10 @@ var emailMessagesDeleteSchedule = cli.Command{
 }
 
 var emailMessagesRetrieveEvents = cli.Command{
-	Name:    "retrieve-events",
-	Usage:   "Lists events for a single message sorted oldest first by\n`occurred_at asc, id asc`. The legacy `/v2/emails/{id}/events` GET route is a\nbackward-compatible alias.",
-	Suggest: true,
+	Name:        "retrieve-events",
+	Usage:       "Lists events for a single message sorted oldest first by\n`occurred_at asc, id asc`. The legacy `/v2/emails/{id}/events` GET route is a\nbackward-compatible alias.",
+	Description: "Lists events for a single message sorted oldest first by\n`occurred_at asc, id asc`. The legacy `/v2/emails/{id}/events` GET route is a\nbackward-compatible alias.\n\nFor compatibility, each event carries the legacy customer-visible `event_type`\n(`email.`-prefixed), the additive `canonical_event_type` (`email.`-prefixed),\nand the deprecated `type` duplicate — whose value keeps the exact legacy format:\nthe bare stored event name, never `email.`-prefixed. Gateway rejections render\n`email.failed` + canonical `email.gw_reject`; MTA expirations render\n`email.bounced` + canonical `email.expired`; every unchanged outcome carries\nidentical `event_type` and `canonical_event_type` values (and `type` keeps the\nstored name).\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "email-id",
@@ -450,9 +458,10 @@ var emailMessagesRetrieveEvents = cli.Command{
 }
 
 var emailMessagesUpdateSchedule = cli.Command{
-	Name:    "update-schedule",
-	Usage:   "Moves an existing scheduled email to a new future send time. Only the delivery\ntime (`scheduled_at`) changes; the message ID, content, recipients, tags, and\nmetadata remain unchanged. Returns `409 Conflict` if the message is no longer\nscheduled or its scheduled-send worker has already started processing it. This\nroute emits no dedicated `rescheduled` event.",
-	Suggest: true,
+	Name:        "update-schedule",
+	Usage:       "Moves an existing scheduled email to a new future send time. Only the delivery\ntime (`scheduled_at`) changes; the message ID, content, recipients, tags, and\nmetadata remain unchanged. Returns `409 Conflict` if the message is no longer\nscheduled or its scheduled-send worker has already started processing it. This\nroute emits no dedicated `rescheduled` event.",
+	Description: "Moves an existing scheduled email to a new future send time. Only the delivery\ntime (`scheduled_at`) changes; the message ID, content, recipients, tags, and\nmetadata remain unchanged. Returns `409 Conflict` if the message is no longer\nscheduled or its scheduled-send worker has already started processing it. This\nroute emits no dedicated `rescheduled` event.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "email-id",

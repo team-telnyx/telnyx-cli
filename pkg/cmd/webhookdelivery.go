@@ -15,9 +15,10 @@ import (
 )
 
 var webhookDeliveriesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Provides webhook_delivery debug data, such as timestamps, delivery status and\nattempts.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Provides webhook_delivery debug data, such as timestamps, delivery status and\nattempts.",
+	Description: "Provides webhook_delivery debug data, such as timestamps, delivery status and\nattempts.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -30,9 +31,10 @@ var webhookDeliveriesRetrieve = cli.Command{
 }
 
 var webhookDeliveriesList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Lists webhook_deliveries for the authenticated user",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists webhook_deliveries for the authenticated user",
+	Description: "Lists webhook_deliveries for the authenticated user\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",

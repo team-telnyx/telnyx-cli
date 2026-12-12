@@ -15,9 +15,10 @@ import (
 )
 
 var aiTestsTestFrameworkV1MetricsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a metric in your organization.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a metric in your organization.",
+	Description: "Creates a metric in your organization.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "name",
@@ -85,9 +86,10 @@ var aiTestsTestFrameworkV1MetricsCreate = cli.Command{
 }
 
 var aiTestsTestFrameworkV1MetricsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the specified metric.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the specified metric.",
+	Description: "Returns the specified metric.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "id",
@@ -100,9 +102,10 @@ var aiTestsTestFrameworkV1MetricsRetrieve = cli.Command{
 }
 
 var aiTestsTestFrameworkV1MetricsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates the specified metric.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the specified metric.",
+	Description: "Updates the specified metric.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "id",
@@ -170,9 +173,10 @@ var aiTestsTestFrameworkV1MetricsUpdate = cli.Command{
 }
 
 var aiTestsTestFrameworkV1MetricsList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns the metrics available in your organization, optionally filtered by test\nagent. Each metric scores one aspect of a conversation or scenario run.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns the metrics available in your organization, optionally filtered by test\nagent. Each metric scores one aspect of a conversation or scenario run.",
+	Description: "Returns the metrics available in your organization, optionally filtered by test\nagent. Each metric scores one aspect of a conversation or scenario run.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "agent-id",
@@ -190,9 +194,10 @@ var aiTestsTestFrameworkV1MetricsList = cli.Command{
 }
 
 var aiTestsTestFrameworkV1MetricsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes the specified metric.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes the specified metric.",
+	Description: "Deletes the specified metric.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "id",
@@ -205,9 +210,10 @@ var aiTestsTestFrameworkV1MetricsDelete = cli.Command{
 }
 
 var aiTestsTestFrameworkV1MetricsBulkCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "bulk-create",
-	Usage:   "Creates several metrics in one request. Accepts an array of metric objects and\nreturns the created metrics.",
-	Suggest: true,
+	Name:        "bulk-create",
+	Usage:       "Creates several metrics in one request. Accepts an array of metric objects and\nreturns the created metrics.",
+	Description: "Creates several metrics in one request. Accepts an array of metric objects and\nreturns the created metrics.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[[]map[string]any]{
 			Name:     "body",
@@ -282,9 +288,10 @@ var aiTestsTestFrameworkV1MetricsBulkCreate = requestflag.WithInnerFlags(cli.Com
 })
 
 var aiTestsTestFrameworkV1MetricsGenerateMetrics = cli.Command{
-	Name:    "generate-metrics",
-	Usage:   "Starts background generation of suggested metrics for a test agent. Returns a\nprogress ID to poll with the get-test-metric-generation-progress endpoint.",
-	Suggest: true,
+	Name:        "generate-metrics",
+	Usage:       "Starts background generation of suggested metrics for a test agent. Returns a\nprogress ID to poll with the get-test-metric-generation-progress endpoint.",
+	Description: "Starts background generation of suggested metrics for a test agent. Returns a\nprogress ID to poll with the get-test-metric-generation-progress endpoint.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:     "agent-id",
@@ -309,9 +316,10 @@ var aiTestsTestFrameworkV1MetricsGenerateMetrics = cli.Command{
 }
 
 var aiTestsTestFrameworkV1MetricsRetrieveGenerateMetricsProgress = cli.Command{
-	Name:    "retrieve-generate-metrics-progress",
-	Usage:   "Returns the status of a background metric-generation job started with the\ngenerate-test-metrics endpoint.",
-	Suggest: true,
+	Name:        "retrieve-generate-metrics-progress",
+	Usage:       "Returns the status of a background metric-generation job started with the\ngenerate-test-metrics endpoint.",
+	Description: "Returns the status of a background metric-generation job started with the\ngenerate-test-metrics endpoint.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "progress-id",

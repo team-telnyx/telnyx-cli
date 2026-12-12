@@ -16,9 +16,10 @@ import (
 )
 
 var voiceClonesCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new voice clone by capturing the voice identity of an existing voice\ndesign. The clone can then be used for text-to-speech synthesis.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new voice clone by capturing the voice identity of an existing voice\ndesign. The clone can then be used for text-to-speech synthesis.",
+	Description: "Creates a new voice clone by capturing the voice identity of an existing voice\ndesign. The clone can then be used for text-to-speech synthesis.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:     "voice-clone-request",
@@ -32,9 +33,10 @@ var voiceClonesCreate = cli.Command{
 }
 
 var voiceClonesUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates the name, language, or gender of a voice clone.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the name, language, or gender of a voice clone.",
+	Description: "Updates the name, language, or gender of a voice clone.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -63,9 +65,10 @@ var voiceClonesUpdate = cli.Command{
 }
 
 var voiceClonesList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of voice clones belonging to the authenticated account.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of voice clones belonging to the authenticated account.",
+	Description: "Returns a paginated list of voice clones belonging to the authenticated account.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "filter-model-id",
@@ -110,9 +113,10 @@ var voiceClonesList = cli.Command{
 }
 
 var voiceClonesDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently deletes a voice clone. This action cannot be undone.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently deletes a voice clone. This action cannot be undone.",
+	Description: "Permanently deletes a voice clone. This action cannot be undone.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -125,9 +129,10 @@ var voiceClonesDelete = cli.Command{
 }
 
 var voiceClonesCreateFromUpload = cli.Command{
-	Name:    "create-from-upload",
-	Usage:   "Creates a new voice clone by uploading an audio file directly. Supported\nformats: WAV, MP3, FLAC, OGG, M4A. Maximum file size: 20MB. Reference audio is\ntrimmed per model: Qwen3TTS, Bayan, and Resemble use the first 10 seconds, Ultra\nuses up to 60 seconds, and Minimax accepts 10 seconds to 5 minutes. Ultra clones\nreturn `202` with status `pending`; all other models return `201` with status\n`active`. Bayan clones require `ref_text` (the exact transcript of the reference\naudio) and support `ar` (default) and `en` only. Resemble clones\n(`provider: resemble`) take `model_id` `Pro`, `Turbo`, or `Urdu`.",
-	Suggest: true,
+	Name:        "create-from-upload",
+	Usage:       "Creates a new voice clone by uploading an audio file directly. Supported\nformats: WAV, MP3, FLAC, OGG, M4A. Maximum file size: 20MB. Reference audio is\ntrimmed per model: Qwen3TTS, Bayan, and Resemble use the first 10 seconds, Ultra\nuses up to 60 seconds, and Minimax accepts 10 seconds to 5 minutes. Ultra clones\nreturn `202` with status `pending`; all other models return `201` with status\n`active`. Bayan clones require `ref_text` (the exact transcript of the reference\naudio) and support `ar` (default) and `en` only. Resemble clones\n(`provider: resemble`) take `model_id` `Pro`, `Turbo`, or `Urdu`.",
+	Description: "Creates a new voice clone by uploading an audio file directly. Supported\nformats: WAV, MP3, FLAC, OGG, M4A. Maximum file size: 20MB. Reference audio is\ntrimmed per model: Qwen3TTS, Bayan, and Resemble use the first 10 seconds, Ultra\nuses up to 60 seconds, and Minimax accepts 10 seconds to 5 minutes. Ultra clones\nreturn `202` with status `pending`; all other models return `201` with status\n`active`. Bayan clones require `ref_text` (the exact transcript of the reference\naudio) and support `ar` (default) and `en` only. Resemble clones\n(`provider: resemble`) take `model_id` `Pro`, `Turbo`, or `Urdu`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:     "voice-clone-upload-request",
@@ -141,9 +146,10 @@ var voiceClonesCreateFromUpload = cli.Command{
 }
 
 var voiceClonesDownloadSample = cli.Command{
-	Name:    "download-sample",
-	Usage:   "Downloads the WAV audio sample that was used to create the voice clone.",
-	Suggest: true,
+	Name:        "download-sample",
+	Usage:       "Downloads the WAV audio sample that was used to create the voice clone.",
+	Description: "Downloads the WAV audio sample that was used to create the voice clone.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

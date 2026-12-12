@@ -15,9 +15,10 @@ import (
 )
 
 var numberReservationsActionsExtend = cli.Command{
-	Name:    "extend",
-	Usage:   "Extends reservation expiry time on all phone numbers.",
-	Suggest: true,
+	Name:        "extend",
+	Usage:       "Extends reservation expiry time on all phone numbers.",
+	Description: "Extends reservation expiry time on all phone numbers.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "number-reservation-id",

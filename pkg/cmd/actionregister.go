@@ -15,9 +15,10 @@ import (
 )
 
 var actionsRegisterCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Register the SIM cards associated with the provided registration codes to the\ncurrent user's account.<br/><br/> If <code>sim_card_group_id</code> is provided,\nthe SIM cards will be associated with that group. Otherwise, the default group\nfor the current user will be used.<br/><br/>",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Register the SIM cards associated with the provided registration codes to the\ncurrent user's account.<br/><br/> If <code>sim_card_group_id</code> is provided,\nthe SIM cards will be associated with that group. Otherwise, the default group\nfor the current user will be used.<br/><br/>",
+	Description: "Register the SIM cards associated with the provided registration codes to the\ncurrent user's account.<br/><br/> If <code>sim_card_group_id</code> is provided,\nthe SIM cards will be associated with that group. Otherwise, the default group\nfor the current user will be used.<br/><br/>",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[[]string]{
 			Name:     "registration-code",

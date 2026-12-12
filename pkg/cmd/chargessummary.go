@@ -15,9 +15,10 @@ import (
 )
 
 var chargesSummaryRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve a summary of monthly charges for a specified date range. The date range\ncannot exceed 31 days.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve a summary of monthly charges for a specified date range. The date range\ncannot exceed 31 days.",
+	Description: "Retrieve a summary of monthly charges for a specified date range. The date range\ncannot exceed 31 days.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[any]{
 			Name:      "end-date",

@@ -15,9 +15,10 @@ import (
 )
 
 var emailIPPoolsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Create an account-scoped pool of dedicated IPs. Set `is_default` or `domain_id`\nfor the pool to carry mail; a pool with neither carries none.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Create an account-scoped pool of dedicated IPs. Set `is_default` or `domain_id`\nfor the pool to carry mail; a pool with neither carries none.",
+	Description: "Create an account-scoped pool of dedicated IPs. Set `is_default` or `domain_id`\nfor the pool to carry mail; a pool with neither carries none.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "name",
@@ -41,9 +42,10 @@ var emailIPPoolsCreate = cli.Command{
 }
 
 var emailIPPoolsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve a single IP pool by its identifier, including its dedicated-IP members\nwith billing state.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve a single IP pool by its identifier, including its dedicated-IP members\nwith billing state.",
+	Description: "Retrieve a single IP pool by its identifier, including its dedicated-IP members\nwith billing state.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -56,9 +58,10 @@ var emailIPPoolsRetrieve = cli.Command{
 }
 
 var emailIPPoolsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Rename the pool, set or clear the default flag, or change its domain scope.\nRouting follows the new settings for subsequent mail.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Rename the pool, set or clear the default flag, or change its domain scope.\nRouting follows the new settings for subsequent mail.",
+	Description: "Rename the pool, set or clear the default flag, or change its domain scope.\nRouting follows the new settings for subsequent mail.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -88,6 +91,7 @@ var emailIPPoolsUpdate = cli.Command{
 var emailIPPoolsList = cli.Command{
 	Name:            "list",
 	Usage:           "List the account's dedicated-IP pools. Member IPs are not included (`ips` is\nempty); retrieve a pool to see its members.",
+	Description:     "List the account's dedicated-IP pools. Member IPs are not included (`ips` is\nempty); retrieve a pool to see its members.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleEmailIPPoolsList,
@@ -95,9 +99,10 @@ var emailIPPoolsList = cli.Command{
 }
 
 var emailIPPoolsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Delete the pool. Member IPs are kept but leave the pool, so they carry no mail\nuntil added to another pool. Deleting a pool changes routing for subsequently\nresolved messages. It does not reroute messages already assigned to the deleted\npool. Deleting a pool that still has IPs requires `force=true` and `drain=true`.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Delete the pool. Member IPs are kept but leave the pool, so they carry no mail\nuntil added to another pool. Deleting a pool changes routing for subsequently\nresolved messages. It does not reroute messages already assigned to the deleted\npool. Deleting a pool that still has IPs requires `force=true` and `drain=true`.",
+	Description: "Delete the pool. Member IPs are kept but leave the pool, so they carry no mail\nuntil added to another pool. Deleting a pool changes routing for subsequently\nresolved messages. It does not reroute messages already assigned to the deleted\npool. Deleting a pool that still has IPs requires `force=true` and `drain=true`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

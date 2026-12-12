@@ -15,9 +15,10 @@ import (
 )
 
 var botChallengeCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Generates a reverse-CAPTCHA challenge used to gate the bot signup flow. A random\nactive problem is selected from the pool; math problems are returned obfuscated\n(case randomization, symbol injection, spacing noise) with an unobfuscated\nrounding instruction appended, while string and binary problems are returned\nas-is. The response contains a single-use nonce, the problem text, and the\ncurrent terms-and-conditions and privacy-policy URLs, which must be echoed back\non the signup request. Challenges expire after a short window (10 minutes by\ndefault) and can only be answered once. This endpoint is public and\nunauthenticated.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Generates a reverse-CAPTCHA challenge used to gate the bot signup flow. A random\nactive problem is selected from the pool; math problems are returned obfuscated\n(case randomization, symbol injection, spacing noise) with an unobfuscated\nrounding instruction appended, while string and binary problems are returned\nas-is. The response contains a single-use nonce, the problem text, and the\ncurrent terms-and-conditions and privacy-policy URLs, which must be echoed back\non the signup request. Challenges expire after a short window (10 minutes by\ndefault) and can only be answered once. This endpoint is public and\nunauthenticated.",
+	Description: "Generates a reverse-CAPTCHA challenge used to gate the bot signup flow. A random\nactive problem is selected from the pool; math problems are returned obfuscated\n(case randomization, symbol injection, spacing noise) with an unobfuscated\nrounding instruction appended, while string and binary problems are returned\nas-is. The response contains a single-use nonce, the problem text, and the\ncurrent terms-and-conditions and privacy-policy URLs, which must be echoed back\non the signup request. Challenges expire after a short window (10 minutes by\ndefault) and can only be answered once. This endpoint is public and\nunauthenticated.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "llm-model-name",

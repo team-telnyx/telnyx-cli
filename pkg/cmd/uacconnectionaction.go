@@ -15,9 +15,10 @@ import (
 )
 
 var uacConnectionsActionsCheckRegistrationStatus = cli.Command{
-	Name:    "check-registration-status",
-	Usage:   "Returns the live SIP registration status for a UAC connection. Reports whether\nthe endpoint is currently registered (`status`) and the timestamp of the last\nSIP registration event (`last_registration`).",
-	Suggest: true,
+	Name:        "check-registration-status",
+	Usage:       "Returns the live SIP registration status for a UAC connection. Reports whether\nthe endpoint is currently registered (`status`) and the timestamp of the last\nSIP registration event (`last_registration`).",
+	Description: "Returns the live SIP registration status for a UAC connection. Reports whether\nthe endpoint is currently registered (`status`) and the timestamp of the last\nSIP registration event (`last_registration`).",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

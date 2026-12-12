@@ -15,9 +15,10 @@ import (
 )
 
 var conferencesActionsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Update conference participant supervisor_role",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Update conference participant supervisor_role",
+	Description: "Update conference participant supervisor_role",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -57,9 +58,10 @@ var conferencesActionsUpdate = cli.Command{
 }
 
 var conferencesActionsEndConference = cli.Command{
-	Name:    "end-conference",
-	Usage:   "End a conference and terminate all active participants.",
-	Suggest: true,
+	Name:        "end-conference",
+	Usage:       "End a conference and terminate all active participants.",
+	Description: "End a conference and terminate all active participants.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -77,9 +79,10 @@ var conferencesActionsEndConference = cli.Command{
 }
 
 var conferencesActionsGatherDtmfAudio = cli.Command{
-	Name:    "gather-dtmf-audio",
-	Usage:   "Play an audio file to a specific conference participant and gather DTMF input.",
-	Suggest: true,
+	Name:        "gather-dtmf-audio",
+	Usage:       "Play an audio file to a specific conference participant and gather DTMF input.",
+	Description: "Play an audio file to a specific conference participant and gather DTMF input.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -181,9 +184,10 @@ var conferencesActionsGatherDtmfAudio = cli.Command{
 }
 
 var conferencesActionsHold = cli.Command{
-	Name:    "hold",
-	Usage:   "Hold a list of participants in a conference call",
-	Suggest: true,
+	Name:        "hold",
+	Usage:       "Hold a list of participants in a conference call",
+	Description: "Hold a list of participants in a conference call",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -216,9 +220,10 @@ var conferencesActionsHold = cli.Command{
 }
 
 var conferencesActionsJoin = cli.Command{
-	Name:    "join",
-	Usage:   "Join an existing call leg to a conference. Issue the Join Conference command\nwith the conference ID in the path and the `call_control_id` of the leg you wish\nto join to the conference as an attribute. The conference can have up to a\ncertain amount of active participants, as set by the `max_participants`\nparameter in conference creation request.",
-	Suggest: true,
+	Name:        "join",
+	Usage:       "Join an existing call leg to a conference. Issue the Join Conference command\nwith the conference ID in the path and the `call_control_id` of the leg you wish\nto join to the conference as an attribute. The conference can have up to a\ncertain amount of active participants, as set by the `max_participants`\nparameter in conference creation request.",
+	Description: "Join an existing call leg to a conference. Issue the Join Conference command\nwith the conference ID in the path and the `call_control_id` of the leg you wish\nto join to the conference as an attribute. The conference can have up to a\ncertain amount of active participants, as set by the `max_participants`\nparameter in conference creation request.\n\n**Expected Webhooks:**\n\n- `conference.participant.joined`\n- `conference.participant.left`",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -302,9 +307,10 @@ var conferencesActionsJoin = cli.Command{
 }
 
 var conferencesActionsLeave = cli.Command{
-	Name:    "leave",
-	Usage:   "Removes a call leg from a conference and moves it back to parked state.",
-	Suggest: true,
+	Name:        "leave",
+	Usage:       "Removes a call leg from a conference and moves it back to parked state.",
+	Description: "Removes a call leg from a conference and moves it back to parked state.\n\n**Expected Webhooks:**\n\n- `conference.participant.left`",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -338,9 +344,10 @@ var conferencesActionsLeave = cli.Command{
 }
 
 var conferencesActionsMute = cli.Command{
-	Name:    "mute",
-	Usage:   "Mute a list of participants in a conference call",
-	Suggest: true,
+	Name:        "mute",
+	Usage:       "Mute a list of participants in a conference call",
+	Description: "Mute a list of participants in a conference call",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -363,9 +370,10 @@ var conferencesActionsMute = cli.Command{
 }
 
 var conferencesActionsPlay = cli.Command{
-	Name:    "play",
-	Usage:   "Play audio to all or some participants on a conference call.",
-	Suggest: true,
+	Name:        "play",
+	Usage:       "Play audio to all or some participants on a conference call.",
+	Description: "Play audio to all or some participants on a conference call.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -402,9 +410,10 @@ var conferencesActionsPlay = cli.Command{
 }
 
 var conferencesActionsRecordPause = cli.Command{
-	Name:    "record-pause",
-	Usage:   "Pauses the active recording of the specified conference. Resume it later with\nthe record_resume action.",
-	Suggest: true,
+	Name:        "record-pause",
+	Usage:       "Pauses the active recording of the specified conference. Resume it later with\nthe record_resume action.",
+	Description: "Pauses the active recording of the specified conference. Resume it later with\nthe record_resume action.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -432,9 +441,10 @@ var conferencesActionsRecordPause = cli.Command{
 }
 
 var conferencesActionsRecordResume = cli.Command{
-	Name:    "record-resume",
-	Usage:   "Resumes a previously paused recording of the specified conference, continuing\ncapture from the point it was paused.",
-	Suggest: true,
+	Name:        "record-resume",
+	Usage:       "Resumes a previously paused recording of the specified conference, continuing\ncapture from the point it was paused.",
+	Description: "Resumes a previously paused recording of the specified conference, continuing\ncapture from the point it was paused.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -462,9 +472,10 @@ var conferencesActionsRecordResume = cli.Command{
 }
 
 var conferencesActionsRecordStart = cli.Command{
-	Name:    "record-start",
-	Usage:   "Start recording the conference. Recording will stop on conference end, or via\nthe Stop Recording command.",
-	Suggest: true,
+	Name:        "record-start",
+	Usage:       "Start recording the conference. Recording will stop on conference end, or via\nthe Stop Recording command.",
+	Description: "Start recording the conference. Recording will stop on conference end, or via\nthe Stop Recording command.\n\n**Expected Webhooks:**\n\n- `conference.recording.saved`",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -519,9 +530,10 @@ var conferencesActionsRecordStart = cli.Command{
 }
 
 var conferencesActionsRecordStop = cli.Command{
-	Name:    "record-stop",
-	Usage:   "Stop recording the conference.",
-	Suggest: true,
+	Name:        "record-stop",
+	Usage:       "Stop recording the conference.",
+	Description: "Stop recording the conference.\n\n**Expected Webhooks:**\n\n- `conference.recording.saved`",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -554,9 +566,10 @@ var conferencesActionsRecordStop = cli.Command{
 }
 
 var conferencesActionsSendDtmf = cli.Command{
-	Name:    "send-dtmf",
-	Usage:   "Send DTMF tones to one or more conference participants.",
-	Suggest: true,
+	Name:        "send-dtmf",
+	Usage:       "Send DTMF tones to one or more conference participants.",
+	Description: "Send DTMF tones to one or more conference participants.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -591,9 +604,10 @@ var conferencesActionsSendDtmf = cli.Command{
 }
 
 var conferencesActionsSpeak = cli.Command{
-	Name:    "speak",
-	Usage:   "Convert text to speech and play it to all or some participants.",
-	Suggest: true,
+	Name:        "speak",
+	Usage:       "Convert text to speech and play it to all or some participants.",
+	Description: "Convert text to speech and play it to all or some participants.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -649,9 +663,10 @@ var conferencesActionsSpeak = cli.Command{
 }
 
 var conferencesActionsStop = cli.Command{
-	Name:    "stop",
-	Usage:   "Stop audio being played to all or some participants on a conference call.",
-	Suggest: true,
+	Name:        "stop",
+	Usage:       "Stop audio being played to all or some participants on a conference call.",
+	Description: "Stop audio being played to all or some participants on a conference call.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -674,9 +689,10 @@ var conferencesActionsStop = cli.Command{
 }
 
 var conferencesActionsUnhold = cli.Command{
-	Name:    "unhold",
-	Usage:   "Unhold a list of participants in a conference call",
-	Suggest: true,
+	Name:        "unhold",
+	Usage:       "Unhold a list of participants in a conference call",
+	Description: "Unhold a list of participants in a conference call",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -700,9 +716,10 @@ var conferencesActionsUnhold = cli.Command{
 }
 
 var conferencesActionsUnmute = cli.Command{
-	Name:    "unmute",
-	Usage:   "Unmute a list of participants in a conference call",
-	Suggest: true,
+	Name:        "unmute",
+	Usage:       "Unmute a list of participants in a conference call",
+	Description: "Unmute a list of participants in a conference call",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

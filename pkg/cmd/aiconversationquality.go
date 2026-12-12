@@ -15,9 +15,10 @@ import (
 )
 
 var aiConversationsQualityList = cli.Command{
-	Name:    "list",
-	Usage:   "List per-call quality records of AI Assistant voice calls, newest call first,\nfiltered by assistant, assistant version and the time the call ended. See\n[Call quality signals](https://developers.telnyx.com/docs/inference/ai-insights/call-quality)\nfor definitions.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "List per-call quality records of AI Assistant voice calls, newest call first,\nfiltered by assistant, assistant version and the time the call ended. See\n[Call quality signals](https://developers.telnyx.com/docs/inference/ai-insights/call-quality)\nfor definitions.",
+	Description: "List per-call quality records of AI Assistant voice calls, newest call first,\nfiltered by assistant, assistant version and the time the call ended. See\n[Call quality signals](https://developers.telnyx.com/docs/inference/ai-insights/call-quality)\nfor definitions.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "assistant-id",
@@ -61,9 +62,10 @@ var aiConversationsQualityList = cli.Command{
 }
 
 var aiConversationsQualityGet = cli.Command{
-	Name:    "get",
-	Usage:   "Retrieve the per-call quality record of an AI Assistant voice call. See\n[Call quality signals](https://developers.telnyx.com/docs/inference/ai-insights/call-quality)\nfor definitions.",
-	Suggest: true,
+	Name:        "get",
+	Usage:       "Retrieve the per-call quality record of an AI Assistant voice call. See\n[Call quality signals](https://developers.telnyx.com/docs/inference/ai-insights/call-quality)\nfor definitions.",
+	Description: "Retrieve the per-call quality record of an AI Assistant voice call. See\n[Call quality signals](https://developers.telnyx.com/docs/inference/ai-insights/call-quality)\nfor definitions.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "conversation-id",

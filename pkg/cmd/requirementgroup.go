@@ -15,9 +15,10 @@ import (
 )
 
 var requirementGroupsCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Creates a regulatory requirement group for a country, number type, and ordering\nor porting action. Optional customer-reference and requirement values are\nretained on the created group.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a regulatory requirement group for a country, number type, and ordering\nor porting action. Optional customer-reference and requirement values are\nretained on the created group. Where the requirements that apply depend on who\nholds the numbers (currently India, `IN`), `end_user_type` is required: send it\nat creation and then read `regulatory_requirements` from\n`GET /requirement_groups/{id}` to see which values must be supplied.",
+	Description: "Creates a regulatory requirement group for a country, number type, and ordering\nor porting action. Optional customer-reference and requirement values are\nretained on the created group. Where the requirements that apply depend on who\nholds the numbers (currently India, `IN`), `end_user_type` is required: send it\nat creation and then read `regulatory_requirements` from\n`GET /requirement_groups/{id}` to see which values must be supplied.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "action",
@@ -41,6 +42,11 @@ var requirementGroupsCreate = requestflag.WithInnerFlags(cli.Command{
 			Name:     "customer-reference",
 			BodyPath: "customer_reference",
 		},
+		&requestflag.Flag[string]{
+			Name:     "end-user-type",
+			Usage:    "Who will hold the phone numbers ordered with this requirement group: a business (`company`) or a person (`individual`). Accepted for any country. Required where the regulatory requirements that apply differ for a company and for an individual, which is currently India (`IN`); omitting it there returns `422`. Optional elsewhere. This value is accepted on create, cannot be changed afterwards, and is not returned in the requirement group response.",
+			BodyPath: "end_user_type",
+		},
 		&requestflag.Flag[[]map[string]any]{
 			Name:     "regulatory-requirement",
 			BodyPath: "regulatory_requirements",
@@ -62,9 +68,10 @@ var requirementGroupsCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var requirementGroupsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the regulatory requirement group identified by `id`, including its\nrequirement values and current approval status.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the regulatory requirement group identified by `id`, including its\nrequirement values and current approval status.",
+	Description: "Returns the regulatory requirement group identified by `id`, including its\nrequirement values and current approval status.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -77,9 +84,10 @@ var requirementGroupsRetrieve = cli.Command{
 }
 
 var requirementGroupsUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Updates the customer reference or regulatory requirement values on the specified\nrequirement group. The response contains the updated group.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the customer reference or regulatory requirement values on the specified\nrequirement group. The response contains the updated group.",
+	Description: "Updates the customer reference or regulatory requirement values on the specified\nrequirement group. The response contains the updated group.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -114,9 +122,10 @@ var requirementGroupsUpdate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var requirementGroupsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns regulatory requirement groups for the account. Results can be filtered\nby country, number type, action, approval status, and customer reference.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns regulatory requirement groups for the account. Results can be filtered\nby country, number type, action, approval status, and customer reference.",
+	Description: "Returns regulatory requirement groups for the account. Results can be filtered\nby country, number type, action, approval status, and customer reference.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -157,9 +166,10 @@ var requirementGroupsList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var requirementGroupsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes the regulatory requirement group identified by `id`. The response\ncontains the deleted requirement-group representation.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes the regulatory requirement group identified by `id`. The response\ncontains the deleted requirement-group representation.",
+	Description: "Deletes the regulatory requirement group identified by `id`. The response\ncontains the deleted requirement-group representation.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -172,9 +182,10 @@ var requirementGroupsDelete = cli.Command{
 }
 
 var requirementGroupsSubmitForApproval = cli.Command{
-	Name:    "submit-for-approval",
-	Usage:   "Submits the specified regulatory requirement group for approval. The response\ncontains the requirement group with its resulting approval status.",
-	Suggest: true,
+	Name:        "submit-for-approval",
+	Usage:       "Submits the specified regulatory requirement group for approval. The response\ncontains the requirement group with its resulting approval status.",
+	Description: "Submits the specified regulatory requirement group for approval. The response\ncontains the requirement group with its resulting approval status.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

@@ -15,9 +15,10 @@ import (
 )
 
 var outboundVoiceProfilesCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new outbound voice profile defining calling permissions, destinations,\nand limits for outbound calls, and returns the created profile.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new outbound voice profile defining calling permissions, destinations,\nand limits for outbound calls, and returns the created profile.",
+	Description: "Creates a new outbound voice profile defining calling permissions, destinations,\nand limits for outbound calls, and returns the created profile.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "name",
@@ -141,9 +142,10 @@ var outboundVoiceProfilesCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var outboundVoiceProfilesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieves the details of an existing outbound voice profile.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieves the details of an existing outbound voice profile.",
+	Description: "Retrieves the details of an existing outbound voice profile.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -156,9 +158,10 @@ var outboundVoiceProfilesRetrieve = cli.Command{
 }
 
 var outboundVoiceProfilesUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Updates an existing outbound voice profile.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates an existing outbound voice profile.",
+	Description: "Updates an existing outbound voice profile.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -287,9 +290,10 @@ var outboundVoiceProfilesUpdate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var outboundVoiceProfilesList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Get all outbound voice profiles belonging to the user that match the given\nfilters.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Get all outbound voice profiles belonging to the user that match the given\nfilters.",
+	Description: "Get all outbound voice profiles belonging to the user that match the given\nfilters.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -328,9 +332,10 @@ var outboundVoiceProfilesList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var outboundVoiceProfilesDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes an existing outbound voice profile.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes an existing outbound voice profile.",
+	Description: "Deletes an existing outbound voice profile.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

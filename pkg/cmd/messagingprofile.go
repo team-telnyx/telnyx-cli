@@ -15,9 +15,10 @@ import (
 )
 
 var messagingProfilesCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Creates a messaging profile that controls outbound sender selection, webhook\ndelivery, and inbound message handling for associated numbers and short codes.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a messaging profile that controls outbound sender selection, webhook\ndelivery, and inbound message handling for associated numbers and short codes.",
+	Description: "Creates a messaging profile that controls outbound sender selection, webhook\ndelivery, and inbound message handling for associated numbers and short codes.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "name",
@@ -226,9 +227,10 @@ var messagingProfilesCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var messagingProfilesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the complete configuration of the specified messaging profile, including\nwebhook and sender-selection settings.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the complete configuration of the specified messaging profile, including\nwebhook and sender-selection settings.",
+	Description: "Returns the complete configuration of the specified messaging profile, including\nwebhook and sender-selection settings.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "messaging-profile-id",
@@ -241,9 +243,10 @@ var messagingProfilesRetrieve = cli.Command{
 }
 
 var messagingProfilesUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Updates the supplied settings on the specified messaging profile. Settings\nomitted from the request remain unchanged.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the supplied settings on the specified messaging profile. Settings\nomitted from the request remain unchanged.",
+	Description: "Updates the supplied settings on the specified messaging profile. Settings\nomitted from the request remain unchanged.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "messaging-profile-id",
@@ -446,9 +449,10 @@ var messagingProfilesUpdate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var messagingProfilesList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Lists messaging profiles owned by the authenticated account. Apply the\ndocumented filters and pagination parameters to narrow the result set.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists messaging profiles owned by the authenticated account. Apply the\ndocumented filters and pagination parameters to narrow the result set.",
+	Description: "Lists messaging profiles owned by the authenticated account. Apply the\ndocumented filters and pagination parameters to narrow the result set.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -491,9 +495,10 @@ var messagingProfilesList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var messagingProfilesDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes the specified messaging profile and returns the profile's final\nconfiguration.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes the specified messaging profile and returns the profile's final\nconfiguration.",
+	Description: "Deletes the specified messaging profile and returns the profile's final\nconfiguration.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "messaging-profile-id",
@@ -506,9 +511,10 @@ var messagingProfilesDelete = cli.Command{
 }
 
 var messagingProfilesListAlphanumericSenderIDs = cli.Command{
-	Name:    "list-alphanumeric-sender-ids",
-	Usage:   "List all alphanumeric sender IDs associated with a specific messaging profile.",
-	Suggest: true,
+	Name:        "list-alphanumeric-sender-ids",
+	Usage:       "List all alphanumeric sender IDs associated with a specific messaging profile.",
+	Description: "List all alphanumeric sender IDs associated with a specific messaging profile.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -537,9 +543,10 @@ var messagingProfilesListAlphanumericSenderIDs = cli.Command{
 }
 
 var messagingProfilesListPhoneNumbers = cli.Command{
-	Name:    "list-phone-numbers",
-	Usage:   "Returns the phone numbers currently associated with the specified messaging\nprofile.",
-	Suggest: true,
+	Name:        "list-phone-numbers",
+	Usage:       "Returns the phone numbers currently associated with the specified messaging\nprofile.",
+	Description: "Returns the phone numbers currently associated with the specified messaging\nprofile.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "messaging-profile-id",
@@ -564,9 +571,10 @@ var messagingProfilesListPhoneNumbers = cli.Command{
 }
 
 var messagingProfilesListShortCodes = cli.Command{
-	Name:    "list-short-codes",
-	Usage:   "Returns the short codes currently associated with the specified messaging\nprofile.",
-	Suggest: true,
+	Name:        "list-short-codes",
+	Usage:       "Returns the short codes currently associated with the specified messaging\nprofile.",
+	Description: "Returns the short codes currently associated with the specified messaging\nprofile.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "messaging-profile-id",
@@ -591,9 +599,10 @@ var messagingProfilesListShortCodes = cli.Command{
 }
 
 var messagingProfilesRetrieveMetrics = cli.Command{
-	Name:    "retrieve-metrics",
-	Usage:   "Get detailed metrics for a specific messaging profile, broken down by time\ninterval.",
-	Suggest: true,
+	Name:        "retrieve-metrics",
+	Usage:       "Get detailed metrics for a specific messaging profile, broken down by time\ninterval.",
+	Description: "Get detailed metrics for a specific messaging profile, broken down by time\ninterval.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

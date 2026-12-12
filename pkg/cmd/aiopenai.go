@@ -15,9 +15,10 @@ import (
 )
 
 var aiOpenAICreateResponse = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create-response",
-	Usage:   "Create a response using Telnyx's OpenAI-compatible Responses API. This endpoint\nis compatible with the\n[OpenAI Responses API](https://developers.openai.com/api/reference/responses/overview)\nand may be used with the OpenAI JS or Python SDK by setting the base URL to\n`https://api.telnyx.com/v2/ai/openai`.",
-	Suggest: true,
+	Name:        "create-response",
+	Usage:       "Create a response using Telnyx's OpenAI-compatible Responses API. This endpoint\nis compatible with the\n[OpenAI Responses API](https://developers.openai.com/api/reference/responses/overview)\nand may be used with the OpenAI JS or Python SDK by setting the base URL to\n`https://api.telnyx.com/v2/ai/openai`.",
+	Description: "Create a response using Telnyx's OpenAI-compatible Responses API. This endpoint\nis compatible with the\n[OpenAI Responses API](https://developers.openai.com/api/reference/responses/overview)\nand may be used with the OpenAI JS or Python SDK by setting the base URL to\n`https://api.telnyx.com/v2/ai/openai`.\n\nThe `conversation` parameter refers to a Telnyx Conversation rather than an\nOpenAI-hosted conversation object. To persist a thread across turns, first\n[create a conversation](https://developers.telnyx.com/api-reference/conversations/create-a-conversation)\nwith `POST /ai/conversations`, then pass that conversation's `id` in the\nResponses request as `conversation`. The endpoint appends the new input,\nassistant output, reasoning, and tool-call messages to that conversation. Reuse\nthe same `conversation` id on subsequent Responses requests, including\ntool-result followups, so the model receives the prior context.\n\nIf `conversation` is omitted, the request is processed without persisting\nmessages to a Telnyx conversation. Use the Conversations API to manage history:\n[list conversations](https://developers.telnyx.com/api-reference/conversations/list-conversations)\n(optionally filtered by metadata),\n[fetch messages](https://developers.telnyx.com/api-reference/conversations/get-conversation-messages)\nfor a conversation, and optionally\n[add messages](https://developers.telnyx.com/api-reference/conversations/create-message)\noutside the Responses flow.\n\nYou can attach arbitrary metadata when creating a conversation (for example to\ntag the conversation's source, channel, or user) and later filter by it when\nlisting conversations.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "conversation",
@@ -80,6 +81,7 @@ var aiOpenAICreateResponse = requestflag.WithInnerFlags(cli.Command{
 var aiOpenAIListModels = cli.Command{
 	Name:            "list-models",
 	Usage:           "Lists every model currently available to your account on Telnyx Inference,\nincluding SOTA open-source LLMs hosted on Telnyx GPUs (for example\n`moonshotai/Kimi-K2.6`, `zai-org/GLM-5.1-FP8`, and `MiniMaxAI/MiniMax-M2.7`),\nembedding models, and any fine-tuned models you have created.",
+	Description:     "Lists every model currently available to your account on Telnyx Inference,\nincluding SOTA open-source LLMs hosted on Telnyx GPUs (for example\n`moonshotai/Kimi-K2.6`, `zai-org/GLM-5.1-FP8`, and `MiniMaxAI/MiniMax-M2.7`),\nembedding models, and any fine-tuned models you have created.\n\nEach entry is a `ModelMetadata` object describing the model id, owner, task,\ncontext length, supported languages, billing tier, pricing per 1M tokens,\ndeployment regions, and whether the model supports vision or fine-tuning. Use\nthis endpoint to discover model ids you can pass to\n`POST /v2/ai/openai/chat/completions`.\n\nModel ids follow the `{organization}/{model_name}` convention from Hugging Face\n(for example `moonshotai/Kimi-K2.6`). This endpoint is OpenAI-compatible:\nclients pointed at `https://api.telnyx.com/v2/ai/openai` can call\n`client.models.list()` to retrieve the same payload.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleAIOpenAIListModels,

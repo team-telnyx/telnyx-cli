@@ -15,9 +15,10 @@ import (
 )
 
 var mobilePhoneNumbersMessagingRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the messaging configuration for the specified mobile phone number.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the messaging configuration for the specified mobile phone number.",
+	Description: "Returns the messaging configuration for the specified mobile phone number.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -30,9 +31,10 @@ var mobilePhoneNumbersMessagingRetrieve = cli.Command{
 }
 
 var mobilePhoneNumbersMessagingList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns mobile phone numbers with their current messaging configuration.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns mobile phone numbers with their current messaging configuration.",
+	Description: "Returns mobile phone numbers with their current messaging configuration.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",

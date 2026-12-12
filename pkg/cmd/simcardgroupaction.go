@@ -15,9 +15,10 @@ import (
 )
 
 var simCardGroupsActionsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "This API allows fetching detailed information about a SIM card group action\nresource to make follow-ups in an existing asynchronous operation.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "This API allows fetching detailed information about a SIM card group action\nresource to make follow-ups in an existing asynchronous operation.",
+	Description: "This API allows fetching detailed information about a SIM card group action\nresource to make follow-ups in an existing asynchronous operation.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -30,9 +31,10 @@ var simCardGroupsActionsRetrieve = cli.Command{
 }
 
 var simCardGroupsActionsList = cli.Command{
-	Name:    "list",
-	Usage:   "This API allows listing a paginated collection a SIM card group actions. It\nallows to explore a collection of existing asynchronous operation using specific\nfilters.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "This API allows listing a paginated collection a SIM card group actions. It\nallows to explore a collection of existing asynchronous operation using specific\nfilters.",
+	Description: "This API allows listing a paginated collection a SIM card group actions. It\nallows to explore a collection of existing asynchronous operation using specific\nfilters.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "filter-sim-card-group-id",
@@ -71,9 +73,10 @@ var simCardGroupsActionsList = cli.Command{
 }
 
 var simCardGroupsActionsRemovePrivateWirelessGateway = cli.Command{
-	Name:    "remove-private-wireless-gateway",
-	Usage:   "This action will asynchronously remove an existing Private Wireless Gateway\ndefinition from a SIM card group. Completing this operation defines that all SIM\ncards in the SIM card group will get their traffic handled by Telnyx's default\nmobile network configuration.",
-	Suggest: true,
+	Name:        "remove-private-wireless-gateway",
+	Usage:       "This action will asynchronously remove an existing Private Wireless Gateway\ndefinition from a SIM card group. Completing this operation defines that all SIM\ncards in the SIM card group will get their traffic handled by Telnyx's default\nmobile network configuration.",
+	Description: "This action will asynchronously remove an existing Private Wireless Gateway\ndefinition from a SIM card group. Completing this operation defines that all SIM\ncards in the SIM card group will get their traffic handled by Telnyx's default\nmobile network configuration.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -86,9 +89,10 @@ var simCardGroupsActionsRemovePrivateWirelessGateway = cli.Command{
 }
 
 var simCardGroupsActionsRemoveWirelessBlocklist = cli.Command{
-	Name:    "remove-wireless-blocklist",
-	Usage:   "This action asynchronously removes the Wireless Blocklist assigned to a SIM Card\nGroup. The request returns `404` when the SIM Card Group does not exist and\n`422` when no Wireless Blocklist is assigned.",
-	Suggest: true,
+	Name:        "remove-wireless-blocklist",
+	Usage:       "This action asynchronously removes the Wireless Blocklist assigned to a SIM Card\nGroup. The request returns `404` when the SIM Card Group does not exist and\n`422` when no Wireless Blocklist is assigned.",
+	Description: "This action asynchronously removes the Wireless Blocklist assigned to a SIM Card\nGroup. The request returns `404` when the SIM Card Group does not exist and\n`422` when no Wireless Blocklist is assigned.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -101,9 +105,10 @@ var simCardGroupsActionsRemoveWirelessBlocklist = cli.Command{
 }
 
 var simCardGroupsActionsSetPrivateWirelessGateway = cli.Command{
-	Name:    "set-private-wireless-gateway",
-	Usage:   "This action will asynchronously assign a provisioned Private Wireless Gateway to\nthe SIM card group. Completing this operation defines that all SIM cards in the\nSIM card group will get their traffic controlled by the associated Private\nWireless Gateway. This operation will also imply that new SIM cards assigned to\na group will inherit its network definitions. If it's moved to a different group\nthat doesn't have a Private Wireless Gateway, it'll use Telnyx's default mobile\nnetwork configuration.",
-	Suggest: true,
+	Name:        "set-private-wireless-gateway",
+	Usage:       "This action will asynchronously assign a provisioned Private Wireless Gateway to\nthe SIM card group. Completing this operation defines that all SIM cards in the\nSIM card group will get their traffic controlled by the associated Private\nWireless Gateway. This operation will also imply that new SIM cards assigned to\na group will inherit its network definitions. If it's moved to a different group\nthat doesn't have a Private Wireless Gateway, it'll use Telnyx's default mobile\nnetwork configuration.",
+	Description: "This action will asynchronously assign a provisioned Private Wireless Gateway to\nthe SIM card group. Completing this operation defines that all SIM cards in the\nSIM card group will get their traffic controlled by the associated Private\nWireless Gateway. This operation will also imply that new SIM cards assigned to\na group will inherit its network definitions. If it's moved to a different group\nthat doesn't have a Private Wireless Gateway, it'll use Telnyx's default mobile\nnetwork configuration.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -122,9 +127,10 @@ var simCardGroupsActionsSetPrivateWirelessGateway = cli.Command{
 }
 
 var simCardGroupsActionsSetWirelessBlocklist = cli.Command{
-	Name:    "set-wireless-blocklist",
-	Usage:   "This action asynchronously assigns a Wireless Blocklist to all SIMs in the SIM\nCard Group. The request returns `404` when the SIM Card Group does not exist and\n`422` when the Wireless Blocklist does not exist.",
-	Suggest: true,
+	Name:        "set-wireless-blocklist",
+	Usage:       "This action asynchronously assigns a Wireless Blocklist to all SIMs in the SIM\nCard Group. The request returns `404` when the SIM Card Group does not exist and\n`422` when the Wireless Blocklist does not exist.",
+	Description: "This action asynchronously assigns a Wireless Blocklist to all SIMs in the SIM\nCard Group. The request returns `404` when the SIM Card Group does not exist and\n`422` when the Wireless Blocklist does not exist.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

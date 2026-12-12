@@ -15,9 +15,10 @@ import (
 )
 
 var iamServiceAccountsTokensCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a token for an active service account and returns its value in `token`.\nThe value is shown only in this response, so store it when it is created. The\nworkload sends it as `Authorization: Bearer <token>`. Once the organization has\nenabled IAM, the service account's roles decide each request it sends. A token\nwithout `expires_at` never expires.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a token for an active service account and returns its value in `token`.\nThe value is shown only in this response, so store it when it is created. The\nworkload sends it as `Authorization: Bearer <token>`. Once the organization has\nenabled IAM, the service account's roles decide each request it sends. A token\nwithout `expires_at` never expires.",
+	Description: "Creates a token for an active service account and returns its value in `token`.\nThe value is shown only in this response, so store it when it is created. The\nworkload sends it as `Authorization: Bearer <token>`. Once the organization has\nenabled IAM, the service account's roles decide each request it sends. A token\nwithout `expires_at` never expires.\n\nThis endpoint takes an API key or a Mission Control Portal session, not an OAuth\naccess token.\n\nOnly the organization owner can call this endpoint. Its action is\n`service_account_tokens.create`. Other users and service account tokens get\n`403`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -46,9 +47,10 @@ var iamServiceAccountsTokensCreate = cli.Command{
 }
 
 var iamServiceAccountsTokensRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns one token of a service account, without its value.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns one token of a service account, without its value.",
+	Description: "Returns one token of a service account, without its value.\n\nOnly the organization owner can call this endpoint. Its action is\n`service_account_tokens.read`. Other users and service account tokens get `403`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -66,9 +68,10 @@ var iamServiceAccountsTokensRetrieve = cli.Command{
 }
 
 var iamServiceAccountsTokensUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Changes a token's name, its tags, or both. A field left out keeps its value. The\nservice account must be active.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Changes a token's name, its tags, or both. A field left out keeps its value. The\nservice account must be active.",
+	Description: "Changes a token's name, its tags, or both. A field left out keeps its value. The\nservice account must be active.\n\nOnly the organization owner can call this endpoint. Its action is\n`service_account_tokens.update`. Other users and service account tokens get\n`403`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -96,9 +99,10 @@ var iamServiceAccountsTokensUpdate = cli.Command{
 }
 
 var iamServiceAccountsTokensList = cli.Command{
-	Name:    "list",
-	Usage:   "Lists a service account's tokens, newest first, without their values. Deleted\ntokens are not listed.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists a service account's tokens, newest first, without their values. Deleted\ntokens are not listed.",
+	Description: "Lists a service account's tokens, newest first, without their values. Deleted\ntokens are not listed.\n\nOnly the organization owner can call this endpoint. Its action is\n`service_account_tokens.read`. Other users and service account tokens get `403`.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -147,9 +151,10 @@ var iamServiceAccountsTokensList = cli.Command{
 }
 
 var iamServiceAccountsTokensDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes a token. A deleted token no longer authenticates and cannot be activated\nagain.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes a token. A deleted token no longer authenticates and cannot be activated\nagain.",
+	Description: "Deletes a token. A deleted token no longer authenticates and cannot be activated\nagain.\n\nOnly the organization owner can call this endpoint. Its action is\n`service_account_tokens.delete`. Other users and service account tokens get\n`403`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

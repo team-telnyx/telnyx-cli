@@ -15,9 +15,10 @@ import (
 )
 
 var audioWatermarkDetectionsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Upload an audio file and check whether it contains the watermark that Telnyx\ntext-to-speech embeds in synthesized speech. The request is synchronous: the\nresponse carries the result. Every channel is read on its own, so in a call\nrecorded with one channel per leg, the result shows which leg carries Telnyx TTS\naudio.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Upload an audio file and check whether it contains the watermark that Telnyx\ntext-to-speech embeds in synthesized speech. The request is synchronous: the\nresponse carries the result. Every channel is read on its own, so in a call\nrecorded with one channel per leg, the result shows which leg carries Telnyx TTS\naudio.",
+	Description: "Upload an audio file and check whether it contains the watermark that Telnyx\ntext-to-speech embeds in synthesized speech. The request is synchronous: the\nresponse carries the result. Every channel is read on its own, so in a call\nrecorded with one channel per leg, the result shows which leg carries Telnyx TTS\naudio.\n\nSupported formats: WAV (PCM, µ-law, A-law, float), MP3, FLAC, OGG (Vorbis or\nOpus) and AIFF, with up to 8 channels. Audio from 8 kHz to 48 kHz is read at its\nown rate; other rates are resampled to 24 kHz first. The file can be up to 100\nMB and 60 minutes per channel. AAC/M4A and video containers are not supported;\nconvert them first.\n\nThe audio is held in memory for the read only and is not stored. The response\nnever contains the watermark payload or the organization the audio was\nsynthesized for.\n\nFor audio that is still coming in, use the WebSocket endpoint\n`wss://api.telnyx.com/v2/audio_watermark_detections/stream`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "file",

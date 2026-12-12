@@ -15,9 +15,10 @@ import (
 )
 
 var privateWirelessGatewaysCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Asynchronously create a Private Wireless Gateway for SIM cards for a previously\ncreated network. This operation may take several minutes so you can check the\nPrivate Wireless Gateway status at the section Get a Private Wireless Gateway.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Asynchronously create a Private Wireless Gateway for SIM cards for a previously\ncreated network. This operation may take several minutes so you can check the\nPrivate Wireless Gateway status at the section Get a Private Wireless Gateway.",
+	Description: "Asynchronously create a Private Wireless Gateway for SIM cards for a previously\ncreated network. This operation may take several minutes so you can check the\nPrivate Wireless Gateway status at the section Get a Private Wireless Gateway.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "name",
@@ -48,9 +49,10 @@ var privateWirelessGatewaysCreate = cli.Command{
 }
 
 var privateWirelessGatewaysRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve information about a Private Wireless Gateway.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve information about a Private Wireless Gateway.",
+	Description: "Retrieve information about a Private Wireless Gateway.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -63,9 +65,10 @@ var privateWirelessGatewaysRetrieve = cli.Command{
 }
 
 var privateWirelessGatewaysList = cli.Command{
-	Name:    "list",
-	Usage:   "Get all Private Wireless Gateways belonging to the user.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Get all Private Wireless Gateways belonging to the user.",
+	Description: "Get all Private Wireless Gateways belonging to the user.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "filter-created-at",
@@ -114,9 +117,10 @@ var privateWirelessGatewaysList = cli.Command{
 }
 
 var privateWirelessGatewaysDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently deletes the specified Private Wireless Gateway from your account.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently deletes the specified Private Wireless Gateway from your account.",
+	Description: "Permanently deletes the specified Private Wireless Gateway from your account.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

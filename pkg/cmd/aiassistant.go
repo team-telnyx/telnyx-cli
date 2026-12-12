@@ -15,9 +15,10 @@ import (
 )
 
 var aiAssistantsCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new AI assistant from the provided configuration, including its model,\ninstructions, and attached tools, and returns the created assistant.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new AI assistant from the provided configuration, including its model,\ninstructions, and attached tools, and returns the created assistant.",
+	Description: "Creates a new AI assistant from the provided configuration, including its model,\ninstructions, and attached tools, and returns the created assistant.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "instructions",
@@ -534,8 +535,13 @@ var aiAssistantsCreate = requestflag.WithInnerFlags(cli.Command{
 			InnerField: "recording_settings",
 		},
 		&requestflag.InnerFlag[bool]{
+			Name:       "telephony-settings.send-conversation-message-events",
+			Usage:      "Whether the assistant sends a [`call.conversation.messages_added`](/api-reference/callbacks/call-conversation-messages-added) webhook carrying only the messages added since the previous one, once per conversation turn. A lighter alternative to `send_message_history_updates`, which sends the full history each time. On TeXML the event is delivered as a callback with `CallStatus=conversation_messages_added` to the `conversationMessagesCallback` URL of `<AIAssistant>`, otherwise to the call's `StatusCallback` and every `StatusCallbacks` URL. Only sent when the assistant's data retention is enabled: the messages are reported as they are stored.",
+			InnerField: "send_conversation_message_events",
+		},
+		&requestflag.InnerFlag[bool]{
 			Name:       "telephony-settings.send-message-history-updates",
-			Usage:      "Whether the assistant sends a `call.ai_gather.message_history_updated` webhook with the full message history every time the conversation history changes. Leave unset to inherit the `send_message_history_updates` value from the `ai_assistant_start` or `gather_using_ai` command that started the conversation. Setting it here is authoritative: `true` turns the webhooks on even when the start command did not request them, and `false` turns them off even when it did. Messages exchanged during a private warm transfer acceptance phase are never included.",
+			Usage:      "Whether the assistant sends a `call.ai_gather.message_history_updated` webhook with the full message history every time the conversation history changes. Leave unset to inherit the `send_message_history_updates` value from the `ai_assistant_start` or `gather_using_ai` command that started the conversation. Setting it here is authoritative: `true` turns the webhooks on even when the start command did not request them, and `false` turns them off even when it did. Messages exchanged during a private warm transfer acceptance phase are never included. On TeXML the update is delivered as a callback with `CallStatus=message_history_updated` and the history in `MessageHistory`, to the `conversationMessagesCallback` URL of `<AIAssistant>`, otherwise to the call's `StatusCallback` and every `StatusCallbacks` URL.",
 			InnerField: "send_message_history_updates",
 		},
 		&requestflag.InnerFlag[bool]{
@@ -623,13 +629,18 @@ var aiAssistantsCreate = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.InnerFlag[*string]{
 			Name:       "voice-settings.language",
-			Usage:      "Two-letter ISO 639-1 code of the language the voice speaks, for example `es`. Only applicable to Soniox voices, which speak every language of their model. When unset, the voice speaks English.",
+			Usage:      "Two-letter ISO 639-1 code of the language the voice synthesizes, for example `es`. Applies to Soniox and AssemblyAI voices, which speak every language of their model (AssemblyAI voices speak `en`, `es`, `de`, `fr`, `it`, `pt`). When unset, the voice synthesizes English.",
 			InnerField: "language",
 		},
-		&requestflag.InnerFlag[*string]{
+		&requestflag.InnerFlag[string]{
 			Name:       "voice-settings.language-boost",
-			Usage:      "Enhances recognition for specific languages and dialects during MiniMax TTS synthesis. Default is null (no boost). Set to 'auto' for automatic language detection. Only applicable when using MiniMax voices.",
+			Usage:      "Language hint for speech synthesis. Default is null (no hint). Set to `auto` for automatic language detection. Used by Telnyx Ultra (`Telnyx.Ultra.*`), Telnyx Qwen3TTS (`Telnyx.Qwen3TTS.*`) and MiniMax (`Minimax.*`) voices. The accepted values depend on the voice, and a value the voice does not support is rejected with a `400`. Telnyx Ultra accepts every listed value except `Afrikaans`, `Catalan`, `Chinese,Yue`, `Filipino`, `Nynorsk`, `Persian` and `Slovenian`; `Georgian`, `Kannada`, `Malayalam` and `Tagalog` are accepted only for Telnyx Ultra. Telnyx Qwen3TTS accepts `auto`, `Chinese`, `English`, `French`, `German`, `Italian`, `Japanese`, `Korean`, `Portuguese`, `Russian` and `Spanish`. MiniMax accepts every listed value except `Bengali`, `Georgian`, `Gujarati`, `Kannada`, `Malayalam`, `Marathi`, `Māori`, `Punjabi`, `Tagalog` and `Telugu`. For any other voice, the API accepts every listed value except the four that are Telnyx Ultra only; whether the hint has an effect depends on the voice provider. Supports dynamic variable templates like `{{caller_language}}`, resolved from the assistant's dynamic variables at fetch time.",
 			InnerField: "language_boost",
+		},
+		&requestflag.InnerFlag[any]{
+			Name:       "voice-settings.language-voices",
+			Usage:      "Per-language voice settings for AI Assistants: when the caller's language is detected, the assistant switches to the matching entry for the rest of the call. Each entry is a voice settings object plus the two-letter ISO 639-1 `language` it applies to; fields the entry leaves unset are inherited from these voice settings, and a detected language with no entry keeps these voice settings. Set `language_voices` only on the assistant's `voice_settings`, not on a conversation-flow node. Voice switching runs only while the transcription language is `auto`, `auto_beta`, or `multi`, and only detections at or above the runtime confidence gate (default 0.7) switch the voice. Entries cannot use OpenAI Live, PersonaPlex, NemotronLabs VoiceChat, or Grok voices, and the same restriction applies to the assistant's own voice: setting `language_voices` is rejected when the assistant's voice is one of these. An entry's `language` must be a language its voice speaks, and for Soniox and AssemblyAI voices it is also the synthesis language. At most 10 entries.",
+			InnerField: "language_voices",
 		},
 		&requestflag.InnerFlag[float64]{
 			Name:       "voice-settings.similarity-boost",
@@ -738,9 +749,10 @@ var aiAssistantsCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var aiAssistantsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve an AI Assistant configuration by `assistant_id`.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve an AI Assistant configuration by `assistant_id`.",
+	Description: "Retrieve an AI Assistant configuration by `assistant_id`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "assistant-id",
@@ -774,9 +786,10 @@ var aiAssistantsRetrieve = cli.Command{
 }
 
 var aiAssistantsUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Updates the specified AI assistant's attributes and returns the updated\nassistant. The request can also control how the change is promoted across\nassistant versions. Every update saves a new version, and an assistant keeps at\nmost 10 versions: once it has more, the oldest versions are permanently deleted,\nexcept the main version and any version referenced by a traffic distribution\nrule.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the specified AI assistant's attributes and returns the updated\nassistant. The request can also control how the change is promoted across\nassistant versions. Every update saves a new version, and an assistant keeps at\nmost 10 versions: once it has more, the oldest versions are permanently deleted,\nexcept the main version and any version referenced by a traffic distribution\nrule.",
+	Description: "Updates the specified AI assistant's attributes and returns the updated\nassistant. The request can also control how the change is promoted across\nassistant versions. Every update saves a new version, and an assistant keeps at\nmost 10 versions: once it has more, the oldest versions are permanently deleted,\nexcept the main version and any version referenced by a traffic distribution\nrule.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "assistant-id",
@@ -1303,8 +1316,13 @@ var aiAssistantsUpdate = requestflag.WithInnerFlags(cli.Command{
 			InnerField: "recording_settings",
 		},
 		&requestflag.InnerFlag[bool]{
+			Name:       "telephony-settings.send-conversation-message-events",
+			Usage:      "Whether the assistant sends a [`call.conversation.messages_added`](/api-reference/callbacks/call-conversation-messages-added) webhook carrying only the messages added since the previous one, once per conversation turn. A lighter alternative to `send_message_history_updates`, which sends the full history each time. On TeXML the event is delivered as a callback with `CallStatus=conversation_messages_added` to the `conversationMessagesCallback` URL of `<AIAssistant>`, otherwise to the call's `StatusCallback` and every `StatusCallbacks` URL. Only sent when the assistant's data retention is enabled: the messages are reported as they are stored.",
+			InnerField: "send_conversation_message_events",
+		},
+		&requestflag.InnerFlag[bool]{
 			Name:       "telephony-settings.send-message-history-updates",
-			Usage:      "Whether the assistant sends a `call.ai_gather.message_history_updated` webhook with the full message history every time the conversation history changes. Leave unset to inherit the `send_message_history_updates` value from the `ai_assistant_start` or `gather_using_ai` command that started the conversation. Setting it here is authoritative: `true` turns the webhooks on even when the start command did not request them, and `false` turns them off even when it did. Messages exchanged during a private warm transfer acceptance phase are never included.",
+			Usage:      "Whether the assistant sends a `call.ai_gather.message_history_updated` webhook with the full message history every time the conversation history changes. Leave unset to inherit the `send_message_history_updates` value from the `ai_assistant_start` or `gather_using_ai` command that started the conversation. Setting it here is authoritative: `true` turns the webhooks on even when the start command did not request them, and `false` turns them off even when it did. Messages exchanged during a private warm transfer acceptance phase are never included. On TeXML the update is delivered as a callback with `CallStatus=message_history_updated` and the history in `MessageHistory`, to the `conversationMessagesCallback` URL of `<AIAssistant>`, otherwise to the call's `StatusCallback` and every `StatusCallbacks` URL.",
 			InnerField: "send_message_history_updates",
 		},
 		&requestflag.InnerFlag[bool]{
@@ -1392,13 +1410,18 @@ var aiAssistantsUpdate = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.InnerFlag[*string]{
 			Name:       "voice-settings.language",
-			Usage:      "Two-letter ISO 639-1 code of the language the voice speaks, for example `es`. Only applicable to Soniox voices, which speak every language of their model. When unset, the voice speaks English.",
+			Usage:      "Two-letter ISO 639-1 code of the language the voice synthesizes, for example `es`. Applies to Soniox and AssemblyAI voices, which speak every language of their model (AssemblyAI voices speak `en`, `es`, `de`, `fr`, `it`, `pt`). When unset, the voice synthesizes English.",
 			InnerField: "language",
 		},
-		&requestflag.InnerFlag[*string]{
+		&requestflag.InnerFlag[string]{
 			Name:       "voice-settings.language-boost",
-			Usage:      "Enhances recognition for specific languages and dialects during MiniMax TTS synthesis. Default is null (no boost). Set to 'auto' for automatic language detection. Only applicable when using MiniMax voices.",
+			Usage:      "Language hint for speech synthesis. Default is null (no hint). Set to `auto` for automatic language detection. Used by Telnyx Ultra (`Telnyx.Ultra.*`), Telnyx Qwen3TTS (`Telnyx.Qwen3TTS.*`) and MiniMax (`Minimax.*`) voices. The accepted values depend on the voice, and a value the voice does not support is rejected with a `400`. Telnyx Ultra accepts every listed value except `Afrikaans`, `Catalan`, `Chinese,Yue`, `Filipino`, `Nynorsk`, `Persian` and `Slovenian`; `Georgian`, `Kannada`, `Malayalam` and `Tagalog` are accepted only for Telnyx Ultra. Telnyx Qwen3TTS accepts `auto`, `Chinese`, `English`, `French`, `German`, `Italian`, `Japanese`, `Korean`, `Portuguese`, `Russian` and `Spanish`. MiniMax accepts every listed value except `Bengali`, `Georgian`, `Gujarati`, `Kannada`, `Malayalam`, `Marathi`, `Māori`, `Punjabi`, `Tagalog` and `Telugu`. For any other voice, the API accepts every listed value except the four that are Telnyx Ultra only; whether the hint has an effect depends on the voice provider. Supports dynamic variable templates like `{{caller_language}}`, resolved from the assistant's dynamic variables at fetch time.",
 			InnerField: "language_boost",
+		},
+		&requestflag.InnerFlag[any]{
+			Name:       "voice-settings.language-voices",
+			Usage:      "Per-language voice settings for AI Assistants: when the caller's language is detected, the assistant switches to the matching entry for the rest of the call. Each entry is a voice settings object plus the two-letter ISO 639-1 `language` it applies to; fields the entry leaves unset are inherited from these voice settings, and a detected language with no entry keeps these voice settings. Set `language_voices` only on the assistant's `voice_settings`, not on a conversation-flow node. Voice switching runs only while the transcription language is `auto`, `auto_beta`, or `multi`, and only detections at or above the runtime confidence gate (default 0.7) switch the voice. Entries cannot use OpenAI Live, PersonaPlex, NemotronLabs VoiceChat, or Grok voices, and the same restriction applies to the assistant's own voice: setting `language_voices` is rejected when the assistant's voice is one of these. An entry's `language` must be a language its voice speaks, and for Soniox and AssemblyAI voices it is also the synthesis language. At most 10 entries.",
+			InnerField: "language_voices",
 		},
 		&requestflag.InnerFlag[float64]{
 			Name:       "voice-settings.similarity-boost",
@@ -1509,6 +1532,7 @@ var aiAssistantsUpdate = requestflag.WithInnerFlags(cli.Command{
 var aiAssistantsList = cli.Command{
 	Name:            "list",
 	Usage:           "Retrieve a list of all AI Assistants configured by the user.",
+	Description:     "Retrieve a list of all AI Assistants configured by the user.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleAIAssistantsList,
@@ -1516,9 +1540,10 @@ var aiAssistantsList = cli.Command{
 }
 
 var aiAssistantsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Delete an AI Assistant by `assistant_id`.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Delete an AI Assistant by `assistant_id`.",
+	Description: "Delete an AI Assistant by `assistant_id`.\n\nBy default this performs a soft delete: the assistant moves to the Recently\nDeleted list and stays restorable for 30 days, after which it is permanently\ndeleted automatically. The assistant's versions and TeXML application are\npreserved during the retention window.\n\nPass `hard_delete=true` to skip the retention window and permanently delete the\nassistant immediately. A hard delete erases the assistant and all of its\nversions, and deletes its TeXML application unless phone numbers are still\nassigned to it. It does not delete conversations, recordings, shared tools the\nassistant referenced, or knowledge-base embeddings.\n\nDeletion fails with `400` if other assistants reference this one through a\nhandoff tool or a conversation-flow edge — remove those references first.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "assistant-id",
@@ -1537,9 +1562,10 @@ var aiAssistantsDelete = cli.Command{
 }
 
 var aiAssistantsChat = cli.Command{
-	Name:    "chat",
-	Usage:   "This endpoint allows a client to send a chat message to a specific AI Assistant.\nThe assistant processes the message and returns a relevant reply based on the\ncurrent conversation context. Refer to the Conversation API to\n[create a conversation](https://developers.telnyx.com/api-reference/conversations/create-a-conversation),\n[filter existing conversations](https://developers.telnyx.com/api-reference/conversations/list-conversations),\n[fetch messages for a conversation](https://developers.telnyx.com/api-reference/conversations/get-conversation-messages),\nand\n[manually add messages to a conversation](https://developers.telnyx.com/api-reference/conversations/create-message).",
-	Suggest: true,
+	Name:        "chat",
+	Usage:       "This endpoint allows a client to send a chat message to a specific AI Assistant.\nThe assistant processes the message and returns a relevant reply based on the\ncurrent conversation context. Refer to the Conversation API to\n[create a conversation](https://developers.telnyx.com/api-reference/conversations/create-a-conversation),\n[filter existing conversations](https://developers.telnyx.com/api-reference/conversations/list-conversations),\n[fetch messages for a conversation](https://developers.telnyx.com/api-reference/conversations/get-conversation-messages),\nand\n[manually add messages to a conversation](https://developers.telnyx.com/api-reference/conversations/create-message).",
+	Description: "This endpoint allows a client to send a chat message to a specific AI Assistant.\nThe assistant processes the message and returns a relevant reply based on the\ncurrent conversation context. Refer to the Conversation API to\n[create a conversation](https://developers.telnyx.com/api-reference/conversations/create-a-conversation),\n[filter existing conversations](https://developers.telnyx.com/api-reference/conversations/list-conversations),\n[fetch messages for a conversation](https://developers.telnyx.com/api-reference/conversations/get-conversation-messages),\nand\n[manually add messages to a conversation](https://developers.telnyx.com/api-reference/conversations/create-message).",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "assistant-id",
@@ -1575,9 +1601,10 @@ var aiAssistantsChat = cli.Command{
 }
 
 var aiAssistantsClone = cli.Command{
-	Name:    "clone",
-	Usage:   "Clone an existing assistant, excluding telephony and messaging settings.",
-	Suggest: true,
+	Name:        "clone",
+	Usage:       "Clone an existing assistant, excluding telephony and messaging settings.",
+	Description: "Clone an existing assistant, excluding telephony and messaging settings.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "assistant-id",
@@ -1594,9 +1621,10 @@ var aiAssistantsClone = cli.Command{
 }
 
 var aiAssistantsGetTexml = cli.Command{
-	Name:    "get-texml",
-	Usage:   "Get an assistant texml by `assistant_id`.",
-	Suggest: true,
+	Name:        "get-texml",
+	Usage:       "Get an assistant texml by `assistant_id`.",
+	Description: "Get an assistant texml by `assistant_id`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "assistant-id",
@@ -1609,9 +1637,10 @@ var aiAssistantsGetTexml = cli.Command{
 }
 
 var aiAssistantsImports = cli.Command{
-	Name:    "imports",
-	Usage:   "Import assistants from external providers. Any assistant that has already been\nimported will be overwritten with its latest version from the importing\nprovider.",
-	Suggest: true,
+	Name:        "imports",
+	Usage:       "Import assistants from external providers. Any assistant that has already been\nimported will be overwritten with its latest version from the importing\nprovider.",
+	Description: "Import assistants from external providers. Any assistant that has already been\nimported will be overwritten with its latest version from the importing\nprovider.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "api-key-ref",
@@ -1640,9 +1669,10 @@ var aiAssistantsImports = cli.Command{
 }
 
 var aiAssistantsRestore = cli.Command{
-	Name:    "restore",
-	Usage:   "Restore a soft-deleted assistant from the Recently Deleted list.",
-	Suggest: true,
+	Name:        "restore",
+	Usage:       "Restore a soft-deleted assistant from the Recently Deleted list.",
+	Description: "Restore a soft-deleted assistant from the Recently Deleted list.\n\nThe assistant becomes fully active again with its versions and TeXML application\nas they were at deletion time. Restoring does not re-enable numbers or\nconnections that were released separately after the deletion.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "assistant-id",
@@ -1655,9 +1685,10 @@ var aiAssistantsRestore = cli.Command{
 }
 
 var aiAssistantsSendSMS = cli.Command{
-	Name:    "send-sms",
-	Usage:   "Send an SMS message for an assistant. This endpoint:",
-	Suggest: true,
+	Name:        "send-sms",
+	Usage:       "Send an SMS message for an assistant. This endpoint:",
+	Description: "Send an SMS message for an assistant. This endpoint:\n\n1. Validates the assistant exists and has messaging profile configured\n2. If should_create_conversation is true, creates a new conversation with\n   metadata\n3. Sends the SMS message (If `text` is set, this will be sent. Otherwise, if\n   this is the first message in the conversation and the assistant has a\n   `greeting` configured, this will be sent. Otherwise the assistant will\n   generate the text to send.)\n4. Updates conversation metadata if provided\n5. Returns the conversation ID",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "assistant-id",
@@ -1696,9 +1727,10 @@ var aiAssistantsSendSMS = cli.Command{
 }
 
 var aiAssistantsWhatsapp = cli.Command{
-	Name:    "whatsapp",
-	Usage:   "Start a WhatsApp conversation with a customer from the business side. This\nendpoint:",
-	Suggest: true,
+	Name:        "whatsapp",
+	Usage:       "Start a WhatsApp conversation with a customer from the business side. This\nendpoint:",
+	Description: "Start a WhatsApp conversation with a customer from the business side. This\nendpoint:\n\n1. Validates that `from` is a WhatsApp number on your account whose messaging\n   profile has this assistant configured\n2. Creates a new `whatsapp_chat` conversation with the provided metadata\n3. Asks the assistant to pick one of its approved WhatsApp templates and fill\n   its variables from `content`\n4. Sends the template from `from` to `to`\n5. Returns the conversation ID and the message ID\n\nWhen the customer replies, the reply is routed to the same conversation and the\nassistant answers within the 24-hour customer service window. The assistant\nneeds a `whatsapp_template` tool with at least one approved template, data\nretention enabled and PII redaction disabled.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "assistant-id",

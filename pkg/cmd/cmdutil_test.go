@@ -2,6 +2,7 @@ package cmd
 
 import (
 	"bytes"
+	"fmt"
 	"io"
 	"net/http"
 	"os"
@@ -188,8 +189,8 @@ func TestFormatJSON(t *testing.T) {
 		res := gjson.Parse(`{"id":"abc123"}`)
 		formatted, err := formatJSON(res, ShowJSONOpts{Format: "raw", Stdout: os.Stdout, Transform: "missing"})
 		require.NoError(t, err)
-		// Transform path doesn't exist, so original result is returned
-		require.Equal(t, `{"id":"abc123"}`+"\n", string(formatted))
+		// A missing path must not silently expose the original object.
+		require.Equal(t, "null\n", string(formatted))
 	})
 
 	t.Run("RawOutputString", func(t *testing.T) {
@@ -220,6 +221,45 @@ func TestFormatJSON(t *testing.T) {
 		require.NoError(t, err)
 		require.Equal(t, `{"a":1}`+"\n", string(formatted))
 	})
+}
+
+func TestMissingTransformOutput(t *testing.T) {
+	for _, format := range []string{"auto", "json", "jsonl", "pretty", "raw", "yaml", "explore"} {
+		for _, rawOutput := range []bool{false, true} {
+			t.Run(fmt.Sprintf("%s/raw-output=%t", format, rawOutput), func(t *testing.T) {
+				f, err := os.CreateTemp(t.TempDir(), "output")
+				require.NoError(t, err)
+				defer f.Close()
+				require.NoError(t, ShowJSON(gjson.Parse(`{"id":"secret"}`), ShowJSONOpts{
+					Format: format, RawOutput: rawOutput, Stdout: f, Transform: "missing",
+				}))
+				data, err := os.ReadFile(f.Name())
+				require.NoError(t, err)
+				if format == "pretty" {
+					require.Contains(t, string(data), "null")
+					require.NotContains(t, string(data), "secret")
+				} else {
+					require.Equal(t, "null\n", string(data))
+				}
+			})
+		}
+	}
+}
+
+func TestTransformPreservesValues(t *testing.T) {
+	for _, value := range []string{`false`, `0`, `""`, `null`, `[]`, `{}`} {
+		res := gjson.Parse(`{"value":` + value + `}`)
+		data, err := formatJSON(res, ShowJSONOpts{Format: "raw", Transform: "value"})
+		require.NoError(t, err)
+		require.Equal(t, value+"\n", string(data))
+	}
+}
+
+func TestIteratorMissingTransform(t *testing.T) {
+	for _, path := range []string{"missing", "data.*"} {
+		iter := &sliceIterator[map[string]any]{items: []map[string]any{{"id": "first"}, {"id": "second"}}}
+		require.Equal(t, "null\nnull\n", captureShowJSONIterator(t, iter, "jsonl", path, -1))
+	}
 }
 
 func TestShowJSONIterator(t *testing.T) {

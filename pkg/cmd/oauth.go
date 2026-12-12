@@ -16,9 +16,10 @@ import (
 )
 
 var oauthRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve details about an OAuth consent token",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve details about an OAuth consent token",
+	Description: "Retrieve details about an OAuth consent token",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "consent-token",
@@ -31,9 +32,10 @@ var oauthRetrieve = cli.Command{
 }
 
 var oauthGrants = cli.Command{
-	Name:    "grants",
-	Usage:   "Creates an OAuth authorization grant and returns the grant response for\ncompleting the authorization flow.",
-	Suggest: true,
+	Name:        "grants",
+	Usage:       "Creates an OAuth authorization grant and returns the grant response for\ncompleting the authorization flow.",
+	Description: "Creates an OAuth authorization grant and returns the grant response for\ncompleting the authorization flow.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[bool]{
 			Name:     "allowed",
@@ -53,9 +55,10 @@ var oauthGrants = cli.Command{
 }
 
 var oauthIntrospect = cli.Command{
-	Name:    "introspect",
-	Usage:   "Introspect an OAuth access token to check its validity and metadata",
-	Suggest: true,
+	Name:        "introspect",
+	Usage:       "Introspect an OAuth access token to check its validity and metadata",
+	Description: "Introspect an OAuth access token to check its validity and metadata",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "token",
@@ -69,9 +72,10 @@ var oauthIntrospect = cli.Command{
 }
 
 var oauthRegister = cli.Command{
-	Name:    "register",
-	Usage:   "Register a new OAuth client dynamically (RFC 7591)",
-	Suggest: true,
+	Name:        "register",
+	Usage:       "Register a new OAuth client dynamically (RFC 7591)",
+	Description: "Register a new OAuth client dynamically (RFC 7591)",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "client-name",
@@ -127,9 +131,10 @@ var oauthRegister = cli.Command{
 }
 
 var oauthRetrieveAuthorize = cli.Command{
-	Name:    "retrieve-authorize",
-	Usage:   "OAuth 2.0 authorization endpoint for the authorization code flow",
-	Suggest: true,
+	Name:        "retrieve-authorize",
+	Usage:       "OAuth 2.0 authorization endpoint for the authorization code flow",
+	Description: "OAuth 2.0 authorization endpoint for the authorization code flow",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "client-id",
@@ -177,6 +182,7 @@ var oauthRetrieveAuthorize = cli.Command{
 var oauthRetrieveJwks = cli.Command{
 	Name:            "retrieve-jwks",
 	Usage:           "Retrieve the JSON Web Key Set for token verification",
+	Description:     "Retrieve the JSON Web Key Set for token verification",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleOAuthRetrieveJwks,
@@ -184,9 +190,10 @@ var oauthRetrieveJwks = cli.Command{
 }
 
 var oauthToken = cli.Command{
-	Name:    "token",
-	Usage:   "Exchange authorization code, client credentials, or refresh token for access\ntoken",
-	Suggest: true,
+	Name:        "token",
+	Usage:       "Exchange authorization code, client credentials, or refresh token for access\ntoken",
+	Description: "Exchange authorization code, client credentials, or refresh token for access\ntoken",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "grant-type",

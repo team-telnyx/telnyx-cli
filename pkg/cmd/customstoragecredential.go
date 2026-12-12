@@ -15,9 +15,10 @@ import (
 )
 
 var customStorageCredentialsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a custom storage credentials configuration.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a custom storage credentials configuration.",
+	Description: "Creates a custom storage credentials configuration.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "connection-id",
@@ -41,9 +42,10 @@ var customStorageCredentialsCreate = cli.Command{
 }
 
 var customStorageCredentialsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the information about custom storage credentials.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the information about custom storage credentials.",
+	Description: "Returns the information about custom storage credentials.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "connection-id",
@@ -56,9 +58,10 @@ var customStorageCredentialsRetrieve = cli.Command{
 }
 
 var customStorageCredentialsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates a stored custom credentials configuration.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates a stored custom credentials configuration.",
+	Description: "Updates a stored custom credentials configuration.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "connection-id",
@@ -82,9 +85,10 @@ var customStorageCredentialsUpdate = cli.Command{
 }
 
 var customStorageCredentialsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes a stored custom credentials configuration.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes a stored custom credentials configuration.",
+	Description: "Deletes a stored custom credentials configuration.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "connection-id",

@@ -15,9 +15,10 @@ import (
 )
 
 var conferencesCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Create a conference from an existing call leg using a `call_control_id` and a\nconference name. Upon creating the conference, the call will be automatically\nbridged to the conference. Conferences will expire after all participants have\nleft the conference or after 4 hours regardless of the number of active\nparticipants.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Create a conference from an existing call leg using a `call_control_id` and a\nconference name. Upon creating the conference, the call will be automatically\nbridged to the conference. Conferences will expire after all participants have\nleft the conference or after 4 hours regardless of the number of active\nparticipants.",
+	Description: "Create a conference from an existing call leg using a `call_control_id` and a\nconference name. Upon creating the conference, the call will be automatically\nbridged to the conference. Conferences will expire after all participants have\nleft the conference or after 4 hours regardless of the number of active\nparticipants.\n\n**Expected Webhooks:**\n\n- `conference.created`\n- `conference.participant.joined`\n- `conference.participant.left`\n- `conference.ended`\n- `conference.recording.saved`\n- `conference.floor.changed`",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "call-control-id",
@@ -89,9 +90,10 @@ var conferencesCreate = cli.Command{
 }
 
 var conferencesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details of an existing conference, including its current status.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details of an existing conference, including its current status.",
+	Description: "Returns the details of an existing conference, including its current status.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -109,9 +111,10 @@ var conferencesRetrieve = cli.Command{
 }
 
 var conferencesList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Lists conferences. Conferences are created on demand, and will expire after all\nparticipants have left the conference or after 4 hours regardless of the number\nof active participants. Conferences are listed in descending order by\n`expires_at`.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists conferences. Conferences are created on demand, and will expire after all\nparticipants have left the conference or after 4 hours regardless of the number\nof active participants. Conferences are listed in descending order by\n`expires_at`.",
+	Description: "Lists conferences. Conferences are created on demand, and will expire after all\nparticipants have left the conference or after 4 hours regardless of the number\nof active participants. Conferences are listed in descending order by\n`expires_at`.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -209,9 +212,10 @@ var conferencesList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var conferencesListParticipants = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list-participants",
-	Usage:   "Returns a paginated list of participants in the specified conference, with\nsupport for filtering.",
-	Suggest: true,
+	Name:        "list-participants",
+	Usage:       "Returns a paginated list of participants in the specified conference, with\nsupport for filtering.",
+	Description: "Returns a paginated list of participants in the specified conference, with\nsupport for filtering.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "conference-id",
@@ -264,9 +268,10 @@ var conferencesListParticipants = requestflag.WithInnerFlags(cli.Command{
 })
 
 var conferencesRetrieveParticipant = cli.Command{
-	Name:    "retrieve-participant",
-	Usage:   "Retrieve details of a specific conference participant by their ID or label.",
-	Suggest: true,
+	Name:        "retrieve-participant",
+	Usage:       "Retrieve details of a specific conference participant by their ID or label.",
+	Description: "Retrieve details of a specific conference participant by their ID or label.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -284,9 +289,10 @@ var conferencesRetrieveParticipant = cli.Command{
 }
 
 var conferencesUpdateParticipant = cli.Command{
-	Name:    "update-participant",
-	Usage:   "Update properties of a conference participant.",
-	Suggest: true,
+	Name:        "update-participant",
+	Usage:       "Update properties of a conference participant.",
+	Description: "Update properties of a conference participant.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

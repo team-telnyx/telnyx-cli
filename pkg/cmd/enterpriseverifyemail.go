@@ -15,9 +15,10 @@ import (
 )
 
 var enterprisesVerifyEmailCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Email a 6-digit code to the enterprise account's contact email to confirm\nownership of that address.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Email a 6-digit code to the enterprise account's contact email to confirm\nownership of that address.",
+	Description: "Email a 6-digit code to the enterprise account's contact email to confirm\nownership of that address.\n\nA BPO (Business Process Outsourcer) account has no DIR, so it proves ownership\nof its own contact email here rather than through a DIR. A BPO account cannot be\napproved for use until this contact email is verified.\n\nThe code expires in 15 minutes. Requesting a new code invalidates any previous\none. Resends are rate limited (a short cooldown plus a daily cap). Submit the\ncode to `POST /enterprises/{enterprise_id}/verify_email/confirm`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "enterprise-id",
@@ -30,9 +31,10 @@ var enterprisesVerifyEmailCreate = cli.Command{
 }
 
 var enterprisesVerifyEmailConfirm = cli.Command{
-	Name:    "confirm",
-	Usage:   "Submit the 6-digit code that was emailed to the enterprise account's contact\nemail. On success the contact email is marked verified.",
-	Suggest: true,
+	Name:        "confirm",
+	Usage:       "Submit the 6-digit code that was emailed to the enterprise account's contact\nemail. On success the contact email is marked verified.",
+	Description: "Submit the 6-digit code that was emailed to the enterprise account's contact\nemail. On success the contact email is marked verified.\n\nFor security, any failure (wrong, expired, already-used, or too many attempts)\nreturns the same generic message.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "enterprise-id",

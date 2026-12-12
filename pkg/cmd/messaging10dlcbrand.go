@@ -15,9 +15,10 @@ import (
 )
 
 var messaging10dlcBrandCreate = cli.Command{
-	Name:    "create",
-	Usage:   "This endpoint is used to create a new brand. A brand is an entity created by The\nCampaign Registry (TCR) that represents an organization or a company. It is this\nentity that TCR created campaigns will be associated with. Each brand creation\nwill entail an upfront, non-refundable $4 expense.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "This endpoint is used to create a new brand. A brand is an entity created by The\nCampaign Registry (TCR) that represents an organization or a company. It is this\nentity that TCR created campaigns will be associated with. Each brand creation\nwill entail an upfront, non-refundable $4 expense.",
+	Description: "This endpoint is used to create a new brand. A brand is an entity created by The\nCampaign Registry (TCR) that represents an organization or a company. It is this\nentity that TCR created campaigns will be associated with. Each brand creation\nwill entail an upfront, non-refundable $4 expense.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "city",
@@ -156,9 +157,10 @@ var messaging10dlcBrandCreate = cli.Command{
 }
 
 var messaging10dlcBrandRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details of a 10DLC brand by its brandId, including the count of\ncampaigns associated with the brand.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details of a 10DLC brand by its brandId, including the count of\ncampaigns associated with the brand.",
+	Description: "Returns the details of a 10DLC brand by its brandId, including the count of\ncampaigns associated with the brand.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "brand-id",
@@ -171,9 +173,10 @@ var messaging10dlcBrandRetrieve = cli.Command{
 }
 
 var messaging10dlcBrandUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Update a brand's attributes by `brandId`.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Update a brand's attributes by `brandId`.",
+	Description: "Update a brand's attributes by `brandId`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "brand-id",
@@ -310,9 +313,10 @@ var messaging10dlcBrandUpdate = cli.Command{
 }
 
 var messaging10dlcBrandList = cli.Command{
-	Name:    "list",
-	Usage:   "This endpoint is used to list all brands associated with your organization.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "This endpoint is used to list all brands associated with your organization.",
+	Description: "This endpoint is used to list all brands associated with your organization.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "brand-id",
@@ -372,9 +376,10 @@ var messaging10dlcBrandList = cli.Command{
 }
 
 var messaging10dlcBrandDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Delete Brand. This endpoint is used to delete a brand. Note the brand cannot be\ndeleted if it contains one or more active campaigns, the campaigns need to be\ninactive and at least 3 months old due to billing purposes.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Delete Brand. This endpoint is used to delete a brand. Note the brand cannot be\ndeleted if it contains one or more active campaigns, the campaigns need to be\ninactive and at least 3 months old due to billing purposes.",
+	Description: "Delete Brand. This endpoint is used to delete a brand. Note the brand cannot be\ndeleted if it contains one or more active campaigns, the campaigns need to be\ninactive and at least 3 months old due to billing purposes.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "brand-id",
@@ -387,9 +392,10 @@ var messaging10dlcBrandDelete = cli.Command{
 }
 
 var messaging10dlcBrandGetFeedback = cli.Command{
-	Name:    "get-feedback",
-	Usage:   "Get feedback about a brand by ID. This endpoint can be used after creating or\nrevetting a brand.",
-	Suggest: true,
+	Name:        "get-feedback",
+	Usage:       "Get feedback about a brand by ID. This endpoint can be used after creating or\nrevetting a brand.",
+	Description: "Get feedback about a brand by ID. This endpoint can be used after creating or\nrevetting a brand.\n\nPossible values for `.category[].id`:\n\n- `TAX_ID` - Data mismatch related to tax id and its associated properties.\n- `STOCK_SYMBOL` - Non public entity registered as a public for profit entity or\n  the stock information mismatch.\n- `GOVERNMENT_ENTITY` - Non government entity registered as a government entity.\n  Must be a U.S. government entity.\n- `NONPROFIT` - Not a recognized non-profit entity. No IRS tax-exempt status\n  found.\n- `OTHERS` - Details of the data misrepresentation if any.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "brand-id",
@@ -402,9 +408,10 @@ var messaging10dlcBrandGetFeedback = cli.Command{
 }
 
 var messaging10dlcBrandGetSMSOtpByReference = cli.Command{
-	Name:    "get-sms-otp-by-reference",
-	Usage:   "Query the status of an SMS OTP (One-Time Password) for Sole Proprietor brand\nverification.",
-	Suggest: true,
+	Name:        "get-sms-otp-by-reference",
+	Usage:       "Query the status of an SMS OTP (One-Time Password) for Sole Proprietor brand\nverification.",
+	Description: "Query the status of an SMS OTP (One-Time Password) for Sole Proprietor brand\nverification.\n\nThis endpoint allows you to check the delivery and verification status of an OTP\nsent during the Sole Proprietor brand verification process. You can query by\neither:\n\n- `referenceId` - The reference ID returned when the OTP was initially triggered\n- `brandId` - Query parameter for portal users to look up OTP status by Brand ID\n\nThe response includes delivery status, verification dates, and detailed delivery\ninformation.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "reference-id",
@@ -422,9 +429,10 @@ var messaging10dlcBrandGetSMSOtpByReference = cli.Command{
 }
 
 var messaging10dlcBrandRetrieveSMSOtpStatus = cli.Command{
-	Name:    "retrieve-sms-otp-status",
-	Usage:   "Query the status of an SMS OTP (One-Time Password) for Sole Proprietor brand\nverification using the Brand ID.",
-	Suggest: true,
+	Name:        "retrieve-sms-otp-status",
+	Usage:       "Query the status of an SMS OTP (One-Time Password) for Sole Proprietor brand\nverification using the Brand ID.",
+	Description: "Query the status of an SMS OTP (One-Time Password) for Sole Proprietor brand\nverification using the Brand ID.\n\nThis endpoint allows you to check the delivery and verification status of an OTP\nsent during the Sole Proprietor brand verification process by looking it up with\nthe brand ID.\n\nThe response includes delivery status, verification dates, and detailed delivery\ninformation.\n\n**Note:** This is an alternative to the `/10dlc/brand/smsOtp/{referenceId}`\nendpoint when you have the Brand ID but not the reference ID.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "brand-id",
@@ -437,9 +445,10 @@ var messaging10dlcBrandRetrieveSMSOtpStatus = cli.Command{
 }
 
 var messaging10dlcBrandRevet = cli.Command{
-	Name:    "revet",
-	Usage:   "This operation allows you to revet the brand. However, revetting is allowed once\nafter the successful brand registration and thereafter limited to once every 3\nmonths.",
-	Suggest: true,
+	Name:        "revet",
+	Usage:       "This operation allows you to revet the brand. However, revetting is allowed once\nafter the successful brand registration and thereafter limited to once every 3\nmonths.",
+	Description: "This operation allows you to revet the brand. However, revetting is allowed once\nafter the successful brand registration and thereafter limited to once every 3\nmonths.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "brand-id",
@@ -452,9 +461,10 @@ var messaging10dlcBrandRevet = cli.Command{
 }
 
 var messaging10dlcBrandTriggerSMSOtp = cli.Command{
-	Name:    "trigger-sms-otp",
-	Usage:   "Trigger or re-trigger an SMS OTP (One-Time Password) for Sole Proprietor brand\nverification.",
-	Suggest: true,
+	Name:        "trigger-sms-otp",
+	Usage:       "Trigger or re-trigger an SMS OTP (One-Time Password) for Sole Proprietor brand\nverification.",
+	Description: "Trigger or re-trigger an SMS OTP (One-Time Password) for Sole Proprietor brand\nverification.\n\n**Important Notes:**\n\n- Only allowed for Sole Proprietor (`SOLE_PROPRIETOR`) brands\n- Triggers generation of a one-time password sent to the `mobilePhone` number in\n  the brand's profile\n- Campaigns cannot be created until OTP verification is complete\n- US/CA numbers only for real OTPs; mock brands can use non-US/CA numbers for\n  testing\n- Returns a `referenceId` that can be used to check OTP status via the GET\n  `/10dlc/brand/smsOtp/{referenceId}` endpoint\n\n**Use Cases:**\n\n- Initial OTP trigger after Sole Proprietor brand creation\n- Re-triggering OTP if the user didn't receive or needs a new code",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "brand-id",
@@ -479,9 +489,10 @@ var messaging10dlcBrandTriggerSMSOtp = cli.Command{
 }
 
 var messaging10dlcBrandVerifySMSOtp = cli.Command{
-	Name:    "verify-sms-otp",
-	Usage:   "Verify the SMS OTP (One-Time Password) for Sole Proprietor brand verification.",
-	Suggest: true,
+	Name:        "verify-sms-otp",
+	Usage:       "Verify the SMS OTP (One-Time Password) for Sole Proprietor brand verification.",
+	Description: "Verify the SMS OTP (One-Time Password) for Sole Proprietor brand verification.\n\n**Verification Flow:**\n\n1. User receives OTP via SMS after triggering\n2. User submits the OTP pin through this endpoint\n3. Upon successful verification:\n   - A `BRAND_OTP_VERIFIED` webhook event is sent to the CSP\n   - The brand's `identityStatus` changes to `VERIFIED`\n   - Campaigns can now be created for this brand\n\n**Error Handling:**\n\nProvides proper error responses for:\n\n- Invalid OTP pins\n- Expired OTPs\n- OTP verification failures",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "brand-id",

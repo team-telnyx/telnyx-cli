@@ -15,9 +15,10 @@ import (
 )
 
 var globalIPAssignmentsUsageRetrieve = requestflag.WithInnerFlags(cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve usage metrics for your Global IP assignments.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve usage metrics for your Global IP assignments.",
+	Description: "Retrieve usage metrics for your Global IP assignments.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",

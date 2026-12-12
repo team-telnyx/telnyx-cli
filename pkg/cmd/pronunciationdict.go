@@ -15,9 +15,10 @@ import (
 )
 
 var pronunciationDictsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Create a new pronunciation dictionary for the authenticated organization. Each\ndictionary contains a list of items that control how specific words are spoken.\nItems can be alias type (text replacement) or phoneme type (IPA pronunciation\nnotation).",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Create a new pronunciation dictionary for the authenticated organization. Each\ndictionary contains a list of items that control how specific words are spoken.\nItems can be alias type (text replacement) or phoneme type (IPA pronunciation\nnotation).",
+	Description: "Create a new pronunciation dictionary for the authenticated organization. Each\ndictionary contains a list of items that control how specific words are spoken.\nItems can be alias type (text replacement) or phoneme type (IPA pronunciation\nnotation).\n\nAs an alternative to providing items directly as JSON, you can upload a\ndictionary file (PLS/XML or plain text format, max 20 MiB) using\nmultipart/form-data. PLS files use the standard W3C Pronunciation Lexicon\nSpecification XML format. Text files use a line-based format: `word=alias` for\naliases, `word:/phoneme/` for IPA phonemes.\n\nPLS import rules:\n\n- A `<lexeme>` with several `<grapheme>` elements becomes one item per grapheme,\n  each with the lexeme's alias or phoneme. Graphemes in one lexeme that differ\n  only by case become one item.\n- The item limit counts items after this expansion.\n- The same grapheme (ignoring case) in two lexemes returns 422.\n- A lexeme with more than one `<alias>`, more than one `<phoneme>`, or both an\n  alias and a phoneme returns 422.\n- An element nested inside `<grapheme>`, `<alias>` or `<phoneme>` returns 422.\n- A file with a `DOCTYPE` declaration returns 422.\n\nLimits:\n\n- Maximum 5,000 dictionaries per organization\n- Maximum 2,000 items per dictionary\n- Text: 1-200 characters and at most 1,600 bytes (UTF-8)\n- Alias/phoneme value: 1-500 characters and at most 4,000 bytes (UTF-8)\n- File upload: max 20 MiB (20,971,520 bytes)",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[[]map[string]any]{
 			Name:     "item",
@@ -37,9 +38,10 @@ var pronunciationDictsCreate = cli.Command{
 }
 
 var pronunciationDictsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve a single pronunciation dictionary by ID.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve a single pronunciation dictionary by ID.",
+	Description: "Retrieve a single pronunciation dictionary by ID.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -52,9 +54,10 @@ var pronunciationDictsRetrieve = cli.Command{
 }
 
 var pronunciationDictsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Update the name and/or items of an existing pronunciation dictionary. The item\nlimits are the same as for create (maximum 2,000 items). Uses optimistic locking\n— if the dictionary was modified concurrently, the request returns 409 Conflict.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Update the name and/or items of an existing pronunciation dictionary. The item\nlimits are the same as for create (maximum 2,000 items). Uses optimistic locking\n— if the dictionary was modified concurrently, the request returns 409 Conflict.",
+	Description: "Update the name and/or items of an existing pronunciation dictionary. The item\nlimits are the same as for create (maximum 2,000 items). Uses optimistic locking\n— if the dictionary was modified concurrently, the request returns 409 Conflict.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -77,9 +80,10 @@ var pronunciationDictsUpdate = cli.Command{
 }
 
 var pronunciationDictsList = cli.Command{
-	Name:    "list",
-	Usage:   "List all pronunciation dictionaries for the authenticated organization. Results\nare paginated using offset-based pagination.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "List all pronunciation dictionaries for the authenticated organization. Results\nare paginated using offset-based pagination.",
+	Description: "List all pronunciation dictionaries for the authenticated organization. Results\nare paginated using offset-based pagination.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",
@@ -103,9 +107,10 @@ var pronunciationDictsList = cli.Command{
 }
 
 var pronunciationDictsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently delete a pronunciation dictionary.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently delete a pronunciation dictionary.",
+	Description: "Permanently delete a pronunciation dictionary.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

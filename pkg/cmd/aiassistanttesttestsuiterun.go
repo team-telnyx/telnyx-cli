@@ -15,9 +15,10 @@ import (
 )
 
 var aiAssistantsTestsTestSuitesRunsList = cli.Command{
-	Name:    "list",
-	Usage:   "Retrieves paginated history of test runs for a specific test suite with\nfiltering options",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Retrieves paginated history of test runs for a specific test suite with\nfiltering options",
+	Description: "Retrieves paginated history of test runs for a specific test suite with\nfiltering options\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "suite-name",
@@ -52,9 +53,10 @@ var aiAssistantsTestsTestSuitesRunsList = cli.Command{
 }
 
 var aiAssistantsTestsTestSuitesRunsTrigger = cli.Command{
-	Name:    "trigger",
-	Usage:   "Executes all tests within a specific test suite as a batch operation",
-	Suggest: true,
+	Name:        "trigger",
+	Usage:       "Executes all tests within a specific test suite as a batch operation",
+	Description: "Executes all tests within a specific test suite as a batch operation",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "suite-name",

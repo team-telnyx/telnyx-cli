@@ -15,9 +15,10 @@ import (
 )
 
 var enterprisesReputationExternalVerificationCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Request permission to add phone numbers that the enterprise owns but that are\nhosted with another provider. Submit one or more uploaded documents proving\nownership, such as a carrier invoice or account statement. The request is\nreviewed once per enterprise. While it is `pending` or `rejected` you can submit\nagain to replace the documents; once `approved` it cannot be changed.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Request permission to add phone numbers that the enterprise owns but that are\nhosted with another provider. Submit one or more uploaded documents proving\nownership, such as a carrier invoice or account statement. The request is\nreviewed once per enterprise. While it is `pending` or `rejected` you can submit\nagain to replace the documents; once `approved` it cannot be changed.",
+	Description: "Request permission to add phone numbers that the enterprise owns but that are\nhosted with another provider. Submit one or more uploaded documents proving\nownership, such as a carrier invoice or account statement. The request is\nreviewed once per enterprise. While it is `pending` or `rejected` you can submit\nagain to replace the documents; once `approved` it cannot be changed.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "enterprise-id",
@@ -41,9 +42,10 @@ var enterprisesReputationExternalVerificationCreate = cli.Command{
 }
 
 var enterprisesReputationExternalVerificationList = cli.Command{
-	Name:    "list",
-	Usage:   "Get the review status of the enterprise's ownership proof for phone numbers\nhosted with another provider. Returns 404 when no proof has been submitted.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Get the review status of the enterprise's ownership proof for phone numbers\nhosted with another provider. Returns 404 when no proof has been submitted.",
+	Description: "Get the review status of the enterprise's ownership proof for phone numbers\nhosted with another provider. Returns 404 when no proof has been submitted.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "enterprise-id",

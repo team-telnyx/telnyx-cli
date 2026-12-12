@@ -15,9 +15,10 @@ import (
 )
 
 var availablePhoneNumbersList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Searches the Telnyx inventory for available phone numbers. Filters support\nnumber patterns, location, number type, features, reservability, and other\ninventory constraints; the response includes matching numbers and search\nmetadata.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Searches the Telnyx inventory for available phone numbers. Filters support\nnumber patterns, location, number type, features, reservability, and other\ninventory constraints; the response includes matching numbers and search\nmetadata.",
+	Description: "Searches the Telnyx inventory for available phone numbers. Filters support\nnumber patterns, location, number type, features, reservability, and other\ninventory constraints; the response includes matching numbers and search\nmetadata.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",

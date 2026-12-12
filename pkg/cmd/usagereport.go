@@ -15,9 +15,10 @@ import (
 )
 
 var usageReportsList = cli.Command{
-	Name:    "list",
-	Usage:   "Get Telnyx usage data by product, broken out by the specified dimensions",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Get Telnyx usage data by product, broken out by the specified dimensions",
+	Description: "Get Telnyx usage data by product, broken out by the specified dimensions\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[[]string]{
 			Name:      "dimension",
@@ -95,9 +96,10 @@ var usageReportsList = cli.Command{
 }
 
 var usageReportsGetOptions = cli.Command{
-	Name:    "get-options",
-	Usage:   "Get the Usage Reports options for querying usage, including the products\navailable and their respective metrics and dimensions",
-	Suggest: true,
+	Name:        "get-options",
+	Usage:       "Get the Usage Reports options for querying usage, including the products\navailable and their respective metrics and dimensions",
+	Description: "Get the Usage Reports options for querying usage, including the products\navailable and their respective metrics and dimensions",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "product",
@@ -115,9 +117,10 @@ var usageReportsGetOptions = cli.Command{
 }
 
 var usageReportsRetrieveSummary = cli.Command{
-	Name:    "retrieve-summary",
-	Usage:   "List the products the account has usage on in the time range, with the record\ncount and the total cost in each currency. Products with no usage are omitted.\nUse it to find which products to request from the usage reports endpoint.",
-	Suggest: true,
+	Name:        "retrieve-summary",
+	Usage:       "List the products the account has usage on in the time range, with the record\ncount and the total cost in each currency. Products with no usage are omitted.\nUse it to find which products to request from the usage reports endpoint.",
+	Description: "List the products the account has usage on in the time range, with the record\ncount and the total cost in each currency. Products with no usage are omitted.\nUse it to find which products to request from the usage reports endpoint.\n\nProvide either `date_range` or both `start_date` and `end_date`. The time range\ncan span at most 31 days. Usage is counted by the hour, so the range is widened\nto whole UTC hours, and `meta` returns the range that was counted.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "date-range",

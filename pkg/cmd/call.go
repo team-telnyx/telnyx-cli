@@ -15,9 +15,10 @@ import (
 )
 
 var callsDial = requestflag.WithInnerFlags(cli.Command{
-	Name:    "dial",
-	Usage:   "Dial a number or SIP URI from a given connection. A successful response will\ninclude a `call_leg_id` which can be used to correlate the command with\nsubsequent webhooks.",
-	Suggest: true,
+	Name:        "dial",
+	Usage:       "Dial a number or SIP URI from a given connection. A successful response will\ninclude a `call_leg_id` which can be used to correlate the command with\nsubsequent webhooks.",
+	Description: "Dial a number or SIP URI from a given connection. A successful response will\ninclude a `call_leg_id` which can be used to correlate the command with\nsubsequent webhooks.\n\nEmergency calls are not supported.\n\nTo place the call with an AI assistant from the start, include `assistant.id`\nand any per-call overrides in the `assistant` object; Telnyx attempts to warm up\nthe assistant before placing the call and starts it automatically when the\ncalled party answers.\n\n**Expected Webhooks:**\n\n- `call.initiated`\n- `call.answered` or `call.hangup`\n- `call.conversation.created` when the requested assistant conversation is\n  created, or `call.conversation.start_failed` when it could not be started\n  after the called party answered\n- `call.hold` and `call.unhold` if the call is held/unheld\n- `call.machine.detection.ended` if `answering_machine_detection` was requested\n- `call.machine.greeting.ended` if `answering_machine_detection` was requested\n  to detect the end of machine greeting\n- `call.machine.premium.detection.ended` if\n  `answering_machine_detection=premium` was requested\n- `call.machine.premium.greeting.ended` if `answering_machine_detection=premium`\n  was requested and a beep was detected\n- `call.machine.premium.call_screening.detected` if\n  `answering_machine_detection=premium_ios_call_screening_detection` was\n  requested and an Apple Call Screening tone was detected\n- `call.deepfake_detection.result` if `deepfake_detection` was enabled\n- `call.deepfake_detection.error` if `deepfake_detection` was enabled and an\n  error occurred\n- `streaming.started`, `streaming.stopped` or `streaming.failed` if `stream_url`\n  was set\n\nWhen the `record` parameter is set to `record-from-answer`, the response will\ninclude a `recording_id` field.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "connection-id",
@@ -826,9 +827,10 @@ var callsDial = requestflag.WithInnerFlags(cli.Command{
 })
 
 var callsRetrieveStatus = cli.Command{
-	Name:    "retrieve-status",
-	Usage:   "Returns the status of a call (data is available 10 minutes after call ended).",
-	Suggest: true,
+	Name:        "retrieve-status",
+	Usage:       "Returns the status of a call (data is available 10 minutes after call ended).",
+	Description: "Returns the status of a call (data is available 10 minutes after call ended).",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-control-id",

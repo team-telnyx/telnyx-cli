@@ -15,9 +15,10 @@ import (
 )
 
 var tunnelsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a tunnel and returns its `tunnel_token`. The token is the only\ncredential the tunnel process needs, and this response and\n`POST /tunnels/{id}/actions/rotate_token` are the only ones that return it. A\nnew tunnel is `inactive` until a tunnel process connects with the token.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a tunnel and returns its `tunnel_token`. The token is the only\ncredential the tunnel process needs, and this response and\n`POST /tunnels/{id}/actions/rotate_token` are the only ones that return it. A\nnew tunnel is `inactive` until a tunnel process connects with the token.",
+	Description: "Creates a tunnel and returns its `tunnel_token`. The token is the only\ncredential the tunnel process needs, and this response and\n`POST /tunnels/{id}/actions/rotate_token` are the only ones that return it. A\nnew tunnel is `inactive` until a tunnel process connects with the token.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "name",
@@ -31,9 +32,10 @@ var tunnelsCreate = cli.Command{
 }
 
 var tunnelsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieves a tunnel with its status and the tunnel processes connected to it. The\nresponse never includes `tunnel_token`.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieves a tunnel with its status and the tunnel processes connected to it. The\nresponse never includes `tunnel_token`.",
+	Description: "Retrieves a tunnel with its status and the tunnel processes connected to it. The\nresponse never includes `tunnel_token`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -46,9 +48,10 @@ var tunnelsRetrieve = cli.Command{
 }
 
 var tunnelsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Lists the tunnels on the account with their status and connected tunnel\nprocesses. Responses never include `tunnel_token`.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists the tunnels on the account with their status and connected tunnel\nprocesses. Responses never include `tunnel_token`.",
+	Description: "Lists the tunnels on the account with their status and connected tunnel\nprocesses. Responses never include `tunnel_token`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -96,9 +99,10 @@ var tunnelsList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var tunnelsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes a tunnel. A tunnel that a route names as its next hop cannot be deleted;\ndelete those routes first. Connected tunnel processes are disconnected and\ncannot reconnect with the tunnel's token.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes a tunnel. A tunnel that a route names as its next hop cannot be deleted;\ndelete those routes first. Connected tunnel processes are disconnected and\ncannot reconnect with the tunnel's token.",
+	Description: "Deletes a tunnel. A tunnel that a route names as its next hop cannot be deleted;\ndelete those routes first. Connected tunnel processes are disconnected and\ncannot reconnect with the tunnel's token.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
