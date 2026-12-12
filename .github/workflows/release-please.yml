@@ -87,7 +87,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          RELEASE_FILES=("CHANGELOG.md" "pkg/cmd/version.go" "README.md" ".release-please-manifest.json")
+          # README uses @latest, not a CLI release version. Keep next's complete
+          # documentation (including Go requirements inside release markers).
+          RELEASE_FILES=("CHANGELOG.md" "pkg/cmd/version.go" ".release-please-manifest.json")
           git restore --source=refs/remotes/origin/release-base --staged --worktree -- "${RELEASE_FILES[@]}"
           SCAN_TREE=$(git write-tree)
           PROMOTE_SUBJECT=$(git log --format=%s --max-count=50 HEAD \
@@ -152,8 +154,9 @@ jobs:
           REPO: ${{ github.repository }}
           PR_NUM: ${{ steps.release-pr.outputs.pr_number }}
         run: |
-          # release-please creates a PR with only version bumps (CHANGELOG,
-          # version.go, README, CHANGELOG.md, .release-please-manifest.json).
+          # release-please creates a PR with only release metadata bumps
+          # (CHANGELOG.md, version.go, .release-please-manifest.json).
+          # README uses @latest and must come entirely from next, not this PR.
           # The actual SDK code changes are on `next` but NOT included in the
           # release PR. This step syncs `next` code into the release PR branch.
           #
@@ -202,7 +205,7 @@ jobs:
 
           # Save version-bump files from the release PR branch (release-please output)
           STASH_DIR=$(mktemp -d)
-          for f in CHANGELOG.md pkg/cmd/version.go README.md .release-please-manifest.json; do
+          for f in CHANGELOG.md pkg/cmd/version.go .release-please-manifest.json; do
             if [ -f "$f" ]; then
               mkdir -p "$STASH_DIR/$(dirname "$f")"
               cp "$f" "$STASH_DIR/$f"
@@ -218,7 +221,7 @@ jobs:
           git clean -fdx
 
           # Restore version-bump files from the release PR branch
-          for f in CHANGELOG.md pkg/cmd/version.go README.md .release-please-manifest.json; do
+          for f in CHANGELOG.md pkg/cmd/version.go .release-please-manifest.json; do
             if [ -f "$STASH_DIR/$f" ]; then
               mkdir -p "$(dirname "$f")"
               cp "$STASH_DIR/$f" "$f"
