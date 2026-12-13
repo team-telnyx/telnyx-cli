@@ -14,7 +14,7 @@ import (
 	"github.com/urfave/cli/v3"
 )
 
-var iamGuardrailStatementsCreate = cli.Command{
+var iamGuardrailStatementsCreate = requestflag.WithInnerFlags(cli.Command{
 	Name:        "create",
 	Usage:       "Adds one statement to the organization's guardrail. A statement has an effect,\n`allow` unless it says `deny`, and a list of actions: exact action IDs,\nwildcards such as `number.*`, or `*`. Every entry must match the catalog. Start\nwith an allow of `*` and add denies.",
 	Description: "Adds one statement to the organization's guardrail. A statement has an effect,\n`allow` unless it says `deny`, and a list of actions: exact action IDs,\nwildcards such as `number.*`, or `*`. Every entry must match the catalog. Start\nwith an allow of `*` and add denies.\n\nWhile the organization has enabled IAM, every request in it must pass the\nguardrail, the organization owner's included: a guardrail statement must allow\nthe request's action, and none may deny it. The seven actions a signed-in user\nalways keeps are exempt, except for the owner. An organization without\nstatements has no guardrail. The guardrail only takes away: it never allows more\nthan roles and API key scopes allow. A request sent into a managed organization\nwith `X-Managed-Account-Id` must pass the managed organization's guardrail\ninstead of the sender's own, when the managed organization has enabled IAM,\nwhether or not the sender's organization has. The sender's own guardrail still\ndecides `managed_account.impersonate`.\n\nA change that would leave the guardrail not allowing `iam_guardrail.update`\nanswers `422`, so the first statement must allow it, for example with an allow\nof `*`.\n\nIts action is `iam_guardrail.update`.",
@@ -26,6 +26,10 @@ var iamGuardrailStatementsCreate = cli.Command{
 			Required: true,
 			BodyPath: "actions",
 		},
+		&requestflag.Flag[map[string]any]{
+			Name:     "conditions",
+			BodyPath: "conditions",
+		},
 		&requestflag.Flag[string]{
 			Name:     "effect",
 			Usage:    "Whether the statement allows or denies its actions.",
@@ -35,9 +39,17 @@ var iamGuardrailStatementsCreate = cli.Command{
 	},
 	Action:          handleIamGuardrailStatementsCreate,
 	HideHelpCommand: true,
-}
+}, map[string][]requestflag.HasOuterFlag{
+	"conditions": {
+		&requestflag.InnerFlag[any]{
+			Name:       "conditions.auth-methods",
+			Usage:      "Methods matching the statement. Null or omission means unconditional; unknown condition fields are ignored.",
+			InnerField: "auth_methods",
+		},
+	},
+})
 
-var iamGuardrailStatementsUpdate = cli.Command{
+var iamGuardrailStatementsUpdate = requestflag.WithInnerFlags(cli.Command{
 	Name:        "update",
 	Usage:       "Replaces a guardrail statement's effect and actions. Both are required.",
 	Description: "Replaces a guardrail statement's effect and actions. Both are required.\n\nA change that would leave the guardrail not allowing `iam_guardrail.update`\nanswers `422`, so the first statement must allow it, for example with an allow\nof `*`.\n\nIts action is `iam_guardrail.update`.",
@@ -60,10 +72,22 @@ var iamGuardrailStatementsUpdate = cli.Command{
 			Required: true,
 			BodyPath: "effect",
 		},
+		&requestflag.Flag[map[string]any]{
+			Name:     "conditions",
+			BodyPath: "conditions",
+		},
 	},
 	Action:          handleIamGuardrailStatementsUpdate,
 	HideHelpCommand: true,
-}
+}, map[string][]requestflag.HasOuterFlag{
+	"conditions": {
+		&requestflag.InnerFlag[any]{
+			Name:       "conditions.auth-methods",
+			Usage:      "Methods matching the statement. Null or omission means unconditional; unknown condition fields are ignored.",
+			InnerField: "auth_methods",
+		},
+	},
+})
 
 var iamGuardrailStatementsList = cli.Command{
 	Name:        "list",

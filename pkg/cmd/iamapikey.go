@@ -17,7 +17,7 @@ import (
 var iamAPIKeysList = cli.Command{
 	Name:        "list",
 	Usage:       "Lists the API keys of every user of the organization, the owner's included,\nnewest first, with each key's user, status, and when it was last used. Deleted\nkeys and the keys of blocked users are not listed. API keys are created in\nMission Control Portal or at `POST /v2/api_keys`, and a key's value is never\nreturned here.",
-	Description: "Lists the API keys of every user of the organization, the owner's included,\nnewest first, with each key's user, status, and when it was last used. Deleted\nkeys and the keys of blocked users are not listed. API keys are created in\nMission Control Portal or at `POST /v2/api_keys`, and a key's value is never\nreturned here.\n\nOnly the organization owner can call this endpoint. Its action is\n`organization_api_keys.read`. Other users and service account tokens get `403`.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Description: "Lists the API keys of every user of the organization, the owner's included,\nnewest first, with each key's user, status, and when it was last used. Deleted\nkeys and the keys of blocked users are not listed. API keys are created in\nMission Control Portal or at `POST /v2/api_keys`, and a key's value is never\nreturned here.\n\nIts action is `organization_api_keys.read`. The organization owner can always\ncall this endpoint. Once the organization has enabled IAM, so can a user whose\nroles allow the action. Service account tokens get `403`.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
 	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[[]string]{
@@ -59,7 +59,7 @@ var iamAPIKeysList = cli.Command{
 var iamAPIKeysDelete = cli.Command{
 	Name:        "delete",
 	Usage:       "Deletes an API key of any user of the organization, which revokes it for good.\nThe response shows the key as it was just before the deletion.",
-	Description: "Deletes an API key of any user of the organization, which revokes it for good.\nThe response shows the key as it was just before the deletion.\n\nOnly the organization owner can call this endpoint. Its action is\n`organization_api_keys.delete`. Other users and service account tokens get\n`403`.",
+	Description: "Deletes an API key of any user of the organization, which revokes it for good.\nThe response shows the key as it was just before the deletion.\n\nIts action is `organization_api_keys.delete`. The organization owner can always\ncall this endpoint. Once the organization has enabled IAM, so can a user whose\nroles allow the action. Service account tokens get `403`.",
 	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{

@@ -159,7 +159,7 @@ var networksListInterfaces = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.InnerFlag[string]{
 			Name:       "filter.status",
-			Usage:      "The current status of the interface deployment.",
+			Usage:      "The interface status to filter on.",
 			InnerField: "status",
 		},
 		&requestflag.InnerFlag[string]{

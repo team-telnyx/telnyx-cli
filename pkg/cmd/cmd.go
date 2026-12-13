@@ -4699,12 +4699,30 @@ func init() {
 				},
 			},
 			{
+				Name:     "iam:service-accounts:federated-credentials",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: []*cli.Command{
+					&iamServiceAccountsFederatedCredentialsCreate,
+					&iamServiceAccountsFederatedCredentialsList,
+					&iamServiceAccountsFederatedCredentialsDelete,
+				},
+			},
+			{
 				Name:     "iam:settings",
 				Category: "API RESOURCE",
 				Suggest:  true,
 				Commands: []*cli.Command{
 					&iamSettingsList,
 					&iamSettingsPatchAll,
+				},
+			},
+			{
+				Name:     "iam:settings:actions",
+				Category: "API RESOURCE",
+				Suggest:  true,
+				Commands: []*cli.Command{
+					&iamSettingsActionsApplyTemplate,
 				},
 			},
 			{

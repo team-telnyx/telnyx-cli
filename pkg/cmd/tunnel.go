@@ -92,7 +92,7 @@ var tunnelsList = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.InnerFlag[int64]{
 			Name:       "page.limit",
-			Usage:      "The number of results per page.",
+			Usage:      "The number of results per page. Values above 100 are clamped to 100.",
 			InnerField: "limit",
 		},
 	},

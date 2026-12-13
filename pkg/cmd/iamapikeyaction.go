@@ -17,7 +17,7 @@ import (
 var iamAPIKeysActionsActivate = cli.Command{
 	Name:        "activate",
 	Usage:       "Sets an API key of any user of the organization to `active`, so it authenticates\nagain. An expired key cannot be activated and answers `422`.",
-	Description: "Sets an API key of any user of the organization to `active`, so it authenticates\nagain. An expired key cannot be activated and answers `422`.\n\nOnly the organization owner can call this endpoint. Its action is\n`organization_api_keys.activate`. Other users and service account tokens get\n`403`.",
+	Description: "Sets an API key of any user of the organization to `active`, so it authenticates\nagain. An expired key cannot be activated and answers `422`.\n\nIts action is `organization_api_keys.activate`. The organization owner can\nalways call this endpoint. Once the organization has enabled IAM, so can a user\nwhose roles allow the action. Service account tokens get `403`.",
 	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
@@ -33,7 +33,7 @@ var iamAPIKeysActionsActivate = cli.Command{
 var iamAPIKeysActionsDeactivate = cli.Command{
 	Name:        "deactivate",
 	Usage:       "Sets an API key of any user of the organization to `inactive`, so it stops\nauthenticating until it is activated again. An expired key answers `422`.",
-	Description: "Sets an API key of any user of the organization to `inactive`, so it stops\nauthenticating until it is activated again. An expired key answers `422`.\n\nOnly the organization owner can call this endpoint. Its action is\n`organization_api_keys.deactivate`. Other users and service account tokens get\n`403`.",
+	Description: "Sets an API key of any user of the organization to `inactive`, so it stops\nauthenticating until it is activated again. An expired key answers `422`.\n\nIts action is `organization_api_keys.deactivate`. The organization owner can\nalways call this endpoint. Once the organization has enabled IAM, so can a user\nwhose roles allow the action. Service account tokens get `403`.",
 	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{

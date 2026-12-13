@@ -16,18 +16,18 @@ import (
 
 var iamSettingsList = cli.Command{
 	Name:            "list",
-	Usage:           "Returns whether the organization has enabled IAM. An organization starts with\nIAM disabled, and `updated_at` is `null` until its settings are first changed.",
-	Description:     "Returns whether the organization has enabled IAM. An organization starts with\nIAM disabled, and `updated_at` is `null` until its settings are first changed.\n\nOnly the organization owner can call this endpoint. Its action is\n`iam_settings.read`. Other users and service account tokens get `403`.",
+	Usage:           "Returns IAM enablement and the organization's API-key and service account token\nrules. An organization starts with IAM disabled, and `updated_at` is `null`\nuntil its settings are first changed.",
+	Description:     "Returns IAM enablement and the organization's API-key and service account token\nrules. An organization starts with IAM disabled, and `updated_at` is `null`\nuntil its settings are first changed.\n\nRules apply when IAM is enabled and enforcement is active. API-key lifetime caps\napply on creation and user updates; service account token lifetime caps apply on\ncreation only. Existing credentials are not rewritten.\n\nIts action is `iam_settings.read`. The organization owner can always call this\nendpoint. Once the organization has enabled IAM, so can a user whose roles allow\nthe action. Service account tokens get `403`.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleIamSettingsList,
 	HideHelpCommand: true,
 }
 
-var iamSettingsPatchAll = cli.Command{
+var iamSettingsPatchAll = requestflag.WithInnerFlags(cli.Command{
 	Name:        "patch-all",
-	Usage:       "Enables or disables IAM for the organization.",
-	Description: "Enables or disables IAM for the organization.\n\nOnce IAM is enabled, the roles granted to each user and service account decide\nwhat it may do, and a user or a service account without a grant is refused every\naction. A user signed in with a session or an OAuth token always keeps seven\nactions that no role can remove: `account_levels.read`,\n`in_app_notification.read`, `organization.read`, `self.read`, `self.update`,\n`whoami.read`, and `workspace.read`. The organization owner holds no roles and\nis never refused for a missing grant. Once IAM is on, a scope on one of the\nowner's own API keys still narrows that key.\n\nWhile IAM is disabled, grants and API key scopes change nothing, and users and\nservice accounts keep their existing permissions. Roles, grants, and scopes stay\nas they are, so IAM can be enabled again without rewriting them. A change\napplies to new requests within five seconds.\n\nOnly the organization owner can call this endpoint. Its action is\n`iam_settings.update`. Other users and service account tokens get `403`.",
+	Usage:       "Updates IAM enablement and the organization's API-key and service account token\nrules.",
+	Description: "Updates IAM enablement and the organization's API-key and service account token\nrules.\n\nOnce IAM is enabled, the roles granted to each user, group, and service account\ndecide what it may do, and a user or a service account without a grant is\nrefused every action. A user signed in with a session or an OAuth token always\nkeeps seven actions that no role can remove: `account_levels.read`,\n`in_app_notification.read`, `organization.read`, `self.read`, `self.update`,\n`whoami.read`, and `workspace.read`. The organization owner holds no roles and\nis never refused for a missing grant. Once IAM is on, a scope on one of the\nowner's own API keys still narrows that key.\n\nWhile IAM is disabled, grants, API key scopes, and credential rules change\nnothing, and users and service accounts keep their existing permissions. Roles,\ngrants, scopes, and rules stay as they are, so IAM can be enabled again without\nrewriting them. Omitted fields keep their current values; setting a lifetime cap\nto `null` clears it. Existing credentials are not rewritten. A change applies to\nnew requests within five seconds.\n\nIts action is `iam_settings.update`. The organization owner can always call this\nendpoint. Once the organization has enabled IAM, so can a user whose roles allow\nthe action. Service account tokens get `403`.",
 	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[bool]{
@@ -35,10 +35,38 @@ var iamSettingsPatchAll = cli.Command{
 			Usage:    "`true` enables IAM for the organization, and `false` disables it.",
 			BodyPath: "enabled",
 		},
+		&requestflag.Flag[map[string]any]{
+			Name:     "service-account-token-rules",
+			BodyPath: "service_account_token_rules",
+		},
+		&requestflag.Flag[map[string]any]{
+			Name:     "v2-api-key-rules",
+			BodyPath: "v2_api_key_rules",
+		},
 	},
 	Action:          handleIamSettingsPatchAll,
 	HideHelpCommand: true,
-}
+}, map[string][]requestflag.HasOuterFlag{
+	"service-account-token-rules": {
+		&requestflag.InnerFlag[*int64]{
+			Name:       "service-account-token-rules.max-lifetime-days",
+			Usage:      "Maximum lifetime in days from creation. Null clears the cap; omission preserves it. Requires an explicit expires_at when enforced.",
+			InnerField: "max_lifetime_days",
+		},
+	},
+	"v2-api-key-rules": {
+		&requestflag.InnerFlag[*int64]{
+			Name:       "v2-api-key-rules.max-lifetime-days",
+			Usage:      "Maximum lifetime in days from creation. Null clears the cap; omission preserves it. Requires an explicit expires_at when enforced.",
+			InnerField: "max_lifetime_days",
+		},
+		&requestflag.InnerFlag[bool]{
+			Name:       "v2-api-key-rules.require-scope",
+			Usage:      "Require an explicit scope when using an API key, including on IAM-exempt requests.",
+			InnerField: "require_scope",
+		},
+	},
+})
 
 func handleIamSettingsList(ctx context.Context, cmd *cli.Command) error {
 	client := telnyx.NewClient(getDefaultRequestOptions(cmd)...)

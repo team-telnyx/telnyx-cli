@@ -17,7 +17,7 @@ import (
 var iamServiceAccountsTokensActionsActivate = cli.Command{
 	Name:        "activate",
 	Usage:       "Sets a token to `active`. The service account must be active. A token\nauthenticates while it is `active`, its service account is `active`, and it has\nnot expired.",
-	Description: "Sets a token to `active`. The service account must be active. A token\nauthenticates while it is `active`, its service account is `active`, and it has\nnot expired.\n\nOnly the organization owner can call this endpoint. Its action is\n`service_account_tokens.activate`. Other users and service account tokens get\n`403`.",
+	Description: "Sets a token to `active`. The service account must be active. A token\nauthenticates while it is `active`, its service account is `active`, and it has\nnot expired.\n\nIts action is `service_account_tokens.activate`. The organization owner can\nalways call this endpoint. Once the organization has enabled IAM, so can a user\nwhose roles allow the action. Service account tokens get `403`.",
 	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
@@ -38,7 +38,7 @@ var iamServiceAccountsTokensActionsActivate = cli.Command{
 var iamServiceAccountsTokensActionsDeactivate = cli.Command{
 	Name:        "deactivate",
 	Usage:       "Sets a token to `inactive`, so it stops authenticating until it is activated\nagain. The service account must be active. To stop every token of a service\naccount at once, disable the service account.",
-	Description: "Sets a token to `inactive`, so it stops authenticating until it is activated\nagain. The service account must be active. To stop every token of a service\naccount at once, disable the service account.\n\nOnly the organization owner can call this endpoint. Its action is\n`service_account_tokens.deactivate`. Other users and service account tokens get\n`403`.",
+	Description: "Sets a token to `inactive`, so it stops authenticating until it is activated\nagain. The service account must be active. To stop every token of a service\naccount at once, disable the service account.\n\nIts action is `service_account_tokens.deactivate`. The organization owner can\nalways call this endpoint. Once the organization has enabled IAM, so can a user\nwhose roles allow the action. Service account tokens get `403`.",
 	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
