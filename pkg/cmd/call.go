@@ -473,7 +473,7 @@ var callsDial = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.InnerFlag[int64]{
 			Name:       "answering-machine-detection-config.prompt-end-timeout-millis",
-			Usage:      "Maximum time Telnyx waits, in milliseconds, for the iOS call-screening prompt to end after Premium AMD initially detects a `machine`. Used when `answering_machine_detection` is `premium_ios_call_screening_detection`. Defaults to 5000 milliseconds.",
+			Usage:      "Maximum time Telnyx waits, in milliseconds, for the iOS call-screening prompt to end after Premium AMD initially detects a `machine`. Used when `answering_machine_detection` is `premium_ios_call_screening_detection`. Defaults to 30000 milliseconds.",
 			InnerField: "prompt_end_timeout_millis",
 		},
 		&requestflag.InnerFlag[int64]{
