@@ -68,9 +68,15 @@ jobs:
           ./scripts/link 'github.com/stainless-sdks/telnyx-go/v4@${{ github.ref_name }}' || true
 
       - name: Bootstrap
+        shell: python3 .github/scripts/classify_production_ci.py --watch bash -e {0}
+        env:
+          CI_HEAD_TOKEN: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'release-please--') && github.token || '' }}
         run: ./scripts/bootstrap
 
       - name: Run lints
+        shell: python3 .github/scripts/classify_production_ci.py --watch bash -e {0}
+        env:
+          CI_HEAD_TOKEN: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'release-please--') && github.token || '' }}
         run: ./scripts/lint
 
   build:
@@ -78,6 +84,7 @@ jobs:
     name: build
     permissions:
       contents: read
+      pull-requests: read
       id-token: write
     runs-on: ${{ github.repository == 'stainless-sdks/telnyx-cli' && 'depot-ubuntu-24.04' || 'ubuntu-latest' }}
     needs: classify-production-ci
@@ -96,6 +103,9 @@ jobs:
           ./scripts/link 'github.com/stainless-sdks/telnyx-go/v4@${{ github.ref_name }}' || true
 
       - name: Bootstrap
+        shell: python3 .github/scripts/classify_production_ci.py --watch bash -e {0}
+        env:
+          CI_HEAD_TOKEN: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'release-please--') && github.token || '' }}
         run: ./scripts/bootstrap
 
       - name: Install Cosign
@@ -148,7 +158,13 @@ jobs:
           ./scripts/link 'github.com/stainless-sdks/telnyx-go/v4@${{ github.ref_name }}' || true
 
       - name: Bootstrap
+        shell: python3 .github/scripts/classify_production_ci.py --watch bash -e {0}
+        env:
+          CI_HEAD_TOKEN: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'release-please--') && github.token || '' }}
         run: ./scripts/bootstrap
 
       - name: Run tests
+        shell: python3 .github/scripts/classify_production_ci.py --watch bash -e {0}
+        env:
+          CI_HEAD_TOKEN: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'release-please--') && github.token || '' }}
         run: ./scripts/test
