@@ -43,7 +43,7 @@ jobs:
 
   lint:
     timeout-minutes: 10
-    name: lint
+    name: lint${{ github.event_name == 'push' && startsWith(github.ref, 'refs/heads/release-please--') && ' (release push)' || '' }}
     runs-on: ${{ github.repository == 'stainless-sdks/telnyx-cli' && 'depot-ubuntu-24.04' || 'ubuntu-latest' }}
     needs: classify-production-ci
     if: ${{ !cancelled() && (needs.classify-production-ci.result != 'success' || needs.classify-production-ci.outputs.run_full == 'true') }}
@@ -84,7 +84,7 @@ jobs:
 
   build:
     timeout-minutes: 10
-    name: build
+    name: build${{ github.event_name == 'push' && startsWith(github.ref, 'refs/heads/release-please--') && ' (release push)' || '' }}
     permissions:
       contents: read
       pull-requests: read
@@ -143,7 +143,7 @@ jobs:
 
   test:
     timeout-minutes: 10
-    name: test
+    name: test${{ github.event_name == 'push' && startsWith(github.ref, 'refs/heads/release-please--') && ' (release push)' || '' }}
     runs-on: ${{ github.repository == 'stainless-sdks/telnyx-cli' && 'depot-ubuntu-24.04' || 'ubuntu-latest' }}
     needs: classify-production-ci
     if: ${{ !cancelled() && (needs.classify-production-ci.result != 'success' || needs.classify-production-ci.outputs.run_full == 'true') }}

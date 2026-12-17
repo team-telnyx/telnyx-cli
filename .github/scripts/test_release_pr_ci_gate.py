@@ -20,6 +20,13 @@ class CITriggerTests(unittest.TestCase):
 
 
 class ReleasePRGateWorkflowTests(unittest.TestCase):
+    def test_release_push_cannot_emit_skipped_pr_contexts(self):
+        ci = (ROOT / ".github/workflows/ci.yml").read_text()
+        suffix = "${{ github.event_name == 'push' && startsWith(github.ref, 'refs/heads/release-please--') && ' (release push)' || '' }}"
+        for job in ("lint", "build", "test"):
+            block = ci.split("\n  " + job + ":\n", 1)[1].split("\n\n", 1)[0]
+            self.assertIn("    name: " + job + suffix, block.splitlines())
+
     def test_classifier_owns_every_full_ci_job(self):
         ci = (ROOT / ".github/workflows/ci.yml").read_text()
         self.assertIn("name: classify production CI", ci)
