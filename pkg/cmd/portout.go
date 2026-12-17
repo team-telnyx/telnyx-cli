@@ -15,9 +15,10 @@ import (
 )
 
 var portoutsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the portout request based on the ID provided",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the portout request based on the ID provided",
+	Description: "Returns the portout request based on the ID provided",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -30,9 +31,10 @@ var portoutsRetrieve = cli.Command{
 }
 
 var portoutsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns the portout requests according to filters. Carrier Port Out API\navailable. Please contact porting@telnyx.com.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns the portout requests according to filters. Carrier Port Out API\navailable. Please contact porting@telnyx.com.",
+	Description: "Returns the portout requests according to filters. Carrier Port Out API\navailable. Please contact porting@telnyx.com.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -120,9 +122,10 @@ var portoutsList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var portoutsListRejectionCodes = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list-rejection-codes",
-	Usage:   "Given a port-out ID, list rejection codes that are eligible for that port-out",
-	Suggest: true,
+	Name:        "list-rejection-codes",
+	Usage:       "Given a port-out ID, list rejection codes that are eligible for that port-out",
+	Description: "Given a port-out ID, list rejection codes that are eligible for that port-out",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "portout-id",
@@ -148,9 +151,10 @@ var portoutsListRejectionCodes = requestflag.WithInnerFlags(cli.Command{
 })
 
 var portoutsUpdateStatus = cli.Command{
-	Name:    "update-status",
-	Usage:   "Updates the status of the specified port-out request, using the status path\nsegment to authorize or reject the port-out.",
-	Suggest: true,
+	Name:        "update-status",
+	Usage:       "Updates the status of the specified port-out request, using the status path\nsegment to authorize or reject the port-out.",
+	Description: "Updates the status of the specified port-out request, using the status path\nsegment to authorize or reject the port-out.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

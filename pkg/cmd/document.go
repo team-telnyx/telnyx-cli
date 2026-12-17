@@ -16,9 +16,10 @@ import (
 )
 
 var documentsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details of a single document on your account, including its\nmetadata.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details of a single document on your account, including its\nmetadata.",
+	Description: "Returns the details of a single document on your account, including its\nmetadata.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -31,9 +32,10 @@ var documentsRetrieve = cli.Command{
 }
 
 var documentsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates the specified document's attributes and returns the updated document.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the specified document's attributes and returns the updated document.",
+	Description: "Updates the specified document's attributes and returns the updated document.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "document-id",
@@ -56,9 +58,10 @@ var documentsUpdate = cli.Command{
 }
 
 var documentsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "List all documents ordered by created_at descending.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "List all documents ordered by created_at descending.",
+	Description: "List all documents ordered by created_at descending.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -103,9 +106,10 @@ var documentsList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var documentsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Delete a document.<br /><br />A document can only be deleted if it's not linked\nto a service. If it is linked to a service, it must be unlinked prior to\ndeleting.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Delete a document.<br /><br />A document can only be deleted if it's not linked\nto a service. If it is linked to a service, it must be unlinked prior to\ndeleting.",
+	Description: "Delete a document.<br /><br />A document can only be deleted if it's not linked\nto a service. If it is linked to a service, it must be unlinked prior to\ndeleting.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -118,9 +122,10 @@ var documentsDelete = cli.Command{
 }
 
 var documentsDownload = cli.Command{
-	Name:    "download",
-	Usage:   "Downloads the raw file content of the specified document as originally uploaded.",
-	Suggest: true,
+	Name:        "download",
+	Usage:       "Downloads the raw file content of the specified document as originally uploaded.",
+	Description: "Downloads the raw file content of the specified document as originally uploaded.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -138,9 +143,10 @@ var documentsDownload = cli.Command{
 }
 
 var documentsGenerateDownloadLink = cli.Command{
-	Name:    "generate-download-link",
-	Usage:   "Generates a temporary pre-signed URL that can be used to download the document\ndirectly from the storage backend without authentication.",
-	Suggest: true,
+	Name:        "generate-download-link",
+	Usage:       "Generates a temporary pre-signed URL that can be used to download the document\ndirectly from the storage backend without authentication.",
+	Description: "Generates a temporary pre-signed URL that can be used to download the document\ndirectly from the storage backend without authentication.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -153,9 +159,10 @@ var documentsGenerateDownloadLink = cli.Command{
 }
 
 var documentsUpload = requestflag.WithInnerFlags(cli.Command{
-	Name:    "upload",
-	Usage:   "Upload a document.<br /><br />Uploaded files must be linked to a service within\n30 minutes or they will be automatically deleted.",
-	Suggest: true,
+	Name:        "upload",
+	Usage:       "Upload a document.<br /><br />Uploaded files must be linked to a service within\n30 minutes or they will be automatically deleted.",
+	Description: "Upload a document.<br /><br />Uploaded files must be linked to a service within\n30 minutes or they will be automatically deleted.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:     "document",
@@ -191,9 +198,10 @@ var documentsUpload = requestflag.WithInnerFlags(cli.Command{
 })
 
 var documentsUploadJson = requestflag.WithInnerFlags(cli.Command{
-	Name:    "upload-json",
-	Usage:   "Upload a document.<br /><br />Uploaded files must be linked to a service within\n30 minutes or they will be automatically deleted.",
-	Suggest: true,
+	Name:        "upload-json",
+	Usage:       "Upload a document.<br /><br />Uploaded files must be linked to a service within\n30 minutes or they will be automatically deleted.",
+	Description: "Upload a document.<br /><br />Uploaded files must be linked to a service within\n30 minutes or they will be automatically deleted.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:     "document",

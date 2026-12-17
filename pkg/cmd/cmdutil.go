@@ -320,13 +320,20 @@ func shouldUseColors(w io.Writer) bool {
 	return isTerminal(w)
 }
 
-func formatJSON(res gjson.Result, opts ShowJSONOpts) ([]byte, error) {
-	if opts.Transform != "" {
-		transformed := res.Get(opts.Transform)
-		if transformed.Exists() {
-			res = transformed
-		}
+// transformJSON represents a missing path as JSON null, never as the original input.
+func transformJSON(res gjson.Result, path string) gjson.Result {
+	if path == "" {
+		return res
 	}
+	res = res.Get(path)
+	if !res.Exists() {
+		return gjson.Parse("null")
+	}
+	return res
+}
+
+func formatJSON(res gjson.Result, opts ShowJSONOpts) ([]byte, error) {
+	res = transformJSON(res, opts.Transform)
 	// Modeled after `jq -r` (`--raw-output`): if the result is a string, print it without JSON quotes so that
 	// it's easier to pipe into other programs.
 	if opts.RawOutput && res.Type == gjson.String {
@@ -411,13 +418,7 @@ func ShowJSON(res gjson.Result, opts ShowJSONOpts) error {
 			jsonOpts.Format = "json"
 			return ShowJSON(res, jsonOpts)
 		}
-		if opts.Transform != "" {
-			transformed := res.Get(opts.Transform)
-			if transformed.Exists() {
-				res = transformed
-			}
-		}
-		return jsonview.ExploreJSON(opts.Title, res)
+		return jsonview.ExploreJSON(opts.Title, transformJSON(res, opts.Transform))
 	default:
 		bytes, err := formatJSON(res, opts)
 		if err != nil {

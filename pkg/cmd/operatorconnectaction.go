@@ -16,6 +16,7 @@ import (
 var operatorConnectActionsRefresh = cli.Command{
 	Name:            "refresh",
 	Usage:           "This endpoint will make an asynchronous request to refresh the Operator Connect\nintegration with Microsoft Teams for the current user. This will create new\nexternal connections on the user's account if needed, and/or report the\nintegration results as\n[log messages](https://developers.telnyx.com/api-reference/external-connections/list-all-log-messages#list-all-log-messages).",
+	Description:     "This endpoint will make an asynchronous request to refresh the Operator Connect\nintegration with Microsoft Teams for the current user. This will create new\nexternal connections on the user's account if needed, and/or report the\nintegration results as\n[log messages](https://developers.telnyx.com/api-reference/external-connections/list-all-log-messages#list-all-log-messages).",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleOperatorConnectActionsRefresh,

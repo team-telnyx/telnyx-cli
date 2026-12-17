@@ -15,9 +15,10 @@ import (
 )
 
 var aiCollectionsSettingsCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Replaces the collection's retrieval settings.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Replaces the collection's retrieval settings.",
+	Description: "Replaces the collection's retrieval settings.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "uuid",
@@ -48,9 +49,10 @@ var aiCollectionsSettingsCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var aiCollectionsSettingsList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns the retrieval settings for a collection.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns the retrieval settings for a collection.",
+	Description: "Returns the retrieval settings for a collection.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "uuid",
@@ -63,9 +65,10 @@ var aiCollectionsSettingsList = cli.Command{
 }
 
 var aiCollectionsSettingsPatchAll = requestflag.WithInnerFlags(cli.Command{
-	Name:    "patch-all",
-	Usage:   "Partially updates the collection's retrieval settings.",
-	Suggest: true,
+	Name:        "patch-all",
+	Usage:       "Partially updates the collection's retrieval settings.",
+	Description: "Partially updates the collection's retrieval settings.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "uuid",

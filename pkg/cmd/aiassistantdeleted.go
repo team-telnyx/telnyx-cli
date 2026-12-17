@@ -15,9 +15,10 @@ import (
 )
 
 var aiAssistantsDeletedList = cli.Command{
-	Name:    "list",
-	Usage:   "List the organization's soft-deleted assistants in the Recently Deleted list.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "List the organization's soft-deleted assistants in the Recently Deleted list.",
+	Description: "List the organization's soft-deleted assistants in the Recently Deleted list.\n\nEach entry includes `deleted_at` and `permanently_deleted_at`, the point after\nwhich the assistant is erased automatically and can no longer be restored.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",
@@ -41,9 +42,10 @@ var aiAssistantsDeletedList = cli.Command{
 }
 
 var aiAssistantsDeletedGet = cli.Command{
-	Name:    "get",
-	Usage:   "Retrieve a soft-deleted assistant from the Recently Deleted list by\n`assistant_id`, including its `deleted_at` and `permanently_deleted_at`\ntimestamps. This is a read-only view; the assistant cannot be modified while it\nremains deleted.",
-	Suggest: true,
+	Name:        "get",
+	Usage:       "Retrieve a soft-deleted assistant from the Recently Deleted list by\n`assistant_id`, including its `deleted_at` and `permanently_deleted_at`\ntimestamps. This is a read-only view; the assistant cannot be modified while it\nremains deleted.",
+	Description: "Retrieve a soft-deleted assistant from the Recently Deleted list by\n`assistant_id`, including its `deleted_at` and `permanently_deleted_at`\ntimestamps. This is a read-only view; the assistant cannot be modified while it\nremains deleted.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "assistant-id",

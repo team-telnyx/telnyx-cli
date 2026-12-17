@@ -15,9 +15,10 @@ import (
 )
 
 var texmlAccountsCallsRecordingsRecordingSidJson = cli.Command{
-	Name:    "recording-sid-json",
-	Usage:   "Updates recording resource for particular call.",
-	Suggest: true,
+	Name:        "recording-sid-json",
+	Usage:       "Updates recording resource for particular call.",
+	Description: "Updates recording resource for particular call.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "account-sid",

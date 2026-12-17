@@ -15,9 +15,10 @@ import (
 )
 
 var calendarConnectionsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Start Google Calendar or Microsoft Outlook OAuth. Open oauth_url in a browser.\nNo connection exists until authorization succeeds. The resulting connection is\nowned by the connecting user.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Start Google Calendar or Microsoft Outlook OAuth. Open oauth_url in a browser.\nNo connection exists until authorization succeeds. The resulting connection is\nowned by the connecting user.",
+	Description: "Start Google Calendar or Microsoft Outlook OAuth. Open oauth_url in a browser.\nNo connection exists until authorization succeeds. The resulting connection is\nowned by the connecting user.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "platform",
@@ -31,9 +32,10 @@ var calendarConnectionsCreate = cli.Command{
 }
 
 var calendarConnectionsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve a calendar connection owned by the authenticated connecting user.\nMissing and foreign connections both return 404. Signing secrets are omitted.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve a calendar connection owned by the authenticated connecting user.\nMissing and foreign connections both return 404. Signing secrets are omitted.",
+	Description: "Retrieve a calendar connection owned by the authenticated connecting user.\nMissing and foreign connections both return 404. Signing secrets are omitted.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -46,9 +48,10 @@ var calendarConnectionsRetrieve = cli.Command{
 }
 
 var calendarConnectionsUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Update policy or defaults for future sessions. Supply at least one field.\nExisting sessions retain their configuration. Null clears nullable overrides.\nAssistant, recording, and webhook defaults apply to Google Meet and Teams.\nAssistant defaults require default_barge_in to be false or null and\ndefault_voice to be null. Recording=true requires a destination; false rejects\none. A non-null default_webhook_url update returns webhook_secret once; save it\nto verify future session deliveries.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Update policy or defaults for future sessions. Supply at least one field.\nExisting sessions retain their configuration. Null clears nullable overrides.\nAssistant, recording, and webhook defaults apply to Google Meet and Teams.\nAssistant defaults require default_barge_in to be false or null and\ndefault_voice to be null. Recording=true requires a destination; false rejects\none. A non-null default_webhook_url update returns webhook_secret once; save it\nto verify future session deliveries.",
+	Description: "Update policy or defaults for future sessions. Supply at least one field.\nExisting sessions retain their configuration. Null clears nullable overrides.\nAssistant, recording, and webhook defaults apply to Google Meet and Teams.\nAssistant defaults require default_barge_in to be false or null and\ndefault_voice to be null. Recording=true requires a destination; false rejects\none. A non-null default_webhook_url update returns webhook_secret once; save it\nto verify future session deliveries.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -143,6 +146,7 @@ var calendarConnectionsUpdate = requestflag.WithInnerFlags(cli.Command{
 var calendarConnectionsList = cli.Command{
 	Name:            "list",
 	Usage:           "List only the authenticated connecting user’s calendar connections. Session\nresources created by those connections are shared within the organization.",
+	Description:     "List only the authenticated connecting user’s calendar connections. Session\nresources created by those connections are shared within the organization.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleCalendarConnectionsList,
@@ -150,9 +154,10 @@ var calendarConnectionsList = cli.Command{
 }
 
 var calendarConnectionsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Disconnect the calendar, cancel future joins, and clear retained calendar\nidentity fields. Previously created session records, transcripts, artifacts, and\nStorage objects remain. The response is the updated connection.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Disconnect the calendar, cancel future joins, and clear retained calendar\nidentity fields. Previously created session records, transcripts, artifacts, and\nStorage objects remain. The response is the updated connection.",
+	Description: "Disconnect the calendar, cancel future joins, and clear retained calendar\nidentity fields. Previously created session records, transcripts, artifacts, and\nStorage objects remain. The response is the updated connection.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

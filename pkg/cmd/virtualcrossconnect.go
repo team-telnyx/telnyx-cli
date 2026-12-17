@@ -15,9 +15,10 @@ import (
 )
 
 var virtualCrossConnectsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Create a new Virtual Cross Connect.<br /><br />For AWS and GCE, you have the\noption of creating the primary connection first and the secondary connection\nlater. You also have the option of disabling the primary and/or secondary\nconnections at any time and later re-enabling them. With Azure, you do not have\nthis option. Azure requires both the primary and secondary connections to be\ncreated at the same time and they can not be independantly disabled.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Create a new Virtual Cross Connect.<br /><br />For AWS and GCE, you have the\noption of creating the primary connection first and the secondary connection\nlater. You also have the option of disabling the primary and/or secondary\nconnections at any time and later re-enabling them. With Azure, you do not have\nthis option. Azure requires both the primary and secondary connections to be\ncreated at the same time and they can not be independantly disabled.",
+	Description: "Create a new Virtual Cross Connect.<br /><br />For AWS and GCE, you have the\noption of creating the primary connection first and the secondary connection\nlater. You also have the option of disabling the primary and/or secondary\nconnections at any time and later re-enabling them. With Azure, you do not have\nthis option. Azure requires both the primary and secondary connections to be\ncreated at the same time and they can not be independantly disabled.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "region-code",
@@ -101,9 +102,10 @@ var virtualCrossConnectsCreate = cli.Command{
 }
 
 var virtualCrossConnectsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details of a single virtual cross connect by its identifier.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details of a single virtual cross connect by its identifier.",
+	Description: "Returns the details of a single virtual cross connect by its identifier.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -116,9 +118,10 @@ var virtualCrossConnectsRetrieve = cli.Command{
 }
 
 var virtualCrossConnectsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Update the Virtual Cross Connect.<br /><br />Cloud IPs can only be patched\nduring the `created` state, as GCE will only inform you of your generated IP\nonce the pending connection requested has been accepted. Once the Virtual Cross\nConnect has moved to `provisioning`, the IPs can no longer be\npatched.<br /><br />Once the Virtual Cross Connect has moved to `provisioned`\nand you are ready to enable routing, you can toggle the routing announcements to\n`true`.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Update the Virtual Cross Connect.<br /><br />Cloud IPs can only be patched\nduring the `created` state, as GCE will only inform you of your generated IP\nonce the pending connection requested has been accepted. Once the Virtual Cross\nConnect has moved to `provisioning`, the IPs can no longer be\npatched.<br /><br />Once the Virtual Cross Connect has moved to `provisioned`\nand you are ready to enable routing, you can toggle the routing announcements to\n`true`.",
+	Description: "Update the Virtual Cross Connect.<br /><br />Cloud IPs can only be patched\nduring the `created` state, as GCE will only inform you of your generated IP\nonce the pending connection requested has been accepted. Once the Virtual Cross\nConnect has moved to `provisioning`, the IPs can no longer be\npatched.<br /><br />Once the Virtual Cross Connect has moved to `provisioned`\nand you are ready to enable routing, you can toggle the routing announcements to\n`true`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -161,9 +164,10 @@ var virtualCrossConnectsUpdate = cli.Command{
 }
 
 var virtualCrossConnectsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of the virtual cross connects on your account, with\nsupport for filtering.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of the virtual cross connects on your account, with\nsupport for filtering.",
+	Description: "Returns a paginated list of the virtual cross connects on your account, with\nsupport for filtering.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -196,9 +200,10 @@ var virtualCrossConnectsList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var virtualCrossConnectsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes the specified virtual cross connect from your account.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes the specified virtual cross connect from your account.",
+	Description: "Deletes the specified virtual cross connect from your account.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

@@ -15,9 +15,10 @@ import (
 )
 
 var roomCompositionsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Asynchronously create a room composition.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Asynchronously create a room composition.",
+	Description: "Asynchronously create a room composition.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "format",
@@ -63,9 +64,10 @@ var roomCompositionsCreate = cli.Command{
 }
 
 var roomCompositionsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the composition identified by `room_composition_id`, including its room\nand session, processing status, media details, video layout, lifecycle\ntimestamps, and download URL.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the composition identified by `room_composition_id`, including its room\nand session, processing status, media details, video layout, lifecycle\ntimestamps, and download URL.",
+	Description: "Returns the composition identified by `room_composition_id`, including its room\nand session, processing status, media details, video layout, lifecycle\ntimestamps, and download URL.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "room-composition-id",
@@ -78,9 +80,10 @@ var roomCompositionsRetrieve = cli.Command{
 }
 
 var roomCompositionsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of room compositions. Filter compositions by creation\ndate, room session, or processing status.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of room compositions. Filter compositions by creation\ndate, room session, or processing status.",
+	Description: "Returns a paginated list of room compositions. Filter compositions by creation\ndate, room session, or processing status.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -122,9 +125,10 @@ var roomCompositionsList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var roomCompositionsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Synchronously delete a room composition.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Synchronously delete a room composition.",
+	Description: "Synchronously delete a room composition.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "room-composition-id",

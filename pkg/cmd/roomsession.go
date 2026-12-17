@@ -15,9 +15,10 @@ import (
 )
 
 var roomsSessionsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the room session identified by `room_session_id`, including its room,\nactive status, and lifecycle timestamps. Use `include_participants` to include\nits participant records.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the room session identified by `room_session_id`, including its room,\nactive status, and lifecycle timestamps. Use `include_participants` to include\nits participant records.",
+	Description: "Returns the room session identified by `room_session_id`, including its room,\nactive status, and lifecycle timestamps. Use `include_participants` to include\nits participant records.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "room-session-id",
@@ -35,9 +36,10 @@ var roomsSessionsRetrieve = cli.Command{
 }
 
 var roomsSessionsList0 = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list-0",
-	Usage:   "Returns a paginated list of room sessions across the account. Filter sessions by\nroom, creation, update, or end date and active status, and use\n`include_participants` to include participant records.",
-	Suggest: true,
+	Name:        "list-0",
+	Usage:       "Returns a paginated list of room sessions across the account. Filter sessions by\nroom, creation, update, or end date and active status, and use\n`include_participants` to include participant records.",
+	Description: "Returns a paginated list of room sessions across the account. Filter sessions by\nroom, creation, update, or end date and active status, and use\n`include_participants` to include participant records.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -92,9 +94,10 @@ var roomsSessionsList0 = requestflag.WithInnerFlags(cli.Command{
 })
 
 var roomsSessionsList1 = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list-1",
-	Usage:   "Returns a paginated list of sessions for the specified room. Filter sessions by\ncreation, update, or end date and active status, and use `include_participants`\nto include participant records.",
-	Suggest: true,
+	Name:        "list-1",
+	Usage:       "Returns a paginated list of sessions for the specified room. Filter sessions by\ncreation, update, or end date and active status, and use `include_participants`\nto include participant records.",
+	Description: "Returns a paginated list of sessions for the specified room. Filter sessions by\ncreation, update, or end date and active status, and use `include_participants`\nto include participant records.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "room-id",
@@ -149,9 +152,10 @@ var roomsSessionsList1 = requestflag.WithInnerFlags(cli.Command{
 })
 
 var roomsSessionsRetrieveParticipants = requestflag.WithInnerFlags(cli.Command{
-	Name:    "retrieve-participants",
-	Usage:   "Returns a paginated list of participants for the specified room session. Filter\nparticipants by join, update, or leave date and by participant context.",
-	Suggest: true,
+	Name:        "retrieve-participants",
+	Usage:       "Returns a paginated list of participants for the specified room session. Filter\nparticipants by join, update, or leave date and by participant context.",
+	Description: "Returns a paginated list of participants for the specified room session. Filter\nparticipants by join, update, or leave date and by participant context.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "room-session-id",

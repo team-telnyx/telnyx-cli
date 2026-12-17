@@ -15,9 +15,10 @@ import (
 )
 
 var aiMemoryNamespacesProfilesList = cli.Command{
-	Name:    "list",
-	Usage:   "Profiles are never created, only written to, so this lists the ones that hold a\nmemory. A profile whose first ingest is still running is not here yet. Ordered\nby memory count, largest first, so a profile written to while the listing is\npaged can move between pages and be repeated or missed.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Profiles are never created, only written to, so this lists the ones that hold a\nmemory. A profile whose first ingest is still running is not here yet. Ordered\nby memory count, largest first, so a profile written to while the listing is\npaged can move between pages and be repeated or missed.",
+	Description: "Profiles are never created, only written to, so this lists the ones that hold a\nmemory. A profile whose first ingest is still running is not here yet. Ordered\nby memory count, largest first, so a profile written to while the listing is\npaged can move between pages and be repeated or missed.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "namespace",
@@ -46,9 +47,10 @@ var aiMemoryNamespacesProfilesList = cli.Command{
 }
 
 var aiMemoryNamespacesProfilesDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Delete everything held about one profile. A 2xx means none of its memories are\nleft, and its summary goes with them. There is no undo.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Delete everything held about one profile. A 2xx means none of its memories are\nleft, and its summary goes with them. There is no undo.",
+	Description: "Delete everything held about one profile. A 2xx means none of its memories are\nleft, and its summary goes with them. There is no undo.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "namespace",
@@ -67,9 +69,10 @@ var aiMemoryNamespacesProfilesDelete = cli.Command{
 }
 
 var aiMemoryNamespacesProfilesIngest = cli.Command{
-	Name:    "ingest",
-	Usage:   "Store a session. Facts are extracted from whatever you send — the body is taken\nas any JSON value and stored whole, so a framework's own transcript shape works\nunchanged. `messages` of `role`/`content` is the conventional shape, not a\nrequirement. An empty object or a null body is refused. Carry a `session_id` to\nname the session: re-ingesting the same one replaces what it held. Omit it and a\nsession is opened and returned. Extraction runs asynchronously — poll the\nreturned operation.",
-	Suggest: true,
+	Name:        "ingest",
+	Usage:       "Store a session. Facts are extracted from whatever you send — the body is taken\nas any JSON value and stored whole, so a framework's own transcript shape works\nunchanged. `messages` of `role`/`content` is the conventional shape, not a\nrequirement. An empty object or a null body is refused. Carry a `session_id` to\nname the session: re-ingesting the same one replaces what it held. Omit it and a\nsession is opened and returned. Extraction runs asynchronously — poll the\nreturned operation.",
+	Description: "Store a session. Facts are extracted from whatever you send — the body is taken\nas any JSON value and stored whole, so a framework's own transcript shape works\nunchanged. `messages` of `role`/`content` is the conventional shape, not a\nrequirement. An empty object or a null body is refused. Carry a `session_id` to\nname the session: re-ingesting the same one replaces what it held. Omit it and a\nsession is opened and returned. Extraction runs asynchronously — poll the\nreturned operation.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "namespace",
@@ -96,36 +99,11 @@ var aiMemoryNamespacesProfilesIngest = cli.Command{
 	HideHelpCommand: true,
 }
 
-var aiMemoryNamespacesProfilesPreview = cli.Command{
-	Name:    "preview",
-	Usage:   "Try a candidate note on one profile and see how that profile's summary would\nread under it, without saving the note and without touching the stored summary.\nComposes the same source query the apply path\n(`PATCH /ai/memory/namespaces/{namespace}/settings`) would use, so a preview\ncannot drift from what saving the note would produce. Reads the candidate alone\n-- the namespace's current instructions and the profile's stored summary are\nneither read nor replaced. Bounded at 120 seconds: the summary is generated on\nthe spot rather than read from a stored one. Nothing about the request is\nstored.",
-	Suggest: true,
-	Flags: []cli.Flag{
-		&requestflag.Flag[string]{
-			Name:      "namespace",
-			Usage:     "The namespace. `default` exists for every organization.",
-			Required:  true,
-			PathParam: "namespace",
-		},
-		&requestflag.Flag[string]{
-			Name:      "profile-id",
-			Required:  true,
-			PathParam: "profile_id",
-		},
-		&requestflag.Flag[*string]{
-			Name:     "instructions",
-			Usage:    "The candidate note to try. `null`, empty, or whitespace-only previews the neutral default -- the summary a profile returns to when instructions are cleared. Capped at 2000 characters, the same cap `PATCH /settings` applies on save; a longer note is refused with `422` before anything is generated.",
-			BodyPath: "instructions",
-		},
-	},
-	Action:          handleAIMemoryNamespacesProfilesPreview,
-	HideHelpCommand: true,
-}
-
 var aiMemoryNamespacesProfilesRecall = cli.Command{
-	Name:    "recall",
-	Usage:   "Ranked memories for a question. Matching runs over the profile's memories and\nreturns them in rank order with a relevance `score`; the score is null where the\ndeployment's reranker is a passthrough, in which case order is the only signal.\nNo model runs in this path — recall returns facts, it does not compose an\nanswer.",
-	Suggest: true,
+	Name:        "recall",
+	Usage:       "Ranked memories for a question. Matching runs over the profile's memories and\nreturns them in rank order with a relevance `score`; the score is null where the\ndeployment's reranker is a passthrough, in which case order is the only signal.\nNo model runs in this path — recall returns facts, it does not compose an\nanswer.",
+	Description: "Ranked memories for a question. Matching runs over the profile's memories and\nreturns them in rank order with a relevance `score`; the score is null where the\ndeployment's reranker is a passthrough, in which case order is the only signal.\nNo model runs in this path — recall returns facts, it does not compose an\nanswer.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "namespace",
@@ -152,9 +130,10 @@ var aiMemoryNamespacesProfilesRecall = cli.Command{
 }
 
 var aiMemoryNamespacesProfilesRemember = cli.Command{
-	Name:    "remember",
-	Usage:   "For a fact the agent has already distilled: `text` is stored as given, with\nnothing extracted from it. Send a transcript to `ingest` instead. Remembering\nthe same text again writes the same memory rather than a second copy of it, so a\nretry is safe. The write runs asynchronously -- poll the returned operation.",
-	Suggest: true,
+	Name:        "remember",
+	Usage:       "For a fact the agent has already distilled: `text` is stored as given, with\nnothing extracted from it. Send a transcript to `ingest` instead. Remembering\nthe same text again writes the same memory rather than a second copy of it, so a\nretry is safe. The write runs asynchronously -- poll the returned operation.",
+	Description: "For a fact the agent has already distilled: `text` is stored as given, with\nnothing extracted from it. Send a transcript to `ingest` instead. Remembering\nthe same text again writes the same memory rather than a second copy of it, so a\nretry is safe. The write runs asynchronously -- poll the returned operation.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "namespace",
@@ -177,9 +156,10 @@ var aiMemoryNamespacesProfilesRemember = cli.Command{
 }
 
 var aiMemoryNamespacesProfilesRetrieveSummary = cli.Command{
-	Name:    "retrieve-summary",
-	Usage:   "The whole profile as one card, precomputed, with no query. Built for the start\nof a session, where there is no question to ask yet.",
-	Suggest: true,
+	Name:        "retrieve-summary",
+	Usage:       "The whole profile as one card, precomputed, with no query. Built for the start\nof a session, where there is no question to ask yet.",
+	Description: "The whole profile as one card, precomputed, with no query. Built for the start\nof a session, where there is no question to ask yet.\n\nA summary is generated in the background. `is_stale` tells you newer memories\nhave arrived since it was written; that is ordinary and the card is still\nusable.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "namespace",
@@ -363,57 +343,6 @@ func handleAIMemoryNamespacesProfilesIngest(ctx context.Context, cmd *cli.Comman
 		Format:         format,
 		RawOutput:      cmd.Root().Bool("raw-output"),
 		Title:          "ai:memory:namespaces:profiles ingest",
-		Transform:      transform,
-	})
-}
-
-func handleAIMemoryNamespacesProfilesPreview(ctx context.Context, cmd *cli.Command) error {
-	client := telnyx.NewClient(getDefaultRequestOptions(cmd)...)
-	unusedArgs := cmd.Args().Slice()
-	if !cmd.IsSet("profile-id") && len(unusedArgs) > 0 {
-		cmd.Set("profile-id", unusedArgs[0])
-		unusedArgs = unusedArgs[1:]
-	}
-	if len(unusedArgs) > 0 {
-		return fmt.Errorf("Unexpected extra arguments: %v", unusedArgs)
-	}
-
-	options, err := flagOptions(
-		cmd,
-		apiquery.NestedQueryFormatBrackets,
-		apiquery.ArrayQueryFormatComma,
-		ApplicationJSON,
-		false,
-	)
-	if err != nil {
-		return err
-	}
-
-	params := telnyx.AIMemoryNamespaceProfilePreviewParams{
-		Namespace: cmd.Value("namespace").(string),
-	}
-
-	var res []byte
-	options = append(options, option.WithResponseBodyInto(&res))
-	_, err = client.AI.Memory.Namespaces.Profiles.Preview(
-		ctx,
-		cmd.Value("profile-id").(string),
-		params,
-		options...,
-	)
-	if err != nil {
-		return err
-	}
-
-	obj := gjson.ParseBytes(res)
-	format := cmd.Root().String("format")
-	explicitFormat := cmd.Root().IsSet("format")
-	transform := cmd.Root().String("transform")
-	return ShowJSON(obj, ShowJSONOpts{
-		ExplicitFormat: explicitFormat,
-		Format:         format,
-		RawOutput:      cmd.Root().Bool("raw-output"),
-		Title:          "ai:memory:namespaces:profiles preview",
 		Transform:      transform,
 	})
 }

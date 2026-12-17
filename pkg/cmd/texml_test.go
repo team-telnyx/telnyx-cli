@@ -41,7 +41,7 @@ func TestTexmlInitiateAICall(t *testing.T) {
 			"--machine-detection-beep-spectral-min-purity", "0.8",
 			"--machine-detection-beep-spectral-reject-fax-cng=true",
 			"--machine-detection-beep-spectral-window", "100",
-			"--machine-detection-prompt-end-timeout", "5000",
+			"--machine-detection-prompt-end-timeout", "30000",
 			"--machine-detection-silence-timeout", "2000",
 			"--machine-detection-speech-end-threshold", "2000",
 			"--machine-detection-speech-threshold", "2000",
@@ -105,7 +105,7 @@ func TestTexmlInitiateAICall(t *testing.T) {
 			"--machine-detection-beep-spectral-min-purity", "0.8",
 			"--machine-detection-beep-spectral-reject-fax-cng=true",
 			"--machine-detection-beep-spectral-window", "100",
-			"--machine-detection-prompt-end-timeout", "5000",
+			"--machine-detection-prompt-end-timeout", "30000",
 			"--machine-detection-silence-timeout", "2000",
 			"--machine-detection-speech-end-threshold", "2000",
 			"--machine-detection-speech-threshold", "2000",
@@ -166,7 +166,7 @@ func TestTexmlInitiateAICall(t *testing.T) {
 			"MachineDetectionBeepSpectralMinPurity: 0.8\n" +
 			"MachineDetectionBeepSpectralRejectFaxCng: true\n" +
 			"MachineDetectionBeepSpectralWindow: 100\n" +
-			"MachineDetectionPromptEndTimeout: 5000\n" +
+			"MachineDetectionPromptEndTimeout: 30000\n" +
 			"MachineDetectionSilenceTimeout: 2000\n" +
 			"MachineDetectionSpeechEndThreshold: 2000\n" +
 			"MachineDetectionSpeechThreshold: 2000\n" +

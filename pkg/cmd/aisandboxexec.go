@@ -15,9 +15,10 @@ import (
 )
 
 var aiSandboxesExecsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Starts a command inside a running sandbox and returns the exec at once:\n`running`, or `exited` with its `exit_code` if it already finished. It doesn't\nwait for the command or stream its output: attach to the exec's WebSocket for\nits output and stdin, or wait for the exit code with\n`GET /ai/sandboxes/{sandbox_id}/execs/{exec_id}?wait=…`.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Starts a command inside a running sandbox and returns the exec at once:\n`running`, or `exited` with its `exit_code` if it already finished. It doesn't\nwait for the command or stream its output: attach to the exec's WebSocket for\nits output and stdin, or wait for the exit code with\n`GET /ai/sandboxes/{sandbox_id}/execs/{exec_id}?wait=…`.",
+	Description: "Starts a command inside a running sandbox and returns the exec at once:\n`running`, or `exited` with its `exit_code` if it already finished. It doesn't\nwait for the command or stream its output: attach to the exec's WebSocket for\nits output and stdin, or wait for the exit code with\n`GET /ai/sandboxes/{sandbox_id}/execs/{exec_id}?wait=…`.\n\nIf the sandbox can't confirm the start within a few seconds (it may still be\nstarting up), the exec comes back `starting`, and the start completes in the\nbackground: follow it with `GET /ai/sandboxes/{sandbox_id}/execs/{exec_id}`. A\nstart that can't be confirmed within 5 minutes ends `failed` with reason\n`agent_unavailable`.\n\nThe process keeps running when you disconnect. It uses the sandbox's working\ndirectory and environment unless you override them.\n\nSend an `Idempotency-Key`: a retry with the same key returns the same exec\ninstead of starting the command twice, and completes a start that was still\n`starting`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "sandbox-id",
@@ -55,9 +56,10 @@ var aiSandboxesExecsCreate = cli.Command{
 }
 
 var aiSandboxesExecsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the exec: `status`, `exit_code` and `reason`. With `wait`, it's a\nlong-poll: it returns as soon as the exec has ended, or after at most 10 s,\nalways with `200`; call again until `status` is `exited`, `failed` or\n`terminated`. If the sandbox can't answer, you get the last known state.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the exec: `status`, `exit_code` and `reason`. With `wait`, it's a\nlong-poll: it returns as soon as the exec has ended, or after at most 10 s,\nalways with `200`; call again until `status` is `exited`, `failed` or\n`terminated`. If the sandbox can't answer, you get the last known state.",
+	Description: "Returns the exec: `status`, `exit_code` and `reason`. With `wait`, it's a\nlong-poll: it returns as soon as the exec has ended, or after at most 10 s,\nalways with `200`; call again until `status` is `exited`, `failed` or\n`terminated`. If the sandbox can't answer, you get the last known state.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "sandbox-id",
@@ -81,9 +83,10 @@ var aiSandboxesExecsRetrieve = cli.Command{
 }
 
 var aiSandboxesExecsList = cli.Command{
-	Name:    "list",
-	Usage:   "Lists the sandbox's execs, newest first, optionally filtered by `status`. Works\non terminated sandboxes too, while they're readable. A status here may lag the\nprocess by up to about 15 s; `GET /ai/sandboxes/{sandbox_id}/execs/{exec_id}`\nasks the sandbox.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists the sandbox's execs, newest first, optionally filtered by `status`. Works\non terminated sandboxes too, while they're readable. A status here may lag the\nprocess by up to about 15 s; `GET /ai/sandboxes/{sandbox_id}/execs/{exec_id}`\nasks the sandbox.",
+	Description: "Lists the sandbox's execs, newest first, optionally filtered by `status`. Works\non terminated sandboxes too, while they're readable. A status here may lag the\nprocess by up to about 15 s; `GET /ai/sandboxes/{sandbox_id}/execs/{exec_id}`\nasks the sandbox.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "sandbox-id",
@@ -117,9 +120,10 @@ var aiSandboxesExecsList = cli.Command{
 }
 
 var aiSandboxesExecsKill = cli.Command{
-	Name:    "kill",
-	Usage:   "Sends a signal to the exec's process group (default `SIGKILL`). It's\nasynchronous: the response shows the exec as it is right after; with `SIGKILL`\nit ends shortly after with `status` `exited` and `exit_code` 137 (128 + the\nsignal number). Signalling an exec that already ended changes nothing.",
-	Suggest: true,
+	Name:        "kill",
+	Usage:       "Sends a signal to the exec's process group (default `SIGKILL`). It's\nasynchronous: the response shows the exec as it is right after; with `SIGKILL`\nit ends shortly after with `status` `exited` and `exit_code` 137 (128 + the\nsignal number). Signalling an exec that already ended changes nothing.",
+	Description: "Sends a signal to the exec's process group (default `SIGKILL`). It's\nasynchronous: the response shows the exec as it is right after; with `SIGKILL`\nit ends shortly after with `status` `exited` and `exit_code` 137 (128 + the\nsignal number). Signalling an exec that already ended changes nothing.\n\nAn exec still `starting` can only be cancelled: `SIGKILL` makes sure the command\nnever runs (it ends `failed` with reason `cancelled`); another signal gets\n`exec_not_started`. Retry once it's `running`.\n\nWith an `Idempotency-Key`, a retry replays the first answer. Two overlapping\nrequests with the same key may both deliver the signal.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "sandbox-id",

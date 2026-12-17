@@ -15,9 +15,10 @@ import (
 )
 
 var aiTestsSchedulesV1CronJobsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the specified scheduled test job.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the specified scheduled test job.",
+	Description: "Returns the specified scheduled test job.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "id",
@@ -30,9 +31,10 @@ var aiTestsSchedulesV1CronJobsRetrieve = cli.Command{
 }
 
 var aiTestsSchedulesV1CronJobsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates the specified scheduled test job.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the specified scheduled test job.",
+	Description: "Updates the specified scheduled test job.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "id",
@@ -96,9 +98,10 @@ var aiTestsSchedulesV1CronJobsUpdate = cli.Command{
 }
 
 var aiTestsSchedulesV1CronJobsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes the specified scheduled test job.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes the specified scheduled test job.",
+	Description: "Deletes the specified scheduled test job.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "id",
@@ -111,9 +114,10 @@ var aiTestsSchedulesV1CronJobsDelete = cli.Command{
 }
 
 var aiTestsSchedulesV1CronJobsCronJobs = cli.Command{
-	Name:    "cron-jobs",
-	Usage:   "Creates a scheduled test job that runs the selected scenarios on a cron\nexpression.",
-	Suggest: true,
+	Name:        "cron-jobs",
+	Usage:       "Creates a scheduled test job that runs the selected scenarios on a cron\nexpression.",
+	Description: "Creates a scheduled test job that runs the selected scenarios on a cron\nexpression.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "crontab-expression",
@@ -173,9 +177,10 @@ var aiTestsSchedulesV1CronJobsCronJobs = cli.Command{
 }
 
 var aiTestsSchedulesV1CronJobsRetrieveCronJobs = cli.Command{
-	Name:    "retrieve-cron-jobs",
-	Usage:   "Returns the scheduled test jobs in your organization, optionally filtered by\ntest agent. A scheduled job runs selected scenarios on a cron expression.",
-	Suggest: true,
+	Name:        "retrieve-cron-jobs",
+	Usage:       "Returns the scheduled test jobs in your organization, optionally filtered by\ntest agent. A scheduled job runs selected scenarios on a cron expression.",
+	Description: "Returns the scheduled test jobs in your organization, optionally filtered by\ntest agent. A scheduled job runs selected scenarios on a cron expression.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "agent-id",

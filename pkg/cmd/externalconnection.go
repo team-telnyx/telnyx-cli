@@ -15,9 +15,10 @@ import (
 )
 
 var externalConnectionsCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new External Connection based on the parameters sent in the request.\nThe external_sip_connection and outbound voice profile id are required. Once\ncreated, you can assign phone numbers to your application using the\n`/phone_numbers` endpoint.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new External Connection based on the parameters sent in the request.\nThe external_sip_connection and outbound voice profile id are required. Once\ncreated, you can assign phone numbers to your application using the\n`/phone_numbers` endpoint.",
+	Description: "Creates a new External Connection based on the parameters sent in the request.\nThe external_sip_connection and outbound voice profile id are required. Once\ncreated, you can assign phone numbers to your application using the\n`/phone_numbers` endpoint.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "external-sip-connection",
@@ -94,9 +95,10 @@ var externalConnectionsCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var externalConnectionsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Return the details of an existing External Connection inside the 'data'\nattribute of the response.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Return the details of an existing External Connection inside the 'data'\nattribute of the response.",
+	Description: "Return the details of an existing External Connection inside the 'data'\nattribute of the response.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -109,9 +111,10 @@ var externalConnectionsRetrieve = cli.Command{
 }
 
 var externalConnectionsUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Updates settings of an existing External Connection based on the parameters of\nthe request.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates settings of an existing External Connection based on the parameters of\nthe request.",
+	Description: "Updates settings of an existing External Connection based on the parameters of\nthe request.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -181,9 +184,10 @@ var externalConnectionsUpdate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var externalConnectionsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "This endpoint returns a list of your External Connections inside the 'data'\nattribute of the response. External Connections are used by Telnyx customers to\nseamless configure SIP trunking integrations with Telnyx Partners, through\nExternal Voice Integrations in Mission Control Portal.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "This endpoint returns a list of your External Connections inside the 'data'\nattribute of the response. External Connections are used by Telnyx customers to\nseamless configure SIP trunking integrations with Telnyx Partners, through\nExternal Voice Integrations in Mission Control Portal.",
+	Description: "This endpoint returns a list of your External Connections inside the 'data'\nattribute of the response. External Connections are used by Telnyx customers to\nseamless configure SIP trunking integrations with Telnyx Partners, through\nExternal Voice Integrations in Mission Control Portal.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -235,9 +239,10 @@ var externalConnectionsList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var externalConnectionsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently deletes an External Connection. Deletion may be prevented if the\napplication is in use by phone numbers, is active, or if it is an Operator\nConnect connection. To remove an Operator Connect integration please contact\nTelnyx support.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently deletes an External Connection. Deletion may be prevented if the\napplication is in use by phone numbers, is active, or if it is an Operator\nConnect connection. To remove an Operator Connect integration please contact\nTelnyx support.",
+	Description: "Permanently deletes an External Connection. Deletion may be prevented if the\napplication is in use by phone numbers, is active, or if it is an Operator\nConnect connection. To remove an Operator Connect integration please contact\nTelnyx support.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -250,9 +255,10 @@ var externalConnectionsDelete = cli.Command{
 }
 
 var externalConnectionsUpdateLocation = cli.Command{
-	Name:    "update-location",
-	Usage:   "Update the static emergency address assigned to a specific location of an\nexternal connection.",
-	Suggest: true,
+	Name:        "update-location",
+	Usage:       "Update the static emergency address assigned to a specific location of an\nexternal connection.",
+	Description: "Update the static emergency address assigned to a specific location of an\nexternal connection.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

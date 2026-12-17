@@ -16,9 +16,10 @@ import (
 )
 
 var mediaRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the information about a stored media file.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the information about a stored media file.",
+	Description: "Returns the information about a stored media file.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "media-name",
@@ -31,9 +32,10 @@ var mediaRetrieve = cli.Command{
 }
 
 var mediaUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates the specified stored media file and returns the updated resource.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the specified stored media file and returns the updated resource.",
+	Description: "Updates the specified stored media file and returns the updated resource.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "media-name",
@@ -56,9 +58,10 @@ var mediaUpdate = cli.Command{
 }
 
 var mediaList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns a list of the media files stored on your account, with support for\nfiltering.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a list of the media files stored on your account, with support for\nfiltering.",
+	Description: "Returns a list of the media files stored on your account, with support for\nfiltering.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -79,9 +82,10 @@ var mediaList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var mediaDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently deletes the specified media file from storage.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently deletes the specified media file from storage.",
+	Description: "Permanently deletes the specified media file from storage.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "media-name",
@@ -94,9 +98,10 @@ var mediaDelete = cli.Command{
 }
 
 var mediaDownload = cli.Command{
-	Name:    "download",
-	Usage:   "Downloads the raw content of the specified stored media file.",
-	Suggest: true,
+	Name:        "download",
+	Usage:       "Downloads the raw content of the specified stored media file.",
+	Description: "Downloads the raw content of the specified stored media file.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "media-name",
@@ -114,9 +119,10 @@ var mediaDownload = cli.Command{
 }
 
 var mediaUpload = cli.Command{
-	Name:    "upload",
-	Usage:   "Upload media file to Telnyx so it can be used with other Telnyx services",
-	Suggest: true,
+	Name:        "upload",
+	Usage:       "Upload media file to Telnyx so it can be used with other Telnyx services",
+	Description: "Upload media file to Telnyx so it can be used with other Telnyx services",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "media-url",

@@ -15,9 +15,10 @@ import (
 )
 
 var roomsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Synchronously creates a new video room with the provided configuration and\nreturns the created room.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Synchronously creates a new video room with the provided configuration and\nreturns the created room.",
+	Description: "Synchronously creates a new video room with the provided configuration and\nreturns the created room.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[bool]{
 			Name:     "enable-recording",
@@ -58,9 +59,10 @@ var roomsCreate = cli.Command{
 }
 
 var roomsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the room identified by `room_id`, including its participant limit,\nrecording and webhook configuration, and active session identifier. Use\n`include_sessions` to include its sessions.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the room identified by `room_id`, including its participant limit,\nrecording and webhook configuration, and active session identifier. Use\n`include_sessions` to include its sessions.",
+	Description: "Returns the room identified by `room_id`, including its participant limit,\nrecording and webhook configuration, and active session identifier. Use\n`include_sessions` to include its sessions.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "room-id",
@@ -78,9 +80,10 @@ var roomsRetrieve = cli.Command{
 }
 
 var roomsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Synchronously updates the specified video room's configuration and returns the\nupdated room.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Synchronously updates the specified video room's configuration and returns the\nupdated room.",
+	Description: "Synchronously updates the specified video room's configuration and returns the\nupdated room.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "room-id",
@@ -126,9 +129,10 @@ var roomsUpdate = cli.Command{
 }
 
 var roomsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of rooms. Filter the results by creation or update date\nand unique name, and use `include_sessions` to include each room’s sessions.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of rooms. Filter the results by creation or update date\nand unique name, and use `include_sessions` to include each room’s sessions.",
+	Description: "Returns a paginated list of rooms. Filter the results by creation or update date\nand unique name, and use `include_sessions` to include each room’s sessions.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -174,9 +178,10 @@ var roomsList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var roomsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Synchronously delete a Room. Participants from that room will be kicked out,\nthey won't be able to join that room anymore, and you won't be charged anymore\nfor that room.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Synchronously delete a Room. Participants from that room will be kicked out,\nthey won't be able to join that room anymore, and you won't be charged anymore\nfor that room.",
+	Description: "Synchronously delete a Room. Participants from that room will be kicked out,\nthey won't be able to join that room anymore, and you won't be charged anymore\nfor that room.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "room-id",

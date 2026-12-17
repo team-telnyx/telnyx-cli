@@ -15,9 +15,10 @@ import (
 )
 
 var messagingProfileMetricsList = cli.Command{
-	Name:    "list",
-	Usage:   "List high-level metrics for all messaging profiles belonging to the\nauthenticated user.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "List high-level metrics for all messaging profiles belonging to the\nauthenticated user.",
+	Description: "List high-level metrics for all messaging profiles belonging to the\nauthenticated user.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "time-frame",

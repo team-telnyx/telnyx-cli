@@ -15,9 +15,10 @@ import (
 )
 
 var storageBucketsSslCertificateCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Uploads an SSL certificate and its matching secret so that you can use Telnyx's\nstorage as your CDN.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Uploads an SSL certificate and its matching secret so that you can use Telnyx's\nstorage as your CDN.",
+	Description: "Uploads an SSL certificate and its matching secret so that you can use Telnyx's\nstorage as your CDN.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "bucket-name",
@@ -42,9 +43,10 @@ var storageBucketsSslCertificateCreate = cli.Command{
 }
 
 var storageBucketsSslCertificateRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the stored certificate detail of a bucket, if applicable.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the stored certificate detail of a bucket, if applicable.",
+	Description: "Returns the stored certificate detail of a bucket, if applicable.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "bucket-name",
@@ -57,9 +59,10 @@ var storageBucketsSslCertificateRetrieve = cli.Command{
 }
 
 var storageBucketsSslCertificateDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes an SSL certificate and its matching secret.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes an SSL certificate and its matching secret.",
+	Description: "Deletes an SSL certificate and its matching secret.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "bucket-name",

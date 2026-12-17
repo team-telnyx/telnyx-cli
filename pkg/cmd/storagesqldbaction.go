@@ -15,9 +15,10 @@ import (
 )
 
 var storageSqldbsActionsQuery = cli.Command{
-	Name:    "query",
-	Usage:   "Runs SQL against the database and returns the resulting rows — empty for\nstatements that return none, such as DDL. Bind positional `?` placeholders with\n`params` rather than interpolating values into the SQL string.",
-	Suggest: true,
+	Name:        "query",
+	Usage:       "Runs SQL against the database and returns the resulting rows — empty for\nstatements that return none, such as DDL. Bind positional `?` placeholders with\n`params` rather than interpolating values into the SQL string.",
+	Description: "Runs SQL against the database and returns the resulting rows — empty for\nstatements that return none, such as DDL. Bind positional `?` placeholders with\n`params` rather than interpolating values into the SQL string.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

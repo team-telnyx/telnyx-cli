@@ -15,9 +15,10 @@ import (
 )
 
 var termsOfServiceAgreementsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve a single ToS agreement record. Returns `404` if the agreement does not\nexist or does not belong to the authenticated user.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve a single ToS agreement record. Returns `404` if the agreement does not\nexist or does not belong to the authenticated user.",
+	Description: "Retrieve a single ToS agreement record. Returns `404` if the agreement does not\nexist or does not belong to the authenticated user.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "agreement-id",
@@ -30,9 +31,10 @@ var termsOfServiceAgreementsRetrieve = cli.Command{
 }
 
 var termsOfServiceAgreementsList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns the Terms of Service agreements the authenticated user has on file. Each\nentry records the version agreed to and when. Most users only have one agreement\nper product, but if the ToS is updated and the user re-agrees a new entry is\nadded.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns the Terms of Service agreements the authenticated user has on file. Each\nentry records the version agreed to and when. Most users only have one agreement\nper product, but if the ToS is updated and the user re-agrees a new entry is\nadded.",
+	Description: "Returns the Terms of Service agreements the authenticated user has on file. Each\nentry records the version agreed to and when. Most users only have one agreement\nper product, but if the ToS is updated and the user re-agrees a new entry is\nadded.\n\nResults are paginated with the standard `page[number]` / `page[size]`\nparameters; the response uses the standard `{data, meta}` JSON:API envelope.\n\nBy default this returns agreements for **all** products the user has agreed to.\nPass the `product_type` query parameter to scope the result to a single product.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",

@@ -15,9 +15,10 @@ import (
 )
 
 var messaging10dlcCampaignRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve campaign details by `campaignId`.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve campaign details by `campaignId`.",
+	Description: "Retrieve campaign details by `campaignId`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "campaign-id",
@@ -30,9 +31,10 @@ var messaging10dlcCampaignRetrieve = cli.Command{
 }
 
 var messaging10dlcCampaignUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Update a campaign's properties by `campaignId`. **Please note:** only sample\nmessages are editable.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Update a campaign's properties by `campaignId`. **Please note:** only sample\nmessages are editable.",
+	Description: "Update a campaign's properties by `campaignId`. **Please note:** only sample\nmessages are editable.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "campaign-id",
@@ -101,9 +103,10 @@ var messaging10dlcCampaignUpdate = cli.Command{
 }
 
 var messaging10dlcCampaignList = cli.Command{
-	Name:    "list",
-	Usage:   "Retrieve a list of campaigns associated with a supplied `brandId`.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Retrieve a list of campaigns associated with a supplied `brandId`.",
+	Description: "Retrieve a list of campaigns associated with a supplied `brandId`.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "brand-id",
@@ -139,9 +142,10 @@ var messaging10dlcCampaignList = cli.Command{
 }
 
 var messaging10dlcCampaignAcceptSharing = cli.Command{
-	Name:    "accept-sharing",
-	Usage:   "Manually accept a campaign shared with Telnyx",
-	Suggest: true,
+	Name:        "accept-sharing",
+	Usage:       "Manually accept a campaign shared with Telnyx",
+	Description: "Manually accept a campaign shared with Telnyx",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "campaign-id",
@@ -155,9 +159,10 @@ var messaging10dlcCampaignAcceptSharing = cli.Command{
 }
 
 var messaging10dlcCampaignDeactivate = cli.Command{
-	Name:    "deactivate",
-	Usage:   "Terminate a campaign. Note that once deactivated, a campaign cannot be restored.",
-	Suggest: true,
+	Name:        "deactivate",
+	Usage:       "Terminate a campaign. Note that once deactivated, a campaign cannot be restored.",
+	Description: "Terminate a campaign. Note that once deactivated, a campaign cannot be restored.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "campaign-id",
@@ -170,9 +175,10 @@ var messaging10dlcCampaignDeactivate = cli.Command{
 }
 
 var messaging10dlcCampaignGetMnoMetadata = cli.Command{
-	Name:    "get-mno-metadata",
-	Usage:   "Get the campaign metadata for each MNO it was submitted to.",
-	Suggest: true,
+	Name:        "get-mno-metadata",
+	Usage:       "Get the campaign metadata for each MNO it was submitted to.",
+	Description: "Get the campaign metadata for each MNO it was submitted to.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "campaign-id",
@@ -186,9 +192,10 @@ var messaging10dlcCampaignGetMnoMetadata = cli.Command{
 }
 
 var messaging10dlcCampaignGetOperationStatus = cli.Command{
-	Name:    "get-operation-status",
-	Usage:   "Retrieve campaign's operation status at MNO level.",
-	Suggest: true,
+	Name:        "get-operation-status",
+	Usage:       "Retrieve campaign's operation status at MNO level.",
+	Description: "Retrieve campaign's operation status at MNO level.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "campaign-id",
@@ -201,9 +208,10 @@ var messaging10dlcCampaignGetOperationStatus = cli.Command{
 }
 
 var messaging10dlcCampaignGetSharingStatus = cli.Command{
-	Name:    "get-sharing-status",
-	Usage:   "Returns whether the campaign is configured for partner sharing and the current\nsharing state.",
-	Suggest: true,
+	Name:        "get-sharing-status",
+	Usage:       "Returns whether the campaign is configured for partner sharing and the current\nsharing state.",
+	Description: "Returns whether the campaign is configured for partner sharing and the current\nsharing state.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "campaign-id",
@@ -217,9 +225,10 @@ var messaging10dlcCampaignGetSharingStatus = cli.Command{
 }
 
 var messaging10dlcCampaignSubmitAppeal = cli.Command{
-	Name:    "submit-appeal",
-	Usage:   "Submits an appeal for rejected native campaigns in TELNYX_FAILED or MNO_REJECTED\nstatus. The appeal is recorded for manual compliance team review and the\ncampaign status is reset to TCR_ACCEPTED. Note: Appeal forwarding is handled\nmanually to allow proper review before incurring upstream charges.",
-	Suggest: true,
+	Name:        "submit-appeal",
+	Usage:       "Submits an appeal for rejected native campaigns in TELNYX_FAILED or MNO_REJECTED\nstatus. The appeal is recorded for manual compliance team review and the\ncampaign status is reset to TCR_ACCEPTED. Note: Appeal forwarding is handled\nmanually to allow proper review before incurring upstream charges.",
+	Description: "Submits an appeal for rejected native campaigns in TELNYX_FAILED or MNO_REJECTED\nstatus. The appeal is recorded for manual compliance team review and the\ncampaign status is reset to TCR_ACCEPTED. Note: Appeal forwarding is handled\nmanually to allow proper review before incurring upstream charges.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "campaign-id",

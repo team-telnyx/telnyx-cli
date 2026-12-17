@@ -15,9 +15,10 @@ import (
 )
 
 var storageBucketsUsageGetAPIUsage = requestflag.WithInnerFlags(cli.Command{
-	Name:    "get-api-usage",
-	Usage:   "Returns the detail on API usage on a bucket of a particular time period, group\nby method category.",
-	Suggest: true,
+	Name:        "get-api-usage",
+	Usage:       "Returns the detail on API usage on a bucket of a particular time period, group\nby method category.",
+	Description: "Returns the detail on API usage on a bucket of a particular time period, group\nby method category.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "bucket-name",
@@ -49,9 +50,10 @@ var storageBucketsUsageGetAPIUsage = requestflag.WithInnerFlags(cli.Command{
 })
 
 var storageBucketsUsageGetBucketUsage = cli.Command{
-	Name:    "get-bucket-usage",
-	Usage:   "Returns the amount of storage space and number of files a bucket takes up.",
-	Suggest: true,
+	Name:        "get-bucket-usage",
+	Usage:       "Returns the amount of storage space and number of files a bucket takes up.",
+	Description: "Returns the amount of storage space and number of files a bucket takes up.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "bucket-name",

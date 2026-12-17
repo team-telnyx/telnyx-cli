@@ -15,9 +15,10 @@ import (
 )
 
 var callControlApplicationsCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Creates a call control application, which defines the webhook endpoints and\nsettings used to control calls on associated connections.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a call control application, which defines the webhook endpoints and\nsettings used to control calls on associated connections.",
+	Description: "Creates a call control application, which defines the webhook endpoints and\nsettings used to control calls on associated connections.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "application-name",
@@ -140,9 +141,10 @@ var callControlApplicationsCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var callControlApplicationsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieves the details of an existing call control application.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieves the details of an existing call control application.",
+	Description: "Retrieves the details of an existing call control application.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -155,9 +157,10 @@ var callControlApplicationsRetrieve = cli.Command{
 }
 
 var callControlApplicationsUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Updates settings of an existing call control application.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates settings of an existing call control application.",
+	Description: "Updates settings of an existing call control application.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -290,9 +293,10 @@ var callControlApplicationsUpdate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var callControlApplicationsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Return a list of call control applications.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Return a list of call control applications.",
+	Description: "Return a list of call control applications.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -391,9 +395,10 @@ var callControlApplicationsList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var callControlApplicationsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently deletes the specified call control application and its webhook\nconfiguration.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently deletes the specified call control application and its webhook\nconfiguration.",
+	Description: "Permanently deletes the specified call control application and its webhook\nconfiguration.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

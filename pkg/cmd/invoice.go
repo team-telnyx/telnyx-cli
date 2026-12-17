@@ -15,9 +15,10 @@ import (
 )
 
 var invoicesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve a single invoice by its unique identifier.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve a single invoice by its unique identifier.",
+	Description: "Retrieve a single invoice by its unique identifier.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -35,9 +36,10 @@ var invoicesRetrieve = cli.Command{
 }
 
 var invoicesList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of your invoices, with support for sorting.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of your invoices, with support for sorting.",
+	Description: "Returns a paginated list of your invoices, with support for sorting.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",

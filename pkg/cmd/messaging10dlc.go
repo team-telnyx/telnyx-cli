@@ -15,9 +15,10 @@ import (
 )
 
 var messaging10dlcGetEnum = cli.Command{
-	Name:    "get-enum",
-	Usage:   "Returns the accepted values for the selected 10DLC enumeration endpoint. Use\nthese values when constructing brand and campaign requests.",
-	Suggest: true,
+	Name:        "get-enum",
+	Usage:       "Returns the accepted values for the selected 10DLC enumeration endpoint. Use\nthese values when constructing brand and campaign requests.",
+	Description: "Returns the accepted values for the selected 10DLC enumeration endpoint. Use\nthese values when constructing brand and campaign requests.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "endpoint",

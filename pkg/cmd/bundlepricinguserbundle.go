@@ -15,9 +15,10 @@ import (
 )
 
 var bundlePricingUserBundlesCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Creates multiple user bundles for the user.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates multiple user bundles for the user.",
+	Description: "Creates multiple user bundles for the user.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "idempotency-key",
@@ -52,9 +53,10 @@ var bundlePricingUserBundlesCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var bundlePricingUserBundlesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details of a single user bundle on your account by its ID.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details of a single user bundle on your account by its ID.",
+	Description: "Returns the details of a single user bundle on your account by its ID.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "user-bundle-id",
@@ -73,9 +75,10 @@ var bundlePricingUserBundlesRetrieve = cli.Command{
 }
 
 var bundlePricingUserBundlesList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of the bundles active on your account, with support for\nfiltering.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of the bundles active on your account, with support for\nfiltering.",
+	Description: "Returns a paginated list of the bundles active on your account, with support for\nfiltering.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -118,9 +121,10 @@ var bundlePricingUserBundlesList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var bundlePricingUserBundlesDeactivate = cli.Command{
-	Name:    "deactivate",
-	Usage:   "Deactivates the specified user bundle on your account and returns the\ndeactivated bundle.",
-	Suggest: true,
+	Name:        "deactivate",
+	Usage:       "Deactivates the specified user bundle on your account and returns the\ndeactivated bundle.",
+	Description: "Deactivates the specified user bundle on your account and returns the\ndeactivated bundle.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "user-bundle-id",
@@ -139,9 +143,10 @@ var bundlePricingUserBundlesDeactivate = cli.Command{
 }
 
 var bundlePricingUserBundlesListResources = cli.Command{
-	Name:    "list-resources",
-	Usage:   "Retrieves the resources of a user bundle by its ID.",
-	Suggest: true,
+	Name:        "list-resources",
+	Usage:       "Retrieves the resources of a user bundle by its ID.",
+	Description: "Retrieves the resources of a user bundle by its ID.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "user-bundle-id",
@@ -160,9 +165,10 @@ var bundlePricingUserBundlesListResources = cli.Command{
 }
 
 var bundlePricingUserBundlesListUnused = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list-unused",
-	Usage:   "Returns all user bundles that aren't in use.",
-	Suggest: true,
+	Name:        "list-unused",
+	Usage:       "Returns all user bundles that aren't in use.",
+	Description: "Returns all user bundles that aren't in use.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",

@@ -15,9 +15,10 @@ import (
 )
 
 var messaging10dlcCampaignOsrGetAttributes = cli.Command{
-	Name:    "get-attributes",
-	Usage:   "Returns the optional shared-responsibility attributes recorded for the campaign.\nUse these values to inspect the campaign configuration submitted to the\nregistry.",
-	Suggest: true,
+	Name:        "get-attributes",
+	Usage:       "Returns the optional shared-responsibility attributes recorded for the campaign.\nUse these values to inspect the campaign configuration submitted to the\nregistry.",
+	Description: "Returns the optional shared-responsibility attributes recorded for the campaign.\nUse these values to inspect the campaign configuration submitted to the\nregistry.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "campaign-id",

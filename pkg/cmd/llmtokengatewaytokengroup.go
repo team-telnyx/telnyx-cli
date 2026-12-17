@@ -15,9 +15,10 @@ import (
 )
 
 var llmTokenGatewayTokenGroupsCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Create gateway token group within the authenticated Telnyx account. Foreign and\nunknown resource IDs return the same 404 response.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Create gateway token group within the authenticated Telnyx account. Foreign and\nunknown resource IDs return the same 404 response.",
+	Description: "Create gateway token group within the authenticated Telnyx account. Foreign and\nunknown resource IDs return the same 404 response.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[[]string]{
 			Name:     "allowed-model",
@@ -125,9 +126,10 @@ var llmTokenGatewayTokenGroupsCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var llmTokenGatewayTokenGroupsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Get gateway token group within the authenticated Telnyx account. Foreign and\nunknown resource IDs return the same 404 response.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Get gateway token group within the authenticated Telnyx account. Foreign and\nunknown resource IDs return the same 404 response.",
+	Description: "Get gateway token group within the authenticated Telnyx account. Foreign and\nunknown resource IDs return the same 404 response.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -140,9 +142,10 @@ var llmTokenGatewayTokenGroupsRetrieve = cli.Command{
 }
 
 var llmTokenGatewayTokenGroupsUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Update gateway token group within the authenticated Telnyx account. Foreign and\nunknown resource IDs return the same 404 response. Omitted fields are preserved.\nNull clears the optional concurrency, fallback and retry settings. A stale\nIf-Match returns 412; read the resource again before updating.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Update gateway token group within the authenticated Telnyx account. Foreign and\nunknown resource IDs return the same 404 response. Omitted fields are preserved.\nNull clears the optional concurrency, fallback and retry settings. A stale\nIf-Match returns 412; read the resource again before updating.",
+	Description: "Update gateway token group within the authenticated Telnyx account. Foreign and\nunknown resource IDs return the same 404 response. Omitted fields are preserved.\nNull clears the optional concurrency, fallback and retry settings. A stale\nIf-Match returns 412; read the resource again before updating.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -258,9 +261,10 @@ var llmTokenGatewayTokenGroupsUpdate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var llmTokenGatewayTokenGroupsList = cli.Command{
-	Name:    "list",
-	Usage:   "List gateway token groups within the authenticated Telnyx account. Foreign and\nunknown resource IDs return the same 404 response.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "List gateway token groups within the authenticated Telnyx account. Foreign and\nunknown resource IDs return the same 404 response.",
+	Description: "List gateway token groups within the authenticated Telnyx account. Foreign and\nunknown resource IDs return the same 404 response.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",
@@ -287,9 +291,10 @@ var llmTokenGatewayTokenGroupsList = cli.Command{
 }
 
 var llmTokenGatewayTokenGroupsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Revoke resource and its keys atomically; retain historical attribution, never\ndetach into an ungoverned service key.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Revoke resource and its keys atomically; retain historical attribution, never\ndetach into an ungoverned service key.",
+	Description: "Revoke resource and its keys atomically; retain historical attribution, never\ndetach into an ungoverned service key.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

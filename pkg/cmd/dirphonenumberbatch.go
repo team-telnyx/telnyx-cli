@@ -15,9 +15,10 @@ import (
 )
 
 var dirPhoneNumberBatchesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Get a single phone-number batch by id. The enterprise is resolved server-side\nfrom the DIR id.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Get a single phone-number batch by id. The enterprise is resolved server-side\nfrom the DIR id.",
+	Description: "Get a single phone-number batch by id. The enterprise is resolved server-side\nfrom the DIR id.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "dir-id",
@@ -35,9 +36,10 @@ var dirPhoneNumberBatchesRetrieve = cli.Command{
 }
 
 var dirPhoneNumberBatchesList = cli.Command{
-	Name:    "list",
-	Usage:   "List the phone-number batches submitted under a DIR. The enterprise is resolved\nserver-side from the DIR id.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "List the phone-number batches submitted under a DIR. The enterprise is resolved\nserver-side from the DIR id.",
+	Description: "List the phone-number batches submitted under a DIR. The enterprise is resolved\nserver-side from the DIR id.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "dir-id",

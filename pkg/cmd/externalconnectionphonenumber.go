@@ -15,9 +15,10 @@ import (
 )
 
 var externalConnectionsPhoneNumbersRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Return the details of a phone number associated with the given external\nconnection.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Return the details of a phone number associated with the given external\nconnection.",
+	Description: "Return the details of a phone number associated with the given external\nconnection.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -35,9 +36,10 @@ var externalConnectionsPhoneNumbersRetrieve = cli.Command{
 }
 
 var externalConnectionsPhoneNumbersUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Asynchronously update settings of the phone number associated with the given\nexternal connection.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Asynchronously update settings of the phone number associated with the given\nexternal connection.",
+	Description: "Asynchronously update settings of the phone number associated with the given\nexternal connection.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -60,9 +62,10 @@ var externalConnectionsPhoneNumbersUpdate = cli.Command{
 }
 
 var externalConnectionsPhoneNumbersList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns a list of all active phone numbers associated with the given external\nconnection.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a list of all active phone numbers associated with the given external\nconnection.",
+	Description: "Returns a list of all active phone numbers associated with the given external\nconnection.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

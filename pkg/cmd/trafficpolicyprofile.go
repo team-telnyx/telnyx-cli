@@ -15,9 +15,10 @@ import (
 )
 
 var trafficPolicyProfilesCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Create a new traffic policy profile. At least one of `services`, `ip_ranges`, or\n`domains` must be provided.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Create a new traffic policy profile. At least one of `services`, `ip_ranges`, or\n`domains` must be provided.",
+	Description: "Create a new traffic policy profile. At least one of `services`, `ip_ranges`, or\n`domains` must be provided.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "type",
@@ -51,9 +52,10 @@ var trafficPolicyProfilesCreate = cli.Command{
 }
 
 var trafficPolicyProfilesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details regarding a specific traffic policy profile.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details regarding a specific traffic policy profile.",
+	Description: "Returns the details regarding a specific traffic policy profile.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -66,9 +68,10 @@ var trafficPolicyProfilesRetrieve = cli.Command{
 }
 
 var trafficPolicyProfilesUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates the specified traffic policy profile and returns the updated profile.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the specified traffic policy profile and returns the updated profile.",
+	Description: "Updates the specified traffic policy profile and returns the updated profile.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -106,9 +109,10 @@ var trafficPolicyProfilesUpdate = cli.Command{
 }
 
 var trafficPolicyProfilesList = cli.Command{
-	Name:    "list",
-	Usage:   "Get all traffic policy profiles belonging to the user that match the given\nfilters.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Get all traffic policy profiles belonging to the user that match the given\nfilters.",
+	Description: "Get all traffic policy profiles belonging to the user that match the given\nfilters.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "filter-service",
@@ -147,9 +151,10 @@ var trafficPolicyProfilesList = cli.Command{
 }
 
 var trafficPolicyProfilesDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently deletes the specified traffic policy profile from your account.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently deletes the specified traffic policy profile from your account.",
+	Description: "Permanently deletes the specified traffic policy profile from your account.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -162,9 +167,10 @@ var trafficPolicyProfilesDelete = cli.Command{
 }
 
 var trafficPolicyProfilesListServices = cli.Command{
-	Name:    "list-services",
-	Usage:   "Get all available PCEF services that can be used in traffic policy profiles.",
-	Suggest: true,
+	Name:        "list-services",
+	Usage:       "Get all available PCEF services that can be used in traffic policy profiles.",
+	Description: "Get all available PCEF services that can be used in traffic policy profiles.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "filter-group",

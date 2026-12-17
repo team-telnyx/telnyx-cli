@@ -15,9 +15,10 @@ import (
 )
 
 var externalRequirementsSubNumberOrdersRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the input fields an action requirement needs and the current requirement\naction for a sub number order. Action requirements are fulfilled by an external\nstep rather than by uploading documents. Australia mobile ID verification is\ncurrently the only action requirement. Once a verification link has been\ngenerated, it is returned in `requirement_action.value`.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the input fields an action requirement needs and the current requirement\naction for a sub number order. Action requirements are fulfilled by an external\nstep rather than by uploading documents. Australia mobile ID verification is\ncurrently the only action requirement. Once a verification link has been\ngenerated, it is returned in `requirement_action.value`.",
+	Description: "Returns the input fields an action requirement needs and the current requirement\naction for a sub number order. Action requirements are fulfilled by an external\nstep rather than by uploading documents. Australia mobile ID verification is\ncurrently the only action requirement. Once a verification link has been\ngenerated, it is returned in `requirement_action.value`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "regulatory-requirement-id",
@@ -35,9 +36,10 @@ var externalRequirementsSubNumberOrdersRetrieve = cli.Command{
 }
 
 var externalRequirementsSubNumberOrdersUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Submits the end user's details to the external verification provider and returns\nthe requirement action. Australia mobile ID verification is currently the only\naction requirement. It generates a unique Onfido verification link, returned in\n`requirement_action.value`, which you share with the end user. The end user's\n`first_name` and `last_name` must be nested inside a `requirement` object;\nsending them at the top level is rejected.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Submits the end user's details to the external verification provider and returns\nthe requirement action. Australia mobile ID verification is currently the only\naction requirement. It generates a unique Onfido verification link, returned in\n`requirement_action.value`, which you share with the end user. The end user's\n`first_name` and `last_name` must be nested inside a `requirement` object;\nsending them at the top level is rejected.",
+	Description: "Submits the end user's details to the external verification provider and returns\nthe requirement action. Australia mobile ID verification is currently the only\naction requirement. It generates a unique Onfido verification link, returned in\n`requirement_action.value`, which you share with the end user. The end user's\n`first_name` and `last_name` must be nested inside a `requirement` object;\nsending them at the top level is rejected.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "regulatory-requirement-id",

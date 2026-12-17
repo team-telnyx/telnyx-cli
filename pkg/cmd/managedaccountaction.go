@@ -15,9 +15,10 @@ import (
 )
 
 var managedAccountsActionsDisable = cli.Command{
-	Name:    "disable",
-	Usage:   "Disables a managed account, forbidding it to use Telnyx services, including\nsending or receiving phone calls and SMS messages. Ongoing phone calls will not\nbe affected. The managed account and its sub-users will no longer be able to log\nin via the mission control portal.",
-	Suggest: true,
+	Name:        "disable",
+	Usage:       "Disables a managed account, forbidding it to use Telnyx services, including\nsending or receiving phone calls and SMS messages. Ongoing phone calls will not\nbe affected. The managed account and its sub-users will no longer be able to log\nin via the mission control portal.",
+	Description: "Disables a managed account, forbidding it to use Telnyx services, including\nsending or receiving phone calls and SMS messages. Ongoing phone calls will not\nbe affected. The managed account and its sub-users will no longer be able to log\nin via the mission control portal.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -30,9 +31,10 @@ var managedAccountsActionsDisable = cli.Command{
 }
 
 var managedAccountsActionsEnable = cli.Command{
-	Name:    "enable",
-	Usage:   "Enables a managed account and its sub-users to use Telnyx services.",
-	Suggest: true,
+	Name:        "enable",
+	Usage:       "Enables a managed account and its sub-users to use Telnyx services.",
+	Description: "Enables a managed account and its sub-users to use Telnyx services.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

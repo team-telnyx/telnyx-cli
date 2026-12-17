@@ -15,9 +15,10 @@ import (
 )
 
 var calendarConnectionsMeetingsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Set an individual meeting override: true opts in, false opts out, null follows\nthe connection policy. A supported meeting link is required. Changes re-evaluate\nthe meeting immediately; poll the linked session for its final lifecycle\noutcome.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Set an individual meeting override: true opts in, false opts out, null follows\nthe connection policy. A supported meeting link is required. Changes re-evaluate\nthe meeting immediately; poll the linked session for its final lifecycle\noutcome.",
+	Description: "Set an individual meeting override: true opts in, false opts out, null follows\nthe connection policy. A supported meeting link is required. Changes re-evaluate\nthe meeting immediately; poll the linked session for its final lifecycle\noutcome.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -41,9 +42,10 @@ var calendarConnectionsMeetingsUpdate = cli.Command{
 }
 
 var calendarConnectionsMeetingsList = cli.Command{
-	Name:    "list",
-	Usage:   "List tracked meetings in a window. Defaults from now through seven days from\nnow. from must not exceed to and the window must not exceed 31 days.\nbot_will_join is the effective policy decision; check session_id and the linked\nsession status for actual attendance.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "List tracked meetings in a window. Defaults from now through seven days from\nnow. from must not exceed to and the window must not exceed 31 days.\nbot_will_join is the effective policy decision; check session_id and the linked\nsession status for actual attendance.",
+	Description: "List tracked meetings in a window. Defaults from now through seven days from\nnow. from must not exceed to and the window must not exceed 31 days.\nbot_will_join is the effective policy decision; check session_id and the linked\nsession status for actual attendance.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

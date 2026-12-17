@@ -15,9 +15,10 @@ import (
 )
 
 var fqdnConnectionsCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new FQDN-based SIP connection. FQDN connections authenticate by your\nregistered domain names rather than static IP addresses.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new FQDN-based SIP connection. FQDN connections authenticate by your\nregistered domain names rather than static IP addresses.",
+	Description: "Creates a new FQDN-based SIP connection. FQDN connections authenticate by your\nregistered domain names rather than static IP addresses.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "connection-name",
@@ -54,6 +55,12 @@ var fqdnConnectionsCreate = requestflag.WithInnerFlags(cli.Command{
 			Usage:    "Specifies if call cost webhooks should be sent for this connection.",
 			Default:  false,
 			BodyPath: "call_cost_in_webhooks",
+		},
+		&requestflag.Flag[bool]{
+			Name:     "confirm-blind-transfer",
+			Usage:    "Whether confirmed blind-transfer handling is requested for this SIP connection. Optional. Defaults to false when omitted on creation. Only JSON true and false are accepted. Null and non-boolean values return HTTP 422. Call handling depends on runtime support.",
+			Default:  false,
+			BodyPath: "confirm_blind_transfer",
 		},
 		&requestflag.Flag[bool]{
 			Name:     "default-on-hold-comfort-noise-enabled",
@@ -384,9 +391,10 @@ var fqdnConnectionsCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var fqdnConnectionsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieves the details of an existing FQDN connection.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieves the details of an existing FQDN connection.",
+	Description: "Retrieves the details of an existing FQDN connection.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -399,9 +407,10 @@ var fqdnConnectionsRetrieve = cli.Command{
 }
 
 var fqdnConnectionsUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Updates settings of an existing FQDN connection.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates settings of an existing FQDN connection.",
+	Description: "Updates settings of an existing FQDN connection.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -436,6 +445,11 @@ var fqdnConnectionsUpdate = requestflag.WithInnerFlags(cli.Command{
 			Usage:    "Specifies if call cost webhooks should be sent for this connection.",
 			Default:  false,
 			BodyPath: "call_cost_in_webhooks",
+		},
+		&requestflag.Flag[bool]{
+			Name:     "confirm-blind-transfer",
+			Usage:    "Whether confirmed blind-transfer handling is requested for this SIP connection. Optional. Omit this field to keep the saved value, or send false to disable the preference. Only JSON true and false are accepted. Null and non-boolean values return HTTP 422. Call handling depends on runtime support.",
+			BodyPath: "confirm_blind_transfer",
 		},
 		&requestflag.Flag[string]{
 			Name:     "connection-name",
@@ -770,9 +784,10 @@ var fqdnConnectionsUpdate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var fqdnConnectionsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns a list of your FQDN connections.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a list of your FQDN connections.",
+	Description: "Returns a list of your FQDN connections.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -821,9 +836,10 @@ var fqdnConnectionsList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var fqdnConnectionsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently deletes the specified FQDN connection from your account.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently deletes the specified FQDN connection from your account.",
+	Description: "Permanently deletes the specified FQDN connection from your account.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

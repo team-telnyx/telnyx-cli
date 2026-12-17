@@ -45,52 +45,6 @@ func TestMessagesRetrieveGroupMessages(t *testing.T) {
 	})
 }
 
-func TestMessagesSchedule(t *testing.T) {
-	t.Skip("Mock server tests are disabled")
-	t.Run("regular flags", func(t *testing.T) {
-		mocktest.TestRunMockTestWithFlags(
-			t,
-			"--api-key", "string",
-			"messages", "schedule",
-			"--to", "+18445550001",
-			"--auto-detect=true",
-			"--from", "+18445550001",
-			"--media-url", "string",
-			"--messaging-profile-id", "abc85f64-5717-4562-b3fc-2c9600000000",
-			"--send-at", "'2019-01-23T18:30:00Z'",
-			"--subject", "From Telnyx!",
-			"--text", "Hello, World!",
-			"--type", "SMS",
-			"--use-profile-webhooks=true",
-			"--webhook-failover-url", "https://backup.example.com/hooks",
-			"--webhook-url", "http://example.com/webhooks",
-		)
-	})
-
-	t.Run("piping data", func(t *testing.T) {
-		// Test piping YAML data over stdin
-		pipeData := []byte("" +
-			"to: '+18445550001'\n" +
-			"auto_detect: true\n" +
-			"from: '+18445550001'\n" +
-			"media_urls:\n" +
-			"  - string\n" +
-			"messaging_profile_id: abc85f64-5717-4562-b3fc-2c9600000000\n" +
-			"send_at: '2019-01-23T18:30:00Z'\n" +
-			"subject: From Telnyx!\n" +
-			"text: Hello, World!\n" +
-			"type: SMS\n" +
-			"use_profile_webhooks: true\n" +
-			"webhook_failover_url: https://backup.example.com/hooks\n" +
-			"webhook_url: http://example.com/webhooks\n")
-		mocktest.TestRunMockTestWithPipeAndFlags(
-			t, pipeData,
-			"--api-key", "string",
-			"messages", "schedule",
-		)
-	})
-}
-
 func TestMessagesSend(t *testing.T) {
 	t.Skip("Mock server tests are disabled")
 	t.Run("regular flags", func(t *testing.T) {
@@ -106,9 +60,11 @@ func TestMessagesSend(t *testing.T) {
 			"--messaging-profile-id", "abc85f64-5717-4562-b3fc-2c9600000000",
 			"--send-at", "'2019-12-27T18:11:19.117Z'",
 			"--subject", "From Telnyx!",
+			"--tag", "string",
 			"--text", "Hello, World!",
 			"--type", "MMS",
 			"--use-profile-webhooks=true",
+			"--validity-period-secs", "0",
 			"--webhook-failover-url", "https://backup.example.com/hooks",
 			"--webhook-url", "http://example.com/webhooks",
 			"--idempotency-key", "8e03978e-40d5-43e8-bc93-6894a57f9326",
@@ -127,9 +83,12 @@ func TestMessagesSend(t *testing.T) {
 			"messaging_profile_id: abc85f64-5717-4562-b3fc-2c9600000000\n" +
 			"send_at: '2019-12-27T18:11:19.117Z'\n" +
 			"subject: From Telnyx!\n" +
+			"tags:\n" +
+			"  - string\n" +
 			"text: Hello, World!\n" +
 			"type: MMS\n" +
 			"use_profile_webhooks: true\n" +
+			"validity_period_secs: 0\n" +
 			"webhook_failover_url: https://backup.example.com/hooks\n" +
 			"webhook_url: http://example.com/webhooks\n")
 		mocktest.TestRunMockTestWithPipeAndFlags(
@@ -153,8 +112,10 @@ func TestMessagesSendGroupMms(t *testing.T) {
 			"--to", "+14155551234",
 			"--media-url", "http://example.com",
 			"--subject", "From Telnyx!",
+			"--tag", "string",
 			"--text", "Hello, World!",
 			"--use-profile-webhooks=true",
+			"--validity-period-secs", "0",
 			"--webhook-failover-url", "https://backup.example.com/hooks",
 			"--webhook-url", "http://example.com/webhooks",
 			"--idempotency-key", "8e03978e-40d5-43e8-bc93-6894a57f9326",
@@ -171,8 +132,11 @@ func TestMessagesSendGroupMms(t *testing.T) {
 			"media_urls:\n" +
 			"  - http://example.com\n" +
 			"subject: From Telnyx!\n" +
+			"tags:\n" +
+			"  - string\n" +
 			"text: Hello, World!\n" +
 			"use_profile_webhooks: true\n" +
+			"validity_period_secs: 0\n" +
 			"webhook_failover_url: https://backup.example.com/hooks\n" +
 			"webhook_url: http://example.com/webhooks\n")
 		mocktest.TestRunMockTestWithPipeAndFlags(
@@ -197,9 +161,11 @@ func TestMessagesSendLongCode(t *testing.T) {
 			"--encoding", "auto",
 			"--media-url", "http://example.com",
 			"--subject", "From Telnyx!",
+			"--tag", "string",
 			"--text", "Hello, World!",
 			"--type", "MMS",
 			"--use-profile-webhooks=true",
+			"--validity-period-secs", "0",
 			"--webhook-failover-url", "https://backup.example.com/hooks",
 			"--webhook-url", "http://example.com/webhooks",
 			"--idempotency-key", "8e03978e-40d5-43e8-bc93-6894a57f9326",
@@ -216,9 +182,12 @@ func TestMessagesSendLongCode(t *testing.T) {
 			"media_urls:\n" +
 			"  - http://example.com\n" +
 			"subject: From Telnyx!\n" +
+			"tags:\n" +
+			"  - string\n" +
 			"text: Hello, World!\n" +
 			"type: MMS\n" +
 			"use_profile_webhooks: true\n" +
+			"validity_period_secs: 0\n" +
 			"webhook_failover_url: https://backup.example.com/hooks\n" +
 			"webhook_url: http://example.com/webhooks\n")
 		mocktest.TestRunMockTestWithPipeAndFlags(
@@ -243,9 +212,11 @@ func TestMessagesSendNumberPool(t *testing.T) {
 			"--encoding", "auto",
 			"--media-url", "http://example.com",
 			"--subject", "From Telnyx!",
+			"--tag", "string",
 			"--text", "Hello, World!",
 			"--type", "MMS",
 			"--use-profile-webhooks=true",
+			"--validity-period-secs", "0",
 			"--webhook-failover-url", "https://backup.example.com/hooks",
 			"--webhook-url", "http://example.com/webhooks",
 			"--idempotency-key", "8e03978e-40d5-43e8-bc93-6894a57f9326",
@@ -262,9 +233,12 @@ func TestMessagesSendNumberPool(t *testing.T) {
 			"media_urls:\n" +
 			"  - http://example.com\n" +
 			"subject: From Telnyx!\n" +
+			"tags:\n" +
+			"  - string\n" +
 			"text: Hello, World!\n" +
 			"type: MMS\n" +
 			"use_profile_webhooks: true\n" +
+			"validity_period_secs: 0\n" +
 			"webhook_failover_url: https://backup.example.com/hooks\n" +
 			"webhook_url: http://example.com/webhooks\n")
 		mocktest.TestRunMockTestWithPipeAndFlags(
@@ -289,9 +263,11 @@ func TestMessagesSendShortCode(t *testing.T) {
 			"--encoding", "auto",
 			"--media-url", "http://example.com",
 			"--subject", "From Telnyx!",
+			"--tag", "string",
 			"--text", "Hello, World!",
 			"--type", "MMS",
 			"--use-profile-webhooks=true",
+			"--validity-period-secs", "0",
 			"--webhook-failover-url", "https://backup.example.com/hooks",
 			"--webhook-url", "http://example.com/webhooks",
 			"--idempotency-key", "8e03978e-40d5-43e8-bc93-6894a57f9326",
@@ -308,9 +284,12 @@ func TestMessagesSendShortCode(t *testing.T) {
 			"media_urls:\n" +
 			"  - http://example.com\n" +
 			"subject: From Telnyx!\n" +
+			"tags:\n" +
+			"  - string\n" +
 			"text: Hello, World!\n" +
 			"type: MMS\n" +
 			"use_profile_webhooks: true\n" +
+			"validity_period_secs: 0\n" +
 			"webhook_failover_url: https://backup.example.com/hooks\n" +
 			"webhook_url: http://example.com/webhooks\n")
 		mocktest.TestRunMockTestWithPipeAndFlags(
@@ -333,7 +312,9 @@ func TestMessagesSendWithAlphanumericSender(t *testing.T) {
 			"--messaging-profile-id", "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 			"--text", "text",
 			"--to", "+E.164",
+			"--tag", "string",
 			"--use-profile-webhooks=true",
+			"--validity-period-secs", "0",
 			"--webhook-failover-url", "webhook_failover_url",
 			"--webhook-url", "webhook_url",
 			"--idempotency-key", "8e03978e-40d5-43e8-bc93-6894a57f9326",
@@ -347,7 +328,10 @@ func TestMessagesSendWithAlphanumericSender(t *testing.T) {
 			"messaging_profile_id: 182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e\n" +
 			"text: text\n" +
 			"to: +E.164\n" +
+			"tags:\n" +
+			"  - string\n" +
 			"use_profile_webhooks: true\n" +
+			"validity_period_secs: 0\n" +
 			"webhook_failover_url: webhook_failover_url\n" +
 			"webhook_url: webhook_url\n")
 		mocktest.TestRunMockTestWithPipeAndFlags(
@@ -371,6 +355,7 @@ func TestMessagesWhatsapp(t *testing.T) {
 			"--whatsapp-message", "{audio: {caption: caption, filename: filename, link: http://example.com/media.jpg, voice: true}, biz_opaque_callback_data: biz_opaque_callback_data, contacts: [{addresses: [{city: city, country: country, country_code: country_code, state: state, street: street, type: type, zip: zip}], birthday: birthday, emails: [{email: email, type: type}], name: {formatted_name: formatted_name, first_name: first_name, last_name: last_name, middle_name: middle_name, prefix: prefix, suffix: suffix}, org: {company: company, department: department, title: title}, phones: [{phone: phone, type: type, wa_id: wa_id}], urls: [{type: type, url: url}]}], document: {caption: caption, filename: filename, link: http://example.com/media.jpg, voice: true}, image: {caption: caption, filename: filename, link: http://example.com/media.jpg, voice: true}, interactive: {action: {button: button, buttons: [{reply: {id: id, title: title}, type: reply}], cards: [{action: {catalog_id: catalog_id, product_retailer_id: product_retailer_id}, body: {text: text}, card_index: 0, header: {image: {caption: caption, filename: filename, link: http://example.com/media.jpg, voice: true}, type: image, video: {caption: caption, filename: filename, link: http://example.com/media.jpg, voice: true}}, type: cta_url}], catalog_id: catalog_id, mode: mode, name: name, parameters: {display_text: display_text, flow_action: navigate, flow_action_payload: {data: {foo: bar}, screen: screen}, flow_cta: flow_cta, flow_id: flow_id, flow_message_version: flow_message_version, flow_name: flow_name, flow_token: flow_token, mode: draft, url: url}, product_retailer_id: product_retailer_id, sections: [{product_items: [{product_retailer_id: product_retailer_id}], rows: [{id: id, description: description, title: title}], title: title}]}, body: {text: text}, footer: {text: text}, header: {type: document, document: {caption: caption, filename: filename, link: http://example.com/media.jpg, voice: true}, image: {caption: caption, filename: filename, link: http://example.com/media.jpg, voice: true}, sub_text: sub_text, text: text, video: {caption: caption, filename: filename, link: http://example.com/media.jpg, voice: true}}, type: cta_url}, location: {address: address, latitude: latitude, longitude: longitude, name: name}, reaction: {emoji: emoji, message_id: message_id}, sticker: {caption: caption, filename: filename, link: http://example.com/media.jpg, voice: true}, template: {components: [{index: 0, parameters: [{action: {flow_action_data: {foo: bar}, flow_token: flow_token}, text: text, type: text}], sub_type: quick_reply, type: header}], language: {code: en_US, policy: deterministic}, name: order_confirmation, template_id: 019cd44b-3a1c-781b-956e-bd33e9fd2ac6}, text: {body: Hello from Telnyx!, preview_url: true}, type: audio, video: {caption: caption, filename: filename, link: http://example.com/media.jpg, voice: true}}",
 			"--messaging-profile-id", "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 			"--type", "WHATSAPP",
+			"--webhook-failover-url", "webhook_failover_url",
 			"--webhook-url", "webhook_url",
 			"--idempotency-key", "8e03978e-40d5-43e8-bc93-6894a57f9326",
 		)
@@ -402,6 +387,7 @@ func TestMessagesWhatsapp(t *testing.T) {
 			"--whatsapp-message.video", "{caption: caption, filename: filename, link: http://example.com/media.jpg, voice: true}",
 			"--messaging-profile-id", "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 			"--type", "WHATSAPP",
+			"--webhook-failover-url", "webhook_failover_url",
 			"--webhook-url", "webhook_url",
 			"--idempotency-key", "8e03978e-40d5-43e8-bc93-6894a57f9326",
 		)
@@ -579,6 +565,7 @@ func TestMessagesWhatsapp(t *testing.T) {
 			"    voice: true\n" +
 			"messaging_profile_id: 182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e\n" +
 			"type: WHATSAPP\n" +
+			"webhook_failover_url: webhook_failover_url\n" +
 			"webhook_url: webhook_url\n")
 		mocktest.TestRunMockTestWithPipeAndFlags(
 			t, pipeData,

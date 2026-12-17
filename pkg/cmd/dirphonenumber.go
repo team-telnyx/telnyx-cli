@@ -15,9 +15,10 @@ import (
 )
 
 var dirPhoneNumbersList = cli.Command{
-	Name:    "list",
-	Usage:   "List the phone numbers registered under a DIR. The enterprise is resolved\nserver-side from the DIR id.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "List the phone numbers registered under a DIR. The enterprise is resolved\nserver-side from the DIR id.",
+	Description: "List the phone numbers registered under a DIR. The enterprise is resolved\nserver-side from the DIR id.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "dir-id",
@@ -46,9 +47,10 @@ var dirPhoneNumbersList = cli.Command{
 }
 
 var dirPhoneNumbersAdd = requestflag.WithInnerFlags(cli.Command{
-	Name:    "add",
-	Usage:   "Register phone numbers under a DIR. The enterprise is resolved server-side from\nthe DIR id.",
-	Suggest: true,
+	Name:        "add",
+	Usage:       "Register phone numbers under a DIR. The enterprise is resolved server-side from\nthe DIR id.",
+	Description: "Register phone numbers under a DIR. The enterprise is resolved server-side from\nthe DIR id.\n\n**Pricing:** Adding phone numbers is free. Branded Calling fees are charged per\nDIR and per branded call. See https://telnyx.com/pricing/branded-calling for\ncurrent pricing.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "dir-id",
@@ -91,9 +93,10 @@ var dirPhoneNumbersAdd = requestflag.WithInnerFlags(cli.Command{
 })
 
 var dirPhoneNumbersRemove = cli.Command{
-	Name:    "remove",
-	Usage:   "Deregister phone numbers from a DIR. The enterprise is resolved server-side from\nthe DIR id. Returns a partial-success envelope.",
-	Suggest: true,
+	Name:        "remove",
+	Usage:       "Deregister phone numbers from a DIR. The enterprise is resolved server-side from\nthe DIR id. Returns a partial-success envelope.",
+	Description: "Deregister phone numbers from a DIR. The enterprise is resolved server-side from\nthe DIR id. Returns a partial-success envelope.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "dir-id",

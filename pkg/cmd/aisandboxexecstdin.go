@@ -15,9 +15,10 @@ import (
 )
 
 var aiSandboxesExecsStdinClose = cli.Command{
-	Name:    "close",
-	Usage:   "Sends EOF to the exec's stdin, as the exec attach WebSocket's `stdin_eof`\nmessage does: the process sees it once the input already accepted has been\nwritten. Disconnecting never sends EOF; a process reading stdin keeps waiting\nuntil you call this. Closing it twice, or on an exec that ended, changes\nnothing.",
-	Suggest: true,
+	Name:        "close",
+	Usage:       "Sends EOF to the exec's stdin, as the exec attach WebSocket's `stdin_eof`\nmessage does: the process sees it once the input already accepted has been\nwritten. Disconnecting never sends EOF; a process reading stdin keeps waiting\nuntil you call this. Closing it twice, or on an exec that ended, changes\nnothing.",
+	Description: "Sends EOF to the exec's stdin, as the exec attach WebSocket's `stdin_eof`\nmessage does: the process sees it once the input already accepted has been\nwritten. Disconnecting never sends EOF; a process reading stdin keeps waiting\nuntil you call this. Closing it twice, or on an exec that ended, changes\nnothing.\n\nAn exec still `starting` is started first. While your organization's sandboxes\nare disabled, that's refused with `sandboxes_disabled`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "sandbox-id",

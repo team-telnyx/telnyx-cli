@@ -15,9 +15,10 @@ import (
 )
 
 var alphanumericSenderIDsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Create a new alphanumeric sender ID associated with a messaging profile.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Create a new alphanumeric sender ID associated with a messaging profile.",
+	Description: "Create a new alphanumeric sender ID associated with a messaging profile.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "alphanumeric-sender-id",
@@ -42,9 +43,10 @@ var alphanumericSenderIDsCreate = cli.Command{
 }
 
 var alphanumericSenderIDsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve a specific alphanumeric sender ID.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve a specific alphanumeric sender ID.",
+	Description: "Retrieve a specific alphanumeric sender ID.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -57,9 +59,10 @@ var alphanumericSenderIDsRetrieve = cli.Command{
 }
 
 var alphanumericSenderIDsList = cli.Command{
-	Name:    "list",
-	Usage:   "List all alphanumeric sender IDs for the authenticated user.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "List all alphanumeric sender IDs for the authenticated user.",
+	Description: "List all alphanumeric sender IDs for the authenticated user.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "filter-messaging-profile-id",
@@ -88,9 +91,10 @@ var alphanumericSenderIDsList = cli.Command{
 }
 
 var alphanumericSenderIDsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Delete an alphanumeric sender ID and disassociate it from its messaging profile.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Delete an alphanumeric sender ID and disassociate it from its messaging profile.",
+	Description: "Delete an alphanumeric sender ID and disassociate it from its messaging profile.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

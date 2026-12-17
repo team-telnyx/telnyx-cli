@@ -35,6 +35,7 @@ func TestMobilePhoneNumbersUpdate(t *testing.T) {
 			"--cnam-listing", "{cnam_listing_details: cnam_listing_details, cnam_listing_enabled: false}",
 			"--connection-id", "connection_id",
 			"--customer-reference", "customer_reference",
+			"--hd-voice-enabled=true",
 			"--inbound", "{interception_app_id: interception_app_id}",
 			"--inbound-call-screening", "disabled",
 			"--noise-suppression=false",
@@ -64,6 +65,7 @@ func TestMobilePhoneNumbersUpdate(t *testing.T) {
 			"--cnam-listing.cnam-listing-enabled=false",
 			"--connection-id", "connection_id",
 			"--customer-reference", "customer_reference",
+			"--hd-voice-enabled=true",
 			"--inbound.interception-app-id", "interception_app_id",
 			"--inbound-call-screening", "disabled",
 			"--noise-suppression=false",
@@ -89,6 +91,7 @@ func TestMobilePhoneNumbersUpdate(t *testing.T) {
 			"  cnam_listing_enabled: false\n" +
 			"connection_id: connection_id\n" +
 			"customer_reference: customer_reference\n" +
+			"hd_voice_enabled: true\n" +
 			"inbound:\n" +
 			"  interception_app_id: interception_app_id\n" +
 			"inbound_call_screening: disabled\n" +
