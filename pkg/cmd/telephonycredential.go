@@ -16,9 +16,10 @@ import (
 )
 
 var telephonyCredentialsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new on-demand telephony credential for the specified connection. The\ncredential can then be used to generate access tokens for SIP or WebRTC clients.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new on-demand telephony credential for the specified connection. The\ncredential can then be used to generate access tokens for SIP or WebRTC clients.",
+	Description: "Creates a new on-demand telephony credential for the specified connection. The\ncredential can then be used to generate access tokens for SIP or WebRTC clients.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "connection-id",
@@ -46,9 +47,10 @@ var telephonyCredentialsCreate = cli.Command{
 }
 
 var telephonyCredentialsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Get the details of an existing On-demand Credential.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Get the details of an existing On-demand Credential.",
+	Description: "Get the details of an existing On-demand Credential.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -61,9 +63,10 @@ var telephonyCredentialsRetrieve = cli.Command{
 }
 
 var telephonyCredentialsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates the specified telephony credential and returns the updated credential.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the specified telephony credential and returns the updated credential.",
+	Description: "Updates the specified telephony credential and returns the updated credential.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -95,9 +98,10 @@ var telephonyCredentialsUpdate = cli.Command{
 }
 
 var telephonyCredentialsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of the on-demand telephony credentials on your account,\nwith support for filtering.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of the on-demand telephony credentials on your account,\nwith support for filtering.",
+	Description: "Returns a paginated list of the on-demand telephony credentials on your account,\nwith support for filtering.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -150,9 +154,10 @@ var telephonyCredentialsList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var telephonyCredentialsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently deletes the specified telephony credential, revoking any access it\nprovided.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently deletes the specified telephony credential, revoking any access it\nprovided.",
+	Description: "Permanently deletes the specified telephony credential, revoking any access it\nprovided.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -165,9 +170,10 @@ var telephonyCredentialsDelete = cli.Command{
 }
 
 var telephonyCredentialsCreateToken = cli.Command{
-	Name:    "create-token",
-	Usage:   "Create an Access Token (JWT) for the credential.",
-	Suggest: true,
+	Name:        "create-token",
+	Usage:       "Create an Access Token (JWT) for the credential.",
+	Description: "Create an Access Token (JWT) for the credential.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -184,9 +190,10 @@ var telephonyCredentialsCreateToken = cli.Command{
 }
 
 var telephonyCredentialsRetrieveTokenMaterial = cli.Command{
-	Name:    "retrieve-token-material",
-	Usage:   "Returns the material a server needs to mint login tokens for the credential\nlocally, with no request per token: `kid`, `tel_token` and `signing_secret`. The\nsame material is in the response of `POST /telephony_credentials`. Treat it like\nthe SIP password.",
-	Suggest: true,
+	Name:        "retrieve-token-material",
+	Usage:       "Returns the material a server needs to mint login tokens for the credential\nlocally, with no request per token: `kid`, `tel_token` and `signing_secret`. The\nsame material is in the response of `POST /telephony_credentials`. Treat it like\nthe SIP password.",
+	Description: "Returns the material a server needs to mint login tokens for the credential\nlocally, with no request per token: `kid`, `tel_token` and `signing_secret`. The\nsame material is in the response of `POST /telephony_credentials`. Treat it like\nthe SIP password.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

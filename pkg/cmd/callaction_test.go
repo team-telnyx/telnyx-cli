@@ -539,8 +539,10 @@ func TestCallsActionsGatherUsingAI(t *testing.T) {
 			"--language", "en",
 			"--message-history", "{content: 'Hello, what''s your name?', role: assistant}",
 			"--message-history", "{content: 'Hello, I''m John.', role: user}",
+			"--pronunciation-dict-id", "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 			"--send-message-history-updates=true",
 			"--send-partial-results=true",
+			"--timeout-millis", "10000",
 			"--transcription", "{api_key_ref: api_key_ref, language: language, model: distil-whisper/distil-large-v2}",
 			"--user-response-timeout-ms", "5000",
 			"--voice", "Telnyx.KokoroTTS.af",
@@ -573,8 +575,10 @@ func TestCallsActionsGatherUsingAI(t *testing.T) {
 			"--message-history.role", "assistant",
 			"--message-history.content", "Hello, I'm John.",
 			"--message-history.role", "user",
+			"--pronunciation-dict-id", "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
 			"--send-message-history-updates=true",
 			"--send-partial-results=true",
+			"--timeout-millis", "10000",
 			"--transcription.api-key-ref", "api_key_ref",
 			"--transcription.language", "language",
 			"--transcription.model", "distil-whisper/distil-large-v2",
@@ -614,8 +618,10 @@ func TestCallsActionsGatherUsingAI(t *testing.T) {
 			"    role: assistant\n" +
 			"  - content: Hello, I'm John.\n" +
 			"    role: user\n" +
+			"pronunciation_dict_id: 182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e\n" +
 			"send_message_history_updates: true\n" +
 			"send_partial_results: true\n" +
+			"timeout_millis: 10000\n" +
 			"transcription:\n" +
 			"  api_key_ref: api_key_ref\n" +
 			"  language: language\n" +
@@ -1767,7 +1773,7 @@ func TestCallsActionsStartRecording(t *testing.T) {
 			"--timeout-secs", "0",
 			"--transcription=true",
 			"--transcription-engine", "B",
-			"--transcription-language", "en",
+			"--transcription-language", "en-US",
 			"--transcription-max-speaker-count", "4",
 			"--transcription-min-speaker-count", "4",
 			"--transcription-profanity-filter=true",
@@ -1793,7 +1799,7 @@ func TestCallsActionsStartRecording(t *testing.T) {
 			"timeout_secs: 0\n" +
 			"transcription: true\n" +
 			"transcription_engine: B\n" +
-			"transcription_language: en\n" +
+			"transcription_language: en-US\n" +
 			"transcription_max_speaker_count: 4\n" +
 			"transcription_min_speaker_count: 4\n" +
 			"transcription_profanity_filter: true\n" +
@@ -2296,7 +2302,7 @@ func TestCallsActionsTransfer(t *testing.T) {
 			"--call-control-id", "call_control_id",
 			"--to", "+18005550100 or sip:username@sip.telnyx.com;secure=srtp",
 			"--answering-machine-detection", "detect",
-			"--answering-machine-detection-config", "{after_greeting_silence_millis: 1000, beep_detection_profile: freq_only, beep_max_frequency_hz: 2000, beep_min_frequency_hz: 550, beep_min_tone_duration_millis: 300, beep_spectral_confirmation: true, beep_spectral_min_purity: 0.8, beep_spectral_reject_fax_cng: true, beep_spectral_window_millis: 100, between_words_silence_millis: 1000, greeting_duration_millis: 1000, greeting_silence_duration_millis: 2000, greeting_total_analysis_time_millis: 50000, initial_silence_millis: 1000, maximum_number_of_words: 1000, maximum_word_length_millis: 2000, prompt_end_timeout_millis: 5000, silence_threshold: 512, total_analysis_time_millis: 5000}",
+			"--answering-machine-detection-config", "{after_greeting_silence_millis: 1000, beep_detection_profile: freq_only, beep_max_frequency_hz: 2000, beep_min_frequency_hz: 550, beep_min_tone_duration_millis: 300, beep_spectral_confirmation: true, beep_spectral_min_purity: 0.8, beep_spectral_reject_fax_cng: true, beep_spectral_window_millis: 100, between_words_silence_millis: 1000, greeting_duration_millis: 1000, greeting_silence_duration_millis: 2000, greeting_total_analysis_time_millis: 50000, initial_silence_millis: 1000, maximum_number_of_words: 1000, maximum_word_length_millis: 2000, prompt_end_timeout_millis: 30000, silence_threshold: 512, total_analysis_time_millis: 5000}",
 			"--audio-url", "http://www.example.com/sounds/greeting.wav",
 			"--client-state", "aGF2ZSBhIG5pY2UgZGF5ID1d",
 			"--command-id", "891510ac-f3e4-11e8-af5b-de00688a4901",
@@ -2322,7 +2328,6 @@ func TestCallsActionsTransfer(t *testing.T) {
 			"--record-timeout-secs", "100",
 			"--record-track", "outbound",
 			"--record-trim", "trim-silence",
-			"--route-to-mobile=true",
 			"--send-digits-on-answer", "wwww200",
 			"--sip-auth-password", "password",
 			"--sip-auth-username", "username",
@@ -2369,7 +2374,7 @@ func TestCallsActionsTransfer(t *testing.T) {
 			"--answering-machine-detection-config.initial-silence-millis", "1000",
 			"--answering-machine-detection-config.maximum-number-of-words", "1000",
 			"--answering-machine-detection-config.maximum-word-length-millis", "2000",
-			"--answering-machine-detection-config.prompt-end-timeout-millis", "5000",
+			"--answering-machine-detection-config.prompt-end-timeout-millis", "30000",
 			"--answering-machine-detection-config.silence-threshold", "512",
 			"--answering-machine-detection-config.total-analysis-time-millis", "5000",
 			"--audio-url", "http://www.example.com/sounds/greeting.wav",
@@ -2399,7 +2404,6 @@ func TestCallsActionsTransfer(t *testing.T) {
 			"--record-timeout-secs", "100",
 			"--record-track", "outbound",
 			"--record-trim", "trim-silence",
-			"--route-to-mobile=true",
 			"--send-digits-on-answer", "wwww200",
 			"--sip-auth-password", "password",
 			"--sip-auth-username", "username",
@@ -2444,7 +2448,7 @@ func TestCallsActionsTransfer(t *testing.T) {
 			"  initial_silence_millis: 1000\n" +
 			"  maximum_number_of_words: 1000\n" +
 			"  maximum_word_length_millis: 2000\n" +
-			"  prompt_end_timeout_millis: 5000\n" +
+			"  prompt_end_timeout_millis: 30000\n" +
 			"  silence_threshold: 512\n" +
 			"  total_analysis_time_millis: 5000\n" +
 			"audio_url: http://www.example.com/sounds/greeting.wav\n" +
@@ -2476,7 +2480,6 @@ func TestCallsActionsTransfer(t *testing.T) {
 			"record_timeout_secs: 100\n" +
 			"record_track: outbound\n" +
 			"record_trim: trim-silence\n" +
-			"route_to_mobile: true\n" +
 			"send_digits_on_answer: wwww200\n" +
 			"sip_auth_password: password\n" +
 			"sip_auth_username: username\n" +

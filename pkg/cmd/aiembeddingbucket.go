@@ -15,9 +15,10 @@ import (
 )
 
 var aiEmbeddingsBucketsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Get all embedded files for a given user bucket, including their processing\nstatus.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Get all embedded files for a given user bucket, including their processing\nstatus.",
+	Description: "Get all embedded files for a given user bucket, including their processing\nstatus.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "bucket-name",
@@ -32,6 +33,7 @@ var aiEmbeddingsBucketsRetrieve = cli.Command{
 var aiEmbeddingsBucketsList = cli.Command{
 	Name:            "list",
 	Usage:           "Returns the list of storage buckets that have been embedded for your account,\nfor use with similarity search.",
+	Description:     "Returns the list of storage buckets that have been embedded for your account,\nfor use with similarity search.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleAIEmbeddingsBucketsList,
@@ -39,9 +41,10 @@ var aiEmbeddingsBucketsList = cli.Command{
 }
 
 var aiEmbeddingsBucketsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes an entire bucket's embeddings and disables the bucket for AI-use,\nreturning it to normal storage pricing.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes an entire bucket's embeddings and disables the bucket for AI-use,\nreturning it to normal storage pricing.",
+	Description: "Deletes an entire bucket's embeddings and disables the bucket for AI-use,\nreturning it to normal storage pricing.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "bucket-name",

@@ -15,9 +15,10 @@ import (
 )
 
 var mobilePhoneNumbersRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve the details of a specific mobile phone number.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve the details of a specific mobile phone number.",
+	Description: "Retrieve the details of a specific mobile phone number.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -30,9 +31,10 @@ var mobilePhoneNumbersRetrieve = cli.Command{
 }
 
 var mobilePhoneNumbersUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Update the settings of a specific mobile phone number.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Update the settings of a specific mobile phone number.",
+	Description: "Update the settings of a specific mobile phone number.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -63,6 +65,11 @@ var mobilePhoneNumbersUpdate = requestflag.WithInnerFlags(cli.Command{
 		&requestflag.Flag[*string]{
 			Name:     "customer-reference",
 			BodyPath: "customer_reference",
+		},
+		&requestflag.Flag[bool]{
+			Name:     "hd-voice-enabled",
+			Usage:    "Enable or disable HD voice for the phone number.",
+			BodyPath: "hd_voice_enabled",
 		},
 		&requestflag.Flag[map[string]any]{
 			Name:     "inbound",
@@ -149,9 +156,10 @@ var mobilePhoneNumbersUpdate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var mobilePhoneNumbersList = cli.Command{
-	Name:    "list",
-	Usage:   "Retrieve a paginated list of mobile phone numbers on your account.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Retrieve a paginated list of mobile phone numbers on your account.",
+	Description: "Retrieve a paginated list of mobile phone numbers on your account.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",

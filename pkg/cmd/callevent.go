@@ -15,9 +15,10 @@ import (
 )
 
 var callEventsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Filters call events by given filter parameters. Events are ordered by\n`occurred_at`. If filter for `leg_id` or `application_session_id` is not\npresent, it only filters events from the last 24 hours.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Filters call events by given filter parameters. Events are ordered by\n`occurred_at`. If filter for `leg_id` or `application_session_id` is not\npresent, it only filters events from the last 24 hours.",
+	Description: "Filters call events by given filter parameters. Events are ordered by\n`occurred_at`. If filter for `leg_id` or `application_session_id` is not\npresent, it only filters events from the last 24 hours.\n\n**Note**: Only one `filter[occurred_at]` can be passed.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",

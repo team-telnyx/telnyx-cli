@@ -15,9 +15,10 @@ import (
 )
 
 var portingOrdersActionRequirementsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns a list of action requirements for a specific porting order.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a list of action requirements for a specific porting order.",
+	Description: "Returns a list of action requirements for a specific porting order.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "porting-order-id",
@@ -82,9 +83,10 @@ var portingOrdersActionRequirementsList = requestflag.WithInnerFlags(cli.Command
 })
 
 var portingOrdersActionRequirementsInitiate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "initiate",
-	Usage:   "Initiates a specific action requirement for a porting order.",
-	Suggest: true,
+	Name:        "initiate",
+	Usage:       "Initiates a specific action requirement for a porting order.",
+	Description: "Initiates a specific action requirement for a porting order.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "porting-order-id",

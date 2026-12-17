@@ -15,9 +15,10 @@ import (
 )
 
 var emailIPPoolsIPsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Add a dedicated IP to the pool with an optional routing weight. An IP can belong\nto one pool; to move an IP that is already in a pool, use\n`PATCH /email/dedicated_ips/{id}` with `pool_id`.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Add a dedicated IP to the pool with an optional routing weight. An IP can belong\nto one pool; to move an IP that is already in a pool, use\n`PATCH /email/dedicated_ips/{id}` with `pool_id`.",
+	Description: "Add a dedicated IP to the pool with an optional routing weight. An IP can belong\nto one pool; to move an IP that is already in a pool, use\n`PATCH /email/dedicated_ips/{id}` with `pool_id`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -41,9 +42,10 @@ var emailIPPoolsIPsCreate = cli.Command{
 }
 
 var emailIPPoolsIPsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Remove the dedicated IP from the pool. The IP is kept but carries no mail until\nadded to a pool again. Removing the last IP requires `force=true` and\n`drain=true`.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Remove the dedicated IP from the pool. The IP is kept but carries no mail until\nadded to a pool again. Removing the last IP requires `force=true` and\n`drain=true`.",
+	Description: "Remove the dedicated IP from the pool. The IP is kept but carries no mail until\nadded to a pool again. Removing the last IP requires `force=true` and\n`drain=true`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

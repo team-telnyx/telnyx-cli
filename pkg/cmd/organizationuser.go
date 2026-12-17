@@ -15,9 +15,10 @@ import (
 )
 
 var organizationsUsersRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details of a user in your organization, optionally including the\ngroups the user belongs to.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details of a user in your organization, optionally including the\ngroups the user belongs to.",
+	Description: "Returns the details of a user in your organization, optionally including the\ngroups the user belongs to.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -36,9 +37,10 @@ var organizationsUsersRetrieve = cli.Command{
 }
 
 var organizationsUsersList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns a list of the users in your organization.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a list of the users in your organization.",
+	Description: "Returns a list of the users in your organization.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "filter-email",
@@ -78,9 +80,10 @@ var organizationsUsersList = cli.Command{
 }
 
 var organizationsUsersGetGroupsReport = cli.Command{
-	Name:    "get-groups-report",
-	Usage:   "Returns a report of all users in your organization with their group memberships.\nThis endpoint returns all users without pagination and always includes group\ninformation. The report can be retrieved in JSON or CSV format by sending\nspecific content-type headers.",
-	Suggest: true,
+	Name:        "get-groups-report",
+	Usage:       "Returns a report of all users in your organization with their group memberships.\nThis endpoint returns all users without pagination and always includes group\ninformation. The report can be retrieved in JSON or CSV format by sending\nspecific content-type headers.",
+	Description: "Returns a report of all users in your organization with their group memberships.\nThis endpoint returns all users without pagination and always includes group\ninformation. The report can be retrieved in JSON or CSV format by sending\nspecific content-type headers.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:       "accept",

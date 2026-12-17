@@ -15,9 +15,10 @@ import (
 )
 
 var phoneNumberBlocksJobsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the status and details of the phone-number-block background job\nidentified by `id`.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the status and details of the phone-number-block background job\nidentified by `id`.",
+	Description: "Returns the status and details of the phone-number-block background job\nidentified by `id`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -30,9 +31,10 @@ var phoneNumberBlocksJobsRetrieve = cli.Command{
 }
 
 var phoneNumberBlocksJobsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns background jobs that operate on phone-number blocks. Results can be\nfiltered by job type and status, sorted by creation time, and include pagination\nmetadata.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns background jobs that operate on phone-number blocks. Results can be\nfiltered by job type and status, sorted by creation time, and include pagination\nmetadata.",
+	Description: "Returns background jobs that operate on phone-number blocks. Results can be\nfiltered by job type and status, sorted by creation time, and include pagination\nmetadata.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -75,9 +77,10 @@ var phoneNumberBlocksJobsList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var phoneNumberBlocksJobsDeletePhoneNumberBlock = cli.Command{
-	Name:    "delete-phone-number-block",
-	Usage:   "Creates a new background job to delete all the phone numbers associated with the\ngiven block. We will only consider the phone number block as deleted after all\nphone numbers associated with it are removed, so multiple executions of this job\nmay be necessary in case some of the phone numbers present errors during the\ndeletion process.",
-	Suggest: true,
+	Name:        "delete-phone-number-block",
+	Usage:       "Creates a new background job to delete all the phone numbers associated with the\ngiven block. We will only consider the phone number block as deleted after all\nphone numbers associated with it are removed, so multiple executions of this job\nmay be necessary in case some of the phone numbers present errors during the\ndeletion process.",
+	Description: "Creates a new background job to delete all the phone numbers associated with the\ngiven block. We will only consider the phone number block as deleted after all\nphone numbers associated with it are removed, so multiple executions of this job\nmay be necessary in case some of the phone numbers present errors during the\ndeletion process.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "phone-number-block-id",

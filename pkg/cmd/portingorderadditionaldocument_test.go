@@ -17,8 +17,8 @@ func TestPortingOrdersAdditionalDocumentsCreate(t *testing.T) {
 			"--api-key", "string",
 			"porting-orders:additional-documents", "create",
 			"--id", "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-			"--additional-document", "{document_id: 22771a52-c43a-4539-80db-9dd9ec36e237, document_type: loa}",
-			"--additional-document", "{document_id: d91474e6-4ebc-4ec1-b379-c596eeb405d6, document_type: invoice}",
+			"--additional-document", "{document_id: 40bc547a-7f96-4cd5-926a-da4842671e88, document_type: invoice}",
+			"--additional-document", "{document_id: c1a2b3d4-0000-4000-8000-000000000001, document_type: loa}",
 		)
 	})
 
@@ -32,10 +32,10 @@ func TestPortingOrdersAdditionalDocumentsCreate(t *testing.T) {
 			"--api-key", "string",
 			"porting-orders:additional-documents", "create",
 			"--id", "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-			"--additional-document.document-id", "22771a52-c43a-4539-80db-9dd9ec36e237",
-			"--additional-document.document-type", "loa",
-			"--additional-document.document-id", "d91474e6-4ebc-4ec1-b379-c596eeb405d6",
+			"--additional-document.document-id", "40bc547a-7f96-4cd5-926a-da4842671e88",
 			"--additional-document.document-type", "invoice",
+			"--additional-document.document-id", "c1a2b3d4-0000-4000-8000-000000000001",
+			"--additional-document.document-type", "loa",
 		)
 	})
 
@@ -43,10 +43,10 @@ func TestPortingOrdersAdditionalDocumentsCreate(t *testing.T) {
 		// Test piping YAML data over stdin
 		pipeData := []byte("" +
 			"additional_documents:\n" +
-			"  - document_id: 22771a52-c43a-4539-80db-9dd9ec36e237\n" +
-			"    document_type: loa\n" +
-			"  - document_id: d91474e6-4ebc-4ec1-b379-c596eeb405d6\n" +
-			"    document_type: invoice\n")
+			"  - document_id: 40bc547a-7f96-4cd5-926a-da4842671e88\n" +
+			"    document_type: invoice\n" +
+			"  - document_id: c1a2b3d4-0000-4000-8000-000000000001\n" +
+			"    document_type: loa\n")
 		mocktest.TestRunMockTestWithPipeAndFlags(
 			t, pipeData,
 			"--api-key", "string",

@@ -37,6 +37,7 @@ func TestMessagesRcsSend(t *testing.T) {
 			"--mms-fallback", "{from: '+13125551234', media_urls: [string], subject: Test Message, text: Hello world!}",
 			"--sms-fallback", "{from: '+13125551234', text: Hello world!}",
 			"--type", "RCS",
+			"--webhook-failover-url", "webhook_failover_url",
 			"--webhook-url", "webhook_url",
 			"--idempotency-key", "8e03978e-40d5-43e8-bc93-6894a57f9326",
 		)
@@ -65,6 +66,7 @@ func TestMessagesRcsSend(t *testing.T) {
 			"--sms-fallback.from", "+13125551234",
 			"--sms-fallback.text", "Hello world!",
 			"--type", "RCS",
+			"--webhook-failover-url", "webhook_failover_url",
 			"--webhook-url", "webhook_url",
 			"--idempotency-key", "8e03978e-40d5-43e8-bc93-6894a57f9326",
 		)
@@ -205,6 +207,7 @@ func TestMessagesRcsSend(t *testing.T) {
 			"  from: '+13125551234'\n" +
 			"  text: Hello world!\n" +
 			"type: RCS\n" +
+			"webhook_failover_url: webhook_failover_url\n" +
 			"webhook_url: webhook_url\n")
 		mocktest.TestRunMockTestWithPipeAndFlags(
 			t, pipeData,

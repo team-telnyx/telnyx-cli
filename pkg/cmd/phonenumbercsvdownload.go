@@ -15,9 +15,10 @@ import (
 )
 
 var phoneNumbersCsvDownloadsCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Starts generation of a CSV export for phone numbers matching the supplied\nfilters. The `csv_format` parameter selects the output format, and the response\ncontains the resulting download record.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Starts generation of a CSV export for phone numbers matching the supplied\nfilters. The `csv_format` parameter selects the output format, and the response\ncontains the resulting download record.",
+	Description: "Starts generation of a CSV export for phone numbers matching the supplied\nfilters. The `csv_format` parameter selects the output format, and the response\ncontains the resulting download record.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "csv-format",
@@ -95,9 +96,10 @@ var phoneNumbersCsvDownloadsCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var phoneNumbersCsvDownloadsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the current status and download details for the CSV export identified by\n`id`.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the current status and download details for the CSV export identified by\n`id`.",
+	Description: "Returns the current status and download details for the CSV export identified by\n`id`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -110,9 +112,10 @@ var phoneNumbersCsvDownloadsRetrieve = cli.Command{
 }
 
 var phoneNumbersCsvDownloadsList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns CSV export jobs created for account phone numbers, including each\nexport's current status and pagination metadata.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns CSV export jobs created for account phone numbers, including each\nexport's current status and pagination metadata.",
+	Description: "Returns CSV export jobs created for account phone numbers, including each\nexport's current status and pagination metadata.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",

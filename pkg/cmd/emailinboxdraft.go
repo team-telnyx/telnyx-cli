@@ -15,9 +15,10 @@ import (
 )
 
 var emailInboxesDraftsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates an unsent draft in the inbox. Every field is optional — a draft is a\nwork-in-progress and may be saved incomplete. Send-time requirements (sender,\nsubject, at least one recipient) are enforced when the draft is sent, not when\nit is created.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates an unsent draft in the inbox. Every field is optional — a draft is a\nwork-in-progress and may be saved incomplete. Send-time requirements (sender,\nsubject, at least one recipient) are enforced when the draft is sent, not when\nit is created.",
+	Description: "Creates an unsent draft in the inbox. Every field is optional — a draft is a\nwork-in-progress and may be saved incomplete. Send-time requirements (sender,\nsubject, at least one recipient) are enforced when the draft is sent, not when\nit is created.\n\nDrafts are unbillable and emit no Email Detail Records until they are sent.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "inbox-id",
@@ -96,9 +97,10 @@ var emailInboxesDraftsCreate = cli.Command{
 }
 
 var emailInboxesDraftsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns a single draft. Drafts that have been sent remain retrievable, so the\nexact content that was sent stays auditable.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns a single draft. Drafts that have been sent remain retrievable, so the\nexact content that was sent stays auditable.",
+	Description: "Returns a single draft. Drafts that have been sent remain retrievable, so the\nexact content that was sent stays auditable.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "inbox-id",
@@ -116,9 +118,10 @@ var emailInboxesDraftsRetrieve = cli.Command{
 }
 
 var emailInboxesDraftsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates the supplied fields on a draft. `account_id` and `inbox_id` are\nserver-owned and ignored if present in the body, so a draft can never be moved\nbetween accounts or inboxes.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the supplied fields on a draft. `account_id` and `inbox_id` are\nserver-owned and ignored if present in the body, so a draft can never be moved\nbetween accounts or inboxes.",
+	Description: "Updates the supplied fields on a draft. `account_id` and `inbox_id` are\nserver-owned and ignored if present in the body, so a draft can never be moved\nbetween accounts or inboxes.\n\nA draft that is being sent or has already been sent is immutable and returns 422\n— modifying it would race with delivery or rewrite the record of what was\nactually sent.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "inbox-id",
@@ -202,9 +205,10 @@ var emailInboxesDraftsUpdate = cli.Command{
 }
 
 var emailInboxesDraftsList = cli.Command{
-	Name:    "list",
-	Usage:   "Lists drafts newest first using stable cursor pagination. All access is scoped\nto the authenticated account and the given inbox.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists drafts newest first using stable cursor pagination. All access is scoped\nto the authenticated account and the given inbox.",
+	Description: "Lists drafts newest first using stable cursor pagination. All access is scoped\nto the authenticated account and the given inbox.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "inbox-id",
@@ -237,9 +241,10 @@ var emailInboxesDraftsList = cli.Command{
 }
 
 var emailInboxesDraftsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently deletes an unsent draft. Drafts that are being sent or have been\nsent cannot be deleted; sent drafts are retained for audit.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently deletes an unsent draft. Drafts that are being sent or have been\nsent cannot be deleted; sent drafts are retained for audit.",
+	Description: "Permanently deletes an unsent draft. Drafts that are being sent or have been\nsent cannot be deleted; sent drafts are retained for audit.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "inbox-id",
@@ -257,9 +262,10 @@ var emailInboxesDraftsDelete = cli.Command{
 }
 
 var emailInboxesDraftsPatch = cli.Command{
-	Name:    "patch",
-	Usage:   "Identical to `PUT`; both apply a partial update to the supplied fields.",
-	Suggest: true,
+	Name:        "patch",
+	Usage:       "Identical to `PUT`; both apply a partial update to the supplied fields.",
+	Description: "Identical to `PUT`; both apply a partial update to the supplied fields.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "inbox-id",
@@ -343,9 +349,10 @@ var emailInboxesDraftsPatch = cli.Command{
 }
 
 var emailInboxesDraftsSend = cli.Command{
-	Name:    "send",
-	Usage:   "Sends the draft through the standard send pipeline — the same domain resolution,\nsuppression, reputation, daily-quota, persistence and Detail Record behaviour as\n`POST /v2/email_messages`. The response body is the created email message.",
-	Suggest: true,
+	Name:        "send",
+	Usage:       "Sends the draft through the standard send pipeline — the same domain resolution,\nsuppression, reputation, daily-quota, persistence and Detail Record behaviour as\n`POST /v2/email_messages`. The response body is the created email message.",
+	Description: "Sends the draft through the standard send pipeline — the same domain resolution,\nsuppression, reputation, daily-quota, persistence and Detail Record behaviour as\n`POST /v2/email_messages`. The response body is the created email message.\n\nIf the draft has no explicit `from_email`, the inbox address is used.\n\nThe draft is marked `sent` only after the send is accepted; a send rejected for\nsuppression, quota or reputation leaves the draft editable so it can be fixed\nand retried. A draft that is already `sent` returns 422 rather than sending\ntwice.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "inbox-id",

@@ -15,9 +15,10 @@ import (
 )
 
 var computeFuncsExportCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Configures the external OTLP endpoint a function's runtime and/or invocation\nlogs are pushed to as they happen. This operation is a **full replace, not a\npatch**: `endpoint`, `headers`, `runtime_export_enabled`, and\n`invocation_export_enabled` are all required on every call — omitting any of\nthem is a 422, not \"keep the current value\". Headers are encrypted at rest and\nnever returned in any response.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Configures the external OTLP endpoint a function's runtime and/or invocation\nlogs are pushed to as they happen. This operation is a **full replace, not a\npatch**: `endpoint`, `headers`, `runtime_export_enabled`, and\n`invocation_export_enabled` are all required on every call — omitting any of\nthem is a 422, not \"keep the current value\". Headers are encrypted at rest and\nnever returned in any response.",
+	Description: "Configures the external OTLP endpoint a function's runtime and/or invocation\nlogs are pushed to as they happen. This operation is a **full replace, not a\npatch**: `endpoint`, `headers`, `runtime_export_enabled`, and\n`invocation_export_enabled` are all required on every call — omitting any of\nthem is a 422, not \"keep the current value\". Headers are encrypted at rest and\nnever returned in any response.\n\nThe endpoint must be an HTTPS URL. When export is configured, new log records\nare converted to OTLP log records and delivered continuously; export never\nbypasses platform log storage, and delivery retries with a bounded policy while\nthe destination is unreachable. Only logs generated after configuration are\nexported — there is no historical replay.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -54,9 +55,10 @@ var computeFuncsExportCreate = cli.Command{
 }
 
 var computeFuncsExportList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns the function's configured log export destination and which log types are\nexported. Headers are never returned. Returns 404 (error code 10005) when no\ndestination is configured for the function.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns the function's configured log export destination and which log types are\nexported. Headers are never returned. Returns 404 (error code 10005) when no\ndestination is configured for the function.",
+	Description: "Returns the function's configured log export destination and which log types are\nexported. Headers are never returned. Returns 404 (error code 10005) when no\ndestination is configured for the function.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -69,9 +71,10 @@ var computeFuncsExportList = cli.Command{
 }
 
 var computeFuncsExportDeleteAll = cli.Command{
-	Name:    "delete-all",
-	Usage:   "Stops exporting a function's logs and removes its destination configuration.\nIdempotent: deleting when nothing is configured succeeds.",
-	Suggest: true,
+	Name:        "delete-all",
+	Usage:       "Stops exporting a function's logs and removes its destination configuration.\nIdempotent: deleting when nothing is configured succeeds.",
+	Description: "Stops exporting a function's logs and removes its destination configuration.\nIdempotent: deleting when nothing is configured succeeds.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

@@ -15,9 +15,10 @@ import (
 )
 
 var phoneNumbersActionsChangeBundleStatus = cli.Command{
-	Name:    "change-bundle-status",
-	Usage:   "Adds the specified phone number to a bundle or removes it from a bundle\naccording to the requested status change. The response contains the phone number\nwith its updated bundle state.",
-	Suggest: true,
+	Name:        "change-bundle-status",
+	Usage:       "Adds the specified phone number to a bundle or removes it from a bundle\naccording to the requested status change. The response contains the phone number\nwith its updated bundle state.",
+	Description: "Adds the specified phone number to a bundle or removes it from a bundle\naccording to the requested status change. The response contains the phone number\nwith its updated bundle state.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -36,9 +37,10 @@ var phoneNumbersActionsChangeBundleStatus = cli.Command{
 }
 
 var phoneNumbersActionsEnableEmergency = cli.Command{
-	Name:    "enable-emergency",
-	Usage:   "Associates emergency-service settings with the specified phone number. The\noperation returns the updated phone-number configuration when completed\nimmediately or an accepted state when processing continues asynchronously.",
-	Suggest: true,
+	Name:        "enable-emergency",
+	Usage:       "Associates emergency-service settings with the specified phone number. The\noperation returns the updated phone-number configuration when completed\nimmediately or an accepted state when processing continues asynchronously.",
+	Description: "Associates emergency-service settings with the specified phone number. The\noperation returns the updated phone-number configuration when completed\nimmediately or an accepted state when processing continues asynchronously.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -63,9 +65,10 @@ var phoneNumbersActionsEnableEmergency = cli.Command{
 }
 
 var phoneNumbersActionsVerifyOwnership = cli.Command{
-	Name:    "verify-ownership",
-	Usage:   "Verifies ownership of the provided phone numbers and returns a mapping of\nnumbers to their IDs, plus a list of numbers not found in the account.",
-	Suggest: true,
+	Name:        "verify-ownership",
+	Usage:       "Verifies ownership of the provided phone numbers and returns a mapping of\nnumbers to their IDs, plus a list of numbers not found in the account.",
+	Description: "Verifies ownership of the provided phone numbers and returns a mapping of\nnumbers to their IDs, plus a list of numbers not found in the account.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[[]string]{
 			Name:     "phone-number",

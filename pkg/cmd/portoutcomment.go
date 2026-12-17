@@ -15,9 +15,10 @@ import (
 )
 
 var portoutsCommentsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a comment on the specified port-out request and returns the created\ncomment.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a comment on the specified port-out request and returns the created\ncomment.",
+	Description: "Creates a comment on the specified port-out request and returns the created\ncomment.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -35,9 +36,10 @@ var portoutsCommentsCreate = cli.Command{
 }
 
 var portoutsCommentsList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns a list of comments for a portout request.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a list of comments for a portout request.",
+	Description: "Returns a list of comments for a portout request.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

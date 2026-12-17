@@ -15,9 +15,10 @@ import (
 )
 
 var payConnectorsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Create a generic payment connector in the authenticated organization. The name\nmust be unique in that organization. Authentication supplies ownership; do not\nsend user_id or organization_id. Config is encrypted at rest; passwords and\ntokens are omitted from responses. This operation stores configuration and does\nnot initiate a payment. See the\n[processor contract](/docs/voice/programmable-voice/pay#request-sent-to-the-payment-processor).",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Create a generic payment connector in the authenticated organization. The name\nmust be unique in that organization. Authentication supplies ownership; do not\nsend user_id or organization_id. Config is encrypted at rest; passwords and\ntokens are omitted from responses. This operation stores configuration and does\nnot initiate a payment. See the\n[processor contract](/docs/voice/programmable-voice/pay#request-sent-to-the-payment-processor).",
+	Description: "Create a generic payment connector in the authenticated organization. The name\nmust be unique in that organization. Authentication supplies ownership; do not\nsend user_id or organization_id. Config is encrypted at rest; passwords and\ntokens are omitted from responses. This operation stores configuration and does\nnot initiate a payment. See the\n[processor contract](/docs/voice/programmable-voice/pay#request-sent-to-the-payment-processor).",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:     "config",
@@ -49,9 +50,10 @@ var payConnectorsCreate = cli.Command{
 }
 
 var payConnectorsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve a connector by name within the authenticated organization. Password and\ntoken are omitted. A missing name or a connector owned by another organization\nreturns 404.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve a connector by name within the authenticated organization. Password and\ntoken are omitted. A missing name or a connector owned by another organization\nreturns 404.",
+	Description: "Retrieve a connector by name within the authenticated organization. Password and\ntoken are omitted. A missing name or a connector owned by another organization\nreturns 404.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "name",
@@ -64,9 +66,10 @@ var payConnectorsRetrieve = cli.Command{
 }
 
 var payConnectorsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Update a generic connector by name in the authenticated organization. Both test\nand live connectors can be updated through the API. Omitted fields remain\nunchanged. Supplying config replaces the entire config; it does not merge keys.\nInclude endpoint_url and the credentials required for the selected auth_type on\nevery config replacement. Omitting config preserves existing credentials,\nallowing a mode-only update. The path name cannot be renamed. Public updates use\nPATCH.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Update a generic connector by name in the authenticated organization. Both test\nand live connectors can be updated through the API. Omitted fields remain\nunchanged. Supplying config replaces the entire config; it does not merge keys.\nInclude endpoint_url and the credentials required for the selected auth_type on\nevery config replacement. Omitting config preserves existing credentials,\nallowing a mode-only update. The path name cannot be renamed. Public updates use\nPATCH.",
+	Description: "Update a generic connector by name in the authenticated organization. Both test\nand live connectors can be updated through the API. Omitted fields remain\nunchanged. Supplying config replaces the entire config; it does not merge keys.\nInclude endpoint_url and the credentials required for the selected auth_type on\nevery config replacement. Omitting config preserves existing credentials,\nallowing a mode-only update. The path name cannot be renamed. Public updates use\nPATCH.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "name",
@@ -94,9 +97,10 @@ var payConnectorsUpdate = cli.Command{
 }
 
 var payConnectorsList = cli.Command{
-	Name:    "list",
-	Usage:   "List connectors belonging to the authenticated organization, including\nconnectors created by other users in that organization. Set filter[type]=generic\nto restrict results to the type covered here. Results default to newest\ncreated_at first. Use meta.end_cursor as page[after] for the next page, or\nmeta.start_cursor as page[before] for the preceding page. Omit both cursors for\nthe first page; if both are supplied, page[after] takes precedence. Responses\nomit passwords and tokens.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "List connectors belonging to the authenticated organization, including\nconnectors created by other users in that organization. Set filter[type]=generic\nto restrict results to the type covered here. Results default to newest\ncreated_at first. Use meta.end_cursor as page[after] for the next page, or\nmeta.start_cursor as page[before] for the preceding page. Omit both cursors for\nthe first page; if both are supplied, page[after] takes precedence. Responses\nomit passwords and tokens.",
+	Description: "List connectors belonging to the authenticated organization, including\nconnectors created by other users in that organization. Set filter[type]=generic\nto restrict results to the type covered here. Results default to newest\ncreated_at first. Use meta.end_cursor as page[after] for the next page, or\nmeta.start_cursor as page[before] for the preceding page. Omit both cursors for\nthe first page; if both are supplied, page[after] takes precedence. Responses\nomit passwords and tokens.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "filter-created-at-eq",
@@ -195,9 +199,10 @@ var payConnectorsList = cli.Command{
 }
 
 var payConnectorsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Delete a connector by name in the authenticated organization. Both test and live\nconnectors can be deleted. Returns no response body on success; a missing name\nor a connector in another organization returns 404.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Delete a connector by name in the authenticated organization. Both test and live\nconnectors can be deleted. Returns no response body on success; a missing name\nor a connector in another organization returns 404.",
+	Description: "Delete a connector by name in the authenticated organization. Both test and live\nconnectors can be deleted. Returns no response body on success; a missing name\nor a connector in another organization returns 404.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "name",

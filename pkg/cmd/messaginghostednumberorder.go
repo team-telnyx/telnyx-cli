@@ -15,9 +15,10 @@ import (
 )
 
 var messagingHostedNumberOrdersCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates an order to enable Telnyx messaging on phone numbers whose voice service\nremains with another carrier.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates an order to enable Telnyx messaging on phone numbers whose voice service\nremains with another carrier.",
+	Description: "Creates an order to enable Telnyx messaging on phone numbers whose voice service\nremains with another carrier.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "messaging-profile-id",
@@ -35,9 +36,10 @@ var messagingHostedNumberOrdersCreate = cli.Command{
 }
 
 var messagingHostedNumberOrdersRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the current state, phone numbers, and required actions for the specified\nhosted-messaging order.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the current state, phone numbers, and required actions for the specified\nhosted-messaging order.",
+	Description: "Returns the current state, phone numbers, and required actions for the specified\nhosted-messaging order.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -50,9 +52,10 @@ var messagingHostedNumberOrdersRetrieve = cli.Command{
 }
 
 var messagingHostedNumberOrdersList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns hosted-messaging orders for the authenticated account. Apply the\ndocumented filters and pagination parameters to narrow the result set.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns hosted-messaging orders for the authenticated account. Apply the\ndocumented filters and pagination parameters to narrow the result set.",
+	Description: "Returns hosted-messaging orders for the authenticated account. Apply the\ndocumented filters and pagination parameters to narrow the result set.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",
@@ -72,9 +75,10 @@ var messagingHostedNumberOrdersList = cli.Command{
 }
 
 var messagingHostedNumberOrdersDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Delete a messaging hosted number order and all associated phone numbers.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Delete a messaging hosted number order and all associated phone numbers.",
+	Description: "Delete a messaging hosted number order and all associated phone numbers.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -87,9 +91,10 @@ var messagingHostedNumberOrdersDelete = cli.Command{
 }
 
 var messagingHostedNumberOrdersCheckEligibility = cli.Command{
-	Name:    "check-eligibility",
-	Usage:   "Checks whether the supplied phone numbers are eligible for hosted messaging\nbefore an order is created.",
-	Suggest: true,
+	Name:        "check-eligibility",
+	Usage:       "Checks whether the supplied phone numbers are eligible for hosted messaging\nbefore an order is created.",
+	Description: "Checks whether the supplied phone numbers are eligible for hosted messaging\nbefore an order is created.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[[]string]{
 			Name:     "phone-number",
@@ -103,9 +108,10 @@ var messagingHostedNumberOrdersCheckEligibility = cli.Command{
 }
 
 var messagingHostedNumberOrdersCreateVerificationCodes = cli.Command{
-	Name:    "create-verification-codes",
-	Usage:   "Create verification codes to validate numbers of the hosted order. The\nverification codes will be sent to the numbers of the hosted order.",
-	Suggest: true,
+	Name:        "create-verification-codes",
+	Usage:       "Create verification codes to validate numbers of the hosted order. The\nverification codes will be sent to the numbers of the hosted order.",
+	Description: "Create verification codes to validate numbers of the hosted order. The\nverification codes will be sent to the numbers of the hosted order.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -129,9 +135,10 @@ var messagingHostedNumberOrdersCreateVerificationCodes = cli.Command{
 }
 
 var messagingHostedNumberOrdersValidateCodes = requestflag.WithInnerFlags(cli.Command{
-	Name:    "validate-codes",
-	Usage:   "Validate the verification codes sent to the numbers of the hosted order. The\nverification codes must be created in the verification codes endpoint.",
-	Suggest: true,
+	Name:        "validate-codes",
+	Usage:       "Validate the verification codes sent to the numbers of the hosted order. The\nverification codes must be created in the verification codes endpoint.",
+	Description: "Validate the verification codes sent to the numbers of the hosted order. The\nverification codes must be created in the verification codes endpoint.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

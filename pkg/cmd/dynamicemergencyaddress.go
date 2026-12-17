@@ -15,9 +15,10 @@ import (
 )
 
 var dynamicEmergencyAddressesCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a dynamic emergency address, the validated physical location used when\nprovisioning dynamic emergency endpoints.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a dynamic emergency address, the validated physical location used when\nprovisioning dynamic emergency endpoints.",
+	Description: "Creates a dynamic emergency address, the validated physical location used when\nprovisioning dynamic emergency endpoints.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "administrative-area",
@@ -76,9 +77,10 @@ var dynamicEmergencyAddressesCreate = cli.Command{
 }
 
 var dynamicEmergencyAddressesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the dynamic emergency address based on the ID provided",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the dynamic emergency address based on the ID provided",
+	Description: "Returns the dynamic emergency address based on the ID provided",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -91,9 +93,10 @@ var dynamicEmergencyAddressesRetrieve = cli.Command{
 }
 
 var dynamicEmergencyAddressesList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns the dynamic emergency addresses according to filters",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns the dynamic emergency addresses according to filters",
+	Description: "Returns the dynamic emergency addresses according to filters\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -131,9 +134,10 @@ var dynamicEmergencyAddressesList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var dynamicEmergencyAddressesDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes the dynamic emergency address based on the ID provided",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes the dynamic emergency address based on the ID provided",
+	Description: "Deletes the dynamic emergency address based on the ID provided",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

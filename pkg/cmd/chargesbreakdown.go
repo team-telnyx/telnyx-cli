@@ -15,9 +15,10 @@ import (
 )
 
 var chargesBreakdownRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve a detailed breakdown of monthly charges for phone numbers in a\nspecified date range. The date range cannot exceed 31 days.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve a detailed breakdown of monthly charges for phone numbers in a\nspecified date range. The date range cannot exceed 31 days.",
+	Description: "Retrieve a detailed breakdown of monthly charges for phone numbers in a\nspecified date range. The date range cannot exceed 31 days.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[any]{
 			Name:      "start-date",

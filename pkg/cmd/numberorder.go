@@ -15,9 +15,10 @@ import (
 )
 
 var numberOrdersCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Creates an order to purchase the specified phone numbers and returns the created\norder. Track fulfillment through the order's status.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates an order to purchase the specified phone numbers and returns the created\norder. Track fulfillment through the order's status.",
+	Description: "Creates an order to purchase the specified phone numbers and returns the created\norder. Track fulfillment through the order's status.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "billing-group-id",
@@ -67,9 +68,10 @@ var numberOrdersCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var numberOrdersRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details of an existing phone number order, including its status and\nthe numbers included.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details of an existing phone number order, including its status and\nthe numbers included.",
+	Description: "Returns the details of an existing phone number order, including its status and\nthe numbers included.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "number-order-id",
@@ -82,9 +84,10 @@ var numberOrdersRetrieve = cli.Command{
 }
 
 var numberOrdersUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Updates an existing phone number order, for example to satisfy regulatory\nrequirements attached to the order, and returns the updated order.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates an existing phone number order, for example to satisfy regulatory\nrequirements attached to the order, and returns the updated order.",
+	Description: "Updates an existing phone number order, for example to satisfy regulatory\nrequirements attached to the order, and returns the updated order.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "number-order-id",
@@ -119,9 +122,10 @@ var numberOrdersUpdate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var numberOrdersList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of your phone number orders, with support for\nfiltering.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of your phone number orders, with support for\nfiltering.",
+	Description: "Returns a paginated list of your phone number orders, with support for\nfiltering.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",

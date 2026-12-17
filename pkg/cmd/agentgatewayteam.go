@@ -15,9 +15,10 @@ import (
 )
 
 var agentGatewaysTeamsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a team on the instance. A team is a model list, a budget, and rate\nlimits that its keys share. Names need not be unique; the `id` identifies the\nteam. The instance must be `ready`; otherwise the request answers `409`.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a team on the instance. A team is a model list, a budget, and rate\nlimits that its keys share. Names need not be unique; the `id` identifies the\nteam. The instance must be `ready`; otherwise the request answers `409`.",
+	Description: "Creates a team on the instance. A team is a model list, a budget, and rate\nlimits that its keys share. Names need not be unique; the `id` identifies the\nteam. The instance must be `ready`; otherwise the request answers `409`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "instance-id",
@@ -61,9 +62,10 @@ var agentGatewaysTeamsCreate = cli.Command{
 }
 
 var agentGatewaysTeamsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Changes a team's settings. A field left out stays as it is, and `null` clears\nit. `models: []` lifts the model restriction. Setting `blocked` to `true` makes\nthe instance refuse every key in the team with `401`. The instance must be\n`ready`; otherwise the request answers `409`.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Changes a team's settings. A field left out stays as it is, and `null` clears\nit. `models: []` lifts the model restriction. Setting `blocked` to `true` makes\nthe instance refuse every key in the team with `401`. The instance must be\n`ready`; otherwise the request answers `409`.",
+	Description: "Changes a team's settings. A field left out stays as it is, and `null` clears\nit. `models: []` lifts the model restriction. Setting `blocked` to `true` makes\nthe instance refuse every key in the team with `401`. The instance must be\n`ready`; otherwise the request answers `409`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "instance-id",
@@ -116,9 +118,10 @@ var agentGatewaysTeamsUpdate = cli.Command{
 }
 
 var agentGatewaysTeamsList = cli.Command{
-	Name:    "list",
-	Usage:   "Lists the instance's teams. The instance must be `ready`; otherwise the request\nanswers `409`.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists the instance's teams. The instance must be `ready`; otherwise the request\nanswers `409`.",
+	Description: "Lists the instance's teams. The instance must be `ready`; otherwise the request\nanswers `409`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "instance-id",
@@ -131,9 +134,10 @@ var agentGatewaysTeamsList = cli.Command{
 }
 
 var agentGatewaysTeamsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes a team that has no keys and returns it. A team that still has keys\nanswers `409`; delete or move its keys first. The instance must be `ready`;\notherwise the request answers `409`.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes a team that has no keys and returns it. A team that still has keys\nanswers `409`; delete or move its keys first. The instance must be `ready`;\notherwise the request answers `409`.",
+	Description: "Deletes a team that has no keys and returns it. A team that still has keys\nanswers `409`; delete or move its keys first. The instance must be `ready`;\notherwise the request answers `409`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "instance-id",

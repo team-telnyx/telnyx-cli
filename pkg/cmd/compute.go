@@ -15,9 +15,10 @@ import (
 )
 
 var computeRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve one account-scoped Stateful Actor type. owner_function_id identifies\nthe function that owns and ships the actor class; other functions may reference\nthe same actor type through actor bindings.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve one account-scoped Stateful Actor type. owner_function_id identifies\nthe function that owns and ships the actor class; other functions may reference\nthe same actor type through actor bindings.",
+	Description: "Retrieve one account-scoped Stateful Actor type. owner_function_id identifies\nthe function that owns and ships the actor class; other functions may reference\nthe same actor type through actor bindings.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

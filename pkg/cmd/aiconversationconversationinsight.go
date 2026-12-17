@@ -15,9 +15,10 @@ import (
 )
 
 var aiConversationsConversationInsightsRetrieveAggregates = requestflag.WithInnerFlags(cli.Command{
-	Name:    "retrieve-aggregates",
-	Usage:   "Aggregate conversation insights by specified fields",
-	Suggest: true,
+	Name:        "retrieve-aggregates",
+	Usage:       "Aggregate conversation insights by specified fields",
+	Description: "Aggregate conversation insights by specified fields",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "created-at",

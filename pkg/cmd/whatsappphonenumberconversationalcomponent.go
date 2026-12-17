@@ -15,9 +15,10 @@ import (
 )
 
 var whatsappPhoneNumbersConversationalComponentsList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns the conversational components configured for the specified WhatsApp\nphone number.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns the conversational components configured for the specified WhatsApp\nphone number.",
+	Description: "Returns the conversational components configured for the specified WhatsApp\nphone number.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "phone-number",
@@ -30,9 +31,10 @@ var whatsappPhoneNumbersConversationalComponentsList = cli.Command{
 }
 
 var whatsappPhoneNumbersConversationalComponentsPatchAll = requestflag.WithInnerFlags(cli.Command{
-	Name:    "patch-all",
-	Usage:   "Updates the conversational components configured for the specified WhatsApp\nphone number.",
-	Suggest: true,
+	Name:        "patch-all",
+	Usage:       "Updates the conversational components configured for the specified WhatsApp\nphone number.",
+	Description: "Updates the conversational components configured for the specified WhatsApp\nphone number.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "phone-number",

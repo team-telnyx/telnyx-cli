@@ -15,9 +15,10 @@ import (
 )
 
 var wirelessBlocklistsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Create a Wireless Blocklist to prevent SIMs from connecting to certain networks.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Create a Wireless Blocklist to prevent SIMs from connecting to certain networks.",
+	Description: "Create a Wireless Blocklist to prevent SIMs from connecting to certain networks.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "name",
@@ -43,9 +44,10 @@ var wirelessBlocklistsCreate = cli.Command{
 }
 
 var wirelessBlocklistsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve information about a Wireless Blocklist.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve information about a Wireless Blocklist.",
+	Description: "Retrieve information about a Wireless Blocklist.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -58,9 +60,10 @@ var wirelessBlocklistsRetrieve = cli.Command{
 }
 
 var wirelessBlocklistsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates the specified wireless blocklist. The update is processed\nasynchronously, so the request is accepted and completes in the background.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the specified wireless blocklist. The update is processed\nasynchronously, so the request is accepted and completes in the background.",
+	Description: "Updates the specified wireless blocklist. The update is processed\nasynchronously, so the request is accepted and completes in the background.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -83,9 +86,10 @@ var wirelessBlocklistsUpdate = cli.Command{
 }
 
 var wirelessBlocklistsList = cli.Command{
-	Name:    "list",
-	Usage:   "Get all Wireless Blocklists belonging to the user.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Get all Wireless Blocklists belonging to the user.",
+	Description: "Get all Wireless Blocklists belonging to the user.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "filter-name",
@@ -119,9 +123,10 @@ var wirelessBlocklistsList = cli.Command{
 }
 
 var wirelessBlocklistsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently deletes the specified wireless blocklist from your account. The\nrequest returns `422` when the wireless blocklist is assigned to a SIM Card\nGroup.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently deletes the specified wireless blocklist from your account. The\nrequest returns `422` when the wireless blocklist is assigned to a SIM Card\nGroup.",
+	Description: "Permanently deletes the specified wireless blocklist from your account. The\nrequest returns `422` when the wireless blocklist is assigned to a SIM Card\nGroup.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

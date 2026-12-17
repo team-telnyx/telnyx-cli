@@ -15,9 +15,10 @@ import (
 )
 
 var emailInboxesMessagesActionsForward = cli.Command{
-	Name:    "forward",
-	Usage:   "Sends from the inbox address through the standard email send pipeline to\ncaller-supplied To, Cc, and Bcc recipients. `to` must contain at least one\nrecipient. Optional `text` and `html` are prepended to a forwarded-message block\ncontaining the original metadata and available body content. The subject is\nprefixed with `Fwd:` unless it already has that prefix.",
-	Suggest: true,
+	Name:        "forward",
+	Usage:       "Sends from the inbox address through the standard email send pipeline to\ncaller-supplied To, Cc, and Bcc recipients. `to` must contain at least one\nrecipient. Optional `text` and `html` are prepended to a forwarded-message block\ncontaining the original metadata and available body content. The subject is\nprefixed with `Fwd:` unless it already has that prefix.",
+	Description: "Sends from the inbox address through the standard email send pipeline to\ncaller-supplied To, Cc, and Bcc recipients. `to` must contain at least one\nrecipient. Optional `text` and `html` are prepended to a forwarded-message block\ncontaining the original metadata and available body content. The subject is\nprefixed with `Fwd:` unless it already has that prefix.\n\nThreading headers are derived from the original message: `In-Reply-To` is set to\nits RFC Message-ID, and `References` contains the original References values\nplus that Message-ID, de-duplicated and limited to the most recent 20 values.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "inbox-id",
@@ -61,9 +62,10 @@ var emailInboxesMessagesActionsForward = cli.Command{
 }
 
 var emailInboxesMessagesActionsReply = cli.Command{
-	Name:    "reply",
-	Usage:   "Sends from the inbox address through the standard email send pipeline. The\nrecipient is the original `Reply-To`, falling back to `From`; original Cc\nrecipients are not included. The subject is prefixed with `Re:` unless it\nalready has that prefix.",
-	Suggest: true,
+	Name:        "reply",
+	Usage:       "Sends from the inbox address through the standard email send pipeline. The\nrecipient is the original `Reply-To`, falling back to `From`; original Cc\nrecipients are not included. The subject is prefixed with `Re:` unless it\nalready has that prefix.",
+	Description: "Sends from the inbox address through the standard email send pipeline. The\nrecipient is the original `Reply-To`, falling back to `From`; original Cc\nrecipients are not included. The subject is prefixed with `Re:` unless it\nalready has that prefix.\n\nThreading headers are derived from the original message: `In-Reply-To` is set to\nits RFC Message-ID, and `References` contains the original References values\nplus that Message-ID, de-duplicated and limited to the most recent 20 values.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "inbox-id",
@@ -91,9 +93,10 @@ var emailInboxesMessagesActionsReply = cli.Command{
 }
 
 var emailInboxesMessagesActionsReplyAll = cli.Command{
-	Name:    "reply-all",
-	Usage:   "Sends from the inbox address through the standard email send pipeline. The To\nlist starts with the original `Reply-To` (or `From`) and includes original To\nrecipients; the Cc list includes original Cc recipients. The inbox address is\nexcluded, and recipients are de-duplicated case-insensitively across To and Cc.\nBcc is always empty. The subject is prefixed with `Re:` unless it already has\nthat prefix.",
-	Suggest: true,
+	Name:        "reply-all",
+	Usage:       "Sends from the inbox address through the standard email send pipeline. The To\nlist starts with the original `Reply-To` (or `From`) and includes original To\nrecipients; the Cc list includes original Cc recipients. The inbox address is\nexcluded, and recipients are de-duplicated case-insensitively across To and Cc.\nBcc is always empty. The subject is prefixed with `Re:` unless it already has\nthat prefix.",
+	Description: "Sends from the inbox address through the standard email send pipeline. The To\nlist starts with the original `Reply-To` (or `From`) and includes original To\nrecipients; the Cc list includes original Cc recipients. The inbox address is\nexcluded, and recipients are de-duplicated case-insensitively across To and Cc.\nBcc is always empty. The subject is prefixed with `Re:` unless it already has\nthat prefix.\n\nThreading headers are derived from the original message: `In-Reply-To` is set to\nits RFC Message-ID, and `References` contains the original References values\nplus that Message-ID, de-duplicated and limited to the most recent 20 values.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "inbox-id",

@@ -15,9 +15,10 @@ import (
 )
 
 var portabilityChecksRun = cli.Command{
-	Name:    "run",
-	Usage:   "Runs a portability check, returning the results immediately.",
-	Suggest: true,
+	Name:        "run",
+	Usage:       "Runs a portability check, returning the results immediately.",
+	Description: "Runs a portability check, returning the results immediately.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[[]string]{
 			Name:     "phone-number",

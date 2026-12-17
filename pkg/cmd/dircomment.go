@@ -15,9 +15,10 @@ import (
 )
 
 var dirCommentsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Post a customer comment on a DIR (for example, to respond to reviewer notes).\nSend only `content` (1–5000 chars) and an optional `parent_comment_id`; the\nserver sets the comment type, visibility, and author automatically. The\nenterprise is resolved server-side from the DIR id.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Post a customer comment on a DIR (for example, to respond to reviewer notes).\nSend only `content` (1–5000 chars) and an optional `parent_comment_id`; the\nserver sets the comment type, visibility, and author automatically. The\nenterprise is resolved server-side from the DIR id.",
+	Description: "Post a customer comment on a DIR (for example, to respond to reviewer notes).\nSend only `content` (1–5000 chars) and an optional `parent_comment_id`; the\nserver sets the comment type, visibility, and author automatically. The\nenterprise is resolved server-side from the DIR id.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "dir-id",
@@ -41,9 +42,10 @@ var dirCommentsCreate = cli.Command{
 }
 
 var dirCommentsList = cli.Command{
-	Name:    "list",
-	Usage:   "List the comments on a DIR. The enterprise is resolved server-side from the DIR\nid.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "List the comments on a DIR. The enterprise is resolved server-side from the DIR\nid.",
+	Description: "List the comments on a DIR. The enterprise is resolved server-side from the DIR\nid.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "dir-id",

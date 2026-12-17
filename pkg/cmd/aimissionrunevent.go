@@ -15,9 +15,10 @@ import (
 )
 
 var aiMissionsRunsEventsList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of events logged for the specified run, filterable by\nevent type, plan step, and agent, so you can reconstruct exactly what happened\nduring execution.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of events logged for the specified run, filterable by\nevent type, plan step, and agent, so you can reconstruct exactly what happened\nduring execution.",
+	Description: "Returns a paginated list of events logged for the specified run, filterable by\nevent type, plan step, and agent, so you can reconstruct exactly what happened\nduring execution.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "mission-id",
@@ -66,9 +67,10 @@ var aiMissionsRunsEventsList = cli.Command{
 }
 
 var aiMissionsRunsEventsGetEventDetails = cli.Command{
-	Name:    "get-event-details",
-	Usage:   "Returns the details of a single event logged for the specified run, including\nits type and payload.",
-	Suggest: true,
+	Name:        "get-event-details",
+	Usage:       "Returns the details of a single event logged for the specified run, including\nits type and payload.",
+	Description: "Returns the details of a single event logged for the specified run, including\nits type and payload.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "mission-id",
@@ -91,9 +93,10 @@ var aiMissionsRunsEventsGetEventDetails = cli.Command{
 }
 
 var aiMissionsRunsEventsLog = cli.Command{
-	Name:    "log",
-	Usage:   "Logs a new event against the specified run and returns the created event. Events\nform the run's audit trail and can reference a plan step or agent.",
-	Suggest: true,
+	Name:        "log",
+	Usage:       "Logs a new event against the specified run and returns the created event. Events\nform the run's audit trail and can reference a plan step or agent.",
+	Description: "Logs a new event against the specified run and returns the created event. Events\nform the run's audit trail and can reference a plan step or agent.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "mission-id",

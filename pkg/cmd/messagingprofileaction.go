@@ -15,9 +15,10 @@ import (
 )
 
 var messagingProfilesActionsRegenerateSecret = cli.Command{
-	Name:    "regenerate-secret",
-	Usage:   "Regenerate the v1 secret for a messaging profile.",
-	Suggest: true,
+	Name:        "regenerate-secret",
+	Usage:       "Regenerate the v1 secret for a messaging profile.",
+	Description: "Regenerate the v1 secret for a messaging profile.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

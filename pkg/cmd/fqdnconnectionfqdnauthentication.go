@@ -15,9 +15,10 @@ import (
 )
 
 var fqdnConnectionsFqdnAuthenticationList = cli.Command{
-	Name:    "list",
-	Usage:   "Retrieves the details of an existing FQDN authentication strategy for a specific\nFQDN connection.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Retrieves the details of an existing FQDN authentication strategy for a specific\nFQDN connection.",
+	Description: "Retrieves the details of an existing FQDN authentication strategy for a specific\nFQDN connection.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "fqdn-connection-id",
@@ -30,9 +31,10 @@ var fqdnConnectionsFqdnAuthenticationList = cli.Command{
 }
 
 var fqdnConnectionsFqdnAuthenticationPatchAll = cli.Command{
-	Name:    "patch-all",
-	Usage:   "Updates the FQDN authentication strategy for a specific FQDN connection.",
-	Suggest: true,
+	Name:        "patch-all",
+	Usage:       "Updates the FQDN authentication strategy for a specific FQDN connection.",
+	Description: "Updates the FQDN authentication strategy for a specific FQDN connection.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "fqdn-connection-id",

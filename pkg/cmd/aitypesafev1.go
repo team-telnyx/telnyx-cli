@@ -15,9 +15,10 @@ import (
 )
 
 var aiTypesafeV1Systemone = cli.Command{
-	Name:    "systemone",
-	Usage:   "Choose telnyx/decision-flash for the lowest cost and latency, or\ntelnyx/decision-pro for decisions that require long context, including inputs\nbeyond Jev’s 32k per-decision limit. Omitted model defaults to\ntelnyx/decision-flash.",
-	Suggest: true,
+	Name:        "systemone",
+	Usage:       "Choose telnyx/decision-flash for the lowest cost and latency, or\ntelnyx/decision-pro for decisions that require long context, including inputs\nbeyond Jev’s 32k per-decision limit. Omitted model defaults to\ntelnyx/decision-flash.",
+	Description: "Choose telnyx/decision-flash for the lowest cost and latency, or\ntelnyx/decision-pro for decisions that require long context, including inputs\nbeyond Jev’s 32k per-decision limit. Omitted model defaults to\ntelnyx/decision-flash.\n\nEvaluate shared context using named choice, noul (yes/no), and score questions.\nReturns TypeSafe System One-compatible answer shapes, the selected public model\nalias, and token usage. See the\n[decision model guide](https://developers.telnyx.com/docs/inference/decision-models)\nfor examples and compatibility limits.\n\nThe supported request subset requires instructions for every question, string\ndescriptions for criteria (or null for choice descriptions), 1–64 questions, and\n2–64 options for choice and score questions. The model field accepts only\ntelnyx/decision-flash or telnyx/decision-pro. Unsupported model values and\nunknown fields are rejected. The endpoint is synchronous and does not stream.\n\nUse the TypeSafe Python SDK with base_url set to\nhttps://api.telnyx.com/v2/ai/typesafe and a Telnyx API key. The SDK appends\n/v1/systemone; explicitly set model to a supported Telnyx alias because its own\ndefault model is not supported. Compatibility covers this operation and the\ndocumented request subset; it does not include TypeSafe model listing. Scores\ndescribe relative preference, not calibrated correctness.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:     "questions",

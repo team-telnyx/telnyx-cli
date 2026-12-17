@@ -15,9 +15,10 @@ import (
 )
 
 var verificationsByPhoneNumberList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of verifications associated with the specified phone\nnumber.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of verifications associated with the specified phone\nnumber.",
+	Description: "Returns a paginated list of verifications associated with the specified phone\nnumber.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "phone-number",

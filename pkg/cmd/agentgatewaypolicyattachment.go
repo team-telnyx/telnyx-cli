@@ -15,9 +15,10 @@ import (
 )
 
 var agentGatewaysPolicyAttachmentsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Applies a policy to every request, or to the requests for the models named. It\napplies from the next request on.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Applies a policy to every request, or to the requests for the models named. It\napplies from the next request on.",
+	Description: "Applies a policy to every request, or to the requests for the models named. It\napplies from the next request on.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "instance-id",
@@ -53,9 +54,10 @@ var agentGatewaysPolicyAttachmentsCreate = cli.Command{
 }
 
 var agentGatewaysPolicyAttachmentsList = cli.Command{
-	Name:    "list",
-	Usage:   "Lists where the instance applies each policy.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists where the instance applies each policy.",
+	Description: "Lists where the instance applies each policy.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "instance-id",
@@ -68,9 +70,10 @@ var agentGatewaysPolicyAttachmentsList = cli.Command{
 }
 
 var agentGatewaysPolicyAttachmentsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Removes an attachment and returns it as it was. The policy stays.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Removes an attachment and returns it as it was. The policy stays.",
+	Description: "Removes an attachment and returns it as it was. The policy stays.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "instance-id",

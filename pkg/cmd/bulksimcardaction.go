@@ -15,9 +15,10 @@ import (
 )
 
 var bulkSimCardActionsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "This API fetches information about a bulk SIM card action. A bulk SIM card\naction contains details about a collection of individual SIM card actions.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "This API fetches information about a bulk SIM card action. A bulk SIM card\naction contains details about a collection of individual SIM card actions.",
+	Description: "This API fetches information about a bulk SIM card action. A bulk SIM card\naction contains details about a collection of individual SIM card actions.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -30,9 +31,10 @@ var bulkSimCardActionsRetrieve = cli.Command{
 }
 
 var bulkSimCardActionsList = cli.Command{
-	Name:    "list",
-	Usage:   "This API lists a paginated collection of bulk SIM card actions. A bulk SIM card\naction contains details about a collection of individual SIM card actions.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "This API lists a paginated collection of bulk SIM card actions. A bulk SIM card\naction contains details about a collection of individual SIM card actions.",
+	Description: "This API lists a paginated collection of bulk SIM card actions. A bulk SIM card\naction contains details about a collection of individual SIM card actions.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "filter-action-type",

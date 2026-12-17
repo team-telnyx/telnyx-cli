@@ -16,6 +16,7 @@ import (
 var termsOfServiceBrandedCallingAgree = cli.Command{
 	Name:            "agree",
 	Usage:           "Records the authenticated user's agreement to the current Branded Calling ToS.\nNo body required. Idempotent - re-calling after agreement is a no-op and returns\nthe existing agreement.",
+	Description:     "Records the authenticated user's agreement to the current Branded Calling ToS.\nNo body required. Idempotent - re-calling after agreement is a no-op and returns\nthe existing agreement.\n\nThis is a prerequisite for activating Branded Calling on any enterprise\n(`POST /enterprises/{id}/branded_calling`); without an agreement, activation\nreturns `403`.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleTermsOfServiceBrandedCallingAgree,

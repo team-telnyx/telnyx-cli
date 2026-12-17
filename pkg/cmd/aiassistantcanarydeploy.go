@@ -15,9 +15,10 @@ import (
 )
 
 var aiAssistantsCanaryDeploysCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Endpoint to create a canary deploy configuration for an assistant.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Endpoint to create a canary deploy configuration for an assistant.",
+	Description: "Endpoint to create a canary deploy configuration for an assistant.\n\nCreates a new canary deploy configuration with multiple version IDs and their\ntraffic percentages for A/B testing or gradual rollouts of assistant versions.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "assistant-id",
@@ -50,9 +51,10 @@ var aiAssistantsCanaryDeploysCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var aiAssistantsCanaryDeploysRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Endpoint to get a canary deploy configuration for an assistant.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Endpoint to get a canary deploy configuration for an assistant.",
+	Description: "Endpoint to get a canary deploy configuration for an assistant.\n\nRetrieves the current canary deploy configuration with all version IDs and their\ntraffic percentages for the specified assistant.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "assistant-id",
@@ -65,9 +67,10 @@ var aiAssistantsCanaryDeploysRetrieve = cli.Command{
 }
 
 var aiAssistantsCanaryDeploysUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Endpoint to update a canary deploy configuration for an assistant.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Endpoint to update a canary deploy configuration for an assistant.",
+	Description: "Endpoint to update a canary deploy configuration for an assistant.\n\nUpdates the existing canary deploy configuration with new version IDs and\npercentages. All old versions and percentages are replaces by new ones from this\nrequest.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "assistant-id",
@@ -96,9 +99,10 @@ var aiAssistantsCanaryDeploysUpdate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var aiAssistantsCanaryDeploysDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Endpoint to delete a canary deploy configuration for an assistant.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Endpoint to delete a canary deploy configuration for an assistant.",
+	Description: "Endpoint to delete a canary deploy configuration for an assistant.\n\nRemoves all canary deploy configurations for the specified assistant.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "assistant-id",

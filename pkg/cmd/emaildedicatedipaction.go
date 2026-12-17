@@ -15,9 +15,10 @@ import (
 )
 
 var emailDedicatedIPsActionsCompleteWarmup = cli.Command{
-	Name:    "complete-warmup",
-	Usage:   "Manually complete the warm-up ramp (`warming_up` to `active`), bypassing the\nschedule. Use only for an IP already warmed elsewhere. Completion sets\n`warmup.progress` to `100`, clears `warmup.daily_cap`, and applies the\nramp-complete allowance to the current UTC day: `warmup.today.cap` becomes\n`100000000`, `warmup.today.granted` keeps the sends already released today, and\n`warmup.today.remaining` becomes `cap` minus `granted`. Once completion applies\nthis allowance, an exhausted stage allowance does not block the next eligible\nfirst-attempt send. The response reports these values. On an `active` IP,\n`warmup.progress` and `warmup.daily_cap` are informational: they can keep\nearlier values after a suspension is lifted and do not limit sending.",
-	Suggest: true,
+	Name:        "complete-warmup",
+	Usage:       "Manually complete the warm-up ramp (`warming_up` to `active`), bypassing the\nschedule. Use only for an IP already warmed elsewhere. Completion sets\n`warmup.progress` to `100`, clears `warmup.daily_cap`, and applies the\nramp-complete allowance to the current UTC day: `warmup.today.cap` becomes\n`100000000`, `warmup.today.granted` keeps the sends already released today, and\n`warmup.today.remaining` becomes `cap` minus `granted`. Once completion applies\nthis allowance, an exhausted stage allowance does not block the next eligible\nfirst-attempt send. The response reports these values. On an `active` IP,\n`warmup.progress` and `warmup.daily_cap` are informational: they can keep\nearlier values after a suspension is lifted and do not limit sending.",
+	Description: "Manually complete the warm-up ramp (`warming_up` to `active`), bypassing the\nschedule. Use only for an IP already warmed elsewhere. Completion sets\n`warmup.progress` to `100`, clears `warmup.daily_cap`, and applies the\nramp-complete allowance to the current UTC day: `warmup.today.cap` becomes\n`100000000`, `warmup.today.granted` keeps the sends already released today, and\n`warmup.today.remaining` becomes `cap` minus `granted`. Once completion applies\nthis allowance, an exhausted stage allowance does not block the next eligible\nfirst-attempt send. The response reports these values. On an `active` IP,\n`warmup.progress` and `warmup.daily_cap` are informational: they can keep\nearlier values after a suspension is lifted and do not limit sending.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -30,9 +31,10 @@ var emailDedicatedIPsActionsCompleteWarmup = cli.Command{
 }
 
 var emailDedicatedIPsActionsPauseWarmup = cli.Command{
-	Name:    "pause-warmup",
-	Usage:   "Pause the warm-up ramp at its current stage. While paused, the IP releases no\nfirst-attempt sends from hold and the ramp does not advance. Only a `warming_up`\nIP can be paused; pausing an already paused IP refreshes `paused_at`.",
-	Suggest: true,
+	Name:        "pause-warmup",
+	Usage:       "Pause the warm-up ramp at its current stage. While paused, the IP releases no\nfirst-attempt sends from hold and the ramp does not advance. Only a `warming_up`\nIP can be paused; pausing an already paused IP refreshes `paused_at`.",
+	Description: "Pause the warm-up ramp at its current stage. While paused, the IP releases no\nfirst-attempt sends from hold and the ramp does not advance. Only a `warming_up`\nIP can be paused; pausing an already paused IP refreshes `paused_at`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -45,9 +47,10 @@ var emailDedicatedIPsActionsPauseWarmup = cli.Command{
 }
 
 var emailDedicatedIPsActionsResumeWarmup = cli.Command{
-	Name:    "resume-warmup",
-	Usage:   "Resume a paused warm-up ramp from its held stage. Only a `warming_up` IP can be\nresumed; resuming a ramp that is not paused returns the IP unchanged.",
-	Suggest: true,
+	Name:        "resume-warmup",
+	Usage:       "Resume a paused warm-up ramp from its held stage. Only a `warming_up` IP can be\nresumed; resuming a ramp that is not paused returns the IP unchanged.",
+	Description: "Resume a paused warm-up ramp from its held stage. Only a `warming_up` IP can be\nresumed; resuming a ramp that is not paused returns the IP unchanged.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -60,9 +63,10 @@ var emailDedicatedIPsActionsResumeWarmup = cli.Command{
 }
 
 var emailDedicatedIPsActionsStartWarmup = cli.Command{
-	Name:    "start-warmup",
-	Usage:   "Start the warm-up ramp (`provisioning` to `warming_up`). The ramp never starts\nautomatically. Only a `provisioning` IP can be started; a `suspended` IP returns\n`409`. Starting does not check DNS: the IP carries mail only while\n`dns_confirmed_at` is set and the IP is in a pool that routes mail.",
-	Suggest: true,
+	Name:        "start-warmup",
+	Usage:       "Start the warm-up ramp (`provisioning` to `warming_up`). The ramp never starts\nautomatically. Only a `provisioning` IP can be started; a `suspended` IP returns\n`409`. Starting does not check DNS: the IP carries mail only while\n`dns_confirmed_at` is set and the IP is in a pool that routes mail.",
+	Description: "Start the warm-up ramp (`provisioning` to `warming_up`). The ramp never starts\nautomatically. Only a `provisioning` IP can be started; a `suspended` IP returns\n`409`. Starting does not check DNS: the IP carries mail only while\n`dns_confirmed_at` is set and the IP is in a pool that routes mail.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

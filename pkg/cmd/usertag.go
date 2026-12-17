@@ -15,9 +15,10 @@ import (
 )
 
 var userTagsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns the user tags defined on your account, with support for filtering. Tags\nhelp organize resources such as phone numbers.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns the user tags defined on your account, with support for filtering. Tags\nhelp organize resources such as phone numbers.",
+	Description: "Returns the user tags defined on your account, with support for filtering. Tags\nhelp organize resources such as phone numbers.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",

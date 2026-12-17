@@ -15,9 +15,10 @@ import (
 )
 
 var x402CreditAccountCreateQuote = cli.Command{
-	Name:    "create-quote",
-	Usage:   "Creates a payment quote for the specified USD amount. Returns payment details\nincluding the x402 payment requirements, network, and expiration time. The quote\nmust be settled before it expires.",
-	Suggest: true,
+	Name:        "create-quote",
+	Usage:       "Creates a payment quote for the specified USD amount. Returns payment details\nincluding the x402 payment requirements, network, and expiration time. The quote\nmust be settled before it expires.",
+	Description: "Creates a payment quote for the specified USD amount. Returns payment details\nincluding the x402 payment requirements, network, and expiration time. The quote\nmust be settled before it expires.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "amount-usd",
@@ -31,9 +32,10 @@ var x402CreditAccountCreateQuote = cli.Command{
 }
 
 var x402CreditAccountSettle = cli.Command{
-	Name:    "settle",
-	Usage:   "Settles an x402 payment using the quote ID and a signed payment authorization.\nThe payment signature can be provided via the `PAYMENT-SIGNATURE` header or the\n`payment_signature` body parameter. Settlement is idempotent — submitting the\nsame quote ID multiple times returns the existing transaction.",
-	Suggest: true,
+	Name:        "settle",
+	Usage:       "Settles an x402 payment using the quote ID and a signed payment authorization.\nThe payment signature can be provided via the `PAYMENT-SIGNATURE` header or the\n`payment_signature` body parameter. Settlement is idempotent — submitting the\nsame quote ID multiple times returns the existing transaction.",
+	Description: "Settles an x402 payment using the quote ID and a signed payment authorization.\nThe payment signature can be provided via the `PAYMENT-SIGNATURE` header or the\n`payment_signature` body parameter. Settlement is idempotent — submitting the\nsame quote ID multiple times returns the existing transaction.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "id",

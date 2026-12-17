@@ -15,9 +15,10 @@ import (
 )
 
 var sipRegistrationStatusList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns the live SIP registration status for a Telnyx endpoint: whether it is\ncurrently registered, when the current registration expires, and the last\nresponse Telnyx received from the registrar.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns the live SIP registration status for a Telnyx endpoint: whether it is\ncurrently registered, when the current registration expires, and the last\nresponse Telnyx received from the registrar.",
+	Description: "Returns the live SIP registration status for a Telnyx endpoint: whether it is\ncurrently registered, when the current registration expires, and the last\nresponse Telnyx received from the registrar.\n\nThe endpoint supports three credential types, selected with the\n`credential_type` query parameter. Each type is keyed by a different identifier:\n\n| `credential_type`           | Keyed by        | Use case                                                                   |\n| --------------------------- | --------------- | -------------------------------------------------------------------------- |\n| `uac_external_credential`   | `connection_id` | A UAC (SIP attach) connection that registers to an external PBX.           |\n| `telephony_credential`      | `username`      | An ephemeral, one-time-use telephony credential.                           |\n| `sip_credential_connection` | `username`      | A traditional SIP credential connection that registers directly to Telnyx. |\n\nThe authenticated account is taken from your API key; you can only read the\nregistration status of connections and credentials your account owns.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "credential-type",

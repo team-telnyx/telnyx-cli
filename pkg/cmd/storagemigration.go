@@ -15,9 +15,10 @@ import (
 )
 
 var storageMigrationsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Initiate a migration of data from an external provider into Telnyx Cloud\nStorage. Currently, only S3 is supported.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Initiate a migration of data from an external provider into Telnyx Cloud\nStorage. Currently, only S3 is supported.",
+	Description: "Initiate a migration of data from an external provider into Telnyx Cloud\nStorage. Currently, only S3 is supported.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "source-id",
@@ -48,9 +49,10 @@ var storageMigrationsCreate = cli.Command{
 }
 
 var storageMigrationsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve the details and status of a specific storage migration.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve the details and status of a specific storage migration.",
+	Description: "Retrieve the details and status of a specific storage migration.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -65,6 +67,7 @@ var storageMigrationsRetrieve = cli.Command{
 var storageMigrationsList = cli.Command{
 	Name:            "list",
 	Usage:           "Retrieve a list of the storage migrations on your account.",
+	Description:     "Retrieve a list of the storage migrations on your account.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleStorageMigrationsList,

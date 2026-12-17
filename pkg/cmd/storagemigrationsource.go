@@ -15,9 +15,10 @@ import (
 )
 
 var storageMigrationSourcesCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Create a source from which data can be migrated from.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Create a source from which data can be migrated from.",
+	Description: "Create a source from which data can be migrated from.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "bucket-name",
@@ -60,9 +61,10 @@ var storageMigrationSourcesCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var storageMigrationSourcesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve the details of a specific migration source.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve the details of a specific migration source.",
+	Description: "Retrieve the details of a specific migration source.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -77,6 +79,7 @@ var storageMigrationSourcesRetrieve = cli.Command{
 var storageMigrationSourcesList = cli.Command{
 	Name:            "list",
 	Usage:           "List the migration sources configured on your account. A migration source is an\nexternal storage bucket from which data can be migrated into Telnyx Cloud\nStorage.",
+	Description:     "List the migration sources configured on your account. A migration source is an\nexternal storage bucket from which data can be migrated into Telnyx Cloud\nStorage.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleStorageMigrationSourcesList,
@@ -84,9 +87,10 @@ var storageMigrationSourcesList = cli.Command{
 }
 
 var storageMigrationSourcesDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Delete a migration source configuration.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Delete a migration source configuration.",
+	Description: "Delete a migration source configuration.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

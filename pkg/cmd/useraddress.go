@@ -15,9 +15,10 @@ import (
 )
 
 var userAddressesCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new user address from the provided details and returns the created\naddress.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new user address from the provided details and returns the created\naddress.",
+	Description: "Creates a new user address from the provided details and returns the created\naddress.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "business-name",
@@ -102,9 +103,10 @@ var userAddressesCreate = cli.Command{
 }
 
 var userAddressesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieves the details of an existing user address.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieves the details of an existing user address.",
+	Description: "Retrieves the details of an existing user address.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -117,9 +119,10 @@ var userAddressesRetrieve = cli.Command{
 }
 
 var userAddressesList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of your user addresses, with support for filtering and\nsorting.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of your user addresses, with support for filtering and\nsorting.",
+	Description: "Returns a paginated list of your user addresses, with support for filtering and\nsorting.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",

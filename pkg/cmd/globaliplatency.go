@@ -15,9 +15,10 @@ import (
 )
 
 var globalIPLatencyRetrieve = requestflag.WithInnerFlags(cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve latency metrics measured for your Global IPs.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve latency metrics measured for your Global IPs.",
+	Description: "Retrieve latency metrics measured for your Global IPs.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",

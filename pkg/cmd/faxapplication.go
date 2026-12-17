@@ -15,9 +15,10 @@ import (
 )
 
 var faxApplicationsCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new Fax Application based on the parameters sent in the request. The\napplication name and webhook URL are required. Once created, you can assign\nphone numbers to your application using the `/phone_numbers` endpoint.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new Fax Application based on the parameters sent in the request. The\napplication name and webhook URL are required. Once created, you can assign\nphone numbers to your application using the `/phone_numbers` endpoint.",
+	Description: "Creates a new Fax Application based on the parameters sent in the request. The\napplication name and webhook URL are required. Once created, you can assign\nphone numbers to your application using the `/phone_numbers` endpoint.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "application-name",
@@ -105,9 +106,10 @@ var faxApplicationsCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var faxApplicationsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Return the details of an existing Fax Application inside the 'data' attribute of\nthe response.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Return the details of an existing Fax Application inside the 'data' attribute of\nthe response.",
+	Description: "Return the details of an existing Fax Application inside the 'data' attribute of\nthe response.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -120,9 +122,10 @@ var faxApplicationsRetrieve = cli.Command{
 }
 
 var faxApplicationsUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Updates settings of an existing Fax Application based on the parameters of the\nrequest.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates settings of an existing Fax Application based on the parameters of the\nrequest.",
+	Description: "Updates settings of an existing Fax Application based on the parameters of the\nrequest.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -220,9 +223,10 @@ var faxApplicationsUpdate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var faxApplicationsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "This endpoint returns a list of your Fax Applications inside the 'data'\nattribute of the response. You can adjust which applications are listed by using\nfilters. Fax Applications are used to configure how you send and receive faxes\nusing the Programmable Fax API with Telnyx.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "This endpoint returns a list of your Fax Applications inside the 'data'\nattribute of the response. You can adjust which applications are listed by using\nfilters. Fax Applications are used to configure how you send and receive faxes\nusing the Programmable Fax API with Telnyx.",
+	Description: "This endpoint returns a list of your Fax Applications inside the 'data'\nattribute of the response. You can adjust which applications are listed by using\nfilters. Fax Applications are used to configure how you send and receive faxes\nusing the Programmable Fax API with Telnyx.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -266,9 +270,10 @@ var faxApplicationsList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var faxApplicationsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently deletes a Fax Application. Deletion may be prevented if the\napplication is in use by phone numbers.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently deletes a Fax Application. Deletion may be prevented if the\napplication is in use by phone numbers.",
+	Description: "Permanently deletes a Fax Application. Deletion may be prevented if the\napplication is in use by phone numbers.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

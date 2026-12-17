@@ -15,9 +15,10 @@ import (
 )
 
 var globalIPsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Requests creation of a new Global IP, a static IP address announced from the\nTelnyx network. Provisioning is asynchronous, so the request is accepted and the\nGlobal IP becomes available once provisioning completes.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Requests creation of a new Global IP, a static IP address announced from the\nTelnyx network. Provisioning is asynchronous, so the request is accepted and the\nGlobal IP becomes available once provisioning completes.",
+	Description: "Requests creation of a new Global IP, a static IP address announced from the\nTelnyx network. Provisioning is asynchronous, so the request is accepted and the\nGlobal IP becomes available once provisioning completes.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "description",
@@ -40,9 +41,10 @@ var globalIPsCreate = cli.Command{
 }
 
 var globalIPsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details of a single Global IP, including its address and current\nconfiguration.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details of a single Global IP, including its address and current\nconfiguration.",
+	Description: "Returns the details of a single Global IP, including its address and current\nconfiguration.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -55,9 +57,10 @@ var globalIPsRetrieve = cli.Command{
 }
 
 var globalIPsList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of the Global IPs on your account, including each IP's\naddress and configuration.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of the Global IPs on your account, including each IP's\naddress and configuration.",
+	Description: "Returns a paginated list of the Global IPs on your account, including each IP's\naddress and configuration.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",
@@ -77,9 +80,10 @@ var globalIPsList = cli.Command{
 }
 
 var globalIPsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes the specified Global IP and releases its address back to Telnyx.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes the specified Global IP and releases its address back to Telnyx.",
+	Description: "Deletes the specified Global IP and releases its address back to Telnyx.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

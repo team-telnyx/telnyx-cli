@@ -15,9 +15,10 @@ import (
 )
 
 var aiConversationsInsightsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new insight template defining an analysis to run over conversations,\nand returns the created template.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new insight template defining an analysis to run over conversations,\nand returns the created template.",
+	Description: "Creates a new insight template defining an analysis to run over conversations,\nand returns the created template.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "instructions",
@@ -49,9 +50,10 @@ var aiConversationsInsightsCreate = cli.Command{
 }
 
 var aiConversationsInsightsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details of a single insight template by its ID, including its\nconfiguration.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details of a single insight template by its ID, including its\nconfiguration.",
+	Description: "Returns the details of a single insight template by its ID, including its\nconfiguration.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "insight-id",
@@ -65,9 +67,10 @@ var aiConversationsInsightsRetrieve = cli.Command{
 }
 
 var aiConversationsInsightsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates the specified insight template and returns the updated template.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the specified insight template and returns the updated template.",
+	Description: "Updates the specified insight template and returns the updated template.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "insight-id",
@@ -97,9 +100,10 @@ var aiConversationsInsightsUpdate = cli.Command{
 }
 
 var aiConversationsInsightsList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of your insight templates. Insight templates define\nanalyses that run over AI conversations to extract structured findings.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of your insight templates. Insight templates define\nanalyses that run over AI conversations to extract structured findings.",
+	Description: "Returns a paginated list of your insight templates. Insight templates define\nanalyses that run over AI conversations to extract structured findings.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",
@@ -119,9 +123,10 @@ var aiConversationsInsightsList = cli.Command{
 }
 
 var aiConversationsInsightsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently deletes the specified insight template by its ID.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently deletes the specified insight template by its ID.",
+	Description: "Permanently deletes the specified insight template by its ID.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "insight-id",

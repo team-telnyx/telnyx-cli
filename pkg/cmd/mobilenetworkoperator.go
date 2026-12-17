@@ -15,9 +15,10 @@ import (
 )
 
 var mobileNetworkOperatorsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Telnyx has a set of GSM mobile operators partners that are available through our\nmobile network roaming. This resource is entirely managed by Telnyx and may\nchange over time. That means that this resource won't allow any write operations\nfor it. Still, it's available so it can be used as a support resource that can\nbe related to other resources or become a configuration option.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Telnyx has a set of GSM mobile operators partners that are available through our\nmobile network roaming. This resource is entirely managed by Telnyx and may\nchange over time. That means that this resource won't allow any write operations\nfor it. Still, it's available so it can be used as a support resource that can\nbe related to other resources or become a configuration option.",
+	Description: "Telnyx has a set of GSM mobile operators partners that are available through our\nmobile network roaming. This resource is entirely managed by Telnyx and may\nchange over time. That means that this resource won't allow any write operations\nfor it. Still, it's available so it can be used as a support resource that can\nbe related to other resources or become a configuration option.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",

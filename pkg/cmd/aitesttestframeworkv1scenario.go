@@ -16,9 +16,10 @@ import (
 )
 
 var aiTestsTestFrameworkV1ScenariosCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates an evaluator scenario in your organization.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates an evaluator scenario in your organization.",
+	Description: "Creates an evaluator scenario in your organization.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "name",
@@ -69,9 +70,10 @@ var aiTestsTestFrameworkV1ScenariosCreate = cli.Command{
 }
 
 var aiTestsTestFrameworkV1ScenariosRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the specified evaluator scenario with full detail.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the specified evaluator scenario with full detail.",
+	Description: "Returns the specified evaluator scenario with full detail.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "id",
@@ -84,9 +86,10 @@ var aiTestsTestFrameworkV1ScenariosRetrieve = cli.Command{
 }
 
 var aiTestsTestFrameworkV1ScenariosUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates the specified evaluator scenario.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the specified evaluator scenario.",
+	Description: "Updates the specified evaluator scenario.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "id",
@@ -159,9 +162,10 @@ var aiTestsTestFrameworkV1ScenariosUpdate = cli.Command{
 }
 
 var aiTestsTestFrameworkV1ScenariosList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of evaluator scenarios in your organization, optionally\nfiltered by test agent or tags.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of evaluator scenarios in your organization, optionally\nfiltered by test agent or tags.",
+	Description: "Returns a paginated list of evaluator scenarios in your organization, optionally\nfiltered by test agent or tags.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "agent-id",
@@ -196,9 +200,10 @@ var aiTestsTestFrameworkV1ScenariosList = cli.Command{
 }
 
 var aiTestsTestFrameworkV1ScenariosDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes the specified evaluator scenario.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes the specified evaluator scenario.",
+	Description: "Deletes the specified evaluator scenario.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "id",
@@ -211,9 +216,10 @@ var aiTestsTestFrameworkV1ScenariosDelete = cli.Command{
 }
 
 var aiTestsTestFrameworkV1ScenariosGenerateBg = cli.Command{
-	Name:    "generate-bg",
-	Usage:   "Starts background generation of evaluator scenarios for a test agent. Returns a\nprogress ID to poll with the generate-scenarios-progress endpoint.",
-	Suggest: true,
+	Name:        "generate-bg",
+	Usage:       "Starts background generation of evaluator scenarios for a test agent. Returns a\nprogress ID to poll with the generate-scenarios-progress endpoint.",
+	Description: "Starts background generation of evaluator scenarios for a test agent. Returns a\nprogress ID to poll with the generate-scenarios-progress endpoint.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:     "num-scenarios",
@@ -274,9 +280,10 @@ var aiTestsTestFrameworkV1ScenariosGenerateBg = cli.Command{
 }
 
 var aiTestsTestFrameworkV1ScenariosRetrieveExportScenarios = cli.Command{
-	Name:    "retrieve-export-scenarios",
-	Usage:   "Exports the selected evaluator scenarios as a CSV or XLSX file download.",
-	Suggest: true,
+	Name:        "retrieve-export-scenarios",
+	Usage:       "Exports the selected evaluator scenarios as a CSV or XLSX file download.",
+	Description: "Exports the selected evaluator scenarios as a CSV or XLSX file download.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "export-type",
@@ -306,9 +313,10 @@ var aiTestsTestFrameworkV1ScenariosRetrieveExportScenarios = cli.Command{
 }
 
 var aiTestsTestFrameworkV1ScenariosRetrieveGenerateProgress = cli.Command{
-	Name:    "retrieve-generate-progress",
-	Usage:   "Returns the status of a background scenario-generation job started with the\ngenerate-evaluator-scenarios endpoint.",
-	Suggest: true,
+	Name:        "retrieve-generate-progress",
+	Usage:       "Returns the status of a background scenario-generation job started with the\ngenerate-evaluator-scenarios endpoint.",
+	Description: "Returns the status of a background scenario-generation job started with the\ngenerate-evaluator-scenarios endpoint.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "progress-id",
@@ -322,9 +330,10 @@ var aiTestsTestFrameworkV1ScenariosRetrieveGenerateProgress = cli.Command{
 }
 
 var aiTestsTestFrameworkV1ScenariosRetrieveScenarioAgentProgress = cli.Command{
-	Name:    "retrieve-scenario-agent-progress",
-	Usage:   "Returns the status of an improve-scenarios session started with the\nimprove-evaluator-scenarios endpoint.",
-	Suggest: true,
+	Name:        "retrieve-scenario-agent-progress",
+	Usage:       "Returns the status of an improve-scenarios session started with the\nimprove-evaluator-scenarios endpoint.",
+	Description: "Returns the status of an improve-scenarios session started with the\nimprove-evaluator-scenarios endpoint.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "progress-id",
@@ -338,9 +347,10 @@ var aiTestsTestFrameworkV1ScenariosRetrieveScenarioAgentProgress = cli.Command{
 }
 
 var aiTestsTestFrameworkV1ScenariosRunScenarios = cli.Command{
-	Name:    "run-scenarios",
-	Usage:   "Runs the selected evaluator scenarios against their test agents and creates a\nrun batch. Returns the ID of the created batch, whose results can be listed with\nthe test-run-results endpoints.",
-	Suggest: true,
+	Name:        "run-scenarios",
+	Usage:       "Runs the selected evaluator scenarios against their test agents and creates a\nrun batch. Returns the ID of the created batch, whose results can be listed with\nthe test-run-results endpoints.",
+	Description: "Runs the selected evaluator scenarios against their test agents and creates a\nrun batch. Returns the ID of the created batch, whose results can be listed with\nthe test-run-results endpoints.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:     "agent-id",
@@ -399,9 +409,10 @@ var aiTestsTestFrameworkV1ScenariosRunScenarios = cli.Command{
 }
 
 var aiTestsTestFrameworkV1ScenariosScenarioAgent = requestflag.WithInnerFlags(cli.Command{
-	Name:    "scenario-agent",
-	Usage:   "Starts an interactive session that improves selected evaluator scenarios from a\nnatural-language instruction. Returns a progress ID to poll with the\nimprove-scenarios-progress endpoint.",
-	Suggest: true,
+	Name:        "scenario-agent",
+	Usage:       "Starts an interactive session that improves selected evaluator scenarios from a\nnatural-language instruction. Returns a progress ID to poll with the\nimprove-scenarios-progress endpoint.",
+	Description: "Starts an interactive session that improves selected evaluator scenarios from a\nnatural-language instruction. Returns a progress ID to poll with the\nimprove-scenarios-progress endpoint.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[any]{
 			Name:     "scenarios",

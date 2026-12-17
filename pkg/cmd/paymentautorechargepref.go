@@ -15,9 +15,10 @@ import (
 )
 
 var paymentAutoRechargePrefsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Update payment auto recharge preferences.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Update payment auto recharge preferences.",
+	Description: "Update payment auto recharge preferences.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[bool]{
 			Name:     "enabled",
@@ -51,6 +52,7 @@ var paymentAutoRechargePrefsUpdate = cli.Command{
 var paymentAutoRechargePrefsList = cli.Command{
 	Name:            "list",
 	Usage:           "Returns the payment auto recharge preferences.",
+	Description:     "Returns the payment auto recharge preferences.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handlePaymentAutoRechargePrefsList,

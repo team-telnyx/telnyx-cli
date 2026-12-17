@@ -15,9 +15,10 @@ import (
 )
 
 var enterprisesDirCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Create a new DIR under the given enterprise. The DIR starts in `draft` status;\nit must be submitted (`POST .../submit`) and approved by Telnyx before any phone\nnumber can be attached.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Create a new DIR under the given enterprise. The DIR starts in `draft` status;\nit must be submitted (`POST .../submit`) and approved by Telnyx before any phone\nnumber can be attached.",
+	Description: "Create a new DIR under the given enterprise. The DIR starts in `draft` status;\nit must be submitted (`POST .../submit`) and approved by Telnyx before any phone\nnumber can be attached.\n\n**Field rules**\n\n- `display_name`: 1–35 characters, no emoji or whitespace-only strings; this is\n  the name shown to recipients.\n- `call_reasons`: 1–10 strings, each ≤64 characters; describe why your business\n  calls customers (e.g. 'Appointment reminders', 'Billing inquiries'). Validate\n  the wording against `POST /call_reasons/validate`.\n- `logo_url`: HTTPS URL (max 128 chars) to a 256×256 BMP (max 1 MB). The image\n  is downloaded and hashed at submission time.\n- `documents`: up to 20 entries; each `document_id` must be obtained by\n  uploading the file via the Telnyx Documents API first. Within one DIR a\n  `document_id` may only appear once.\n- `certify_brand_is_accurate`, `certify_no_shaft_content`,\n  `certify_ip_ownership` MUST all be `true`.\n\n**Failure modes**\n\n- `400` - validation error; `errors[].source.pointer` names the offending field.\n- `400` - a certification field is not `true`.\n- `400` - Branded Calling not activated on this enterprise (see\n  `POST /enterprises/{id}/branded_calling`).\n- `400` - the enterprise is a BPO enterprise (`role_type` `bpo`), which cannot\n  own a DIR.\n- `400` - a `bpo_authorizations` entry is not an approved BPO enterprise in your\n  account, or its `loa_document_id` could not be validated.\n- `404` - enterprise does not exist or does not belong to your account.\n- `503` - the document check is temporarily unavailable; retry.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "enterprise-id",
@@ -128,9 +129,10 @@ var enterprisesDirCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var enterprisesDirList = cli.Command{
-	Name:    "list",
-	Usage:   "Return the DIRs (Display Identity Records) belonging to a single enterprise.\nPagination is JSON:API style (`page[number]`, `page[size]`, max 250). Supports\n`filter[]` query params: `filter[status]`, `filter[display_name][contains]`,\n`filter[call_reason][contains]`, plus the renewal-window filters\n`filter[expiring_at][gte]` / `filter[expiring_at][lte]` and the convenience\n`filter[expiring_within_days]` (mutually exclusive with the explicit gte/lte\nform). Sortable by `created_at`, `updated_at`, `display_name`, `status`,\n`submitted_at`, `verified_at`, `expiring_at` (prefix `-` for descending; default\n`-created_at`).",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Return the DIRs (Display Identity Records) belonging to a single enterprise.\nPagination is JSON:API style (`page[number]`, `page[size]`, max 250). Supports\n`filter[]` query params: `filter[status]`, `filter[display_name][contains]`,\n`filter[call_reason][contains]`, plus the renewal-window filters\n`filter[expiring_at][gte]` / `filter[expiring_at][lte]` and the convenience\n`filter[expiring_within_days]` (mutually exclusive with the explicit gte/lte\nform). Sortable by `created_at`, `updated_at`, `display_name`, `status`,\n`submitted_at`, `verified_at`, `expiring_at` (prefix `-` for descending; default\n`-created_at`).",
+	Description: "Return the DIRs (Display Identity Records) belonging to a single enterprise.\nPagination is JSON:API style (`page[number]`, `page[size]`, max 250). Supports\n`filter[]` query params: `filter[status]`, `filter[display_name][contains]`,\n`filter[call_reason][contains]`, plus the renewal-window filters\n`filter[expiring_at][gte]` / `filter[expiring_at][lte]` and the convenience\n`filter[expiring_within_days]` (mutually exclusive with the explicit gte/lte\nform). Sortable by `created_at`, `updated_at`, `display_name`, `status`,\n`submitted_at`, `verified_at`, `expiring_at` (prefix `-` for descending; default\n`-created_at`).\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "enterprise-id",

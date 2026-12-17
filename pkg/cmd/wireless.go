@@ -15,9 +15,10 @@ import (
 )
 
 var wirelessRetrieveRegions = cli.Command{
-	Name:    "retrieve-regions",
-	Usage:   "Retrieve all wireless regions for the given product.",
-	Suggest: true,
+	Name:        "retrieve-regions",
+	Usage:       "Retrieve all wireless regions for the given product.",
+	Description: "Retrieve all wireless regions for the given product.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "product",

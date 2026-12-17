@@ -15,9 +15,10 @@ import (
 )
 
 var numberReservationsCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Creates a Phone Number Reservation for multiple numbers.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a Phone Number Reservation for multiple numbers.",
+	Description: "Creates a Phone Number Reservation for multiple numbers.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "customer-reference",
@@ -74,9 +75,10 @@ var numberReservationsCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var numberReservationsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details of a single phone number reservation, including its status\nand the reserved numbers.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details of a single phone number reservation, including its status\nand the reserved numbers.",
+	Description: "Returns the details of a single phone number reservation, including its status\nand the reserved numbers.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "number-reservation-id",
@@ -89,9 +91,10 @@ var numberReservationsRetrieve = cli.Command{
 }
 
 var numberReservationsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Gets a paginated list of phone number reservations.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Gets a paginated list of phone number reservations.",
+	Description: "Gets a paginated list of phone number reservations.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",

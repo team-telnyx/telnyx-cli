@@ -15,9 +15,10 @@ import (
 )
 
 var externalConnectionsCivicAddressesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Return the details of an existing Civic Address with its Locations inside the\n'data' attribute of the response.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Return the details of an existing Civic Address with its Locations inside the\n'data' attribute of the response.",
+	Description: "Return the details of an existing Civic Address with its Locations inside the\n'data' attribute of the response.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -35,9 +36,10 @@ var externalConnectionsCivicAddressesRetrieve = cli.Command{
 }
 
 var externalConnectionsCivicAddressesList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns the civic addresses and locations from Microsoft Teams.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns the civic addresses and locations from Microsoft Teams.",
+	Description: "Returns the civic addresses and locations from Microsoft Teams.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

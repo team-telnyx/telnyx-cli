@@ -15,9 +15,10 @@ import (
 )
 
 var storageCloudfsActionsRotateMetaToken = cli.Command{
-	Name:    "rotate-meta-token",
-	Usage:   "Issues a new metadata access token for the filesystem and returns the full\nfilesystem, including the new `meta_token` and credential-bearing `meta_url`.\nThe previous token stops authenticating immediately; the metadata database and\nS3 bucket are unchanged. The request takes no body. Allowed while the filesystem\nis `ready` or `needs_format`; otherwise returns a `409`. Retrying with the same\n`Idempotency-Key` within 24 hours replays the original response — including the\nsame token — instead of rotating again.",
-	Suggest: true,
+	Name:        "rotate-meta-token",
+	Usage:       "Issues a new metadata access token for the filesystem and returns the full\nfilesystem, including the new `meta_token` and credential-bearing `meta_url`.\nThe previous token stops authenticating immediately; the metadata database and\nS3 bucket are unchanged. The request takes no body. Allowed while the filesystem\nis `ready` or `needs_format`; otherwise returns a `409`. Retrying with the same\n`Idempotency-Key` within 24 hours replays the original response — including the\nsame token — instead of rotating again.",
+	Description: "Issues a new metadata access token for the filesystem and returns the full\nfilesystem, including the new `meta_token` and credential-bearing `meta_url`.\nThe previous token stops authenticating immediately; the metadata database and\nS3 bucket are unchanged. The request takes no body. Allowed while the filesystem\nis `ready` or `needs_format`; otherwise returns a `409`. Retrying with the same\n`Idempotency-Key` within 24 hours replays the original response — including the\nsame token — instead of rotating again.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

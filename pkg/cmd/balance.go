@@ -16,6 +16,7 @@ import (
 var balanceRetrieve = cli.Command{
 	Name:            "retrieve",
 	Usage:           "Retrieve the current balance, available credit, and credit limit for your\naccount.",
+	Description:     "Retrieve the current balance, available credit, and credit limit for your\naccount.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleBalanceRetrieve,

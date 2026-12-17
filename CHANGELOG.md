@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.41.0](https://github.com/team-telnyx/telnyx-cli/compare/v0.40.0...v0.41.0) (2026-12-17)
+
+
+### Features
+
+* promote from staging 0e0998a ([6062494](https://github.com/team-telnyx/telnyx-cli/commit/6062494e6ab2b1ef42e915cfabe21fcd853bae39))
+
+
+### Bug Fixes
+
+* **ci:** preserve next README through release synchronization ([#112](https://github.com/team-telnyx/telnyx-cli/issues/112)) ([9d2312f](https://github.com/team-telnyx/telnyx-cli/commit/9d2312f19bab054844bb517480fe7dd6ad6ac14c))
+* **ci:** verify staging-only receipt removal during reconciliation ([#117](https://github.com/team-telnyx/telnyx-cli/issues/117)) ([814cbf7](https://github.com/team-telnyx/telnyx-cli/commit/814cbf7e67c19100c49874a3e59b65c852738d37))
+
 ## [0.40.0](https://github.com/team-telnyx/telnyx-cli/compare/v0.39.0...v0.40.0) (2026-12-03)
 
 

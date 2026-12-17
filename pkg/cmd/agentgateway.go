@@ -15,9 +15,10 @@ import (
 )
 
 var agentGatewaysCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates an Agent Gateway instance on one of the account's WireGuard Interfaces.\nThe instance starts `pending`, moves to `provisioning`, and then to `ready` or\n`failed`. It joins the WireGuard Interface as a peer named `agw-<instance id>`,\nand its `gateway_url` is set when it is `ready`.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates an Agent Gateway instance on one of the account's WireGuard Interfaces.\nThe instance starts `pending`, moves to `provisioning`, and then to `ready` or\n`failed`. It joins the WireGuard Interface as a peer named `agw-<instance id>`,\nand its `gateway_url` is set when it is `ready`.",
+	Description: "Creates an Agent Gateway instance on one of the account's WireGuard Interfaces.\nThe instance starts `pending`, moves to `provisioning`, and then to `ready` or\n`failed`. It joins the WireGuard Interface as a peer named `agw-<instance id>`,\nand its `gateway_url` is set when it is `ready`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "wireguard-interface-id",
@@ -36,9 +37,10 @@ var agentGatewaysCreate = cli.Command{
 }
 
 var agentGatewaysRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns one of the account's Agent Gateway instances.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns one of the account's Agent Gateway instances.",
+	Description: "Returns one of the account's Agent Gateway instances.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "instance-id",
@@ -51,9 +53,10 @@ var agentGatewaysRetrieve = cli.Command{
 }
 
 var agentGatewaysList = cli.Command{
-	Name:    "list",
-	Usage:   "Lists the account's Agent Gateway instances, newest first, one page at a time.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists the account's Agent Gateway instances, newest first, one page at a time.",
+	Description: "Lists the account's Agent Gateway instances, newest first, one page at a time.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",
@@ -77,9 +80,10 @@ var agentGatewaysList = cli.Command{
 }
 
 var agentGatewaysDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes an Agent Gateway instance in any status. The response shows it\n`deleting`; repeating the request answers the same until the instance is gone,\nand then `404`. The instance's engine and everything stored on it are removed.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes an Agent Gateway instance in any status. The response shows it\n`deleting`; repeating the request answers the same until the instance is gone,\nand then `404`. The instance's engine and everything stored on it are removed.",
+	Description: "Deletes an Agent Gateway instance in any status. The response shows it\n`deleting`; repeating the request answers the same until the instance is gone,\nand then `404`. The instance's engine and everything stored on it are removed.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "instance-id",
@@ -92,9 +96,10 @@ var agentGatewaysDelete = cli.Command{
 }
 
 var agentGatewaysRetrieveModels = cli.Command{
-	Name:    "retrieve-models",
-	Usage:   "Lists the models the instance serves. Each has the name a request uses, the\nTelnyx Inference model behind it, and its price per million tokens.",
-	Suggest: true,
+	Name:        "retrieve-models",
+	Usage:       "Lists the models the instance serves. Each has the name a request uses, the\nTelnyx Inference model behind it, and its price per million tokens.",
+	Description: "Lists the models the instance serves. Each has the name a request uses, the\nTelnyx Inference model behind it, and its price per million tokens.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "instance-id",
@@ -107,9 +112,10 @@ var agentGatewaysRetrieveModels = cli.Command{
 }
 
 var agentGatewaysRetrieveSpendLogs = cli.Command{
-	Name:    "retrieve-spend-logs",
-	Usage:   "Lists the requests the instance served with its keys, newest first, one page at\na time. The window defaults to the last 24 hours and spans at most 31 days. A\nrow appears a few seconds after its request. The instance must be `ready`;\notherwise the request answers `409`.",
-	Suggest: true,
+	Name:        "retrieve-spend-logs",
+	Usage:       "Lists the requests the instance served with its keys, newest first, one page at\na time. The window defaults to the last 24 hours and spans at most 31 days. A\nrow appears a few seconds after its request. The instance must be `ready`;\notherwise the request answers `409`.",
+	Description: "Lists the requests the instance served with its keys, newest first, one page at\na time. The window defaults to the last 24 hours and spans at most 31 days. A\nrow appears a few seconds after its request. The instance must be `ready`;\notherwise the request answers `409`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "instance-id",

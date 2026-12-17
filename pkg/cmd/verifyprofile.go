@@ -15,9 +15,10 @@ import (
 )
 
 var verifyProfilesCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new Verify profile to associate verifications with.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new Verify profile to associate verifications with.",
+	Description: "Creates a new Verify profile to associate verifications with.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "name",
@@ -173,9 +174,10 @@ var verifyProfilesCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var verifyProfilesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details of a single Verify profile by its ID, including its\nverification channel configuration.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details of a single Verify profile by its ID, including its\nverification channel configuration.",
+	Description: "Returns the details of a single Verify profile by its ID, including its\nverification channel configuration.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "verify-profile-id",
@@ -188,9 +190,10 @@ var verifyProfilesRetrieve = cli.Command{
 }
 
 var verifyProfilesUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Updates the specified Verify profile's name, webhook destinations, language,\ndaily spend limits, or channel-specific settings. Returns the updated profile.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the specified Verify profile's name, webhook destinations, language,\ndaily spend limits, or channel-specific settings. Returns the updated profile.",
+	Description: "Updates the specified Verify profile's name, webhook destinations, language,\ndaily spend limits, or channel-specific settings. Returns the updated profile.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "verify-profile-id",
@@ -328,9 +331,10 @@ var verifyProfilesUpdate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var verifyProfilesList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Gets a paginated list of Verify profiles.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Gets a paginated list of Verify profiles.",
+	Description: "Gets a paginated list of Verify profiles.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -363,9 +367,10 @@ var verifyProfilesList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var verifyProfilesDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes the specified Verify profile and returns the deleted profile record.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes the specified Verify profile and returns the deleted profile record.",
+	Description: "Deletes the specified Verify profile and returns the deleted profile record.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "verify-profile-id",
@@ -378,9 +383,10 @@ var verifyProfilesDelete = cli.Command{
 }
 
 var verifyProfilesCreateTemplate = cli.Command{
-	Name:    "create-template",
-	Usage:   "Create a new Verify profile message template.",
-	Suggest: true,
+	Name:        "create-template",
+	Usage:       "Create a new Verify profile message template.",
+	Description: "Create a new Verify profile message template.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "text",
@@ -396,6 +402,7 @@ var verifyProfilesCreateTemplate = cli.Command{
 var verifyProfilesRetrieveTemplates = cli.Command{
 	Name:            "retrieve-templates",
 	Usage:           "List all Verify profile message templates.",
+	Description:     "List all Verify profile message templates.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleVerifyProfilesRetrieveTemplates,
@@ -403,9 +410,10 @@ var verifyProfilesRetrieveTemplates = cli.Command{
 }
 
 var verifyProfilesUpdateTemplate = cli.Command{
-	Name:    "update-template",
-	Usage:   "Update an existing Verify profile message template.",
-	Suggest: true,
+	Name:        "update-template",
+	Usage:       "Update an existing Verify profile message template.",
+	Description: "Update an existing Verify profile message template.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "template-id",

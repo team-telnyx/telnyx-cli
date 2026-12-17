@@ -15,9 +15,10 @@ import (
 )
 
 var whatsappHostedSignupsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Create a time-limited onboarding URL on the Telnyx-hosted Embedded Signup page\nfor a Tech Provider's end customer. Set `signup_type` to `coexistence` to launch\nMeta's WhatsApp Business app coexistence flow instead of standard Cloud API\nonboarding.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Create a time-limited onboarding URL on the Telnyx-hosted Embedded Signup page\nfor a Tech Provider's end customer. Set `signup_type` to `coexistence` to launch\nMeta's WhatsApp Business app coexistence flow instead of standard Cloud API\nonboarding.",
+	Description: "Create a time-limited onboarding URL on the Telnyx-hosted Embedded Signup page\nfor a Tech Provider's end customer. Set `signup_type` to `coexistence` to launch\nMeta's WhatsApp Business app coexistence flow instead of standard Cloud API\nonboarding.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "app-id",
@@ -42,9 +43,10 @@ var whatsappHostedSignupsCreate = cli.Command{
 }
 
 var whatsappHostedSignupsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve a hosted signup and its onboarding URL.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve a hosted signup and its onboarding URL.",
+	Description: "Retrieve a hosted signup and its onboarding URL.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -57,9 +59,10 @@ var whatsappHostedSignupsRetrieve = cli.Command{
 }
 
 var whatsappHostedSignupsList = cli.Command{
-	Name:    "list",
-	Usage:   "List hosted signups created by the account, newest first. Expired hosted signups\nare included.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "List hosted signups created by the account, newest first. Expired hosted signups\nare included.",
+	Description: "List hosted signups created by the account, newest first. Expired hosted signups\nare included.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",

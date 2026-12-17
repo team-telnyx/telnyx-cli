@@ -15,9 +15,10 @@ import (
 )
 
 var emailTemplatesCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a Liquid email template. Variables are auto-extracted when omitted.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a Liquid email template. Variables are auto-extracted when omitted.",
+	Description: "Creates a Liquid email template. Variables are auto-extracted when omitted.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "name",
@@ -77,9 +78,10 @@ var emailTemplatesCreate = cli.Command{
 }
 
 var emailTemplatesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the account-owned template identified by ID, including its Liquid\nsubject and bodies, declared variables, and timestamps.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the account-owned template identified by ID, including its Liquid\nsubject and bodies, declared variables, and timestamps.",
+	Description: "Returns the account-owned template identified by ID, including its Liquid\nsubject and bodies, declared variables, and timestamps.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -92,9 +94,10 @@ var emailTemplatesRetrieve = cli.Command{
 }
 
 var emailTemplatesUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates one or more fields of the specified email template and returns the\nupdated template.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates one or more fields of the specified email template and returns the\nupdated template.",
+	Description: "Updates one or more fields of the specified email template and returns the\nupdated template.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -151,9 +154,10 @@ var emailTemplatesUpdate = cli.Command{
 }
 
 var emailTemplatesList = cli.Command{
-	Name:    "list",
-	Usage:   "Lists templates sorted newest first by `created_at desc, id desc`. Optional\nfilters match a case-insensitive literal name/subject query, stored body\npresence, and the `strict_variables` and `autoescape` settings. Filters\nintersect, remain scoped to the authenticated account, and apply before cursor\npagination. Invalid filter names or values return 400.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists templates sorted newest first by `created_at desc, id desc`. Optional\nfilters match a case-insensitive literal name/subject query, stored body\npresence, and the `strict_variables` and `autoescape` settings. Filters\nintersect, remain scoped to the authenticated account, and apply before cursor\npagination. Invalid filter names or values return 400.",
+	Description: "Lists templates sorted newest first by `created_at desc, id desc`. Optional\nfilters match a case-insensitive literal name/subject query, stored body\npresence, and the `strict_variables` and `autoescape` settings. Filters\nintersect, remain scoped to the authenticated account, and apply before cursor\npagination. Invalid filter names or values return 400.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "filter-autoescape",
@@ -196,9 +200,10 @@ var emailTemplatesList = cli.Command{
 }
 
 var emailTemplatesDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes the account-owned template. The operation returns `204` with no body and\nprevents future sends or renders from using the deleted template ID.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes the account-owned template. The operation returns `204` with no body and\nprevents future sends or renders from using the deleted template ID.",
+	Description: "Deletes the account-owned template. The operation returns `204` with no body and\nprevents future sends or renders from using the deleted template ID.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -211,9 +216,10 @@ var emailTemplatesDelete = cli.Command{
 }
 
 var emailTemplatesRender = cli.Command{
-	Name:    "render",
-	Usage:   "Renders a template using the provided Liquid variables. Missing\n`template_variables` defaults to `{}`.",
-	Suggest: true,
+	Name:        "render",
+	Usage:       "Renders a template using the provided Liquid variables. Missing\n`template_variables` defaults to `{}`.",
+	Description: "Renders a template using the provided Liquid variables. Missing\n`template_variables` defaults to `{}`.\n\nWhen the template has `strict_variables` enabled and a required variable (per\n`variable_schema`) is missing, returns 422 naming the variable. When the\ntemplate has `autoescape` enabled, the rendered `html_body` expression output is\nHTML-escaped at the output boundary; `subject` and `text_body` are not\nautoescaped.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -232,9 +238,10 @@ var emailTemplatesRender = cli.Command{
 }
 
 var emailTemplatesReplace = cli.Command{
-	Name:    "replace",
-	Usage:   "Replaces template fields. Behaves identically to PATCH; provided for\ncompatibility with Phoenix resource routes.",
-	Suggest: true,
+	Name:        "replace",
+	Usage:       "Replaces template fields. Behaves identically to PATCH; provided for\ncompatibility with Phoenix resource routes.",
+	Description: "Replaces template fields. Behaves identically to PATCH; provided for\ncompatibility with Phoenix resource routes.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
