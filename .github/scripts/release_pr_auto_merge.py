@@ -243,7 +243,10 @@ class ReleasePRAutoMergeGate:
         pr_number: int,
         expected_head: Optional[str],
         dry_run: bool,
+        *, once: bool = False,
     ) -> Dict[str, Any]:
+        if once and not (dry_run and SHA_RE.fullmatch(expected_head or "")):
+            raise GateError("one-shot evaluation requires an exact-head dry run")
         expected = expected_head or None
         for attempt in range(self.config.max_poll_attempts):
             snapshot = self.client.read_snapshot(pr_number)
@@ -251,6 +254,8 @@ class ReleasePRAutoMergeGate:
                 first = self._attest(snapshot, pr_number, expected)
                 break
             except ChecksPending:
+                if once:
+                    raise
                 if attempt + 1 >= self.config.max_poll_attempts:
                     raise GateError(
                         "timed out waiting for required exact-head checks"
@@ -460,6 +465,7 @@ class ReleasePRAutoMergeGate:
 
         checks = snapshot.get("checks")
         self._require(isinstance(checks, list), "ambiguous check-run result")
+        waiting = []
         for name, app in expected.items():
             candidates = [
                 check
@@ -478,8 +484,11 @@ class ReleasePRAutoMergeGate:
             if successes:
                 continue
             if any(check.get("status") != "completed" for check in candidates) or not candidates:
-                raise ChecksPending("required exact-head check pending or missing: %s" % name)
+                waiting.append(name)
+                continue
             raise GateError("required exact-head check failed: %s" % name)
+        if waiting:
+            raise ChecksPending("required exact-head check pending or missing: %s" % ", ".join(waiting))
 
     @staticmethod
     def _mapping(value: Any, label: str) -> Mapping[str, Any]:
@@ -840,6 +849,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--pr-number", type=int, required=True)
     parser.add_argument("--expected-head", default="")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--once", action="store_true")
     args = parser.parse_args(argv)
     token = os.environ.get("GH_TOKEN")
     if not token:
@@ -849,8 +859,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     try:
         config = GateConfig.for_repository(repository)
         result = ReleasePRAutoMergeGate(config, GitHubClient(config, token)).run(
-            args.pr_number, args.expected_head or None, args.dry_run
+            args.pr_number, args.expected_head or None, args.dry_run, once=args.once
         )
+    except ChecksPending as exc:
+        sys.stderr.write("waiting: %s\n" % exc)
+        return 75 if args.once else 1
     except GateError as exc:
         sys.stderr.write("not ready: %s\n" % exc)
         return 1
