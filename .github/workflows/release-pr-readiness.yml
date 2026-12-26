@@ -35,11 +35,12 @@ jobs:
       (github.event_name == 'schedule' || github.event_name == 'workflow_run' ||
        github.event_name == 'workflow_dispatch' || github.event.pull_request.state == 'open')
     runs-on: ubuntu-latest
-    # GitHub replaces a queued job even with cancellation disabled. Only another
-    # initializer for this exact PR/head may coalesce before pending is durable.
+    # Commit statuses belong to a SHA, not a PR. Queue initializers with
+    # final writers so a later wakeup cannot displace pending publication.
     concurrency:
-      group: readiness-init-${{ github.event.pull_request.number || inputs.pr_number || github.run_id }}-${{ github.event.pull_request.head.sha || inputs.expected_head || github.run_id }}
+      group: release-pr-readiness-${{ github.event.pull_request.head.sha || inputs.expected_head || github.run_id }}
       cancel-in-progress: false
+      queue: max
     outputs:
       pr_number: ${{ steps.candidate.outputs.pr_number }}
       head_sha: ${{ steps.candidate.outputs.head_sha }}
@@ -49,9 +50,6 @@ jobs:
       EVENT_NAME: ${{ github.event_name }}
       EVENT_PR_NUMBER: ${{ github.event.pull_request.number }}
       EVENT_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-      EVENT_HEAD_REF: ${{ github.event.pull_request.head.ref }}
-      EVENT_HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
-      EVENT_TITLE: ${{ github.event.pull_request.title }}
       INPUT_PR_NUMBER: ${{ inputs.pr_number }}
       INPUT_EXPECTED_HEAD: ${{ inputs.expected_head }}
       GH_TOKEN: ${{ github.token }}
@@ -71,7 +69,6 @@ jobs:
               jq -r --arg repo "$GITHUB_REPOSITORY" --arg sha "$RUN_HEAD" '
                 [ .[][] | select(.head.repo.full_name == $repo and
                   (.head.ref | startswith("release-please--")) and
-                  (.title | startswith("release: ")) and
                   ($sha == "" or .head.sha == $sha)) ] |
                 if length == 1 then .[0] | [.number,.head.sha] | @tsv else empty end')
             [[ -n "$release" ]] || exit 0
@@ -80,33 +77,25 @@ jobs:
             status=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/commits/$HEAD_SHA/statuses?per_page=100" |
               jq -r '[.[][] | select(.context == "release-provenance")][0].state')
             [[ "$status" == pending ]] || exit 0
-            CANDIDATE=true
           elif [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             PR_NUMBER="$INPUT_PR_NUMBER"
             HEAD_SHA="$INPUT_EXPECTED_HEAD"
-            CANDIDATE=true
           else
             PR_NUMBER="$EVENT_PR_NUMBER"
             HEAD_SHA="$EVENT_HEAD_SHA"
-            if [[ "$EVENT_HEAD_REF" == release-please--* ]] && \
-               [[ "$EVENT_TITLE" == release:\ * ]] && \
-               [ "$EVENT_HEAD_REPOSITORY" = "$GITHUB_REPOSITORY" ]; then
-              CANDIDATE=true
-            else
-              CANDIDATE=false
-            fi
           fi
           [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ && "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]] || exit 1
           pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER")
           jq -e --arg sha "$HEAD_SHA" --argjson number "$PR_NUMBER" '
             .number == $number and .state == "open" and .base.ref == "main" and .head.sha == $sha
           ' <<< "$pr" >/dev/null || exit 0
-          # A delayed non-release payload must not exempt a live release.
-          if [[ "$CANDIDATE" == false ]]; then
-            jq -e --arg repo "$GITHUB_REPOSITORY" '
-              .head.repo.full_name != $repo or (.head.ref | startswith("release-please--") | not)
-            ' <<< "$pr" >/dev/null || exit 0
-          fi
+          # Classify only the validated live PR. Invalid release metadata
+          # must reach attestation or fail closed, never earn an exemption.
+          CANDIDATE=$(jq -er --arg repo "$GITHUB_REPOSITORY" '
+            if (.head.repo.full_name | type) != "string" then error("missing head repository")
+            elif .head.repo.full_name == $repo and (.head.ref | startswith("release-please--"))
+            then "true" else "false" end' <<< "$pr")
+          [[ "$EVENT_NAME" == pull_request_target || "$CANDIDATE" == true ]] || exit 1
           {
             echo "pr_number=$PR_NUMBER"
             echo "head_sha=$HEAD_SHA"
@@ -118,6 +107,16 @@ jobs:
         env:
           HEAD_SHA: ${{ steps.candidate.outputs.head_sha }}
         run: |
+          set -euo pipefail
+          # An exemption may only initialize an unused, unclaimed SHA.
+          used=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/commits/$HEAD_SHA/statuses?per_page=100" |
+            jq -r 'any(.[][]; .context == "release-provenance")')
+          [[ "$used" == false ]] || exit 0
+          claimed=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" |
+            jq -r --arg sha "$HEAD_SHA" --arg repo "$GITHUB_REPOSITORY" '
+              any(.[][]; .head.sha == $sha and .head.repo.full_name == $repo and
+                (.head.ref | startswith("release-please--")))')
+          [[ "$claimed" == false ]] || exit 0
           gh api "repos/$GITHUB_REPOSITORY/statuses/$HEAD_SHA" \
             --method POST \
             --raw-field state=success \
@@ -144,8 +143,9 @@ jobs:
     if: needs.resolve.outputs.candidate == 'true'
     runs-on: ubuntu-latest
     concurrency:
-      group: release-pr-readiness-${{ needs.resolve.outputs.pr_number }}
+      group: release-pr-readiness-${{ needs.resolve.outputs.head_sha }}
       cancel-in-progress: false
+      queue: max
     env:
       GH_TOKEN: ${{ github.token }}
       PR_NUMBER: ${{ needs.resolve.outputs.pr_number }}

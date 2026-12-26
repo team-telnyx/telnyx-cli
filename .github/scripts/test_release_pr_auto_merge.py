@@ -339,7 +339,7 @@ class ReleasePRAutoMergeGateTests(unittest.TestCase):
 
     def test_completion_and_schedule_recheck(self):
         workflow = Path('.github/workflows/release-pr-readiness.yml').read_text()
-        for required in ['workflow_run:', 'schedule:', '--dry-run --once', '75)', 'cancel-in-progress: false', 'release-please--', 'statuses/', 'pending', 'expired', 'release-pr-readiness-${{ needs.resolve.outputs.pr_number }}']:
+        for required in ['workflow_run:', 'schedule:', '--dry-run --once', '75)', 'cancel-in-progress: false', 'release-please--', 'statuses/', 'pending', 'expired', 'release-pr-readiness-${{ needs.resolve.outputs.head_sha }}']:
             self.assertIn(required, workflow)
 
     def test_failure_after_pending_is_terminal(self):
@@ -551,7 +551,7 @@ class ReadinessEvents(unittest.TestCase):
         gh.write_text("""#!/bin/bash
 set -eu
 case "$*" in
-  *'/pulls?'*) printf '[[%s]]' "$PR" ;;
+  *'/pulls?'*) if [ -n "${PAGES:-}" ]; then printf %s "$PAGES"; else printf '[[%s]]' "$PR"; fi ;;
   *'/pulls/42') printf '%s' "$PR" ;;
   *"/commits/$HEAD_SHA/statuses?"*)
     case "$*" in
@@ -632,11 +632,11 @@ esac
         self.assertNotRegex(WORKFLOW, r'(?m)^concurrency:')
         admission, writer = WORKFLOW.split('  release-provenance:\n')
         self.assertIn(seed, admission)
-        self.assertIn('group: release-pr-readiness-${{ needs.resolve.outputs.pr_number }}', writer)
+        self.assertIn('group: release-pr-readiness-${{ needs.resolve.outputs.head_sha }}', writer)
         self.assertIn(PUBLISH, writer)
 
     def test_overlapping_wakeups_cannot_overwrite_terminal_failure(self):
-        # Both resolve before either gets the per-PR writer slot.
+        # Both resolve before either gets the per-SHA writer slot.
         with ThreadPoolExecutor(2) as pool:
             scheduled = pool.submit(self.step, RESOLVE, EVENT_NAME='schedule', RUN_HEAD='')
             second = self.step(RESOLVE)
@@ -665,11 +665,29 @@ esac
         self.step(PUBLISH, OUTCOME='failure', RESULT='')
         self.assertEqual(self.posts.read_text().splitlines(), ['success'])
 
+    def test_exemption_never_overwrites_or_preempts_release(self):
+        step = 'Mark non-release PR as not applicable'
+        release = dict(self.pr, number=43, title='draft')
+        self.pr['head'] = dict(self.pr['head'], ref='feature')
+        for state in ('pending', 'failure', 'success'):
+            self.status(state)
+            self.step(step)
+            self.assertEqual(self.posts.read_text(), '')
+        self.status(None)
+        self.step(step, PAGES=json.dumps([[self.pr], [release]]))
+        self.assertEqual(self.posts.read_text(), '')
+        self.step(step)
+        self.assertEqual(self.posts.read_text().splitlines(), ['success'])
+
+    def test_status_writers_queue_by_sha(self):
+        self.assertIn('group: release-pr-readiness-${{ github.event.pull_request.head.sha || inputs.expected_head || github.run_id }}', WORKFLOW)
+        self.assertEqual(WORKFLOW.count('queue: max'), 2)
+
     def test_stale_non_release_payload_cannot_bypass_live_release(self):
         resolved = self.step(RESOLVE, EVENT_NAME='pull_request_target', EVENT_HEAD_SHA=EVENT_SHA,
                              EVENT_HEAD_REPOSITORY=REPO, EVENT_HEAD_REF=self.pr['head']['ref'],
                              EVENT_PR_NUMBER='42', EVENT_TITLE='draft')
-        self.assertNotEqual(resolved.get('candidate'), 'false')
+        self.assertEqual(resolved.get('candidate'), 'true')
 
 
 if __name__ == "__main__":
