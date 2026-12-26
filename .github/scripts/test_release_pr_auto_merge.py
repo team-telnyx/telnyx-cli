@@ -339,7 +339,7 @@ class ReleasePRAutoMergeGateTests(unittest.TestCase):
 
     def test_completion_and_schedule_recheck(self):
         workflow = Path('.github/workflows/release-pr-readiness.yml').read_text()
-        for required in ['workflow_run:', 'schedule:', '--dry-run --once', '75)', 'cancel-in-progress: false', 'release-please--', 'statuses/', 'pending', 'expired', 'release-pr-readiness-${{ needs.resolve.outputs.head_sha }}']:
+        for required in ['workflow_run:', 'schedule:', '--dry-run --once', '75)', 'cancel-in-progress: false', 'release-please--', 'statuses/', 'pending', 'expired', 'release-pr-readiness-${{ matrix.head_sha }}']:
             self.assertIn(required, workflow)
 
     def test_failure_after_pending_is_terminal(self):
@@ -552,7 +552,7 @@ class ReadinessEvents(unittest.TestCase):
 set -eu
 case "$*" in
   *'/pulls?'*) if [ -n "${PAGES:-}" ]; then printf %s "$PAGES"; else printf '[[%s]]' "$PR"; fi ;;
-  *'/pulls/42') printf '%s' "$PR" ;;
+  *"/pulls/$PR_NUMBER") printf '%s' "$PR" ;;
   *"/commits/$HEAD_SHA/statuses?"*)
     case "$*" in
       *'--paginate --slurp'*) jq '[range(0; length; 100) as $i | .[$i:$i+100]]' statuses ;;
@@ -577,17 +577,70 @@ esac
         (self.dir / 'statuses').write_text(json.dumps(rows))
 
     def step(self, name, rc=0, **env):
-        block = WORKFLOW.split('      - name: ' + name, 1)[1].split('        run: |\n', 1)[1]
+        block = WORKFLOW.split('      - name: ' + name, 1)[1].split('      - name: ', 1)[0]
+        if 'run: *validate_head' in block:
+            block = WORKFLOW.split('run: &validate_head |\n', 1)[1]
+        else:
+            block = re.split(r'run: (?:&validate_head )?\|\n', block, 1)[1]
         script = textwrap.dedent(re.split(r'\n(?= {0,9}\S)', block)[0])
         output = self.dir / (name + env.get('EVENT_NAME', 'workflow_run'))
         output.write_text('')
-        settings = dict(PATH=f"{self.dir}:{os.environ['PATH']}", GITHUB_OUTPUT=str(output),
+        settings = dict(PHASE='publish' if name == PUBLISH else 'preflight',
+                        PATH=f"{self.dir}:{os.environ['PATH']}", GITHUB_OUTPUT=str(output),
                         GITHUB_REPOSITORY=REPO, GITHUB_REF='refs/heads/main', PR=json.dumps(self.pr),
                         PR_NUMBER='42', HEAD_SHA=EVENT_SHA, RUN_HEAD=EVENT_SHA, EVENT_NAME='workflow_run')
         result = subprocess.run(['bash', '-eo', 'pipefail', '-c', script], cwd=self.dir,
                                 env={**settings, **env}, text=True, capture_output=True)
         self.assertEqual(result.returncode, rc, result.stderr)
         return dict(line.split('=', 1) for line in output.read_text().splitlines())
+
+    def test_schedule_recovers_each_page_with_independent_deadlines(self):
+        other = dict(self.pr, number=43, head=dict(self.pr['head'], sha='b' * 40))
+        pages = json.dumps([[self.pr], [other]])
+        resolved = self.step(RESOLVE, EVENT_NAME='schedule', RUN_HEAD='', PAGES=pages)
+        rows = json.loads(resolved.get('matrix', '[]'))
+        self.assertEqual(rows, [dict(pr_number=42, head_sha=EVENT_SHA),
+                                dict(pr_number=43, head_sha='b' * 40)])
+        for row, pr, age, rc in zip(rows, (self.pr, other), (21600, 0), (1, 0)):
+            self.status('pending', age)
+            self.step(PUBLISH, PR_NUMBER=str(row['pr_number']), HEAD_SHA=row['head_sha'],
+                      PR=json.dumps(pr), PAGES=pages, RESULT='ready', OUTCOME='success', rc=rc)
+        self.assertEqual(self.posts.read_text().splitlines(), ['failure', 'success'])
+        self.assertIn('fail-fast: false', WORKFLOW)
+        self.assertIn('    name: release-provenance\n', WORKFLOW)
+
+    def test_conflicting_owners_cannot_publish_ready(self):
+        pages = json.dumps([[self.pr], [dict(self.pr, number=44)]])
+        self.step(PUBLISH, PAGES=pages, RESULT='ready', OUTCOME='success', rc=1)
+        self.assertEqual(self.posts.read_text().splitlines(), ['failure'])
+
+    def test_locked_preflight_skips_ineligible_heads(self):
+        check = 'Validate pending release head'
+        self.assertIn(check, WORKFLOW.split('      - name: Attest')[0])
+        for state, age in [('success', 0), ('failure', 0), (None, 0), ('pending', 21600), ('pending', -60)]:
+            self.status(state, age)
+            self.assertFalse(self.step(check))
+        self.status('pending')
+        self.assertFalse(self.step(check, PAGES=json.dumps([[self.pr], [dict(self.pr, number=44)]])))
+        self.assertFalse(self.step(check, PAGES='[[]]'))
+        self.assertEqual(self.step(check), {'eligible': 'true'})
+        self.assertEqual(self.posts.read_text(), '')
+
+    def test_empty_schedule_and_targeted_completion(self):
+        fork = dict(self.pr, number=44, head=dict(self.pr['head'], repo=dict(full_name='fork/cli')))
+        other = dict(self.pr, number=43, head=dict(self.pr['head'], sha='b' * 40))
+        self.assertFalse(self.step(RESOLVE, EVENT_NAME='schedule', RUN_HEAD='', PAGES=json.dumps([[fork]])))
+        pages = json.dumps([[fork, self.pr], [other]])
+        result = self.step(RESOLVE, RUN_HEAD='b' * 40, PAGES=pages)
+        self.assertEqual(json.loads(result['matrix']), [dict(pr_number=43, head_sha='b' * 40)])
+        self.assertEqual(self.posts.read_text(), '')
+
+    def test_conflict_has_one_sha_worker_without_electing_a_pr(self):
+        pages = json.dumps([[self.pr], [dict(self.pr, number=44)]])
+        matrix = json.loads(self.step(RESOLVE, PAGES=pages)['matrix'])
+        self.assertEqual(matrix, [dict(head_sha=EVENT_SHA, pr_number=0)])
+        self.step(PUBLISH, PAGES=pages, PR_NUMBER='0', OUTCOME='skipped', RESULT='', rc=1)
+        self.assertEqual(self.posts.read_text().splitlines(), ['failure'])
 
     def test_pending_beyond_first_page_preserves_expiry(self):
         self.status('pending', 21601)
@@ -602,7 +655,7 @@ esac
         self.assertEqual(self.posts.read_text().splitlines(), ['failure'])
 
     def test_completion_requires_exact_live_head(self):
-        self.assertEqual(self.step(RESOLVE)['pr_number'], '42')
+        self.assertEqual(json.loads(self.step(RESOLVE)['matrix']), [dict(pr_number=42, head_sha=EVENT_SHA)])
         for sha in ('b' * 40, ''):
             with self.subTest(sha=sha):
                 self.assertFalse(self.step(RESOLVE, RUN_HEAD=sha))
@@ -622,7 +675,10 @@ esac
                             EVENT_PR_NUMBER='42', EVENT_TITLE=self.pr['title'])
         self.assertEqual(initial['candidate'], 'true')
         for event in ('workflow_run', 'schedule'):
-            self.assertFalse(self.step(RESOLVE, EVENT_NAME=event))
+            # Discovery is read-only; the locked worker decides eligibility.
+            self.assertIn('matrix', self.step(RESOLVE, EVENT_NAME=event))
+            self.step(PUBLISH, OUTCOME='success', RESULT='ready')
+            self.assertEqual(self.posts.read_text(), '')
         seed = 'Mark release provenance pending'
         self.step(seed)
         self.status('pending', 21500)
@@ -632,7 +688,7 @@ esac
         self.assertNotRegex(WORKFLOW, r'(?m)^concurrency:')
         admission, writer = WORKFLOW.split('  release-provenance:\n')
         self.assertIn(seed, admission)
-        self.assertIn('group: release-pr-readiness-${{ needs.resolve.outputs.head_sha }}', writer)
+        self.assertIn('group: release-pr-readiness-${{ matrix.head_sha }}', writer)
         self.assertIn(PUBLISH, writer)
 
     def test_overlapping_wakeups_cannot_overwrite_terminal_failure(self):
@@ -641,7 +697,7 @@ esac
             scheduled = pool.submit(self.step, RESOLVE, EVENT_NAME='schedule', RUN_HEAD='')
             second = self.step(RESOLVE)
             first = scheduled.result()
-        self.assertEqual(first['pr_number'], second['pr_number'])
+        self.assertEqual(first['matrix'], second['matrix'])
         self.step(PUBLISH, OUTCOME='failure', RESULT='', rc=1)
         self.step(PUBLISH, OUTCOME='success', RESULT='ready')
         self.assertEqual(self.posts.read_text().splitlines(), ['failure'])
@@ -653,7 +709,7 @@ esac
         self.assertEqual(self.posts.read_text().splitlines(), ['failure'])
 
     def test_head_advancing_after_resolution_blocks_publication(self):
-        self.assertEqual(self.step(RESOLVE)['head_sha'], EVENT_SHA)
+        self.assertEqual(json.loads(self.step(RESOLVE)['matrix'])[0]['head_sha'], EVENT_SHA)
         self.pr['head']['sha'] = 'b' * 40
         self.step(PUBLISH, OUTCOME='success', RESULT='ready')
         self.assertEqual(self.posts.read_text(), '')

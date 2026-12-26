@@ -42,9 +42,7 @@ jobs:
       cancel-in-progress: false
       queue: max
     outputs:
-      pr_number: ${{ steps.candidate.outputs.pr_number }}
-      head_sha: ${{ steps.candidate.outputs.head_sha }}
-      candidate: ${{ steps.candidate.outputs.candidate }}
+      matrix: ${{ steps.candidate.outputs.matrix }}
     env:
       RUN_HEAD: ${{ github.event.workflow_run.head_sha }}
       EVENT_NAME: ${{ github.event_name }}
@@ -65,18 +63,19 @@ jobs:
               [[ "$RUN_HEAD" =~ ^[0-9a-f]{40}$ ]] || exit 0
             fi
             # Completion is a wakeup only, never evidence of a passing check.
-            release=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls?state=open&base=main&per_page=100" |
-              jq -r --arg repo "$GITHUB_REPOSITORY" --arg sha "$RUN_HEAD" '
-                [ .[][] | select(.head.repo.full_name == $repo and
-                  (.head.ref | startswith("release-please--")) and
-                  ($sha == "" or .head.sha == $sha)) ] |
-                if length == 1 then .[0] | [.number,.head.sha] | @tsv else empty end')
-            [[ -n "$release" ]] || exit 0
-            read -r PR_NUMBER HEAD_SHA <<< "$release"
-            [[ "$PR_NUMBER" =~ ^[0-9]+$ && "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]] || exit 1
-            status=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/commits/$HEAD_SHA/statuses?per_page=100" |
-              jq -r '[.[][] | select(.context == "release-provenance")][0].state')
-            [[ "$status" == pending ]] || exit 0
+            matrix=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls?state=open&base=main&per_page=100" |
+              jq -c --arg repo "$GITHUB_REPOSITORY" --arg sha "$RUN_HEAD" '
+                [ .[][] | select(.state == "open" and .base.ref == "main" and .head.repo.full_name == $repo and
+                  (.head.ref | strings | startswith("release-please--")) and
+                  (.head.sha | strings | length == 40 and test("^[0-9a-f]{40}$")) and
+                  (.number | numbers | . > 0 and . == floor) and
+                  ($sha == "" or .head.sha == $sha)) |
+                  {pr_number: .number, head_sha: .head.sha} ] | unique | group_by(.head_sha) |
+                # Zero is conflict-only: never attest or select an arbitrary owner.
+                map(if length == 1 then .[0] else {head_sha: .[0].head_sha, pr_number: 0} end)')
+            [[ "$matrix" != '[]' ]] || exit 0
+            echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+            exit 0
           elif [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             PR_NUMBER="$INPUT_PR_NUMBER"
             HEAD_SHA="$INPUT_EXPECTED_HEAD"
@@ -97,7 +96,9 @@ jobs:
             then "true" else "false" end' <<< "$pr")
           [[ "$EVENT_NAME" == pull_request_target || "$CANDIDATE" == true ]] || exit 1
           {
-            echo "pr_number=$PR_NUMBER"
+            if [[ "$CANDIDATE" == true ]]; then
+              printf 'matrix=[{"pr_number":%s,"head_sha":"%s"}]\n' "$PR_NUMBER" "$HEAD_SHA"
+            fi
             echo "head_sha=$HEAD_SHA"
             echo "candidate=$CANDIDATE"
           } >> "$GITHUB_OUTPUT"
@@ -139,62 +140,58 @@ jobs:
             --raw-field description='Attesting exact release head and immutable lineage'
 
   release-provenance:
+    name: release-provenance
     needs: resolve
-    if: needs.resolve.outputs.candidate == 'true'
+    if: needs.resolve.outputs.matrix != ''
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.resolve.outputs.matrix) }}
     runs-on: ubuntu-latest
     concurrency:
-      group: release-pr-readiness-${{ needs.resolve.outputs.head_sha }}
+      group: release-pr-readiness-${{ matrix.head_sha }}
       cancel-in-progress: false
       queue: max
     env:
       GH_TOKEN: ${{ github.token }}
-      PR_NUMBER: ${{ needs.resolve.outputs.pr_number }}
-      HEAD_SHA: ${{ needs.resolve.outputs.head_sha }}
+      PR_NUMBER: ${{ matrix.pr_number }}
+      HEAD_SHA: ${{ matrix.head_sha }}
     steps:
-      # pull_request_target executes trusted default-branch workflow code. Never
-      # checkout or execute the pull-request head in this privileged job.
-      - name: Check out trusted default-branch policy
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-        with:
-          ref: refs/heads/main
-          fetch-depth: 0
-          persist-credentials: false
-
-      - name: Attest exact release head without merging
-        id: attest
-        continue-on-error: true
+      # Repeat the same live checks after attestation, still under the SHA lock.
+      - name: Validate pending release head
+        id: validate
         env:
-          MERGE_TOKEN: ${{ secrets.SDK_WRITE_TOKEN }}
-        run: |
-          rc=0
-          python3 .github/scripts/release_pr_auto_merge.py \
-            --pr-number "$PR_NUMBER" \
-            --expected-head "$HEAD_SHA" \
-            --dry-run --once || rc=$?
-          case $rc in
-            0) echo 'state=ready' >> "$GITHUB_OUTPUT" ;;
-            75) echo 'state=waiting' >> "$GITHUB_OUTPUT" ;;
-            *) exit "$rc" ;;
-          esac
-
-      - name: Publish exact-head release provenance result
-        if: always() && needs.resolve.outputs.candidate == 'true'
-        env:
-          RESULT: ${{ steps.attest.outputs.state }}
-          OUTCOME: ${{ steps.attest.outcome }}
-        run: |
+          PHASE: preflight
+        run: &validate_head |
           set -euo pipefail
-          [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ && "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]] || exit 1
-          pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER")
-          jq -e --arg sha "$HEAD_SHA" --argjson number "$PR_NUMBER" '
-            .number == $number and .state == "open" and .base.ref == "main" and .head.sha == $sha
-          ' <<< "$pr" >/dev/null || exit 0
+          [[ "$PR_NUMBER" =~ ^(0|[1-9][0-9]*)$ && "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          owners=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls?state=open&base=main&per_page=100" |
+            jq -r --arg sha "$HEAD_SHA" --arg repo "$GITHUB_REPOSITORY" --argjson number "$PR_NUMBER" '
+              [.[][] | select(.state == "open" and .base.ref == "main" and .head.sha == $sha and
+                .head.repo.full_name == $repo and (.head.ref | startswith("release-please--"))) | .number] |
+              unique | if length > 1 and ($number == 0 or index($number) != null) then "conflict"
+              elif . == [$number] and $number > 0 then "sole" else "stale" end')
+          [[ "$owners" != stale ]] || exit 0
+          [[ "$owners" == sole ]] || OUTCOME=failure
+          if [[ "$PR_NUMBER" != 0 ]]; then
+            pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER")
+            jq -e --arg repo "$GITHUB_REPOSITORY" --arg sha "$HEAD_SHA" --argjson number "$PR_NUMBER" '
+              .number == $number and .state == "open" and .base.ref == "main" and .head.sha == $sha and
+              .head.repo.full_name == $repo and (.head.ref | startswith("release-please--"))
+            ' <<< "$pr" >/dev/null || exit 0
+          fi
           # A queued wakeup may outlive the pending status or its deadline.
           window=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/commits/$HEAD_SHA/statuses?per_page=100" |
             jq -r '[.[][] | select(.context == "release-provenance")][0] |
               select(.state == "pending") | (now - (.created_at | fromdateiso8601)) as $age |
               if $age >= 0 and $age < 21600 then "pending" else "expired" end')
           [[ -n "$window" ]] || exit 0
+          if [[ "$PHASE" == preflight ]]; then
+            if [[ "$owners" == sole && "$window" == pending ]]; then
+              echo 'eligible=true' >> "$GITHUB_OUTPUT"
+            fi
+            exit 0
+          fi
           if [[ "$OUTCOME" == success && "$window" == pending && "$RESULT" == waiting ]]; then
             echo 'Still waiting for required checks; keep provenance pending.'
             exit 0
@@ -212,3 +209,39 @@ jobs:
             --raw-field context=release-provenance \
             --raw-field description="$DESCRIPTION"
           [ "$STATE" = success ]
+
+      # pull_request_target executes trusted default-branch workflow code. Never
+      # checkout or execute the pull-request head in this privileged job.
+      - name: Check out trusted default-branch policy
+        if: steps.validate.outputs.eligible == 'true'
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: refs/heads/main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Attest exact release head without merging
+        id: attest
+        if: steps.validate.outputs.eligible == 'true'
+        continue-on-error: true
+        env:
+          MERGE_TOKEN: ${{ secrets.SDK_WRITE_TOKEN }}
+        run: |
+          rc=0
+          python3 .github/scripts/release_pr_auto_merge.py \
+            --pr-number "$PR_NUMBER" \
+            --expected-head "$HEAD_SHA" \
+            --dry-run --once || rc=$?
+          case $rc in
+            0) echo 'state=ready' >> "$GITHUB_OUTPUT" ;;
+            75) echo 'state=waiting' >> "$GITHUB_OUTPUT" ;;
+            *) exit "$rc" ;;
+          esac
+
+      - name: Publish exact-head release provenance result
+        if: always()
+        env:
+          PHASE: publish
+          RESULT: ${{ steps.attest.outputs.state }}
+          OUTCOME: ${{ steps.attest.outcome }}
+        run: *validate_head
