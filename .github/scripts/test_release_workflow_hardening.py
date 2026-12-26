@@ -13,6 +13,24 @@ from release_pr_auto_merge import GateError, GateConfig, require_version_only_ch
 
 
 class ReleaseWorkflowHardeningTests(unittest.TestCase):
+    def test_snapshot_cache_is_separate_from_native_jobs(self):
+        workflow = Path(".github/workflows/ci.yml").read_text()
+        before, rest = workflow.split("\n  build:\n")
+        build, after = rest.split("\n  test:\n")
+        self.assertNotIn("cache-dependency-path:", before + after)
+        self.assertIn(
+            "      - uses: ./.github/actions/setup-go\n"
+            "        with:\n"
+            "          cache-dependency-path: |\n"
+            "            go.mod\n"
+            "            go.sum\n"
+            "            .goreleaser.yml\n",
+            build,
+        )
+        self.assertIn("args: release --snapshot --clean --skip=publish\n", build)
+        setup = Path(".github/actions/setup-go/action.yml").read_text()
+        self.assertIn("cache-dependency-path: ${{ inputs.cache-dependency-path }}", setup)
+
     def test_ci_runs_release_workflow_regressions(self):
         workflow = Path(".github/workflows/ci.yml").read_text()
         self.assertIn("python3 .github/scripts/test_release_workflow_hardening.py -v", workflow)
