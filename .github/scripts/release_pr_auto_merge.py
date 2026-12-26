@@ -483,12 +483,16 @@ class ReleasePRAutoMergeGate:
             ]
             if successes:
                 continue
-            if any(check.get("status") != "completed" for check in candidates) or not candidates:
+            if (
+                any(check.get("status") != "completed" for check in candidates)
+                or not candidates
+                or all(check.get("conclusion") == "skipped" for check in candidates)
+            ):
                 waiting.append(name)
                 continue
             raise GateError("required exact-head check failed: %s" % name)
         if waiting:
-            raise ChecksPending("required exact-head check pending or missing: %s" % ", ".join(waiting))
+            raise ChecksPending("required exact-head check pending, skipped, or missing: %s" % ", ".join(waiting))
 
     @staticmethod
     def _mapping(value: Any, label: str) -> Mapping[str, Any]:
