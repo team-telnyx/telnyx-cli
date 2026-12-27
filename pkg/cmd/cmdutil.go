@@ -320,12 +320,21 @@ func shouldUseColors(w io.Writer) bool {
 	return isTerminal(w)
 }
 
+func applyTransform(res gjson.Result, transform string) (gjson.Result, error) {
+	if transform == "" {
+		return res, nil
+	}
+	transformed := res.Get(transform)
+	if !transformed.Exists() {
+		return gjson.Result{}, fmt.Errorf("--transform %q did not match anything in the response", transform)
+	}
+	return transformed, nil
+}
+
 func formatJSON(res gjson.Result, opts ShowJSONOpts) ([]byte, error) {
-	if opts.Transform != "" {
-		transformed := res.Get(opts.Transform)
-		if transformed.Exists() {
-			res = transformed
-		}
+	res, err := applyTransform(res, opts.Transform)
+	if err != nil {
+		return nil, err
 	}
 	// Modeled after `jq -r` (`--raw-output`): if the result is a string, print it without JSON quotes so that
 	// it's easier to pipe into other programs.
@@ -411,11 +420,9 @@ func ShowJSON(res gjson.Result, opts ShowJSONOpts) error {
 			jsonOpts.Format = "json"
 			return ShowJSON(res, jsonOpts)
 		}
-		if opts.Transform != "" {
-			transformed := res.Get(opts.Transform)
-			if transformed.Exists() {
-				res = transformed
-			}
+		res, err := applyTransform(res, opts.Transform)
+		if err != nil {
+			return err
 		}
 		return jsonview.ExploreJSON(opts.Title, res)
 	default:

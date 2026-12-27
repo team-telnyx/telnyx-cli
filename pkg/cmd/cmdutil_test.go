@@ -187,9 +187,53 @@ func TestFormatJSON(t *testing.T) {
 
 		res := gjson.Parse(`{"id":"abc123"}`)
 		formatted, err := formatJSON(res, ShowJSONOpts{Format: "raw", Stdout: os.Stdout, Transform: "missing"})
+		require.Error(t, err)
+		assert.Contains(t, err.Error(), "missing")
+		assert.Empty(t, formatted)
+	})
+
+	t.Run("RawWithNonexistentNestedTransform", func(t *testing.T) {
+		t.Parallel()
+
+		res := gjson.Parse(`{"id":"abc123"}`)
+		formatted, err := formatJSON(res, ShowJSONOpts{Format: "raw", Stdout: os.Stdout, Transform: "nope.nothing"})
+		require.Error(t, err)
+		assert.Contains(t, err.Error(), "nope.nothing")
+		assert.Empty(t, formatted)
+	})
+
+	t.Run("RawWithTransformMatchingNull", func(t *testing.T) {
+		t.Parallel()
+
+		res := gjson.Parse(`{"a":null}`)
+		formatted, err := formatJSON(res, ShowJSONOpts{Format: "raw", Stdout: os.Stdout, Transform: "a"})
 		require.NoError(t, err)
-		// Transform path doesn't exist, so original result is returned
-		require.Equal(t, `{"id":"abc123"}`+"\n", string(formatted))
+		require.Equal(t, "null\n", string(formatted))
+	})
+
+	t.Run("RawWithTransformMatchingFalsyValues", func(t *testing.T) {
+		t.Parallel()
+
+		cases := []struct {
+			name     string
+			input    string
+			expected string
+		}{
+			{name: "empty string", input: `{"a":""}`, expected: `""` + "\n"},
+			{name: "zero", input: `{"a":0}`, expected: "0\n"},
+			{name: "false", input: `{"a":false}`, expected: "false\n"},
+		}
+
+		for _, tc := range cases {
+			t.Run(tc.name, func(t *testing.T) {
+				t.Parallel()
+
+				res := gjson.Parse(tc.input)
+				formatted, err := formatJSON(res, ShowJSONOpts{Format: "raw", Stdout: os.Stdout, Transform: "a"})
+				require.NoError(t, err)
+				require.Equal(t, tc.expected, string(formatted))
+			})
+		}
 	})
 
 	t.Run("RawOutputString", func(t *testing.T) {
@@ -222,6 +266,34 @@ func TestFormatJSON(t *testing.T) {
 	})
 }
 
+func TestShowJSON(t *testing.T) {
+	t.Parallel()
+
+	t.Run("NonexistentTransformReturnsErrorWithoutOutput", func(t *testing.T) {
+		t.Parallel()
+
+		r, w, err := os.Pipe()
+		require.NoError(t, err)
+		defer r.Close()
+
+		res := gjson.Parse(`{"id":"abc123"}`)
+		err = ShowJSON(res, ShowJSONOpts{
+			Format:    "raw",
+			Stderr:    io.Discard,
+			Stdout:    w,
+			Title:     "test",
+			Transform: "nope.nothing",
+		})
+		w.Close()
+		require.Error(t, err)
+		assert.Contains(t, err.Error(), "nope.nothing")
+
+		var buf bytes.Buffer
+		_, _ = buf.ReadFrom(r)
+		assert.Empty(t, buf.String())
+	})
+}
+
 func TestShowJSONIterator(t *testing.T) {
 	t.Parallel()
 
@@ -245,6 +317,33 @@ func TestShowJSONIterator(t *testing.T) {
 		}}
 		captured := captureShowJSONIterator(t, iter, "raw", "id", -1)
 		assert.Equal(t, `"abc"`+"\n"+`"def"`+"\n", captured)
+	})
+
+	t.Run("RawWithNonexistentTransform", func(t *testing.T) {
+		t.Parallel()
+
+		r, w, err := os.Pipe()
+		require.NoError(t, err)
+		defer r.Close()
+
+		iter := &sliceIterator[map[string]any]{items: []map[string]any{
+			{"id": "abc", "phone_number": "+15551234567"},
+			{"id": "def", "phone_number": "+15557654321"},
+		}}
+		err = ShowJSONIterator(iter, -1, ShowJSONOpts{
+			Format:    "raw",
+			Stderr:    io.Discard,
+			Stdout:    w,
+			Title:     "test",
+			Transform: "data.0.phone_number",
+		})
+		w.Close()
+		require.Error(t, err)
+		assert.Contains(t, err.Error(), "data.0.phone_number")
+
+		var buf bytes.Buffer
+		_, _ = buf.ReadFrom(r)
+		assert.Empty(t, buf.String())
 	})
 
 	t.Run("LimitItems", func(t *testing.T) {
