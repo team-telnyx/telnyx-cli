@@ -594,6 +594,45 @@ esac
         self.assertEqual(result.returncode, rc, result.stderr)
         return dict(line.split('=', 1) for line in output.read_text().splitlines())
 
+    def attest(self, codes, event='pull_request_target', rc=0):
+        trace = self.dir / 'trace'
+        trace.write_text('')
+        (self.dir / 'codes').write_text('\n'.join(map(str, codes)) + '\n')
+        for name, script in {
+            'python3': 'echo "$*" >> trace\nread -r code < codes || exit 99\nsed -i.bak 1d codes\nexit "$code"',
+            'sleep': 'echo "sleep $*" >> trace',
+        }.items():
+            stub = self.dir / name
+            stub.write_text('#!/bin/bash -e\n' + script + '\n')
+            stub.chmod(0o755)
+        result = self.step('Attest exact release head without merging', GITHUB_EVENT_NAME=event, rc=rc)
+        return result, trace.read_text().splitlines()
+
+    def test_recheck_pending_then_ready_on_same_head(self):
+        result, calls = self.attest([75, 0])
+        self.assertEqual(result, {'state': 'ready'})
+        cmd = f'.github/scripts/release_pr_auto_merge.py --pr-number 42 --expected-head {EVENT_SHA} --dry-run --once'
+        self.assertEqual(calls, [cmd, 'sleep 60', cmd])
+
+    def test_recheck_exhaustion_leaves_pending(self):
+        result, calls = self.attest([75] * 16 + [0])
+        self.assertEqual(result, {'state': 'waiting'})
+        self.assertEqual(calls, [calls[0], 'sleep 60'] * 15 + [calls[0]])
+        self.step(PUBLISH, OUTCOME='success', RESULT=result['state'])
+        self.assertEqual(self.posts.read_text(), '')
+
+    def test_recheck_stops_on_hard_error(self):
+        result, calls = self.attest([75, 1, 0], rc=1)
+        self.assertEqual(result, {})
+        self.assertEqual(calls, [calls[0], 'sleep 60', calls[0]])
+
+    def test_recheck_other_events_remain_single_shot(self):
+        for event in ('workflow_dispatch', 'workflow_run', 'schedule'):
+            with self.subTest(event=event):
+                result, calls = self.attest([75, 0], event)
+                self.assertEqual(result, {'state': 'waiting'})
+                self.assertEqual(len(calls), 1)
+
     def test_schedule_recovers_each_page_with_independent_deadlines(self):
         other = dict(self.pr, number=43, head=dict(self.pr['head'], sha='b' * 40))
         pages = json.dumps([[self.pr], [other]])

@@ -227,16 +227,25 @@ jobs:
         env:
           MERGE_TOKEN: ${{ secrets.SDK_WRITE_TOKEN }}
         run: |
-          rc=0
-          python3 .github/scripts/release_pr_auto_merge.py \
-            --pr-number "$PR_NUMBER" \
-            --expected-head "$HEAD_SHA" \
-            --dry-run --once || rc=$?
-          case $rc in
-            0) echo 'state=ready' >> "$GITHUB_OUTPUT" ;;
-            75) echo 'state=waiting' >> "$GITHUB_OUTPUT" ;;
-            *) exit "$rc" ;;
-          esac
+          set -euo pipefail
+          attempts=1
+          if [[ "$GITHUB_EVENT_NAME" == pull_request_target ]]; then
+            # Only pending checks warrant another exact-head dry run.
+            attempts=16
+          fi
+          for ((i=1; i<=attempts; i++)); do
+            rc=0
+            python3 .github/scripts/release_pr_auto_merge.py \
+              --pr-number "$PR_NUMBER" \
+              --expected-head "$HEAD_SHA" \
+              --dry-run --once || rc=$?
+            case $rc in
+              0) echo 'state=ready' >> "$GITHUB_OUTPUT"; exit 0 ;;
+              75) if (( i < attempts )); then sleep 60; fi ;;
+              *) exit "$rc" ;;
+            esac
+          done
+          echo 'state=waiting' >> "$GITHUB_OUTPUT"
 
       - name: Publish exact-head release provenance result
         if: always()
