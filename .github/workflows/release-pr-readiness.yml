@@ -226,6 +226,9 @@ jobs:
         continue-on-error: true
         env:
           MERGE_TOKEN: ${{ secrets.SDK_WRITE_TOKEN }}
+          SDK_DELIVERY_APP_ID: ${{ vars.SDK_DELIVERY_APP_ID }}
+          SDK_DELIVERY_APP_SLUG: ${{ vars.SDK_DELIVERY_APP_SLUG }}
+          SDK_DELIVERY_APP_ACTOR_ID: ${{ vars.SDK_DELIVERY_APP_ACTOR_ID }}
         run: |
           set -euo pipefail
           attempts=1
