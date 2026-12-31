@@ -22,6 +22,7 @@ class ReceiptProjectionTests(unittest.TestCase):
         from validate_next_provenance import require_promotion_projection
 
         require_promotion_projection(staging, {}, set())
+        require_promotion_projection({path: ("100644", "blob", "dbff880d52889305dbefc1a4c7315853f9a95989")}, {}, set())
         for left, right in (
             ({}, {}),
             ({}, staging),
