@@ -15,9 +15,10 @@ import (
 )
 
 var setiRetrieveBlackBoxTestResults = requestflag.WithInnerFlags(cli.Command{
-	Name:    "retrieve-black-box-test-results",
-	Usage:   "Returns the results of the various black box tests",
-	Suggest: true,
+	Name:        "retrieve-black-box-test-results",
+	Usage:       "Returns the results of the various black box tests",
+	Description: "Returns the results of the various black box tests",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",

@@ -15,9 +15,10 @@ import (
 )
 
 var credentialConnectionsActionsCheckRegistrationStatus = cli.Command{
-	Name:    "check-registration-status",
-	Usage:   "Returns the live SIP registration status for a credential connection. Reports\nwhether the endpoint is currently registered (`status`) and the timestamp of the\nlast SIP registration event (`last_registration`).",
-	Suggest: true,
+	Name:        "check-registration-status",
+	Usage:       "Returns the live SIP registration status for a credential connection. Reports\nwhether the endpoint is currently registered (`status`) and the timestamp of the\nlast SIP registration event (`last_registration`).",
+	Description: "Returns the live SIP registration status for a credential connection. Reports\nwhether the endpoint is currently registered (`status`) and the timestamp of the\nlast SIP registration event (`last_registration`).",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

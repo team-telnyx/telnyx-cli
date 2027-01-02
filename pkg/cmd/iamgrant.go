@@ -15,19 +15,20 @@ import (
 )
 
 var iamGrantsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Gives one of the organization's roles to a user or a service account of the\norganization. A grant cannot name the organization owner, who holds no roles. A\nprincipal holds at most 10 grants, and a role it already holds cannot be granted\nagain. Once the organization has enabled IAM, the granted roles decide what the\nprincipal may do. A change applies to new requests within five seconds.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Grants a role to a user, a service account, or a Mission Control organization\ngroup of the organization. A principal can hold at most 10 roles, and the\norganization owner cannot hold grants. Groups and their active members sync from\nMission Control every five minutes, keeping their Mission Control UUIDs.",
+	Description: "Grants a role to a user, a service account, or a Mission Control organization\ngroup of the organization. A principal can hold at most 10 roles, and the\norganization owner cannot hold grants. Groups and their active members sync from\nMission Control every five minutes, keeping their Mission Control UUIDs.\n\nIts action is `iam_grants.create`. The organization owner can always call this\nendpoint. Once the organization has enabled IAM, so can a user whose roles allow\nthe action. Service account tokens get `403`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "principal-id",
-			Usage:    "The ID of a user of the organization other than the owner, as the Organization Users API returns it, or the ID of a service account of the organization. Send it in lower case, as the API returns it.",
+			Usage:    "The ID of the user, service account, or Mission Control organization group (UUID from `GET /v2/organizations/groups`), in lower case as the API returns it.",
 			Required: true,
 			BodyPath: "principal_id",
 		},
 		&requestflag.Flag[string]{
 			Name:     "principal-type",
-			Usage:    "Whether the principal is a user or a service account.",
+			Usage:    "Whether the principal is a user, a service account, or a group.",
 			Required: true,
 			BodyPath: "principal_type",
 		},
@@ -43,9 +44,10 @@ var iamGrantsCreate = cli.Command{
 }
 
 var iamGrantsList = cli.Command{
-	Name:    "list",
-	Usage:   "Lists the organization's grants, newest first. Filter by role to see who holds\nit, or by principal to see the roles a user or a service account holds.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists the organization's grants, newest first. Filter by role to see who holds\nit, or by principal to see the roles a user or a service account holds.",
+	Description: "Lists the organization's grants, newest first. Filter by role to see who holds\nit, or by principal to see the roles a user or a service account holds.\n\nIts action is `iam_grants.read`. The organization owner can always call this\nendpoint. Once the organization has enabled IAM, so can a user whose roles allow\nthe action. Service account tokens get `403`.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "filter-principal-id",
@@ -54,7 +56,7 @@ var iamGrantsList = cli.Command{
 		},
 		&requestflag.Flag[string]{
 			Name:      "filter-principal-type",
-			Usage:     "Keeps the grants to users or to service accounts.",
+			Usage:     "Keep grants for this principal type: `user`, `service_account`, or `group`.",
 			QueryPath: "filter[principal_type]",
 		},
 		&requestflag.Flag[string]{
@@ -84,9 +86,10 @@ var iamGrantsList = cli.Command{
 }
 
 var iamGrantsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Revokes a grant, so the principal no longer holds the role. While IAM is\nenabled, a user or a service account left without grants is refused every\naction, apart from the seven actions a user signed in with a session or an OAuth\ntoken always keeps: `account_levels.read`, `in_app_notification.read`,\n`organization.read`, `self.read`, `self.update`, `whoami.read`, and\n`workspace.read`. A change applies to new requests within five seconds.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Revokes a grant, so the principal no longer holds the role. While IAM is\nenabled, a user or a service account left without grants is refused every\naction, apart from the seven actions a user signed in with a session or an OAuth\ntoken always keeps: `account_levels.read`, `in_app_notification.read`,\n`organization.read`, `self.read`, `self.update`, `whoami.read`, and\n`workspace.read`. A change applies to new requests within five seconds.",
+	Description: "Revokes a grant, so the principal no longer holds the role. While IAM is\nenabled, a user or a service account left without grants is refused every\naction, apart from the seven actions a user signed in with a session or an OAuth\ntoken always keeps: `account_levels.read`, `in_app_notification.read`,\n`organization.read`, `self.read`, `self.update`, `whoami.read`, and\n`workspace.read`. A change applies to new requests within five seconds.\n\nIts action is `iam_grants.delete`. The organization owner can always call this\nendpoint. Once the organization has enabled IAM, so can a user whose roles allow\nthe action. Service account tokens get `403`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

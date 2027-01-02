@@ -15,9 +15,10 @@ import (
 )
 
 var notificationSettingsCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Adds a notification setting that enables delivery of a notification event type\nto a notification profile.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Adds a notification setting that enables delivery of a notification event type\nto a notification profile.",
+	Description: "Adds a notification setting that enables delivery of a notification event type\nto a notification profile.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "notification-channel-id",
@@ -55,9 +56,10 @@ var notificationSettingsCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var notificationSettingsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details of a single notification setting by its identifier.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details of a single notification setting by its identifier.",
+	Description: "Returns the details of a single notification setting by its identifier.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -70,9 +72,10 @@ var notificationSettingsRetrieve = cli.Command{
 }
 
 var notificationSettingsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of your notification settings, which map notification\nevent types to profiles and channels.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of your notification settings, which map notification\nevent types to profiles and channels.",
+	Description: "Returns a paginated list of your notification settings, which map notification\nevent types to profiles and channels.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -124,9 +127,10 @@ var notificationSettingsList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var notificationSettingsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes the specified notification setting, disabling that notification\ndelivery.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes the specified notification setting, disabling that notification\ndelivery.",
+	Description: "Deletes the specified notification setting, disabling that notification\ndelivery.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

@@ -15,9 +15,10 @@ import (
 )
 
 var aiToolsCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Create a new custom AI tool that can be attached to AI assistants.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Create a new custom AI tool that can be attached to AI assistants.",
+	Description: "Create a new custom AI tool that can be attached to AI assistants.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "display-name",
@@ -168,9 +169,10 @@ var aiToolsCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var aiToolsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve the details of a specific AI tool.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve the details of a specific AI tool.",
+	Description: "Retrieve the details of a specific AI tool.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "tool-id",
@@ -183,9 +185,10 @@ var aiToolsRetrieve = cli.Command{
 }
 
 var aiToolsUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Update the configuration of an existing AI tool.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Update the configuration of an existing AI tool.",
+	Description: "Update the configuration of an existing AI tool.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "tool-id",
@@ -334,9 +337,10 @@ var aiToolsUpdate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var aiToolsList = cli.Command{
-	Name:    "list",
-	Usage:   "Retrieve a list of the custom AI tools configured on your account.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Retrieve a list of the custom AI tools configured on your account.",
+	Description: "Retrieve a list of the custom AI tools configured on your account.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "filter-name",
@@ -370,9 +374,10 @@ var aiToolsList = cli.Command{
 }
 
 var aiToolsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently deletes the specified custom AI tool from your account.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently deletes the specified custom AI tool from your account.",
+	Description: "Permanently deletes the specified custom AI tool from your account.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "tool-id",

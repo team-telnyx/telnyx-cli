@@ -17,6 +17,7 @@ import (
 var globalIPAssignmentsCreate = cli.Command{
 	Name:            "create",
 	Usage:           "Assigns a Global IP to a WireGuard peer so traffic destined for the IP is\ndelivered over that peer's tunnel. Assignment is asynchronous, so the request is\naccepted and completes in the background.",
+	Description:     "Assigns a Global IP to a WireGuard peer so traffic destined for the IP is\ndelivered over that peer's tunnel. Assignment is asynchronous, so the request is\naccepted and completes in the background.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleGlobalIPAssignmentsCreate,
@@ -24,9 +25,10 @@ var globalIPAssignmentsCreate = cli.Command{
 }
 
 var globalIPAssignmentsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details of a single Global IP assignment, including the Global IP\nand WireGuard peer it links.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details of a single Global IP assignment, including the Global IP\nand WireGuard peer it links.",
+	Description: "Returns the details of a single Global IP assignment, including the Global IP\nand WireGuard peer it links.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -39,9 +41,10 @@ var globalIPAssignmentsRetrieve = cli.Command{
 }
 
 var globalIPAssignmentsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates the specified Global IP assignment with the provided fields and returns\nthe updated assignment.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the specified Global IP assignment with the provided fields and returns\nthe updated assignment.",
+	Description: "Updates the specified Global IP assignment with the provided fields and returns\nthe updated assignment.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "global-ip-assignment-id",
@@ -59,9 +62,10 @@ var globalIPAssignmentsUpdate = cli.Command{
 }
 
 var globalIPAssignmentsList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of your Global IP assignments, the links between Global\nIPs and the WireGuard peers that receive their traffic.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of your Global IP assignments, the links between Global\nIPs and the WireGuard peers that receive their traffic.",
+	Description: "Returns a paginated list of your Global IP assignments, the links between Global\nIPs and the WireGuard peers that receive their traffic.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",
@@ -81,9 +85,10 @@ var globalIPAssignmentsList = cli.Command{
 }
 
 var globalIPAssignmentsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes the specified Global IP assignment, detaching the Global IP from its\nWireGuard peer.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes the specified Global IP assignment, detaching the Global IP from its\nWireGuard peer.",
+	Description: "Deletes the specified Global IP assignment, detaching the Global IP from its\nWireGuard peer.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

@@ -15,9 +15,10 @@ import (
 )
 
 var tunnelsActionsRotateToken = cli.Command{
-	Name:    "rotate-token",
-	Usage:   "Issues a new `tunnel_token` and invalidates the previous one. Tunnel processes\nalready connected stay connected until they reconnect, and are then refused\nuntil they use the new token.",
-	Suggest: true,
+	Name:        "rotate-token",
+	Usage:       "Issues a new `tunnel_token` and invalidates the previous one. Tunnel processes\nalready connected stay connected until they reconnect, and are then refused\nuntil they use the new token.",
+	Description: "Issues a new `tunnel_token` and invalidates the previous one. Tunnel processes\nalready connected stay connected until they reconnect, and are then refused\nuntil they use the new token.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

@@ -15,9 +15,10 @@ import (
 )
 
 var messagingProfilesAutorespConfigsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates an auto-response rule on the specified messaging profile. Matching\ninbound messages trigger the configured response.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates an auto-response rule on the specified messaging profile. Matching\ninbound messages trigger the configured response.",
+	Description: "Creates an auto-response rule on the specified messaging profile. Matching\ninbound messages trigger the configured response.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "profile-id",
@@ -53,9 +54,10 @@ var messagingProfilesAutorespConfigsCreate = cli.Command{
 }
 
 var messagingProfilesAutorespConfigsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the matching criteria and response content for the specified\nauto-response rule.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the matching criteria and response content for the specified\nauto-response rule.",
+	Description: "Returns the matching criteria and response content for the specified\nauto-response rule.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "profile-id",
@@ -73,9 +75,10 @@ var messagingProfilesAutorespConfigsRetrieve = cli.Command{
 }
 
 var messagingProfilesAutorespConfigsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Replaces the configuration of the specified auto-response rule.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Replaces the configuration of the specified auto-response rule.",
+	Description: "Replaces the configuration of the specified auto-response rule.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "profile-id",
@@ -116,9 +119,10 @@ var messagingProfilesAutorespConfigsUpdate = cli.Command{
 }
 
 var messagingProfilesAutorespConfigsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns the auto-response rules configured for the specified messaging profile.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns the auto-response rules configured for the specified messaging profile.",
+	Description: "Returns the auto-response rules configured for the specified messaging profile.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "profile-id",
@@ -167,9 +171,10 @@ var messagingProfilesAutorespConfigsList = requestflag.WithInnerFlags(cli.Comman
 })
 
 var messagingProfilesAutorespConfigsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes the specified auto-response rule from the messaging profile.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes the specified auto-response rule from the messaging profile.",
+	Description: "Deletes the specified auto-response rule from the messaging profile.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "profile-id",

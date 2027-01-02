@@ -15,9 +15,10 @@ import (
 )
 
 var browserSessionsCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Creates an isolated browser session with network access restricted to the\ndomains you allow.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates an isolated browser session with network access restricted to the\ndomains you allow.",
+	Description: "Creates an isolated browser session with network access restricted to the\ndomains you allow.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:     "policy",
@@ -64,9 +65,10 @@ var browserSessionsCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var browserSessionsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the current status of a browser session.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the current status of a browser session.",
+	Description: "Returns the current status of a browser session.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -79,9 +81,10 @@ var browserSessionsRetrieve = cli.Command{
 }
 
 var browserSessionsList = cli.Command{
-	Name:    "list",
-	Usage:   "Lists sessions for the authenticated org. Optional status filter.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists sessions for the authenticated org. Optional status filter.",
+	Description: "Lists sessions for the authenticated org. Optional status filter.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "status",
@@ -94,9 +97,10 @@ var browserSessionsList = cli.Command{
 }
 
 var browserSessionsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Closes a ready session and releases its resources. An already closed, failed, or\nexpired session is returned unchanged; a provisioning session returns 409\nsession_not_ready.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Closes a ready session and releases its resources. An already closed, failed, or\nexpired session is returned unchanged; a provisioning session returns 409\nsession_not_ready.",
+	Description: "Closes a ready session and releases its resources. An already closed, failed, or\nexpired session is returned unchanged; a provisioning session returns 409\nsession_not_ready.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -109,9 +113,10 @@ var browserSessionsDelete = cli.Command{
 }
 
 var browserSessionsRetrieveArtifact = cli.Command{
-	Name:    "retrieve-artifact",
-	Usage:   "Returns artifact metadata and a signed download URL. The download URL requires\nBearer auth.",
-	Suggest: true,
+	Name:        "retrieve-artifact",
+	Usage:       "Returns artifact metadata and a signed download URL. The download URL requires\nBearer auth.",
+	Description: "Returns artifact metadata and a signed download URL. The download URL requires\nBearer auth.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

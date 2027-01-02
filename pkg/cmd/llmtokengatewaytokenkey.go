@@ -15,9 +15,10 @@ import (
 )
 
 var llmTokenGatewayTokenKeysCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Create gateway token key within the authenticated Telnyx account. Foreign and\nunknown resource IDs return the same 404 response. The token secret is returned\nonly on the original create response. A replay returns metadata without the\nsecret. Provisioning is advisory; ready is not a guarantee of inference\navailability.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Create gateway token key within the authenticated Telnyx account. Foreign and\nunknown resource IDs return the same 404 response. The token secret is returned\nonly on the original create response. A replay returns metadata without the\nsecret. Provisioning is advisory; ready is not a guarantee of inference\navailability.",
+	Description: "Create gateway token key within the authenticated Telnyx account. Foreign and\nunknown resource IDs return the same 404 response. The token secret is returned\nonly on the original create response. A replay returns metadata without the\nsecret. Provisioning is advisory; ready is not a guarantee of inference\navailability.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "name",
@@ -87,9 +88,10 @@ var llmTokenGatewayTokenKeysCreate = cli.Command{
 }
 
 var llmTokenGatewayTokenKeysRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Get gateway token key within the authenticated Telnyx account. Foreign and\nunknown resource IDs return the same 404 response.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Get gateway token key within the authenticated Telnyx account. Foreign and\nunknown resource IDs return the same 404 response.",
+	Description: "Get gateway token key within the authenticated Telnyx account. Foreign and\nunknown resource IDs return the same 404 response.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -102,9 +104,10 @@ var llmTokenGatewayTokenKeysRetrieve = cli.Command{
 }
 
 var llmTokenGatewayTokenKeysUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Update gateway token key within the authenticated Telnyx account. Foreign and\nunknown resource IDs return the same 404 response. Omitted fields are preserved.\nNull clears max_budget and max_parallel_requests; null resets rate limits to\ntheir maximums. A stale If-Match returns 412.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Update gateway token key within the authenticated Telnyx account. Foreign and\nunknown resource IDs return the same 404 response. Omitted fields are preserved.\nNull clears max_budget and max_parallel_requests; null resets rate limits to\ntheir maximums. A stale If-Match returns 412.",
+	Description: "Update gateway token key within the authenticated Telnyx account. Foreign and\nunknown resource IDs return the same 404 response. Omitted fields are preserved.\nNull clears max_budget and max_parallel_requests; null resets rate limits to\ntheir maximums. A stale If-Match returns 412.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -173,9 +176,10 @@ var llmTokenGatewayTokenKeysUpdate = cli.Command{
 }
 
 var llmTokenGatewayTokenKeysList = cli.Command{
-	Name:    "list",
-	Usage:   "List gateway token keys within the authenticated Telnyx account. Foreign and\nunknown resource IDs return the same 404 response.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "List gateway token keys within the authenticated Telnyx account. Foreign and\nunknown resource IDs return the same 404 response.",
+	Description: "List gateway token keys within the authenticated Telnyx account. Foreign and\nunknown resource IDs return the same 404 response.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",
@@ -210,9 +214,10 @@ var llmTokenGatewayTokenKeysList = cli.Command{
 }
 
 var llmTokenGatewayTokenKeysDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Revoke this token key. Acknowledged revocation blocks new admissions with the\nkey; requests already admitted may complete. Historical usage attribution is\nretained. Other keys in the group are unchanged.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Revoke this token key. Acknowledged revocation blocks new admissions with the\nkey; requests already admitted may complete. Historical usage attribution is\nretained. Other keys in the group are unchanged.",
+	Description: "Revoke this token key. Acknowledged revocation blocks new admissions with the\nkey; requests already admitted may complete. Historical usage attribution is\nretained. Other keys in the group are unchanged.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

@@ -15,9 +15,10 @@ import (
 )
 
 var storageKvsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new KV namespace. Provisioning is asynchronous: the namespace is\nreturned with status `pending` and becomes usable once it reaches\n`provision_ok`.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new KV namespace. Provisioning is asynchronous: the namespace is\nreturned with status `pending` and becomes usable once it reaches\n`provision_ok`.",
+	Description: "Creates a new KV namespace. Provisioning is asynchronous: the namespace is\nreturned with status `pending` and becomes usable once it reaches\n`provision_ok`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "name",
@@ -31,9 +32,10 @@ var storageKvsCreate = cli.Command{
 }
 
 var storageKvsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieves a KV namespace by its ID, including its provisioning status.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieves a KV namespace by its ID, including its provisioning status.",
+	Description: "Retrieves a KV namespace by its ID, including its provisioning status.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -46,9 +48,10 @@ var storageKvsRetrieve = cli.Command{
 }
 
 var storageKvsList = cli.Command{
-	Name:    "list",
-	Usage:   "Lists the KV namespaces for the authenticated user's organization. Results use\npage-based pagination (`page[number]`/`page[size]`).",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists the KV namespaces for the authenticated user's organization. Results use\npage-based pagination (`page[number]`/`page[size]`).",
+	Description: "Lists the KV namespaces for the authenticated user's organization. Results use\npage-based pagination (`page[number]`/`page[size]`).\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",
@@ -72,9 +75,10 @@ var storageKvsList = cli.Command{
 }
 
 var storageKvsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes a KV namespace and all of the keys it contains. Deletion is\nasynchronous: the namespace is returned with status `deleting`. Deleting a\nnamespace whose deletion is already in progress returns a `409`.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes a KV namespace and all of the keys it contains. Deletion is\nasynchronous: the namespace is returned with status `deleting`. Deleting a\nnamespace whose deletion is already in progress returns a `409`.",
+	Description: "Deletes a KV namespace and all of the keys it contains. Deletion is\nasynchronous: the namespace is returned with status `deleting`. Deleting a\nnamespace whose deletion is already in progress returns a `409`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

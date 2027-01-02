@@ -31,6 +31,7 @@ func TestPhoneNumbersMessagingUpdate(t *testing.T) {
 			"--messaging-product", "P2P",
 			"--messaging-profile-id", "dd50eba1-a0c0-4563-9925-b25e842a7cb6",
 			"--tag", "string",
+			"--test-mode=true",
 		)
 	})
 
@@ -40,7 +41,8 @@ func TestPhoneNumbersMessagingUpdate(t *testing.T) {
 			"messaging_product: P2P\n" +
 			"messaging_profile_id: dd50eba1-a0c0-4563-9925-b25e842a7cb6\n" +
 			"tags:\n" +
-			"  - string\n")
+			"  - string\n" +
+			"test_mode: true\n")
 		mocktest.TestRunMockTestWithPipeAndFlags(
 			t, pipeData,
 			"--api-key", "string",

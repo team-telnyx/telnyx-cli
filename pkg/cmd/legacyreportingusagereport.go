@@ -15,9 +15,10 @@ import (
 )
 
 var legacyReportingUsageReportsRetrieveSpeechToText = cli.Command{
-	Name:    "retrieve-speech-to-text",
-	Usage:   "Generate and fetch speech to text usage report synchronously. This endpoint will\nboth generate and fetch the speech to text report over a specified time period.",
-	Suggest: true,
+	Name:        "retrieve-speech-to-text",
+	Usage:       "Generate and fetch speech to text usage report synchronously. This endpoint will\nboth generate and fetch the speech to text report over a specified time period.",
+	Description: "Generate and fetch speech to text usage report synchronously. This endpoint will\nboth generate and fetch the speech to text report over a specified time period.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[any]{
 			Name:      "end-date",

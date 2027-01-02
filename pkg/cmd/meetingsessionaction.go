@@ -15,9 +15,10 @@ import (
 )
 
 var meetingSessionsActionsSendChat = cli.Command{
-	Name:    "send-chat",
-	Usage:   "Send chat as the bot in an active meeting. Returns 202 with data.accepted=true.\nGoogle Meet and Teams confirm sending before success; 502 chat_not_sent means\nnot sent, while chat_delivery_unknown means delivery may have occurred. Inspect\nchat and chat.sent events before retrying an uncertain send. Each request is a\nnew message and is not idempotent. Google Meet and Teams allow at most 1000 chat\nrequests per session, including an entrance message; exceeding this returns 409\ninvalid_state.",
-	Suggest: true,
+	Name:        "send-chat",
+	Usage:       "Send chat as the bot in an active meeting. Returns 202 with data.accepted=true.\nGoogle Meet and Teams confirm sending before success; 502 chat_not_sent means\nnot sent, while chat_delivery_unknown means delivery may have occurred. Inspect\nchat and chat.sent events before retrying an uncertain send. Each request is a\nnew message and is not idempotent. Google Meet and Teams allow at most 1000 chat\nrequests per session, including an entrance message; exceeding this returns 409\ninvalid_state.",
+	Description: "Send chat as the bot in an active meeting. Returns 202 with data.accepted=true.\nGoogle Meet and Teams confirm sending before success; 502 chat_not_sent means\nnot sent, while chat_delivery_unknown means delivery may have occurred. Inspect\nchat and chat.sent events before retrying an uncertain send. Each request is a\nnew message and is not idempotent. Google Meet and Teams allow at most 1000 chat\nrequests per session, including an entrance message; exceeding this returns 409\ninvalid_state.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -36,9 +37,10 @@ var meetingSessionsActionsSendChat = cli.Command{
 }
 
 var meetingSessionsActionsSpeak = cli.Command{
-	Name:    "speak",
-	Usage:   "Sends audio / text-to-speech into a meeting session. With a Telnyx AI Assistant\nattached, wait for the assistant to connect before requesting speech. If audio\ndelivery fails, the response can be 502, which may arrive without an error\nenvelope, so branch on the status code before parsing a body. The assistant is\ndesigned to own the conversation, so prefer letting it speak or use `send_chat`.\nWith a digital avatar (`assistant.avatar: true`), speak is refused with 409\n`invalid_state` (message prefix `avatar_requires_assistant_speech:`): the avatar\nrenders only the assistant's own speech.",
-	Suggest: true,
+	Name:        "speak",
+	Usage:       "Sends audio / text-to-speech into a meeting session. With a Telnyx AI Assistant\nattached, wait for the assistant to connect before requesting speech. If audio\ndelivery fails, the response can be 502, which may arrive without an error\nenvelope, so branch on the status code before parsing a body. The assistant is\ndesigned to own the conversation, so prefer letting it speak or use `send_chat`.\nWith a digital avatar (`assistant.avatar: true`), speak is refused with 409\n`invalid_state` (message prefix `avatar_requires_assistant_speech:`): the avatar\nrenders only the assistant's own speech.",
+	Description: "Sends audio / text-to-speech into a meeting session. With a Telnyx AI Assistant\nattached, wait for the assistant to connect before requesting speech. If audio\ndelivery fails, the response can be 502, which may arrive without an error\nenvelope, so branch on the status code before parsing a body. The assistant is\ndesigned to own the conversation, so prefer letting it speak or use `send_chat`.\nWith a digital avatar (`assistant.avatar: true`), speak is refused with 409\n`invalid_state` (message prefix `avatar_requires_assistant_speech:`): the avatar\nrenders only the assistant's own speech.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -67,9 +69,10 @@ var meetingSessionsActionsSpeak = cli.Command{
 }
 
 var meetingSessionsActionsStopSpeaking = cli.Command{
-	Name:    "stop-speaking",
-	Usage:   "Stops any active text-to-speech playback in a meeting session. Sessions with a\ndigital avatar (`assistant.avatar: true`) return 409 `invalid_state` (message\nprefix `avatar_requires_assistant_speech:`): the avatar renders only the\nassistant's own speech.",
-	Suggest: true,
+	Name:        "stop-speaking",
+	Usage:       "Stops any active text-to-speech playback in a meeting session. Sessions with a\ndigital avatar (`assistant.avatar: true`) return 409 `invalid_state` (message\nprefix `avatar_requires_assistant_speech:`): the avatar renders only the\nassistant's own speech.",
+	Description: "Stops any active text-to-speech playback in a meeting session. Sessions with a\ndigital avatar (`assistant.avatar: true`) return 409 `invalid_state` (message\nprefix `avatar_requires_assistant_speech:`): the avatar renders only the\nassistant's own speech.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

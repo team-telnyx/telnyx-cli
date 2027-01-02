@@ -15,9 +15,10 @@ import (
 )
 
 var aiRetrieveConversationHistories = cli.Command{
-	Name:    "retrieve-conversation-histories",
-	Usage:   "Performs semantic vector search across conversation history records.",
-	Suggest: true,
+	Name:        "retrieve-conversation-histories",
+	Usage:       "Performs semantic vector search across conversation history records.",
+	Description: "Performs semantic vector search across conversation history records.\n\n**How it works:**\n\n1. The query text is embedded into a 1024-dimensional vector using the\n   multilingual-e5-large model.\n2. The vector is compared against indexed record chunks using semantic\n   similarity search.\n3. When no region is specified, all regions are queried in parallel (fan-out)\n   and results are merged by score.\n4. Results are ranked by similarity score (descending) and paginated via\n   `page[number]` / `page[size]`.\n\n**Authentication:** Requires a Telnyx API key via `Authorization: Bearer <key>`.\nResults are automatically scoped to the caller's organization —\n`organization_id` is injected from the auth token and cannot be overridden.\n\n**Chunking:** Records are split into chunks of up to 480 tokens with 64-token\noverlap at ingestion time. Each search result represents a single chunk, with\n`chunk_index` and `chunk_total` indicating its position within the original\nrecord.\n\n**Filtering:** Use `filter[field][operator]=value` query parameters to narrow\nresults before vector search.\n\nTop-level filterable fields: `user_id`, `region`, `record_id`,\n`record_created_at`, `ingested_at`, `retention`\n\nNote: `retention` is filter-only — it can be used to narrow results but is not\nreturned in the response body.\n\nMetadata fields: any field not in the list above is resolved to\n`data.metadata.<field>` (e.g., `filter[language]=en` →\n`data.metadata.language`).\n\nSupported filter operators:\n\n- `eq` — exact match (default when no operator specified)\n- `in` — match any of comma-separated values\n- `gte`, `gt`, `lte`, `lt` — range comparisons (useful for date filtering)\n- `contains` — wildcard substring match\n\n**Examples:**\n\n- `GET /v2/ai/conversation_histories?q=billing+issue&page[size]=10`\n- `GET /v2/ai/conversation_histories?q=setup+guide&region=USA&min_score=0.5`\n- `GET /v2/ai/conversation_histories?q=refund&filter[record_created_at][gte]=2026-01-01T00:00:00Z`\n- `GET /v2/ai/conversation_histories?q=outage&filter[region][in]=USA,DEU`\n- `GET /v2/ai/conversation_histories?q=hold+time&filter[language]=en`\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "q",
@@ -100,6 +101,7 @@ var aiRetrieveConversationHistories = cli.Command{
 var aiRetrieveSandboxAccess = cli.Command{
 	Name:            "retrieve-sandbox-access",
 	Usage:           "Tells you whether Sandboxes is enabled for your organization. During the\ninvite-only preview, only enabled organizations can use the other Sandboxes\nendpoints; for any other organization they answer\n`403 sandboxes_not_whitelisted`. This endpoint answers `200` either way.",
+	Description:     "Tells you whether Sandboxes is enabled for your organization. During the\ninvite-only preview, only enabled organizations can use the other Sandboxes\nendpoints; for any other organization they answer\n`403 sandboxes_not_whitelisted`. This endpoint answers `200` either way.\n\n`whitelisted: true` doesn't override the other checks: account verification,\nquotas, and `sandboxes_disabled` or `sandbox_creation_paused` still apply.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleAIRetrieveSandboxAccess,
@@ -107,9 +109,10 @@ var aiRetrieveSandboxAccess = cli.Command{
 }
 
 var aiRetrieveSandboxGPUTypes = cli.Command{
-	Name:    "retrieve-sandbox-gpu-types",
-	Usage:   "Lists the GPU types you can rent: each with its GPU count per node, the CPU,\nmemory and disk a sandbox of that type gets per GPU, and prices.",
-	Suggest: true,
+	Name:        "retrieve-sandbox-gpu-types",
+	Usage:       "Lists the GPU types you can rent: each with its GPU count per node, the CPU,\nmemory and disk a sandbox of that type gets per GPU, and prices.",
+	Description: "Lists the GPU types you can rent: each with its GPU count per node, the CPU,\nmemory and disk a sandbox of that type gets per GPU, and prices.\n\nA sandbox's `gpu.count` must be one of the type's `allowed_counts`. Currently\neach type lists exactly one, its node's GPU count, so a sandbox rents the whole\nnode; read the count from this list rather than hard-coding it. A sandbox's CPU,\nmemory and disk are the type's per-GPU defaults × its GPU count. Requesting a\ntype or count that isn't listed fails with `resources_not_allowed`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",
@@ -129,9 +132,10 @@ var aiRetrieveSandboxGPUTypes = cli.Command{
 }
 
 var aiSummarize = cli.Command{
-	Name:    "summarize",
-	Usage:   "Generate a summary of a file's contents.",
-	Suggest: true,
+	Name:        "summarize",
+	Usage:       "Generate a summary of a file's contents.",
+	Description: "Generate a summary of a file's contents.\n\nSupports the following text formats:\n\n- PDF, HTML, txt, json, csv\n\nSupports the following media formats (billed for both the transcription and\nsummary):\n\n- flac, mp3, mp4, mpeg, mpga, m4a, ogg, wav, or webm\n- Up to 100 MB",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "bucket",

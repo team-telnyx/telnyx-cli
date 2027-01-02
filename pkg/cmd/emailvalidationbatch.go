@@ -15,9 +15,10 @@ import (
 )
 
 var emailValidationsBatchCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates an asynchronous batch validation job for up to 1,000 email addresses.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates an asynchronous batch validation job for up to 1,000 email addresses.",
+	Description: "Creates an asynchronous batch validation job for up to 1,000 email addresses.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[[]string]{
 			Name:     "email",
@@ -39,9 +40,10 @@ var emailValidationsBatchCreate = cli.Command{
 }
 
 var emailValidationsBatchRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieves the current status and, once completed, validation results for a batch\njob.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieves the current status and, once completed, validation results for a batch\njob.",
+	Description: "Retrieves the current status and, once completed, validation results for a batch\njob.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

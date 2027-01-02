@@ -15,9 +15,10 @@ import (
 )
 
 var storageSqldbsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new SQL database. Provisioning is asynchronous: the database is\nreturned with status `pending` and becomes usable once it reaches\n`provision_ok`.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new SQL database. Provisioning is asynchronous: the database is\nreturned with status `pending` and becomes usable once it reaches\n`provision_ok`.",
+	Description: "Creates a new SQL database. Provisioning is asynchronous: the database is\nreturned with status `pending` and becomes usable once it reaches\n`provision_ok`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "name",
@@ -31,9 +32,10 @@ var storageSqldbsCreate = cli.Command{
 }
 
 var storageSqldbsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieves a SQL database by its ID, including its provisioning status.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieves a SQL database by its ID, including its provisioning status.",
+	Description: "Retrieves a SQL database by its ID, including its provisioning status.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -46,9 +48,10 @@ var storageSqldbsRetrieve = cli.Command{
 }
 
 var storageSqldbsList = cli.Command{
-	Name:    "list",
-	Usage:   "Lists the SQL databases for the authenticated user's organization. Results use\npage-based pagination (`page[number]`/`page[size]`) and can be filtered and\nsorted.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists the SQL databases for the authenticated user's organization. Results use\npage-based pagination (`page[number]`/`page[size]`) and can be filtered and\nsorted.",
+	Description: "Lists the SQL databases for the authenticated user's organization. Results use\npage-based pagination (`page[number]`/`page[size]`) and can be filtered and\nsorted.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "filter-name",
@@ -88,9 +91,10 @@ var storageSqldbsList = cli.Command{
 }
 
 var storageSqldbsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes a SQL database and all of the data it holds. Deletion is asynchronous\nand returns `202` with an empty body — the record is not removed synchronously.\nPoll `GET /storage/sqldbs/{id}`, which returns `404` once the database has been\npurged; there is no durable `deleted` state. A database still bound by a\nfunction is refused with `409` unless `force=true`.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes a SQL database and all of the data it holds. Deletion is asynchronous\nand returns `202` with an empty body — the record is not removed synchronously.\nPoll `GET /storage/sqldbs/{id}`, which returns `404` once the database has been\npurged; there is no durable `deleted` state. A database still bound by a\nfunction is refused with `409` unless `force=true`.",
+	Description: "Deletes a SQL database and all of the data it holds. Deletion is asynchronous\nand returns `202` with an empty body — the record is not removed synchronously.\nPoll `GET /storage/sqldbs/{id}`, which returns `404` once the database has been\npurged; there is no durable `deleted` state. A database still bound by a\nfunction is refused with `409` unless `force=true`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

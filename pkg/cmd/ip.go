@@ -15,9 +15,10 @@ import (
 )
 
 var ipsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new IP record for use with IP-based connections, associating an IP\naddress with the specified connection.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new IP record for use with IP-based connections, associating an IP\naddress with the specified connection.",
+	Description: "Creates a new IP record for use with IP-based connections, associating an IP\naddress with the specified connection.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "ip-address",
@@ -42,9 +43,10 @@ var ipsCreate = cli.Command{
 }
 
 var ipsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Return the details regarding a specific IP.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Return the details regarding a specific IP.",
+	Description: "Return the details regarding a specific IP.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -57,9 +59,10 @@ var ipsRetrieve = cli.Command{
 }
 
 var ipsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates the details of the specified IP record and returns the updated IP.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the details of the specified IP record and returns the updated IP.",
+	Description: "Updates the details of the specified IP record and returns the updated IP.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -89,9 +92,10 @@ var ipsUpdate = cli.Command{
 }
 
 var ipsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Get all IPs belonging to the user that match the given filters.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Get all IPs belonging to the user that match the given filters.",
+	Description: "Get all IPs belonging to the user that match the given filters.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -134,9 +138,10 @@ var ipsList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var ipsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently deletes the specified IP record from its connection.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently deletes the specified IP record from its connection.",
+	Description: "Permanently deletes the specified IP record from its connection.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

@@ -15,9 +15,10 @@ import (
 )
 
 var whatsappPhoneNumbersProfilePhotoRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the current business-profile photo for the specified WhatsApp phone\nnumber.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the current business-profile photo for the specified WhatsApp phone\nnumber.",
+	Description: "Returns the current business-profile photo for the specified WhatsApp phone\nnumber.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "phone-number",
@@ -30,9 +31,10 @@ var whatsappPhoneNumbersProfilePhotoRetrieve = cli.Command{
 }
 
 var whatsappPhoneNumbersProfilePhotoDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Removes the business-profile photo from the specified WhatsApp phone number.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Removes the business-profile photo from the specified WhatsApp phone number.",
+	Description: "Removes the business-profile photo from the specified WhatsApp phone number.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "phone-number",
@@ -45,9 +47,10 @@ var whatsappPhoneNumbersProfilePhotoDelete = cli.Command{
 }
 
 var whatsappPhoneNumbersProfilePhotoUpload = cli.Command{
-	Name:    "upload",
-	Usage:   "Uploads and assigns a business-profile photo to the specified WhatsApp phone\nnumber.",
-	Suggest: true,
+	Name:        "upload",
+	Usage:       "Uploads and assigns a business-profile photo to the specified WhatsApp phone\nnumber.",
+	Description: "Uploads and assigns a business-profile photo to the specified WhatsApp phone\nnumber.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "phone-number",

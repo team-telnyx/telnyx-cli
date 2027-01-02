@@ -15,9 +15,10 @@ import (
 )
 
 var phoneNumbersRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the detailed configuration and current state of the phone number\nidentified by `id`.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the detailed configuration and current state of the phone number\nidentified by `id`.",
+	Description: "Returns the detailed configuration and current state of the phone number\nidentified by `id`.\n\n### Get this number's emergency address\n\nIf `emergency_address_id` is set, use it with\n`GET /v2/addresses/{emergency_address_id}` to retrieve the address. The response\nalso includes `emergency_enabled` and `emergency_status`.\n\nSee\n[Retrieve an address](https://developers.telnyx.com/api-reference/addresses/retrieve-an-address).",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -30,19 +31,15 @@ var phoneNumbersRetrieve = cli.Command{
 }
 
 var phoneNumbersUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates the configurable settings of the specified phone number. The response\ncontains the complete updated phone-number representation.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the configurable settings of the specified phone number. The response\ncontains the complete updated phone-number representation.",
+	Description: "Updates the configurable settings of the specified phone number. The response\ncontains the complete updated phone-number representation.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "phone-number-id",
 			Required:  true,
 			PathParam: "id",
-		},
-		&requestflag.Flag[string]{
-			Name:     "address-id",
-			Usage:    "Identifies the address associated with the phone number.",
-			BodyPath: "address_id",
 		},
 		&requestflag.Flag[string]{
 			Name:     "billing-group-id",
@@ -59,6 +56,12 @@ var phoneNumbersUpdate = cli.Command{
 			Usage:    "A customer reference string for customer look ups.",
 			BodyPath: "customer_reference",
 		},
+		&requestflag.Flag[bool]{
+			Name:     "deletion-lock-enabled",
+			Usage:    "Enables deletion lock for the phone number. The lock can be disabled by setting this field to false through PATCH /phone_numbers/{id}.",
+			Default:  false,
+			BodyPath: "deletion_lock_enabled",
+		},
 		&requestflag.Flag[string]{
 			Name:     "external-pin",
 			Usage:    "If someone attempts to port your phone number away from Telnyx and your phone number has an external PIN set, we will attempt to verify that you provided the correct external PIN to the winning carrier. Note that not all carriers cooperate with this security mechanism.",
@@ -68,6 +71,12 @@ var phoneNumbersUpdate = cli.Command{
 			Name:     "hd-voice-enabled",
 			Usage:    "Indicates whether HD voice is enabled for this number.",
 			BodyPath: "hd_voice_enabled",
+		},
+		&requestflag.Flag[string]{
+			Name:     "noise-suppression",
+			Usage:    "Direction in which noise suppression is applied, or disabled.",
+			Default:  "disabled",
+			BodyPath: "noise_suppression",
 		},
 		&requestflag.Flag[[]string]{
 			Name:     "tag",
@@ -80,9 +89,10 @@ var phoneNumbersUpdate = cli.Command{
 }
 
 var phoneNumbersList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns phone numbers associated with the account. Results support pagination,\nsorting, and filters for number attributes, status, source, connections, billing\ngroups, emergency addresses, tags, and customer references.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns phone numbers associated with the account. Results support pagination,\nsorting, and filters for number attributes, status, source, connections, billing\ngroups, emergency addresses, tags, and customer references.",
+	Description: "Returns phone numbers associated with the account. Results support pagination,\nsorting, and filters for number attributes, status, source, connections, billing\ngroups, emergency addresses, tags, and customer references.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -118,9 +128,19 @@ var phoneNumbersList = requestflag.WithInnerFlags(cli.Command{
 }, map[string][]requestflag.HasOuterFlag{
 	"filter": {
 		&requestflag.InnerFlag[string]{
+			Name:       "filter.all-numbers",
+			Usage:      "This parameter has no effect. It does not include deleted or ported-out numbers.",
+			InnerField: "all_numbers",
+		},
+		&requestflag.InnerFlag[string]{
 			Name:       "filter.billing-group-id",
 			Usage:      "Filter by the billing_group_id associated with phone numbers. To filter to only phone numbers that have no billing group associated them, set the value of this filter to the string 'null'.",
 			InnerField: "billing_group_id",
+		},
+		&requestflag.InnerFlag[string]{
+			Name:       "filter.bundle-id",
+			Usage:      "Filter by the bundle the phone number is assigned to.",
+			InnerField: "bundle_id",
 		},
 		&requestflag.InnerFlag[string]{
 			Name:       "filter.connection-id",
@@ -142,10 +162,60 @@ var phoneNumbersList = requestflag.WithInnerFlags(cli.Command{
 			Usage:      "Filter by the emergency_address_id associated with phone numbers. To filter only phone numbers that have no emergency address associated with them, set the value of this filter to the string 'null'.",
 			InnerField: "emergency_address_id",
 		},
+		&requestflag.InnerFlag[any]{
+			Name:       "filter.emergency-status",
+			Usage:      "Filter by emergency status using a scalar value (filter[emergency_status]) or nested equality (filter[emergency_status][eq]).",
+			InnerField: "emergency_status",
+		},
+		&requestflag.InnerFlag[string]{
+			Name:       "filter.has-bundle",
+			Usage:      `If "true", return only numbers assigned to a bundle. If "false", only numbers without a bundle.`,
+			InnerField: "has_bundle",
+		},
+		&requestflag.InnerFlag[string]{
+			Name:       "filter.inbound-call-interception-enabled",
+			Usage:      `If "true", return only numbers with inbound call interception configured. If "false", only numbers without.`,
+			InnerField: "inbound.call_interception_enabled",
+		},
+		&requestflag.InnerFlag[string]{
+			Name:       "filter.inbound-interception-app-id",
+			Usage:      "Filter by the ID of the inbound interception application.",
+			InnerField: "inbound.interception_app_id",
+		},
+		&requestflag.InnerFlag[string]{
+			Name:       "filter.inbound-interception-app-name",
+			Usage:      "Filter by the name of the inbound interception application.",
+			InnerField: "inbound.interception_app_name",
+		},
+		&requestflag.InnerFlag[string]{
+			Name:       "filter.mobile-voice-enabled",
+			Usage:      `If "true", return only numbers with mobile voice enabled.`,
+			InnerField: "mobile_voice_enabled",
+		},
+		&requestflag.InnerFlag[string]{
+			Name:       "filter.no-connection-or-forward-only",
+			Usage:      `If "true", return only numbers with no connection set or a connection that only forwards. Cannot be used with connection filters.`,
+			InnerField: "no_connection_or_forward_only",
+		},
 		&requestflag.InnerFlag[map[string]any]{
 			Name:       "filter.number-type",
 			Usage:      "Filter phone numbers by phone number type.",
 			InnerField: "number_type",
+		},
+		&requestflag.InnerFlag[string]{
+			Name:       "filter.outbound-call-interception-enabled",
+			Usage:      `If "true", return only numbers with outbound call interception configured. If "false", only numbers without.`,
+			InnerField: "outbound.call_interception_enabled",
+		},
+		&requestflag.InnerFlag[string]{
+			Name:       "filter.outbound-interception-app-id",
+			Usage:      "Filter by the ID of the outbound interception application.",
+			InnerField: "outbound.interception_app_id",
+		},
+		&requestflag.InnerFlag[string]{
+			Name:       "filter.outbound-interception-app-name",
+			Usage:      "Filter by the name of the outbound interception application.",
+			InnerField: "outbound.interception_app_name",
 		},
 		&requestflag.InnerFlag[string]{
 			Name:       "filter.phone-number",
@@ -167,6 +237,11 @@ var phoneNumbersList = requestflag.WithInnerFlags(cli.Command{
 			Usage:      "Filter by phone number tags.",
 			InnerField: "tag",
 		},
+		&requestflag.InnerFlag[string]{
+			Name:       "filter.toll-free",
+			Usage:      `If present, filter to numbers that are ("true") or are not ("false") toll-free.`,
+			InnerField: "toll_free",
+		},
 		&requestflag.InnerFlag[map[string]any]{
 			Name:       "filter.voice-connection-name",
 			Usage:      "Filter by voice connection name pattern matching.",
@@ -179,16 +254,17 @@ var phoneNumbersList = requestflag.WithInnerFlags(cli.Command{
 		},
 		&requestflag.InnerFlag[string]{
 			Name:       "filter.without-tags",
-			Usage:      "When set to 'true', filters for phone numbers that do not have any tags applied. All other values are ignored.",
+			Usage:      "When true, returns numbers with no tags. When false, no tag filtering is applied.",
 			InnerField: "without_tags",
 		},
 	},
 })
 
 var phoneNumbersDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes the specified phone number from the account. The response contains the\nphone number's final deleted representation.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes the specified phone number from the account. The response contains the\nphone number's final deleted representation.",
+	Description: "Deletes the specified phone number from the account. The response contains the\nphone number's final deleted representation.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -201,9 +277,10 @@ var phoneNumbersDelete = cli.Command{
 }
 
 var phoneNumbersSlimList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "slim-list",
-	Usage:   "List phone numbers, This endpoint is a lighter version of the /phone_numbers\nendpoint having higher performance and rate limit.",
-	Suggest: true,
+	Name:        "slim-list",
+	Usage:       "List phone numbers, This endpoint is a lighter version of the /phone_numbers\nendpoint having higher performance and rate limit.",
+	Description: "List phone numbers, This endpoint is a lighter version of the /phone_numbers\nendpoint having higher performance and rate limit.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -245,9 +322,19 @@ var phoneNumbersSlimList = requestflag.WithInnerFlags(cli.Command{
 }, map[string][]requestflag.HasOuterFlag{
 	"filter": {
 		&requestflag.InnerFlag[string]{
+			Name:       "filter.all-numbers",
+			Usage:      "This parameter has no effect. It does not include deleted or ported-out numbers.",
+			InnerField: "all_numbers",
+		},
+		&requestflag.InnerFlag[string]{
 			Name:       "filter.billing-group-id",
 			Usage:      "Filter by the billing_group_id associated with phone numbers. To filter to only phone numbers that have no billing group associated them, set the value of this filter to the string 'null'.",
 			InnerField: "billing_group_id",
+		},
+		&requestflag.InnerFlag[string]{
+			Name:       "filter.bundle-id",
+			Usage:      "Filter by the bundle the phone number is assigned to.",
+			InnerField: "bundle_id",
 		},
 		&requestflag.InnerFlag[string]{
 			Name:       "filter.connection-id",
@@ -269,10 +356,60 @@ var phoneNumbersSlimList = requestflag.WithInnerFlags(cli.Command{
 			Usage:      "Filter by the emergency_address_id associated with phone numbers. To filter only phone numbers that have no emergency address associated with them, set the value of this filter to the string 'null'.",
 			InnerField: "emergency_address_id",
 		},
+		&requestflag.InnerFlag[any]{
+			Name:       "filter.emergency-status",
+			Usage:      "Filter by emergency status using a scalar value (filter[emergency_status]) or nested equality (filter[emergency_status][eq]).",
+			InnerField: "emergency_status",
+		},
+		&requestflag.InnerFlag[string]{
+			Name:       "filter.has-bundle",
+			Usage:      `If "true", return only numbers assigned to a bundle. If "false", only numbers without a bundle.`,
+			InnerField: "has_bundle",
+		},
+		&requestflag.InnerFlag[string]{
+			Name:       "filter.inbound-call-interception-enabled",
+			Usage:      `If "true", return only numbers with inbound call interception configured. If "false", only numbers without.`,
+			InnerField: "inbound.call_interception_enabled",
+		},
+		&requestflag.InnerFlag[string]{
+			Name:       "filter.inbound-interception-app-id",
+			Usage:      "Filter by the ID of the inbound interception application.",
+			InnerField: "inbound.interception_app_id",
+		},
+		&requestflag.InnerFlag[string]{
+			Name:       "filter.inbound-interception-app-name",
+			Usage:      "Filter by the name of the inbound interception application.",
+			InnerField: "inbound.interception_app_name",
+		},
+		&requestflag.InnerFlag[string]{
+			Name:       "filter.mobile-voice-enabled",
+			Usage:      `If "true", return only numbers with mobile voice enabled.`,
+			InnerField: "mobile_voice_enabled",
+		},
+		&requestflag.InnerFlag[string]{
+			Name:       "filter.no-connection-or-forward-only",
+			Usage:      `If "true", return only numbers with no connection set or a connection that only forwards. Cannot be used with connection filters.`,
+			InnerField: "no_connection_or_forward_only",
+		},
 		&requestflag.InnerFlag[map[string]any]{
 			Name:       "filter.number-type",
 			Usage:      "Filter phone numbers by phone number type.",
 			InnerField: "number_type",
+		},
+		&requestflag.InnerFlag[string]{
+			Name:       "filter.outbound-call-interception-enabled",
+			Usage:      `If "true", return only numbers with outbound call interception configured. If "false", only numbers without.`,
+			InnerField: "outbound.call_interception_enabled",
+		},
+		&requestflag.InnerFlag[string]{
+			Name:       "filter.outbound-interception-app-id",
+			Usage:      "Filter by the ID of the outbound interception application.",
+			InnerField: "outbound.interception_app_id",
+		},
+		&requestflag.InnerFlag[string]{
+			Name:       "filter.outbound-interception-app-name",
+			Usage:      "Filter by the name of the outbound interception application.",
+			InnerField: "outbound.interception_app_name",
 		},
 		&requestflag.InnerFlag[string]{
 			Name:       "filter.phone-number",
@@ -303,6 +440,11 @@ var phoneNumbersSlimList = requestflag.WithInnerFlags(cli.Command{
 			Name:       "filter.voice-usage-payment-method",
 			Usage:      "Filter by usage_payment_method.",
 			InnerField: "voice.usage_payment_method",
+		},
+		&requestflag.InnerFlag[string]{
+			Name:       "filter.without-tags",
+			Usage:      "When true, returns numbers with no tags. When false, no tag filtering is applied.",
+			InnerField: "without_tags",
 		},
 	},
 })

@@ -15,9 +15,10 @@ import (
 )
 
 var texmlAccountsCallsRecordingsJsonRecordingsJson = cli.Command{
-	Name:    "recordings-json",
-	Usage:   "Starts recording with specified parameters for call idientified by call_sid.",
-	Suggest: true,
+	Name:        "recordings-json",
+	Usage:       "Starts recording with specified parameters for call idientified by call_sid.",
+	Description: "Starts recording with specified parameters for call idientified by call_sid.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "account-sid",
@@ -79,9 +80,10 @@ var texmlAccountsCallsRecordingsJsonRecordingsJson = cli.Command{
 }
 
 var texmlAccountsCallsRecordingsJsonRetrieveRecordingsJson = cli.Command{
-	Name:    "retrieve-recordings-json",
-	Usage:   "Returns recordings for a call identified by call_sid.",
-	Suggest: true,
+	Name:        "retrieve-recordings-json",
+	Usage:       "Returns recordings for a call identified by call_sid.",
+	Description: "Returns recordings for a call identified by call_sid.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "account-sid",

@@ -16,9 +16,10 @@ import (
 )
 
 var portingLoaConfigurationsCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new LOA configuration with your company details and branding for use\nwhen generating LOA documents for porting orders.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new LOA configuration with your company details and branding for use\nwhen generating LOA documents for porting orders.",
+	Description: "Creates a new LOA configuration with your company details and branding for use\nwhen generating LOA documents for porting orders.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:     "address",
@@ -108,9 +109,10 @@ var portingLoaConfigurationsCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var portingLoaConfigurationsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details of a single LOA (Letter of Authorization) configuration by\nits identifier.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details of a single LOA (Letter of Authorization) configuration by\nits identifier.",
+	Description: "Returns the details of a single LOA (Letter of Authorization) configuration by\nits identifier.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -123,9 +125,10 @@ var portingLoaConfigurationsRetrieve = cli.Command{
 }
 
 var portingLoaConfigurationsUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Updates the specified LOA configuration with the provided fields and returns the\nupdated configuration.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the specified LOA configuration with the provided fields and returns the\nupdated configuration.",
+	Description: "Updates the specified LOA configuration with the provided fields and returns the\nupdated configuration.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -220,9 +223,10 @@ var portingLoaConfigurationsUpdate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var portingLoaConfigurationsList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of your LOA (Letter of Authorization) configurations.\nLOA configurations customize the company details and branding used on generated\nLOA documents.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of your LOA (Letter of Authorization) configurations.\nLOA configurations customize the company details and branding used on generated\nLOA documents.",
+	Description: "Returns a paginated list of your LOA (Letter of Authorization) configurations.\nLOA configurations customize the company details and branding used on generated\nLOA documents.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",
@@ -242,9 +246,10 @@ var portingLoaConfigurationsList = cli.Command{
 }
 
 var portingLoaConfigurationsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently deletes the specified LOA configuration so it can no longer be used\nwhen generating LOA documents.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently deletes the specified LOA configuration so it can no longer be used\nwhen generating LOA documents.",
+	Description: "Permanently deletes the specified LOA configuration so it can no longer be used\nwhen generating LOA documents.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -257,9 +262,10 @@ var portingLoaConfigurationsDelete = cli.Command{
 }
 
 var portingLoaConfigurationsPreview = requestflag.WithInnerFlags(cli.Command{
-	Name:    "preview",
-	Usage:   "Preview the LOA template that would be generated without need to create LOA\nconfiguration.",
-	Suggest: true,
+	Name:        "preview",
+	Usage:       "Preview the LOA template that would be generated without need to create LOA\nconfiguration.",
+	Description: "Preview the LOA template that would be generated without need to create LOA\nconfiguration.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:     "address",
@@ -354,9 +360,10 @@ var portingLoaConfigurationsPreview = requestflag.WithInnerFlags(cli.Command{
 })
 
 var portingLoaConfigurationsPreview0 = requestflag.WithInnerFlags(cli.Command{
-	Name:    "preview-0",
-	Usage:   "Preview the LOA template that would be generated without need to create LOA\nconfiguration.",
-	Suggest: true,
+	Name:        "preview-0",
+	Usage:       "Preview the LOA template that would be generated without need to create LOA\nconfiguration.",
+	Description: "Preview the LOA template that would be generated without need to create LOA\nconfiguration.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:     "address",
@@ -451,9 +458,10 @@ var portingLoaConfigurationsPreview0 = requestflag.WithInnerFlags(cli.Command{
 })
 
 var portingLoaConfigurationsPreview1 = cli.Command{
-	Name:    "preview-1",
-	Usage:   "Renders a preview of the LOA document produced by this configuration so you can\nverify company details and branding before using it on porting orders.",
-	Suggest: true,
+	Name:        "preview-1",
+	Usage:       "Renders a preview of the LOA document produced by this configuration so you can\nverify company details and branding before using it on porting orders.",
+	Description: "Renders a preview of the LOA document produced by this configuration so you can\nverify company details and branding before using it on porting orders.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

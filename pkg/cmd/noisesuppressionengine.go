@@ -16,6 +16,7 @@ import (
 var noiseSuppressionEnginesList = cli.Command{
 	Name:            "list",
 	Usage:           "Returns all noise suppression engines available to the authenticated user.\nEngines gated behind a feature flag are included only when the flag is enabled\nfor the user's account. Results are not paginated; the number of engines is\nexpected to remain small.",
+	Description:     "Returns all noise suppression engines available to the authenticated user.\nEngines gated behind a feature flag are included only when the flag is enabled\nfor the user's account. Results are not paginated; the number of engines is\nexpected to remain small.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleNoiseSuppressionEnginesList,

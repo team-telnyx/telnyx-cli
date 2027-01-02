@@ -15,9 +15,10 @@ import (
 )
 
 var messaging10dlcPartnerCampaignsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve campaign details by `campaignId`.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve campaign details by `campaignId`.",
+	Description: "Retrieve campaign details by `campaignId`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "campaign-id",
@@ -30,9 +31,10 @@ var messaging10dlcPartnerCampaignsRetrieve = cli.Command{
 }
 
 var messaging10dlcPartnerCampaignsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Update campaign details by `campaignId`. **Please note:** Only webhook urls are\neditable.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Update campaign details by `campaignId`. **Please note:** Only webhook urls are\neditable.",
+	Description: "Update campaign details by `campaignId`. **Please note:** Only webhook urls are\neditable.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "campaign-id",
@@ -55,9 +57,10 @@ var messaging10dlcPartnerCampaignsUpdate = cli.Command{
 }
 
 var messaging10dlcPartnerCampaignsList = cli.Command{
-	Name:    "list",
-	Usage:   "Retrieve all partner campaigns you have shared to Telnyx in a paginated fashion.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Retrieve all partner campaigns you have shared to Telnyx in a paginated fashion.",
+	Description: "Retrieve all partner campaigns you have shared to Telnyx in a paginated fashion.\n\nThis endpoint is currently limited to only returning shared campaigns that\nTelnyx has accepted. In other words, shared but pending campaigns are currently\nomitted from the response from this endpoint.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page",
@@ -87,9 +90,10 @@ var messaging10dlcPartnerCampaignsList = cli.Command{
 }
 
 var messaging10dlcPartnerCampaignsListSharedByMe = cli.Command{
-	Name:    "list-shared-by-me",
-	Usage:   "Get all partner campaigns you have shared to Telnyx in a paginated fashion",
-	Suggest: true,
+	Name:        "list-shared-by-me",
+	Usage:       "Get all partner campaigns you have shared to Telnyx in a paginated fashion",
+	Description: "Get all partner campaigns you have shared to Telnyx in a paginated fashion\n\nThis endpoint is currently limited to only returning shared campaigns that\nTelnyx has accepted. In other words, shared but pending campaigns are currently\nomitted from the response from this endpoint.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page",
@@ -113,9 +117,10 @@ var messaging10dlcPartnerCampaignsListSharedByMe = cli.Command{
 }
 
 var messaging10dlcPartnerCampaignsRetrieveSharingStatus = cli.Command{
-	Name:    "retrieve-sharing-status",
-	Usage:   "Returns the partner-sharing state for the specified campaign.",
-	Suggest: true,
+	Name:        "retrieve-sharing-status",
+	Usage:       "Returns the partner-sharing state for the specified campaign.",
+	Description: "Returns the partner-sharing state for the specified campaign.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "campaign-id",

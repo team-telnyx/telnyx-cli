@@ -17,6 +17,7 @@ import (
 var userProfileList = cli.Command{
 	Name:            "list",
 	Usage:           "Retrieve the authenticated user's profile, including data locality and migration\nstatus.",
+	Description:     "Retrieve the authenticated user's profile, including data locality and migration\nstatus.\n\nThis API may change if user account settings require changes",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleUserProfileList,
@@ -24,9 +25,10 @@ var userProfileList = cli.Command{
 }
 
 var userProfilePatchAll = cli.Command{
-	Name:    "patch-all",
-	Usage:   "Update the authenticated user's profile using top-level JSON fields. Returns the\nupdated profile.",
-	Suggest: true,
+	Name:        "patch-all",
+	Usage:       "Update the authenticated user's profile using top-level JSON fields. Returns the\nupdated profile.",
+	Description: "Update the authenticated user's profile using top-level JSON fields. Returns the\nupdated profile.\n\nThis API may change if user account settings require changes",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[*string]{
 			Name:     "address-1",

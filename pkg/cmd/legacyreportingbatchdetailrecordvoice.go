@@ -15,9 +15,10 @@ import (
 )
 
 var legacyReportingBatchDetailRecordsVoiceCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new CDR report request with the specified filters",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new CDR report request with the specified filters",
+	Description: "Creates a new CDR report request with the specified filters",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[any]{
 			Name:     "end-time",
@@ -130,9 +131,10 @@ var legacyReportingBatchDetailRecordsVoiceCreate = requestflag.WithInnerFlags(cl
 })
 
 var legacyReportingBatchDetailRecordsVoiceRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieves a specific CDR report request by ID",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieves a specific CDR report request by ID",
+	Description: "Retrieves a specific CDR report request by ID",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -145,18 +147,33 @@ var legacyReportingBatchDetailRecordsVoiceRetrieve = cli.Command{
 }
 
 var legacyReportingBatchDetailRecordsVoiceList = cli.Command{
-	Name:            "list",
-	Usage:           "Retrieves all CDR report requests for the authenticated user",
-	Suggest:         true,
-	Flags:           []cli.Flag{},
+	Name:        "list",
+	Usage:       "Retrieves all CDR report requests for the authenticated user",
+	Description: "Retrieves all CDR report requests for the authenticated user\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
+	Flags: []cli.Flag{
+		&requestflag.Flag[int64]{
+			Name:      "page-number",
+			QueryPath: "page[number]",
+		},
+		&requestflag.Flag[int64]{
+			Name:      "page-size",
+			QueryPath: "page[size]",
+		},
+		&requestflag.Flag[int64]{
+			Name:  "max-items",
+			Usage: "The maximum number of items to return (use -1 for unlimited).",
+		},
+	},
 	Action:          handleLegacyReportingBatchDetailRecordsVoiceList,
 	HideHelpCommand: true,
 }
 
 var legacyReportingBatchDetailRecordsVoiceDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes a specific CDR report request by ID",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes a specific CDR report request by ID",
+	Description: "Deletes a specific CDR report request by ID",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -171,6 +188,7 @@ var legacyReportingBatchDetailRecordsVoiceDelete = cli.Command{
 var legacyReportingBatchDetailRecordsVoiceRetrieveFields = cli.Command{
 	Name:            "retrieve-fields",
 	Usage:           "Retrieves all available fields that can be used in CDR reports",
+	Description:     "Retrieves all available fields that can be used in CDR reports",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleLegacyReportingBatchDetailRecordsVoiceRetrieveFields,
@@ -279,24 +297,40 @@ func handleLegacyReportingBatchDetailRecordsVoiceList(ctx context.Context, cmd *
 		return err
 	}
 
-	var res []byte
-	options = append(options, option.WithResponseBodyInto(&res))
-	_, err = client.Legacy.Reporting.BatchDetailRecords.Voice.List(ctx, options...)
-	if err != nil {
-		return err
-	}
+	params := telnyx.LegacyReportingBatchDetailRecordVoiceListParams{}
 
-	obj := gjson.ParseBytes(res)
 	format := cmd.Root().String("format")
 	explicitFormat := cmd.Root().IsSet("format")
 	transform := cmd.Root().String("transform")
-	return ShowJSON(obj, ShowJSONOpts{
-		ExplicitFormat: explicitFormat,
-		Format:         format,
-		RawOutput:      cmd.Root().Bool("raw-output"),
-		Title:          "legacy:reporting:batch-detail-records:voice list",
-		Transform:      transform,
-	})
+	if format == "raw" {
+		var res []byte
+		options = append(options, option.WithResponseBodyInto(&res))
+		_, err = client.Legacy.Reporting.BatchDetailRecords.Voice.List(ctx, params, options...)
+		if err != nil {
+			return err
+		}
+		obj := gjson.ParseBytes(res)
+		return ShowJSON(obj, ShowJSONOpts{
+			ExplicitFormat: explicitFormat,
+			Format:         format,
+			RawOutput:      cmd.Root().Bool("raw-output"),
+			Title:          "legacy:reporting:batch-detail-records:voice list",
+			Transform:      transform,
+		})
+	} else {
+		iter := client.Legacy.Reporting.BatchDetailRecords.Voice.ListAutoPaging(ctx, params, options...)
+		maxItems := int64(-1)
+		if cmd.IsSet("max-items") {
+			maxItems = cmd.Value("max-items").(int64)
+		}
+		return ShowJSONIterator(iter, maxItems, ShowJSONOpts{
+			ExplicitFormat: explicitFormat,
+			Format:         format,
+			RawOutput:      cmd.Root().Bool("raw-output"),
+			Title:          "legacy:reporting:batch-detail-records:voice list",
+			Transform:      transform,
+		})
+	}
 }
 
 func handleLegacyReportingBatchDetailRecordsVoiceDelete(ctx context.Context, cmd *cli.Command) error {

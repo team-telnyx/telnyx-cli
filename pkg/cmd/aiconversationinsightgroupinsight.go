@@ -13,9 +13,10 @@ import (
 )
 
 var aiConversationsInsightGroupsInsightsAssign = cli.Command{
-	Name:    "assign",
-	Usage:   "Assigns the specified insight template to the specified insight template group.",
-	Suggest: true,
+	Name:        "assign",
+	Usage:       "Assigns the specified insight template to the specified insight template group.",
+	Description: "Assigns the specified insight template to the specified insight template group.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "group-id",
@@ -35,9 +36,10 @@ var aiConversationsInsightGroupsInsightsAssign = cli.Command{
 }
 
 var aiConversationsInsightGroupsInsightsDeleteUnassign = cli.Command{
-	Name:    "delete-unassign",
-	Usage:   "Removes the specified insight template from the specified group. The insight\ntemplate itself is not deleted.",
-	Suggest: true,
+	Name:        "delete-unassign",
+	Usage:       "Removes the specified insight template from the specified group. The insight\ntemplate itself is not deleted.",
+	Description: "Removes the specified insight template from the specified group. The insight\ntemplate itself is not deleted.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "group-id",

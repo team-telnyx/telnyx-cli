@@ -15,9 +15,10 @@ import (
 )
 
 var legacyReportingBatchDetailRecordsSpeechToTextCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new Speech to Text batch report request with the specified filters",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new Speech to Text batch report request with the specified filters",
+	Description: "Creates a new Speech to Text batch report request with the specified filters",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[any]{
 			Name:     "end-date",
@@ -37,9 +38,10 @@ var legacyReportingBatchDetailRecordsSpeechToTextCreate = cli.Command{
 }
 
 var legacyReportingBatchDetailRecordsSpeechToTextRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieves a specific Speech to Text batch report request by ID",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieves a specific Speech to Text batch report request by ID",
+	Description: "Retrieves a specific Speech to Text batch report request by ID",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -52,18 +54,29 @@ var legacyReportingBatchDetailRecordsSpeechToTextRetrieve = cli.Command{
 }
 
 var legacyReportingBatchDetailRecordsSpeechToTextList = cli.Command{
-	Name:            "list",
-	Usage:           "Retrieves all Speech to Text batch report requests for the authenticated user",
-	Suggest:         true,
-	Flags:           []cli.Flag{},
+	Name:        "list",
+	Usage:       "Retrieves all Speech to Text batch report requests for the authenticated user",
+	Description: "Retrieves all Speech to Text batch report requests for the authenticated user",
+	Suggest:     true,
+	Flags: []cli.Flag{
+		&requestflag.Flag[int64]{
+			Name:      "page-number",
+			QueryPath: "page[number]",
+		},
+		&requestflag.Flag[int64]{
+			Name:      "page-size",
+			QueryPath: "page[size]",
+		},
+	},
 	Action:          handleLegacyReportingBatchDetailRecordsSpeechToTextList,
 	HideHelpCommand: true,
 }
 
 var legacyReportingBatchDetailRecordsSpeechToTextDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes a specific Speech to Text batch report request by ID",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes a specific Speech to Text batch report request by ID",
+	Description: "Deletes a specific Speech to Text batch report request by ID",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -177,9 +190,11 @@ func handleLegacyReportingBatchDetailRecordsSpeechToTextList(ctx context.Context
 		return err
 	}
 
+	params := telnyx.LegacyReportingBatchDetailRecordSpeechToTextListParams{}
+
 	var res []byte
 	options = append(options, option.WithResponseBodyInto(&res))
-	_, err = client.Legacy.Reporting.BatchDetailRecords.SpeechToText.List(ctx, options...)
+	_, err = client.Legacy.Reporting.BatchDetailRecords.SpeechToText.List(ctx, params, options...)
 	if err != nil {
 		return err
 	}

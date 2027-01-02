@@ -15,9 +15,10 @@ import (
 )
 
 var texmlCallsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Initiate an outbound TeXML call using a TeXML application connection ID, not an\naccount SID. Request parameter names are case-sensitive. From and To are\nrequired; Texml supplies inline instructions and Url overrides the application\nXML request URL. When neither is supplied, the application configuration\nsupplies the instructions. The response is a flat call object without a data\nwrapper.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Initiate an outbound TeXML call using a TeXML application connection ID, not an\naccount SID. Request parameter names are case-sensitive. From and To are\nrequired; Texml supplies inline instructions and Url overrides the application\nXML request URL. When neither is supplied, the application configuration\nsupplies the instructions. The response is a flat call object without a data\nwrapper.",
+	Description: "Initiate an outbound TeXML call using a TeXML application connection ID, not an\naccount SID. Request parameter names are case-sensitive. From and To are\nrequired; Texml supplies inline instructions and Url overrides the application\nXML request URL. When neither is supplied, the application configuration\nsupplies the instructions. The response is a flat call object without a data\nwrapper.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "connection-id",

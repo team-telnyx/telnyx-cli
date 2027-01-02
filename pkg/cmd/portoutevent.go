@@ -15,9 +15,10 @@ import (
 )
 
 var portoutsEventsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details of a single port-out event, including its type and payload.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details of a single port-out event, including its type and payload.",
+	Description: "Returns the details of a single port-out event, including its type and payload.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -30,9 +31,10 @@ var portoutsEventsRetrieve = cli.Command{
 }
 
 var portoutsEventsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of port-out events on your account, such as status\nchanges on port-out requests, with support for filtering.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of port-out events on your account, such as status\nchanges on port-out requests, with support for filtering.",
+	Description: "Returns a paginated list of port-out events on your account, such as status\nchanges on port-out requests, with support for filtering.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -75,9 +77,10 @@ var portoutsEventsList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var portoutsEventsRepublish = cli.Command{
-	Name:    "republish",
-	Usage:   "Republishes the specified port-out event, triggering re-delivery of the\ncorresponding webhook to your account.",
-	Suggest: true,
+	Name:        "republish",
+	Usage:       "Republishes the specified port-out event, triggering re-delivery of the\ncorresponding webhook to your account.",
+	Description: "Republishes the specified port-out event, triggering re-delivery of the\ncorresponding webhook to your account.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

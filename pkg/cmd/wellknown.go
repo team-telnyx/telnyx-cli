@@ -16,6 +16,7 @@ import (
 var wellKnownRetrieveAuthorizationServerMetadata = cli.Command{
 	Name:            "retrieve-authorization-server-metadata",
 	Usage:           "OAuth 2.0 Authorization Server Metadata (RFC 8414)",
+	Description:     "OAuth 2.0 Authorization Server Metadata (RFC 8414)",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleWellKnownRetrieveAuthorizationServerMetadata,
@@ -25,6 +26,7 @@ var wellKnownRetrieveAuthorizationServerMetadata = cli.Command{
 var wellKnownRetrieveProtectedResourceMetadata = cli.Command{
 	Name:            "retrieve-protected-resource-metadata",
 	Usage:           "OAuth 2.0 Protected Resource Metadata for resource discovery",
+	Description:     "OAuth 2.0 Protected Resource Metadata for resource discovery",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleWellKnownRetrieveProtectedResourceMetadata,

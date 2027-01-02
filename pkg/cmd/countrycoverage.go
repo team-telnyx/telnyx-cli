@@ -17,6 +17,7 @@ import (
 var countryCoverageRetrieve = cli.Command{
 	Name:            "retrieve",
 	Usage:           "Returns Telnyx service coverage information for every country, including which\nnumber types and features are available in each.",
+	Description:     "Returns Telnyx service coverage information for every country, including which\nnumber types and features are available in each.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleCountryCoverageRetrieve,
@@ -24,9 +25,10 @@ var countryCoverageRetrieve = cli.Command{
 }
 
 var countryCoverageRetrieveCountry = cli.Command{
-	Name:    "retrieve-country",
-	Usage:   "Returns Telnyx service coverage information for the specified country, including\navailable number types and features.",
-	Suggest: true,
+	Name:        "retrieve-country",
+	Usage:       "Returns Telnyx service coverage information for the specified country, including\navailable number types and features.",
+	Description: "Returns Telnyx service coverage information for the specified country, including\navailable number types and features.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "country-code",

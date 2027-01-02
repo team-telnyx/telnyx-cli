@@ -15,9 +15,10 @@ import (
 )
 
 var emailInboxesThreadsLabelsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Adds one or more mutable labels to a thread, letting an agent mark a whole\nconversation (for example `needs_review`) without labelling each message\nindividually.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Adds one or more mutable labels to a thread, letting an agent mark a whole\nconversation (for example `needs_review`) without labelling each message\nindividually.",
+	Description: "Adds one or more mutable labels to a thread, letting an agent mark a whole\nconversation (for example `needs_review`) without labelling each message\nindividually.\n\nThread labels are independent of message labels: labelling a thread does not\nlabel its messages, and labelling a message does not label its thread.\nIdempotent and case-sensitive.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "inbox-id",
@@ -41,9 +42,10 @@ var emailInboxesThreadsLabelsCreate = cli.Command{
 }
 
 var emailInboxesThreadsLabelsDeleteAll = cli.Command{
-	Name:    "delete-all",
-	Usage:   "Removes one or more labels from a thread. Idempotent — removing a label the\nthread does not carry is a no-op and still returns 200.",
-	Suggest: true,
+	Name:        "delete-all",
+	Usage:       "Removes one or more labels from a thread. Idempotent — removing a label the\nthread does not carry is a no-op and still returns 200.",
+	Description: "Removes one or more labels from a thread. Idempotent — removing a label the\nthread does not carry is a no-op and still returns 200.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "inbox-id",

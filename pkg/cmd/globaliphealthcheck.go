@@ -15,9 +15,10 @@ import (
 )
 
 var globalIPHealthChecksCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a health check for a Global IP to monitor the health of its assignments.\nCreation is asynchronous, so the request is accepted and the health check\nbecomes active once provisioning completes.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a health check for a Global IP to monitor the health of its assignments.\nCreation is asynchronous, so the request is accepted and the health check\nbecomes active once provisioning completes.",
+	Description: "Creates a health check for a Global IP to monitor the health of its assignments.\nCreation is asynchronous, so the request is accepted and the health check\nbecomes active once provisioning completes.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "global-ip-id",
@@ -40,9 +41,10 @@ var globalIPHealthChecksCreate = cli.Command{
 }
 
 var globalIPHealthChecksRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details of a single Global IP health check, including its type and\nconfiguration.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details of a single Global IP health check, including its type and\nconfiguration.",
+	Description: "Returns the details of a single Global IP health check, including its type and\nconfiguration.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -55,9 +57,10 @@ var globalIPHealthChecksRetrieve = cli.Command{
 }
 
 var globalIPHealthChecksList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of the Global IP health checks configured on your\naccount.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of the Global IP health checks configured on your\naccount.",
+	Description: "Returns a paginated list of the Global IP health checks configured on your\naccount.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",
@@ -77,9 +80,10 @@ var globalIPHealthChecksList = cli.Command{
 }
 
 var globalIPHealthChecksDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes the specified Global IP health check so it no longer monitors the Global\nIP's assignments.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes the specified Global IP health check so it no longer monitors the Global\nIP's assignments.",
+	Description: "Deletes the specified Global IP health check so it no longer monitors the Global\nIP's assignments.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

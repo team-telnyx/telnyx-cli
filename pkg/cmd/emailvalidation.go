@@ -15,9 +15,10 @@ import (
 )
 
 var emailValidationsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Validates a single email address and returns deliverability checks.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Validates a single email address and returns deliverability checks.",
+	Description: "Validates a single email address and returns deliverability checks.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "email",

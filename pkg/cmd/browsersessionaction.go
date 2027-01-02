@@ -15,9 +15,10 @@ import (
 )
 
 var browserSessionsActionsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Executes a browser action on the session. Returns 200 if completed within\nwait_seconds, 202 if still in-flight.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Executes a browser action on the session. Returns 200 if completed within\nwait_seconds, 202 if still in-flight.",
+	Description: "Executes a browser action on the session. Returns 200 if completed within\nwait_seconds, 202 if still in-flight.\n\nAction types: navigate, observe, click, fill, select, press, scroll, wait_for,\nscreenshot, batch.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -108,9 +109,10 @@ var browserSessionsActionsCreate = cli.Command{
 }
 
 var browserSessionsActionsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the stored status and result of an action. Use this to poll actions that\nreturned 202; HTTP 200 can contain any action status. Stored observations\ncontain metadata with empty tree and refs, not the full snapshot; submit a fresh\nobserve action to obtain current refs.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the stored status and result of an action. Use this to poll actions that\nreturned 202; HTTP 200 can contain any action status. Stored observations\ncontain metadata with empty tree and refs, not the full snapshot; submit a fresh\nobserve action to obtain current refs.",
+	Description: "Returns the stored status and result of an action. Use this to poll actions that\nreturned 202; HTTP 200 can contain any action status. Stored observations\ncontain metadata with empty tree and refs, not the full snapshot; submit a fresh\nobserve action to obtain current refs.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

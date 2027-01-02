@@ -15,9 +15,10 @@ import (
 )
 
 var aiMissionsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new mission definition from the provided configuration and returns the\ncreated mission. Execute the mission by starting runs against it.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new mission definition from the provided configuration and returns the\ncreated mission. Execute the mission by starting runs against it.",
+	Description: "Creates a new mission definition from the provided configuration and returns the\ncreated mission. Execute the mission by starting runs against it.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "name",
@@ -51,9 +52,10 @@ var aiMissionsCreate = cli.Command{
 }
 
 var aiMissionsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Get a mission by ID (includes tools, knowledge_bases, mcp_servers)",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Get a mission by ID (includes tools, knowledge_bases, mcp_servers)",
+	Description: "Get a mission by ID (includes tools, knowledge_bases, mcp_servers)",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "mission-id",
@@ -66,9 +68,10 @@ var aiMissionsRetrieve = cli.Command{
 }
 
 var aiMissionsList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of all mission definitions in your organization.\nMissions describe a goal and the tools, knowledge bases, and MCP servers agents\nmay use to accomplish it.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of all mission definitions in your organization.\nMissions describe a goal and the tools, knowledge bases, and MCP servers agents\nmay use to accomplish it.",
+	Description: "Returns a paginated list of all mission definitions in your organization.\nMissions describe a goal and the tools, knowledge bases, and MCP servers agents\nmay use to accomplish it.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",
@@ -92,9 +95,10 @@ var aiMissionsList = cli.Command{
 }
 
 var aiMissionsCloneMission = cli.Command{
-	Name:    "clone-mission",
-	Usage:   "Creates a copy of the specified mission as a new mission definition, so you can\niterate on its configuration without modifying the original.",
-	Suggest: true,
+	Name:        "clone-mission",
+	Usage:       "Creates a copy of the specified mission as a new mission definition, so you can\niterate on its configuration without modifying the original.",
+	Description: "Creates a copy of the specified mission as a new mission definition, so you can\niterate on its configuration without modifying the original.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "mission-id",
@@ -107,9 +111,10 @@ var aiMissionsCloneMission = cli.Command{
 }
 
 var aiMissionsDeleteMission = cli.Command{
-	Name:    "delete-mission",
-	Usage:   "Permanently deletes the specified mission definition and returns no content on\nsuccess.",
-	Suggest: true,
+	Name:        "delete-mission",
+	Usage:       "Permanently deletes the specified mission definition and returns no content on\nsuccess.",
+	Description: "Permanently deletes the specified mission definition and returns no content on\nsuccess.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "mission-id",
@@ -122,9 +127,10 @@ var aiMissionsDeleteMission = cli.Command{
 }
 
 var aiMissionsListEvents = cli.Command{
-	Name:    "list-events",
-	Usage:   "Returns a paginated list of recent events across every mission in your\norganization, optionally filtered by event type. Useful for building activity\nfeeds or monitoring dashboards.",
-	Suggest: true,
+	Name:        "list-events",
+	Usage:       "Returns a paginated list of recent events across every mission in your\norganization, optionally filtered by event type. Useful for building activity\nfeeds or monitoring dashboards.",
+	Description: "Returns a paginated list of recent events across every mission in your\norganization, optionally filtered by event type. Useful for building activity\nfeeds or monitoring dashboards.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",
@@ -153,9 +159,10 @@ var aiMissionsListEvents = cli.Command{
 }
 
 var aiMissionsUpdateMission = cli.Command{
-	Name:    "update-mission",
-	Usage:   "Replaces the specified mission's definition with the provided configuration and\nreturns the updated mission.",
-	Suggest: true,
+	Name:        "update-mission",
+	Usage:       "Replaces the specified mission's definition with the provided configuration and\nreturns the updated mission.",
+	Description: "Replaces the specified mission's definition with the provided configuration and\nreturns the updated mission.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "mission-id",

@@ -15,9 +15,10 @@ import (
 )
 
 var aiTestsTestFrameworkV1AiagentsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a test agent in your organization. The agent wraps a Telnyx AI assistant\nso simulated callers can be sent against it.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a test agent in your organization. The agent wraps a Telnyx AI assistant\nso simulated callers can be sent against it.",
+	Description: "Creates a test agent in your organization. The agent wraps a Telnyx AI assistant\nso simulated callers can be sent against it.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "agent-name",
@@ -94,9 +95,10 @@ var aiTestsTestFrameworkV1AiagentsCreate = cli.Command{
 }
 
 var aiTestsTestFrameworkV1AiagentsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the specified test agent.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the specified test agent.",
+	Description: "Returns the specified test agent.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "id",
@@ -109,9 +111,10 @@ var aiTestsTestFrameworkV1AiagentsRetrieve = cli.Command{
 }
 
 var aiTestsTestFrameworkV1AiagentsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates the specified test agent.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the specified test agent.",
+	Description: "Updates the specified test agent.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "id",
@@ -191,9 +194,10 @@ var aiTestsTestFrameworkV1AiagentsUpdate = cli.Command{
 }
 
 var aiTestsTestFrameworkV1AiagentsList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of test agents in your organization. A test agent wraps\nthe Telnyx AI assistant under test and drives simulated callers against it.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of test agents in your organization. A test agent wraps\nthe Telnyx AI assistant under test and drives simulated callers against it.",
+	Description: "Returns a paginated list of test agents in your organization. A test agent wraps\nthe Telnyx AI assistant under test and drives simulated callers against it.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page",
@@ -213,9 +217,10 @@ var aiTestsTestFrameworkV1AiagentsList = cli.Command{
 }
 
 var aiTestsTestFrameworkV1AiagentsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes the specified test agent.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes the specified test agent.",
+	Description: "Deletes the specified test agent.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "id",

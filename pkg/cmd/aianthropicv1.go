@@ -15,9 +15,10 @@ import (
 )
 
 var aiAnthropicV1Messages = cli.Command{
-	Name:    "messages",
-	Usage:   "Send a message to a language model using the Anthropic Messages API format. This\nendpoint is compatible with the\n[Anthropic Messages API](https://docs.anthropic.com/en/api/messages) and may be\nused with the Anthropic JS or Python SDK by setting the base URL to\n`https://api.telnyx.com/v2/ai/anthropic`.",
-	Suggest: true,
+	Name:        "messages",
+	Usage:       "Send a message to a language model using the Anthropic Messages API format. This\nendpoint is compatible with the\n[Anthropic Messages API](https://docs.anthropic.com/en/api/messages) and may be\nused with the Anthropic JS or Python SDK by setting the base URL to\n`https://api.telnyx.com/v2/ai/anthropic`.",
+	Description: "Send a message to a language model using the Anthropic Messages API format. This\nendpoint is compatible with the\n[Anthropic Messages API](https://docs.anthropic.com/en/api/messages) and may be\nused with the Anthropic JS or Python SDK by setting the base URL to\n`https://api.telnyx.com/v2/ai/anthropic`.\n\nThe endpoint translates Anthropic-format requests into Telnyx's inference\ninternals, then translates the response back to the Anthropic message shape.\nStreaming responses use Anthropic SSE event types (`message_start`,\n`content_block_start`, `content_block_delta`, `content_block_stop`,\n`message_delta`, `message_stop`).",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:     "max-tokens",

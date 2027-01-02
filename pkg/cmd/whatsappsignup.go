@@ -15,9 +15,10 @@ import (
 )
 
 var whatsappSignupList = cli.Command{
-	Name:    "list",
-	Usage:   "List finished WhatsApp Embedded Signup sessions, with status `SUCCESS` or\n`FAILURE`, newest first. Use the `errors` of a failed session to see why\nprovisioning stopped.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "List finished WhatsApp Embedded Signup sessions, with status `SUCCESS` or\n`FAILURE`, newest first. Use the `errors` of a failed session to see why\nprovisioning stopped.",
+	Description: "List finished WhatsApp Embedded Signup sessions, with status `SUCCESS` or\n`FAILURE`, newest first. Use the `errors` of a failed session to see why\nprovisioning stopped.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[any]{
 			Name:      "filter-created-at-gte",
@@ -62,9 +63,10 @@ var whatsappSignupList = cli.Command{
 }
 
 var whatsappSignupRetrieveStatus = cli.Command{
-	Name:    "retrieve-status",
-	Usage:   "Retrieve the current state and status of a WhatsApp Embedded Signup session.",
-	Suggest: true,
+	Name:        "retrieve-status",
+	Usage:       "Retrieve the current state and status of a WhatsApp Embedded Signup session.",
+	Description: "Retrieve the current state and status of a WhatsApp Embedded Signup session.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

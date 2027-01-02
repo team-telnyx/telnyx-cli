@@ -15,9 +15,10 @@ import (
 )
 
 var faxesCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Send a fax. Each media file is validated on its own:",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Send a fax. Each media file is validated on its own:",
+	Description: "Send a fax. Each media file is validated on its own:\n\n- **File size:** up to 50,000,000 bytes (50 MB) during media processing. Word,\n  RTF, and text files are measured after conversion to PDF. A larger file fails\n  with `file_size_limit_exceeded`. Uploads in the multipart `contents` field are\n  limited to 20 MB.\n- **Page count:** up to 350 pages. A longer file fails with\n  `page_count_limit_exceeded`.\n- **Page dimensions:** each PDF page's width and height (its MediaBox multiplied\n  by its `/UserUnit`) can currently be up to 48 in (3,456 points); exactly 48 in\n  is accepted. A larger page fails with `page_dimension_limit_exceeded`.\n\nValidation runs asynchronously after this request returns `202` and before any\ncall is placed. A file that fails validation fails the fax, and the `fax.failed`\nwebhook carries the matching `failure_reason`. See\n[Media requirements and limits](https://developers.telnyx.com/docs/programmable-fax/send-a-fax-api#media-requirements-and-limits).\n\n**Supported file formats:**\n\n- PDF (`application/pdf`)\n- TIFF (`application/tiff`, `image/tiff`)\n- JPEG (`image/jpeg`)\n- PNG (`image/png`)\n- Microsoft Word `.doc` (`application/msword`)\n- Microsoft Word `.docx`\n  (`application/vnd.openxmlformats-officedocument.wordprocessingml.document`)\n- Rich Text Format `.rtf` (`application/rtf`)\n- Plain text `.txt` (`text/plain`)\n\n**Expected Webhooks:**\n\n- `fax.queued`\n- `fax.media.processed`\n- `fax.sending.started`\n- `fax.delivered`\n- `fax.failed`",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "connection-id",
@@ -110,9 +111,10 @@ var faxesCreate = cli.Command{
 }
 
 var faxesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details of a single fax, including its current status.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details of a single fax, including its current status.",
+	Description: "Returns the details of a single fax, including its current status.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -125,9 +127,10 @@ var faxesRetrieve = cli.Command{
 }
 
 var faxesList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Retrieve a paginated list of faxes sent or received on your account.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Retrieve a paginated list of faxes sent or received on your account.",
+	Description: "Retrieve a paginated list of faxes sent or received on your account.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -175,9 +178,10 @@ var faxesList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var faxesDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Delete a fax resource from your account.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Delete a fax resource from your account.",
+	Description: "Delete a fax resource from your account.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

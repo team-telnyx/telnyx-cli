@@ -15,9 +15,10 @@ import (
 )
 
 var subNumberOrdersRetrieve = requestflag.WithInnerFlags(cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details of an existing sub number order, with support for filtering.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details of an existing sub number order, with support for filtering.",
+	Description: "Returns the details of an existing sub number order, with support for filtering.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "sub-number-order-id",
@@ -43,9 +44,10 @@ var subNumberOrdersRetrieve = requestflag.WithInnerFlags(cli.Command{
 })
 
 var subNumberOrdersUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Updates the requirements of an existing sub number order and returns the updated\norder.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the requirements of an existing sub number order and returns the updated\norder.",
+	Description: "Updates the requirements of an existing sub number order and returns the updated\norder.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "sub-number-order-id",
@@ -75,9 +77,10 @@ var subNumberOrdersUpdate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var subNumberOrdersList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Get a paginated list of sub number orders.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Get a paginated list of sub number orders.",
+	Description: "Get a paginated list of sub number orders.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -123,9 +126,10 @@ var subNumberOrdersList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var subNumberOrdersCancel = cli.Command{
-	Name:    "cancel",
-	Usage:   "Allows you to cancel a sub number order in 'pending' status.",
-	Suggest: true,
+	Name:        "cancel",
+	Usage:       "Allows you to cancel a sub number order in 'pending' status.",
+	Description: "Allows you to cancel a sub number order in 'pending' status.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "sub-number-order-id",
@@ -138,9 +142,10 @@ var subNumberOrdersCancel = cli.Command{
 }
 
 var subNumberOrdersUpdateRequirementGroup = cli.Command{
-	Name:    "update-requirement-group",
-	Usage:   "Associates an existing requirement group with the specified sub number order.\nThe response contains the updated sub number order requirement-group\nrelationship.",
-	Suggest: true,
+	Name:        "update-requirement-group",
+	Usage:       "Associates an existing requirement group with the specified sub number order.\nThe response contains the updated sub number order requirement-group\nrelationship.",
+	Description: "Associates an existing requirement group with the specified sub number order.\nThe response contains the updated sub number order requirement-group\nrelationship.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

@@ -15,9 +15,10 @@ import (
 )
 
 var legacyReportingUsageReportsNumberLookupCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Submits a new telco data (number lookup) usage report request. The report is\ngenerated asynchronously; retrieve it by its identifier once ready.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Submits a new telco data (number lookup) usage report request. The report is\ngenerated asynchronously; retrieve it by its identifier once ready.",
+	Description: "Submits a new telco data (number lookup) usage report request. The report is\ngenerated asynchronously; retrieve it by its identifier once ready.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "aggregation-type",
@@ -45,9 +46,10 @@ var legacyReportingUsageReportsNumberLookupCreate = cli.Command{
 }
 
 var legacyReportingUsageReportsNumberLookupRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve a specific telco data usage report by its ID",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve a specific telco data usage report by its ID",
+	Description: "Retrieve a specific telco data usage report by its ID",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -60,9 +62,10 @@ var legacyReportingUsageReportsNumberLookupRetrieve = cli.Command{
 }
 
 var legacyReportingUsageReportsNumberLookupList = cli.Command{
-	Name:    "list",
-	Usage:   "Retrieve a paginated list of telco data usage reports",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Retrieve a paginated list of telco data usage reports",
+	Description: "Retrieve a paginated list of telco data usage reports\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page",
@@ -84,9 +87,10 @@ var legacyReportingUsageReportsNumberLookupList = cli.Command{
 }
 
 var legacyReportingUsageReportsNumberLookupDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Delete a specific telco data usage report by its ID",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Delete a specific telco data usage report by its ID",
+	Description: "Delete a specific telco data usage report by its ID",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

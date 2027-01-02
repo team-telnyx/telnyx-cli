@@ -15,9 +15,10 @@ import (
 )
 
 var voiceSDKCallReportsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns raw call report stats JSON payloads stored for the authenticated user\nand `call_id`. The user is derived from Telnyx authentication, not from request\nparameters.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns raw call report stats JSON payloads stored for the authenticated user\nand `call_id`. The user is derived from Telnyx authentication, not from request\nparameters.",
+	Description: "Returns raw call report stats JSON payloads stored for the authenticated user\nand `call_id`. The user is derived from Telnyx authentication, not from request\nparameters.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "call-id",
@@ -30,9 +31,10 @@ var voiceSDKCallReportsRetrieve = cli.Command{
 }
 
 var voiceSDKCallReportsList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns paginated raw call report stats JSON payloads stored for the\nauthenticated user. The user is derived from Telnyx authentication, not from\nrequest parameters.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns paginated raw call report stats JSON payloads stored for the\nauthenticated user. The user is derived from Telnyx authentication, not from\nrequest parameters.",
+	Description: "Returns paginated raw call report stats JSON payloads stored for the\nauthenticated user. The user is derived from Telnyx authentication, not from\nrequest parameters.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",

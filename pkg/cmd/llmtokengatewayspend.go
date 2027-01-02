@@ -15,9 +15,10 @@ import (
 )
 
 var llmTokenGatewaySpendRetrieveEvents = cli.Command{
-	Name:    "retrieve-events",
-	Usage:   "Return request-level usage history for the authenticated account. Supply both\nUTC dates or neither; omitting both returns the previous full UTC day. Dates use\na half-open range [start_date, end_date) of at most 31 days. Cost reflects\nbudget reference rates, not invoice charges. Unknown spend is excluded and\nreported separately. The report snapshot supports at most 10,000 matching\nrequests, independently of page size. Exceeding this bound returns HTTP 503\nwithout partial results. Narrow the date range or resource filters before\nretrying. A failed report must not be interpreted as zero usage. Request tags\ncan filter either report and metadata:<key> can group the summary.",
-	Suggest: true,
+	Name:        "retrieve-events",
+	Usage:       "Return request-level usage history for the authenticated account. Supply both\nUTC dates or neither; omitting both returns the previous full UTC day. Dates use\na half-open range [start_date, end_date) of at most 31 days. Cost reflects\nbudget reference rates, not invoice charges. Unknown spend is excluded and\nreported separately. The report snapshot supports at most 10,000 matching\nrequests, independently of page size. Exceeding this bound returns HTTP 503\nwithout partial results. Narrow the date range or resource filters before\nretrying. A failed report must not be interpreted as zero usage. Request tags\ncan filter either report and metadata:<key> can group the summary.",
+	Description: "Return request-level usage history for the authenticated account. Supply both\nUTC dates or neither; omitting both returns the previous full UTC day. Dates use\na half-open range [start_date, end_date) of at most 31 days. Cost reflects\nbudget reference rates, not invoice charges. Unknown spend is excluded and\nreported separately. The report snapshot supports at most 10,000 matching\nrequests, independently of page size. Exceeding this bound returns HTTP 503\nwithout partial results. Narrow the date range or resource filters before\nretrying. A failed report must not be interpreted as zero usage. Request tags\ncan filter either report and metadata:<key> can group the summary.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[any]{
 			Name:      "end-date",
@@ -69,9 +70,10 @@ var llmTokenGatewaySpendRetrieveEvents = cli.Command{
 }
 
 var llmTokenGatewaySpendRetrieveSummary = cli.Command{
-	Name:    "retrieve-summary",
-	Usage:   "Return request counts, token counts and reference spend grouped by one\nattribution dimension. Both UTC dates and group_by are required. Dates use a\nhalf-open range [start_date, end_date) of at most 31 days. Cost reflects budget\nreference rates, not invoice charges. Unknown spend is excluded and reported\nseparately. The report snapshot supports at most 10,000 matching requests,\nindependently of page size. Exceeding this bound returns HTTP 503 without\npartial results. Narrow the date range or resource filters before retrying. A\nfailed report must not be interpreted as zero usage. Request tags can filter\neither report and metadata:<key> can group the summary.",
-	Suggest: true,
+	Name:        "retrieve-summary",
+	Usage:       "Return request counts, token counts and reference spend grouped by one\nattribution dimension. Both UTC dates and group_by are required. Dates use a\nhalf-open range [start_date, end_date) of at most 31 days. Cost reflects budget\nreference rates, not invoice charges. Unknown spend is excluded and reported\nseparately. The report snapshot supports at most 10,000 matching requests,\nindependently of page size. Exceeding this bound returns HTTP 503 without\npartial results. Narrow the date range or resource filters before retrying. A\nfailed report must not be interpreted as zero usage. Request tags can filter\neither report and metadata:<key> can group the summary.",
+	Description: "Return request counts, token counts and reference spend grouped by one\nattribution dimension. Both UTC dates and group_by are required. Dates use a\nhalf-open range [start_date, end_date) of at most 31 days. Cost reflects budget\nreference rates, not invoice charges. Unknown spend is excluded and reported\nseparately. The report snapshot supports at most 10,000 matching requests,\nindependently of page size. Exceeding this bound returns HTTP 503 without\npartial results. Narrow the date range or resource filters before retrying. A\nfailed report must not be interpreted as zero usage. Request tags can filter\neither report and metadata:<key> can group the summary.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[any]{
 			Name:      "end-date",

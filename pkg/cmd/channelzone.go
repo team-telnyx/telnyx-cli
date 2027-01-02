@@ -15,9 +15,10 @@ import (
 )
 
 var channelZonesUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Update the number of Voice Channels for the Non-US Zones. This allows your\naccount to handle multiple simultaneous inbound calls to Non-US numbers. Use\nthis endpoint to increase or decrease your capacity based on expected call\nvolume.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Update the number of Voice Channels for the Non-US Zones. This allows your\naccount to handle multiple simultaneous inbound calls to Non-US numbers. Use\nthis endpoint to increase or decrease your capacity based on expected call\nvolume.",
+	Description: "Update the number of Voice Channels for the Non-US Zones. This allows your\naccount to handle multiple simultaneous inbound calls to Non-US numbers. Use\nthis endpoint to increase or decrease your capacity based on expected call\nvolume.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "channel-zone-id",
@@ -36,9 +37,10 @@ var channelZonesUpdate = cli.Command{
 }
 
 var channelZonesList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns the non-US voice channels for your account. voice channels allow you to\nuse Channel Billing for calls to your Telnyx phone numbers. Please check the\n<a href=\"https://support.telnyx.com/en/articles/8428806-global-channel-billing\">Telnyx\nSupport Articles</a> section for full information and examples of how to utilize\nChannel Billing.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns the non-US voice channels for your account. voice channels allow you to\nuse Channel Billing for calls to your Telnyx phone numbers. Please check the\n<a href=\"https://support.telnyx.com/en/articles/8428806-global-channel-billing\">Telnyx\nSupport Articles</a> section for full information and examples of how to utilize\nChannel Billing.",
+	Description: "Returns the non-US voice channels for your account. voice channels allow you to\nuse Channel Billing for calls to your Telnyx phone numbers. Please check the\n<a href=\"https://support.telnyx.com/en/articles/8428806-global-channel-billing\">Telnyx\nSupport Articles</a> section for full information and examples of how to utilize\nChannel Billing.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",

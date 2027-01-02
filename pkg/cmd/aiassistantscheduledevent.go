@@ -15,9 +15,10 @@ import (
 )
 
 var aiAssistantsScheduledEventsCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Create a scheduled event for an assistant",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Create a scheduled event for an assistant",
+	Description: "Create a scheduled event for an assistant",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "assistant-id",
@@ -96,9 +97,10 @@ var aiAssistantsScheduledEventsCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var aiAssistantsScheduledEventsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details of a single scheduled event configured for the specified\nassistant.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details of a single scheduled event configured for the specified\nassistant.",
+	Description: "Returns the details of a single scheduled event configured for the specified\nassistant.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "assistant-id",
@@ -116,9 +118,10 @@ var aiAssistantsScheduledEventsRetrieve = cli.Command{
 }
 
 var aiAssistantsScheduledEventsList = cli.Command{
-	Name:    "list",
-	Usage:   "Get scheduled events for an assistant with pagination and filtering",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Get scheduled events for an assistant with pagination and filtering",
+	Description: "Get scheduled events for an assistant with pagination and filtering\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "assistant-id",
@@ -158,9 +161,10 @@ var aiAssistantsScheduledEventsList = cli.Command{
 }
 
 var aiAssistantsScheduledEventsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "If the event is pending, this will cancel the event. Otherwise, this will simply\nremove the record of the event.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "If the event is pending, this will cancel the event. Otherwise, this will simply\nremove the record of the event.",
+	Description: "If the event is pending, this will cancel the event. Otherwise, this will simply\nremove the record of the event.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "assistant-id",

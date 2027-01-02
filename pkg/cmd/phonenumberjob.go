@@ -15,9 +15,10 @@ import (
 )
 
 var phoneNumbersJobsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the status and details of the phone-number background job identified by\n`id`.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the status and details of the phone-number background job identified by\n`id`.",
+	Description: "Returns the status and details of the phone-number background job identified by\n`id`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -30,9 +31,10 @@ var phoneNumbersJobsRetrieve = cli.Command{
 }
 
 var phoneNumbersJobsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns background jobs that operate on phone numbers. Filter by job type,\ntarget phone numbers, job status, or creation-time customer reference, and sort\nby creation time. Multiple phone-number or status values use OR semantics within\nthat filter; different filter categories use AND semantics. Results include\npagination metadata.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns background jobs that operate on phone numbers. Filter by job type,\ntarget phone numbers, job status, or creation-time customer reference, and sort\nby creation time. Multiple phone-number or status values use OR semantics within\nthat filter; different filter categories use AND semantics. Results include\npagination metadata.",
+	Description: "Returns background jobs that operate on phone numbers. Filter by job type,\ntarget phone numbers, job status, or creation-time customer reference, and sort\nby creation time. Multiple phone-number or status values use OR semantics within\nthat filter; different filter categories use AND semantics. Results include\npagination metadata.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -85,9 +87,10 @@ var phoneNumbersJobsList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var phoneNumbersJobsDeleteBatch = cli.Command{
-	Name:    "delete-batch",
-	Usage:   "Creates a new background job to delete a batch of numbers. At most one thousand\nnumbers can be updated per API call.",
-	Suggest: true,
+	Name:        "delete-batch",
+	Usage:       "Creates a new background job to delete a batch of numbers. At most one thousand\nnumbers can be updated per API call.",
+	Description: "Creates a new background job to delete a batch of numbers. At most one thousand\nnumbers can be updated per API call.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[[]string]{
 			Name:     "phone-number",
@@ -100,9 +103,10 @@ var phoneNumbersJobsDeleteBatch = cli.Command{
 }
 
 var phoneNumbersJobsUpdateBatch = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update-batch",
-	Usage:   "Creates a new background job to update a batch of numbers. At most one thousand\nnumbers can be updated per API call. At least one of the updateable fields must\nbe submitted. IMPORTANT: You must either specify filters (using the filter\nparameters) or specific phone numbers (using the phone_numbers parameter in the\nrequest body). If you specify filters, ALL phone numbers that match the given\nfilters (up to 1000 at a time) will be updated. If you want to update only\nspecific numbers, you must use the phone_numbers parameter in the request body.\nWhen using the phone_numbers parameter, ensure you follow the correct format as\nshown in the example (either phone number IDs or phone numbers in E164 format).",
-	Suggest: true,
+	Name:        "update-batch",
+	Usage:       "Creates a new background job to update a batch of numbers. At most one thousand\nnumbers can be updated per API call. At least one of the updateable fields must\nbe submitted. IMPORTANT: You must either specify filters (using the filter\nparameters) or specific phone numbers (using the phone_numbers parameter in the\nrequest body). If you specify filters, ALL phone numbers that match the given\nfilters (up to 1000 at a time) will be updated. If you want to update only\nspecific numbers, you must use the phone_numbers parameter in the request body.\nWhen using the phone_numbers parameter, ensure you follow the correct format as\nshown in the example (either phone number IDs or phone numbers in E164 format).",
+	Description: "Creates a new background job to update a batch of numbers. At most one thousand\nnumbers can be updated per API call. At least one of the updateable fields must\nbe submitted. IMPORTANT: You must either specify filters (using the filter\nparameters) or specific phone numbers (using the phone_numbers parameter in the\nrequest body). If you specify filters, ALL phone numbers that match the given\nfilters (up to 1000 at a time) will be updated. If you want to update only\nspecific numbers, you must use the phone_numbers parameter in the request body.\nWhen using the phone_numbers parameter, ensure you follow the correct format as\nshown in the example (either phone number IDs or phone numbers in E164 format).",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[[]string]{
 			Name:     "phone-number",
@@ -265,9 +269,10 @@ var phoneNumbersJobsUpdateBatch = requestflag.WithInnerFlags(cli.Command{
 })
 
 var phoneNumbersJobsUpdateEmergencySettingsBatch = cli.Command{
-	Name:    "update-emergency-settings-batch",
-	Usage:   "Creates a background job to update the emergency settings of a collection of\nphone numbers. At most one thousand numbers can be updated per API call.",
-	Suggest: true,
+	Name:        "update-emergency-settings-batch",
+	Usage:       "Creates a background job to update the emergency settings of a collection of\nphone numbers. At most one thousand numbers can be updated per API call.",
+	Description: "Creates a background job to update the emergency settings of a collection of\nphone numbers. At most one thousand numbers can be updated per API call.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[bool]{
 			Name:     "emergency-enabled",

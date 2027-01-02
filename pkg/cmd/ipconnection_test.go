@@ -21,6 +21,7 @@ func TestIPConnectionsCreate(t *testing.T) {
 			"--android-push-credential-id", "06b09dfd-7154-4980-8b75-cebf7a9d4f8e",
 			"--bridge-generate-comfort-noise-on-cn=false",
 			"--call-cost-in-webhooks=false",
+			"--confirm-blind-transfer=false",
 			"--connection-name", "string",
 			"--default-on-hold-comfort-noise-enabled=true",
 			"--dtmf-type", "RFC 2833",
@@ -59,6 +60,7 @@ func TestIPConnectionsCreate(t *testing.T) {
 			"--android-push-credential-id", "06b09dfd-7154-4980-8b75-cebf7a9d4f8e",
 			"--bridge-generate-comfort-noise-on-cn=false",
 			"--call-cost-in-webhooks=false",
+			"--confirm-blind-transfer=false",
 			"--connection-name", "string",
 			"--default-on-hold-comfort-noise-enabled=true",
 			"--dtmf-type", "RFC 2833",
@@ -121,6 +123,7 @@ func TestIPConnectionsCreate(t *testing.T) {
 			"android_push_credential_id: 06b09dfd-7154-4980-8b75-cebf7a9d4f8e\n" +
 			"bridge_generate_comfort_noise_on_cn: false\n" +
 			"call_cost_in_webhooks: false\n" +
+			"confirm_blind_transfer: false\n" +
 			"connection_name: string\n" +
 			"default_on_hold_comfort_noise_enabled: true\n" +
 			"dtmf_type: RFC 2833\n" +
@@ -212,6 +215,7 @@ func TestIPConnectionsUpdate(t *testing.T) {
 			"--android-push-credential-id", "06b09dfd-7154-4980-8b75-cebf7a9d4f8e",
 			"--bridge-generate-comfort-noise-on-cn=false",
 			"--call-cost-in-webhooks=false",
+			"--confirm-blind-transfer=false",
 			"--connection-name", "string",
 			"--conversation-persistence=true",
 			"--default-on-hold-comfort-noise-enabled=true",
@@ -252,6 +256,7 @@ func TestIPConnectionsUpdate(t *testing.T) {
 			"--android-push-credential-id", "06b09dfd-7154-4980-8b75-cebf7a9d4f8e",
 			"--bridge-generate-comfort-noise-on-cn=false",
 			"--call-cost-in-webhooks=false",
+			"--confirm-blind-transfer=false",
 			"--connection-name", "string",
 			"--conversation-persistence=true",
 			"--default-on-hold-comfort-noise-enabled=true",
@@ -318,6 +323,7 @@ func TestIPConnectionsUpdate(t *testing.T) {
 			"android_push_credential_id: 06b09dfd-7154-4980-8b75-cebf7a9d4f8e\n" +
 			"bridge_generate_comfort_noise_on_cn: false\n" +
 			"call_cost_in_webhooks: false\n" +
+			"confirm_blind_transfer: false\n" +
 			"connection_name: string\n" +
 			"conversation_persistence: true\n" +
 			"default_on_hold_comfort_noise_enabled: true\n" +

@@ -15,9 +15,10 @@ import (
 )
 
 var portingReportsCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Generate reports about porting operations.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Generate reports about porting operations.",
+	Description: "Generate reports about porting operations.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:     "params",
@@ -45,9 +46,10 @@ var portingReportsCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var portingReportsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details of a previously requested porting report, including its\nstatus and parameters.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details of a previously requested porting report, including its\nstatus and parameters.",
+	Description: "Returns the details of a previously requested porting report, including its\nstatus and parameters.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -60,9 +62,10 @@ var portingReportsRetrieve = cli.Command{
 }
 
 var portingReportsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "List the reports generated about porting operations.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "List the reports generated about porting operations.",
+	Description: "List the reports generated about porting operations.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",

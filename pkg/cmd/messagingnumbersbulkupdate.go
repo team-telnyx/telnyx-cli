@@ -15,9 +15,10 @@ import (
 )
 
 var messagingNumbersBulkUpdatesCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Starts a bulk update of messaging-profile assignments for the supplied phone\nnumbers. The response identifies the order used to monitor processing.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Starts a bulk update of messaging-profile assignments for the supplied phone\nnumbers. The response identifies the order used to monitor processing.",
+	Description: "Starts a bulk update of messaging-profile assignments for the supplied phone\nnumbers. The response identifies the order used to monitor processing.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "messaging-profile-id",
@@ -43,9 +44,10 @@ var messagingNumbersBulkUpdatesCreate = cli.Command{
 }
 
 var messagingNumbersBulkUpdatesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns processing status and results for a bulk messaging-settings update\norder.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns processing status and results for a bulk messaging-settings update\norder.",
+	Description: "Returns processing status and results for a bulk messaging-settings update\norder.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "order-id",

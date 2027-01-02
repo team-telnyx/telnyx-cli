@@ -15,9 +15,10 @@ import (
 )
 
 var shortCodesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the messaging configuration and assignment details for the specified\nshort code.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the messaging configuration and assignment details for the specified\nshort code.",
+	Description: "Returns the messaging configuration and assignment details for the specified\nshort code.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -30,9 +31,10 @@ var shortCodesRetrieve = cli.Command{
 }
 
 var shortCodesUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Update the settings for a specific short code. To unbind a short code from a\nprofile, set the `messaging_profile_id` to `null` or an empty string. To add or\nupdate tags, include the tags field as an array of strings.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Update the settings for a specific short code. To unbind a short code from a\nprofile, set the `messaging_profile_id` to `null` or an empty string. To add or\nupdate tags, include the tags field as an array of strings.",
+	Description: "Update the settings for a specific short code. To unbind a short code from a\nprofile, set the `messaging_profile_id` to `null` or an empty string. To add or\nupdate tags, include the tags field as an array of strings.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -56,9 +58,10 @@ var shortCodesUpdate = cli.Command{
 }
 
 var shortCodesList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns short codes owned by the authenticated account. Apply the documented\nfilters and pagination parameters to narrow the result set.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns short codes owned by the authenticated account. Apply the documented\nfilters and pagination parameters to narrow the result set.",
+	Description: "Returns short codes owned by the authenticated account. Apply the documented\nfilters and pagination parameters to narrow the result set.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",

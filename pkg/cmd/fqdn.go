@@ -15,9 +15,10 @@ import (
 )
 
 var fqdnsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new FQDN record and attaches it to the specified connection.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new FQDN record and attaches it to the specified connection.",
+	Description: "Creates a new FQDN record and attaches it to the specified connection.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "connection-id",
@@ -49,9 +50,10 @@ var fqdnsCreate = cli.Command{
 }
 
 var fqdnsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Return the details regarding a specific FQDN.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Return the details regarding a specific FQDN.",
+	Description: "Return the details regarding a specific FQDN.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -64,9 +66,10 @@ var fqdnsRetrieve = cli.Command{
 }
 
 var fqdnsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates the details of the specified FQDN record and returns the updated FQDN.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the details of the specified FQDN record and returns the updated FQDN.",
+	Description: "Updates the details of the specified FQDN record and returns the updated FQDN.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -100,9 +103,10 @@ var fqdnsUpdate = cli.Command{
 }
 
 var fqdnsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Get all FQDNs belonging to the user that match the given filters.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Get all FQDNs belonging to the user that match the given filters.",
+	Description: "Get all FQDNs belonging to the user that match the given filters.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -150,9 +154,10 @@ var fqdnsList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var fqdnsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently deletes the specified FQDN record from its connection.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently deletes the specified FQDN record from its connection.",
+	Description: "Permanently deletes the specified FQDN record from its connection.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

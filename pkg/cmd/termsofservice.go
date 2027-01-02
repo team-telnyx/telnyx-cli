@@ -15,9 +15,10 @@ import (
 )
 
 var termsOfServiceRetrieveInfo = cli.Command{
-	Name:    "retrieve-info",
-	Usage:   "Returns the available Terms of Service agreements (product, current version,\nterms URL, effective date). Omit `product_type` to return all products; pass it\nto scope to one.",
-	Suggest: true,
+	Name:        "retrieve-info",
+	Usage:       "Returns the available Terms of Service agreements (product, current version,\nterms URL, effective date). Omit `product_type` to return all products; pass it\nto scope to one.",
+	Description: "Returns the available Terms of Service agreements (product, current version,\nterms URL, effective date). Omit `product_type` to return all products; pass it\nto scope to one.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "product-type",
@@ -30,9 +31,10 @@ var termsOfServiceRetrieveInfo = cli.Command{
 }
 
 var termsOfServiceRetrieveStatus = cli.Command{
-	Name:    "retrieve-status",
-	Usage:   "Returns whether the authenticated user has agreed to the current Terms of\nService for the product given by `product_type`. Used during onboarding to\ndecide whether to prompt the user with the ToS dialog before continuing.",
-	Suggest: true,
+	Name:        "retrieve-status",
+	Usage:       "Returns whether the authenticated user has agreed to the current Terms of\nService for the product given by `product_type`. Used during onboarding to\ndecide whether to prompt the user with the ToS dialog before continuing.",
+	Description: "Returns whether the authenticated user has agreed to the current Terms of\nService for the product given by `product_type`. Used during onboarding to\ndecide whether to prompt the user with the ToS dialog before continuing.\n\n`agreement_required: true` means the user has not yet agreed (or has agreed to\nan outdated version) and must agree before using that product's endpoints.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "product-type",

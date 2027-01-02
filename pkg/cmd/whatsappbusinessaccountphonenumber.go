@@ -15,9 +15,10 @@ import (
 )
 
 var whatsappBusinessAccountsPhoneNumbersList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns phone numbers registered under the specified WhatsApp Business Account.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns phone numbers registered under the specified WhatsApp Business Account.",
+	Description: "Returns phone numbers registered under the specified WhatsApp Business Account.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -42,9 +43,10 @@ var whatsappBusinessAccountsPhoneNumbersList = cli.Command{
 }
 
 var whatsappBusinessAccountsPhoneNumbersInitializeVerification = cli.Command{
-	Name:    "initialize-verification",
-	Usage:   "Starts verification of a phone number for the specified WhatsApp Business\nAccount using the requested verification method.",
-	Suggest: true,
+	Name:        "initialize-verification",
+	Usage:       "Starts verification of a phone number for the specified WhatsApp Business\nAccount using the requested verification method.",
+	Description: "Starts verification of a phone number for the specified WhatsApp Business\nAccount using the requested verification method.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

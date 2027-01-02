@@ -15,9 +15,10 @@ import (
 )
 
 var aiIntegrationsConnectionsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details of a single integration connection by its ID.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details of a single integration connection by its ID.",
+	Description: "Returns the details of a single integration connection by its ID.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "user-connection-id",
@@ -32,6 +33,7 @@ var aiIntegrationsConnectionsRetrieve = cli.Command{
 var aiIntegrationsConnectionsList = cli.Command{
 	Name:            "list",
 	Usage:           "Returns the list of integration connections you have set up, linking your\naccount to third-party services.",
+	Description:     "Returns the list of integration connections you have set up, linking your\naccount to third-party services.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleAIIntegrationsConnectionsList,
@@ -39,9 +41,10 @@ var aiIntegrationsConnectionsList = cli.Command{
 }
 
 var aiIntegrationsConnectionsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Delete a specific integration connection.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Delete a specific integration connection.",
+	Description: "Delete a specific integration connection.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "user-connection-id",

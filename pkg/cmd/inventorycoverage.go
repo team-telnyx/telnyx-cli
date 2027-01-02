@@ -15,9 +15,10 @@ import (
 )
 
 var inventoryCoverageList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Creates an inventory coverage request. If locality, npa or\nnational_destination_code is used in groupBy, and no region or locality filters\nare used, the whole paginated set is returned.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Creates an inventory coverage request. If locality, npa or\nnational_destination_code is used in groupBy, and no region or locality filters\nare used, the whole paginated set is returned.",
+	Description: "Creates an inventory coverage request. If locality, npa or\nnational_destination_code is used in groupBy, and no region or locality filters\nare used, the whole paginated set is returned.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",

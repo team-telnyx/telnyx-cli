@@ -16,6 +16,7 @@ import (
 var aiAssistantsTestsTestSuitesList = cli.Command{
 	Name:            "list",
 	Usage:           "Retrieves a list of all distinct test suite names available to the current user",
+	Description:     "Retrieves a list of all distinct test suite names available to the current user",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleAIAssistantsTestsTestSuitesList,

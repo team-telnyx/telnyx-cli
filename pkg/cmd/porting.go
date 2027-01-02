@@ -16,6 +16,7 @@ import (
 var portingListUkCarriers = cli.Command{
 	Name:            "list-uk-carriers",
 	Usage:           "Returns the list of UK carriers available for porting, for use when preparing\nporting orders for UK numbers.",
+	Description:     "Returns the list of UK carriers available for porting, for use when preparing\nporting orders for UK numbers.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handlePortingListUkCarriers,

@@ -15,9 +15,10 @@ import (
 )
 
 var rcsAgentsCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Creates an editable RCS agent draft under a brand. The brand does not need to be\nsubmitted. When the brand status is no longer `CREATED`, Telnyx also creates the\nagent with the provider so test devices can be added before the agent is\nsubmitted. The `Idempotency-Key` is scoped to the authenticated organization.\nReusing the key with the same request returns the original agent, while reusing\nit with a different request returns a conflict.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates an editable RCS agent draft under a brand. The brand does not need to be\nsubmitted. When the brand status is no longer `CREATED`, Telnyx also creates the\nagent with the provider so test devices can be added before the agent is\nsubmitted. The `Idempotency-Key` is scoped to the authenticated organization.\nReusing the key with the same request returns the original agent, while reusing\nit with a different request returns a conflict.",
+	Description: "Creates an editable RCS agent draft under a brand. The brand does not need to be\nsubmitted. When the brand status is no longer `CREATED`, Telnyx also creates the\nagent with the provider so test devices can be added before the agent is\nsubmitted. The `Idempotency-Key` is scoped to the authenticated organization.\nReusing the key with the same request returns the original agent, while reusing\nit with a different request returns a conflict.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "brand-id",
@@ -76,9 +77,10 @@ var rcsAgentsCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var rcsAgentsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieves an RCS agent, section statuses, test devices, carrier approvals, and\nprovider capabilities.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieves an RCS agent, section statuses, test devices, carrier approvals, and\nprovider capabilities.",
+	Description: "Retrieves an RCS agent, section statuses, test devices, carrier approvals, and\nprovider capabilities.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -91,9 +93,10 @@ var rcsAgentsRetrieve = cli.Command{
 }
 
 var rcsAgentsUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Updates one or more fields on an agent while its status is `CREATED`. While\nTelnyx is still creating the agent with the provider, or any test device\ninvitation is `PENDING`, the update returns `409`. Submitted agents cannot be\nchanged through this endpoint.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates one or more fields on an agent while its status is `CREATED`. While\nTelnyx is still creating the agent with the provider, or any test device\ninvitation is `PENDING`, the update returns `409`. Submitted agents cannot be\nchanged through this endpoint.",
+	Description: "Updates one or more fields on an agent while its status is `CREATED`. While\nTelnyx is still creating the agent with the provider, or any test device\ninvitation is `PENDING`, the update returns `409`. Submitted agents cannot be\nchanged through this endpoint.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -143,9 +146,10 @@ var rcsAgentsUpdate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var rcsAgentsList = cli.Command{
-	Name:    "list",
-	Usage:   "Lists RCS agents owned by the authenticated organization, optionally filtered by\nbrand.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists RCS agents owned by the authenticated organization, optionally filtered by\nbrand.",
+	Description: "Lists RCS agents owned by the authenticated organization, optionally filtered by\nbrand.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "brand-id",
@@ -158,9 +162,10 @@ var rcsAgentsList = cli.Command{
 }
 
 var rcsAgentsLaunch = requestflag.WithInnerFlags(cli.Command{
-	Name:    "launch",
-	Usage:   "Adds the campaign and testing configuration, then starts asynchronous carrier\nlaunch. Agent basics must already be submitted. Submitting for launch charges\nthe one-time launch fee and starts the monthly agent fee; a repeated launch does\nnot charge them again. Carrier rejection or a technical failure does not refund\nthe charges or stop the monthly fee automatically; contact support for billing\nadjustments. Repeating a launch that is already in progress returns the current\nagent without creating new work.",
-	Suggest: true,
+	Name:        "launch",
+	Usage:       "Adds the campaign and testing configuration, then starts asynchronous carrier\nlaunch. Agent basics must already be submitted. Submitting for launch charges\nthe one-time launch fee and starts the monthly agent fee; a repeated launch does\nnot charge them again. Carrier rejection or a technical failure does not refund\nthe charges or stop the monthly fee automatically; contact support for billing\nadjustments. Repeating a launch that is already in progress returns the current\nagent without creating new work.",
+	Description: "Adds the campaign and testing configuration, then starts asynchronous carrier\nlaunch. Agent basics must already be submitted. Submitting for launch charges\nthe one-time launch fee and starts the monthly agent fee; a repeated launch does\nnot charge them again. Carrier rejection or a technical failure does not refund\nthe charges or stop the monthly fee automatically; contact support for billing\nadjustments. Repeating a launch that is already in progress returns the current\nagent without creating new work.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -199,9 +204,10 @@ var rcsAgentsLaunch = requestflag.WithInnerFlags(cli.Command{
 })
 
 var rcsAgentsRetrieveCarrierApprovals = cli.Command{
-	Name:    "retrieve-carrier-approvals",
-	Usage:   "Lists carrier approval records for an RCS agent. The provider may expose\nper-carrier, hub-level, or bot-level approval status.",
-	Suggest: true,
+	Name:        "retrieve-carrier-approvals",
+	Usage:       "Lists carrier approval records for an RCS agent. The provider may expose\nper-carrier, hub-level, or bot-level approval status.",
+	Description: "Lists carrier approval records for an RCS agent. The provider may expose\nper-carrier, hub-level, or bot-level approval status.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -214,9 +220,10 @@ var rcsAgentsRetrieveCarrierApprovals = cli.Command{
 }
 
 var rcsAgentsSubmit = cli.Command{
-	Name:    "submit",
-	Usage:   "Starts asynchronous provider provisioning and submits the agent's basic\nconfiguration. The brand must be submitted (`SUBMITTED`, `REVIEWING`, `VETTING`,\nor `VERIFIED`). Submitting charges a one-time vetting fee for the agent; a\nrepeated submission does not charge it again. The agent's branding images are\nfetched and checked again. While the agent is still being created with the\nprovider, or any test device invitation is `PENDING`, the submission returns\n`409`. Repeating this request for an in-progress agent returns its current state\nwithout creating new work.",
-	Suggest: true,
+	Name:        "submit",
+	Usage:       "Starts asynchronous provider provisioning and submits the agent's basic\nconfiguration. The brand must be submitted (`SUBMITTED`, `REVIEWING`, `VETTING`,\nor `VERIFIED`). Submitting charges a one-time vetting fee for the agent; a\nrepeated submission does not charge it again. The agent's branding images are\nfetched and checked again. While the agent is still being created with the\nprovider, or any test device invitation is `PENDING`, the submission returns\n`409`. Repeating this request for an in-progress agent returns its current state\nwithout creating new work.",
+	Description: "Starts asynchronous provider provisioning and submits the agent's basic\nconfiguration. The brand must be submitted (`SUBMITTED`, `REVIEWING`, `VETTING`,\nor `VERIFIED`). Submitting charges a one-time vetting fee for the agent; a\nrepeated submission does not charge it again. The agent's branding images are\nfetched and checked again. While the agent is still being created with the\nprovider, or any test device invitation is `PENDING`, the submission returns\n`409`. Repeating this request for an in-progress agent returns its current state\nwithout creating new work.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

@@ -15,9 +15,10 @@ import (
 )
 
 var inexplicitNumberOrdersCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Create an inexplicit number order to programmatically purchase phone numbers\nwithout specifying exact numbers.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Create an inexplicit number order to programmatically purchase phone numbers\nwithout specifying exact numbers.",
+	Description: "Create an inexplicit number order to programmatically purchase phone numbers\nwithout specifying exact numbers.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[[]map[string]any]{
 			Name:     "ordering-group",
@@ -109,9 +110,10 @@ var inexplicitNumberOrdersCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var inexplicitNumberOrdersRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Get an existing inexplicit number order by ID.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Get an existing inexplicit number order by ID.",
+	Description: "Get an existing inexplicit number order by ID.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -124,9 +126,10 @@ var inexplicitNumberOrdersRetrieve = cli.Command{
 }
 
 var inexplicitNumberOrdersList = cli.Command{
-	Name:    "list",
-	Usage:   "Get a paginated list of inexplicit number orders.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Get a paginated list of inexplicit number orders.",
+	Description: "Get a paginated list of inexplicit number orders.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",

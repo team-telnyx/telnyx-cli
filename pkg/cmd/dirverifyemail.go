@@ -15,9 +15,10 @@ import (
 )
 
 var dirVerifyEmailCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Email a 6-digit code to the DIR's authorizer email to confirm ownership of that\naddress. The code goes to the authorizer, not to the caller. If the authorizer\nis someone else (for example a client's executive), that person has to share the\ncode with whoever is completing setup.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Email a 6-digit code to the DIR's authorizer email to confirm ownership of that\naddress. The code goes to the authorizer, not to the caller. If the authorizer\nis someone else (for example a client's executive), that person has to share the\ncode with whoever is completing setup.",
+	Description: "Email a 6-digit code to the DIR's authorizer email to confirm ownership of that\naddress. The code goes to the authorizer, not to the caller. If the authorizer\nis someone else (for example a client's executive), that person has to share the\ncode with whoever is completing setup.\n\nHow long the code lasts: 15 minutes by default. 8 hours when the DIR has a call\ncenter (BPO) linked through `bpo_authorizations` whose authorization is pending\nreview or approved (a rejected authorization does not count). Link the call\ncenter before you send the code: a code sent before the link keeps the 15-minute\nwindow, and a code sent after the link lasts 8 hours. The email states the\nwindow, and `expires_at` in the response always shows the exact expiry.\n\nTo resend, call this endpoint again. Each send issues a fresh code and\ninvalidates the previous one. Sends are limited to one every 60 seconds and 10\nper DIR per UTC day. A throttled send returns `429` with `retry_after_secs` and\n`sends_remaining_today` in the error `meta`.\n\nSubmit the code to `POST /dir/{dir_id}/verify_email/confirm`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "dir-id",
@@ -30,9 +31,10 @@ var dirVerifyEmailCreate = cli.Command{
 }
 
 var dirVerifyEmailList = cli.Command{
-	Name:    "list",
-	Usage:   "Whether the DIR's current authorizer email has been verified.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Whether the DIR's current authorizer email has been verified.",
+	Description: "Whether the DIR's current authorizer email has been verified.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "dir-id",
@@ -45,9 +47,10 @@ var dirVerifyEmailList = cli.Command{
 }
 
 var dirVerifyEmailConfirm = cli.Command{
-	Name:    "confirm",
-	Usage:   "Submit the 6-digit code that was emailed to the DIR's authorizer email. On\nsuccess the authorizer email is marked verified.",
-	Suggest: true,
+	Name:        "confirm",
+	Usage:       "Submit the 6-digit code that was emailed to the DIR's authorizer email. On\nsuccess the authorizer email is marked verified.",
+	Description: "Submit the 6-digit code that was emailed to the DIR's authorizer email. On\nsuccess the authorizer email is marked verified.\n\nFor security, any failure (wrong, expired, already-used, or too many attempts)\nreturns the same generic message.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "dir-id",

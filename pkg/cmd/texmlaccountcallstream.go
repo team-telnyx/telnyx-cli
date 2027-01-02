@@ -15,9 +15,10 @@ import (
 )
 
 var texmlAccountsCallsStreamsStreamingSidJson = cli.Command{
-	Name:    "streaming-sid-json",
-	Usage:   "Updates streaming resource for particular call.",
-	Suggest: true,
+	Name:        "streaming-sid-json",
+	Usage:       "Updates streaming resource for particular call.",
+	Description: "Updates streaming resource for particular call.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "account-sid",

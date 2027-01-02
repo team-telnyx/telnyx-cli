@@ -15,9 +15,10 @@ import (
 )
 
 var messaging10dlcPhoneNumberAssignmentByProfileAssign = cli.Command{
-	Name:    "assign",
-	Usage:   "This endpoint allows you to link all phone numbers associated with a Messaging\nProfile to a campaign. **Please note:** if you want to assign phone numbers to a\ncampaign that you did not create with Telnyx 10DLC services, this endpoint\nallows that provided that you've shared the campaign with Telnyx. In this case,\nonly provide the parameter, `tcrCampaignId`, and not `campaignId`. In all other\ncases (where the campaign you're assigning was created with Telnyx 10DLC\nservices), only provide `campaignId`, not `tcrCampaignId`.",
-	Suggest: true,
+	Name:        "assign",
+	Usage:       "This endpoint allows you to link all phone numbers associated with a Messaging\nProfile to a campaign. **Please note:** if you want to assign phone numbers to a\ncampaign that you did not create with Telnyx 10DLC services, this endpoint\nallows that provided that you've shared the campaign with Telnyx. In this case,\nonly provide the parameter, `tcrCampaignId`, and not `campaignId`. In all other\ncases (where the campaign you're assigning was created with Telnyx 10DLC\nservices), only provide `campaignId`, not `tcrCampaignId`.",
+	Description: "This endpoint allows you to link all phone numbers associated with a Messaging\nProfile to a campaign. **Please note:** if you want to assign phone numbers to a\ncampaign that you did not create with Telnyx 10DLC services, this endpoint\nallows that provided that you've shared the campaign with Telnyx. In this case,\nonly provide the parameter, `tcrCampaignId`, and not `campaignId`. In all other\ncases (where the campaign you're assigning was created with Telnyx 10DLC\nservices), only provide `campaignId`, not `tcrCampaignId`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "messaging-profile-id",
@@ -41,9 +42,10 @@ var messaging10dlcPhoneNumberAssignmentByProfileAssign = cli.Command{
 }
 
 var messaging10dlcPhoneNumberAssignmentByProfileListPhoneNumberStatus = cli.Command{
-	Name:    "list-phone-number-status",
-	Usage:   "Check the status of the individual phone number/campaign assignments associated\nwith the supplied `taskId`.",
-	Suggest: true,
+	Name:        "list-phone-number-status",
+	Usage:       "Check the status of the individual phone number/campaign assignments associated\nwith the supplied `taskId`.",
+	Description: "Check the status of the individual phone number/campaign assignments associated\nwith the supplied `taskId`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "task-id",
@@ -68,9 +70,10 @@ var messaging10dlcPhoneNumberAssignmentByProfileListPhoneNumberStatus = cli.Comm
 }
 
 var messaging10dlcPhoneNumberAssignmentByProfileRetrievePhoneNumberStatus = cli.Command{
-	Name:    "retrieve-phone-number-status",
-	Usage:   "Check the status of the individual phone number/campaign assignments associated\nwith the supplied `taskId`.",
-	Suggest: true,
+	Name:        "retrieve-phone-number-status",
+	Usage:       "Check the status of the individual phone number/campaign assignments associated\nwith the supplied `taskId`.",
+	Description: "Check the status of the individual phone number/campaign assignments associated\nwith the supplied `taskId`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "task-id",
@@ -95,9 +98,10 @@ var messaging10dlcPhoneNumberAssignmentByProfileRetrievePhoneNumberStatus = cli.
 }
 
 var messaging10dlcPhoneNumberAssignmentByProfileRetrieveStatus = cli.Command{
-	Name:    "retrieve-status",
-	Usage:   "Check the status of the task associated with assigning all phone numbers on a\nmessaging profile to a campaign by `taskId`.",
-	Suggest: true,
+	Name:        "retrieve-status",
+	Usage:       "Check the status of the task associated with assigning all phone numbers on a\nmessaging profile to a campaign by `taskId`.",
+	Description: "Check the status of the task associated with assigning all phone numbers on a\nmessaging profile to a campaign by `taskId`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "task-id",

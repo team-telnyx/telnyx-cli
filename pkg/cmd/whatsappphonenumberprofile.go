@@ -15,9 +15,10 @@ import (
 )
 
 var whatsappPhoneNumbersProfileRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the business profile displayed for the specified WhatsApp phone number.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the business profile displayed for the specified WhatsApp phone number.",
+	Description: "Returns the business profile displayed for the specified WhatsApp phone number.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "phone-number",
@@ -30,9 +31,10 @@ var whatsappPhoneNumbersProfileRetrieve = cli.Command{
 }
 
 var whatsappPhoneNumbersProfileUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates the supplied business-profile fields for the specified WhatsApp phone\nnumber.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the supplied business-profile fields for the specified WhatsApp phone\nnumber.",
+	Description: "Updates the supplied business-profile fields for the specified WhatsApp phone\nnumber.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "phone-number",

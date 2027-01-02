@@ -15,9 +15,10 @@ import (
 )
 
 var aiMemoryNamespacesProfilesSourcesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "One source and its content, as it was stored: an ingested session's payload or a\nremembered fact. A source whose ingest is still queued answers 404 until it has\nbeen stored.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "One source and its content, as it was stored: an ingested session's payload or a\nremembered fact. A source whose ingest is still queued answers 404 until it has\nbeen stored.",
+	Description: "One source and its content, as it was stored: an ingested session's payload or a\nremembered fact. A source whose ingest is still queued answers 404 until it has\nbeen stored.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "namespace",
@@ -43,9 +44,10 @@ var aiMemoryNamespacesProfilesSourcesRetrieve = cli.Command{
 }
 
 var aiMemoryNamespacesProfilesSourcesList = cli.Command{
-	Name:    "list",
-	Usage:   "Everything a profile has stored and extracts memories from: each ingested\nsession, and each remembered fact, which has no session. Content is not listed;\nread one source for it. A source whose ingest is still queued is not here yet.\nRe-ingesting a session moves it to the front, so a listing paged while sessions\nare written can repeat or miss one at a page boundary. A `session_id` narrows\nthe listing to the source that session was stored as: one source or none, and\nnone -- an empty page, not a 404 -- for a session never ingested, still queued,\nor another profile's.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Everything a profile has stored and extracts memories from: each ingested\nsession, and each remembered fact, which has no session. Content is not listed;\nread one source for it. A source whose ingest is still queued is not here yet.\nRe-ingesting a session moves it to the front, so a listing paged while sessions\nare written can repeat or miss one at a page boundary. A `session_id` narrows\nthe listing to the source that session was stored as: one source or none, and\nnone -- an empty page, not a 404 -- for a session never ingested, still queued,\nor another profile's.",
+	Description: "Everything a profile has stored and extracts memories from: each ingested\nsession, and each remembered fact, which has no session. Content is not listed;\nread one source for it. A source whose ingest is still queued is not here yet.\nRe-ingesting a session moves it to the front, so a listing paged while sessions\nare written can repeat or miss one at a page boundary. A `session_id` narrows\nthe listing to the source that session was stored as: one source or none, and\nnone -- an empty page, not a 404 -- for a session never ingested, still queued,\nor another profile's.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "namespace",
@@ -84,9 +86,10 @@ var aiMemoryNamespacesProfilesSourcesList = cli.Command{
 }
 
 var aiMemoryNamespacesProfilesSourcesDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes one source -- an ingested session or a remembered fact -- together with\nthe memories derived from it. A memory derived from this source and others is\ndeleted too, and derived again from what remains in the background. It answers\nonly once the source is gone. A source that is not there -- never stored,\nanother profile's, or already deleted -- answers 404, so on a `502` or a `504`\nrepeat the identical request and read a 404 as done. An ingest of the same\nsession that is still queued is not cancelled, and stores the session again when\nit runs. Nothing here can be undone.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes one source -- an ingested session or a remembered fact -- together with\nthe memories derived from it. A memory derived from this source and others is\ndeleted too, and derived again from what remains in the background. It answers\nonly once the source is gone. A source that is not there -- never stored,\nanother profile's, or already deleted -- answers 404, so on a `502` or a `504`\nrepeat the identical request and read a 404 as done. An ingest of the same\nsession that is still queued is not cancelled, and stores the session again when\nit runs. Nothing here can be undone.",
+	Description: "Deletes one source -- an ingested session or a remembered fact -- together with\nthe memories derived from it. A memory derived from this source and others is\ndeleted too, and derived again from what remains in the background. It answers\nonly once the source is gone. A source that is not there -- never stored,\nanother profile's, or already deleted -- answers 404, so on a `502` or a `504`\nrepeat the identical request and read a 404 as done. An ingest of the same\nsession that is still queued is not cancelled, and stores the session again when\nit runs. Nothing here can be undone.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "namespace",

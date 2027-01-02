@@ -15,9 +15,10 @@ import (
 )
 
 var dialMetricsList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns dials-per-second (DPS) metrics for your account's outbound dials made\nwith the Call Control `Dial` command and TeXML, as time buckets with dial\ncounts, accepted and rejected dials, average and peak DPS, and the DPS limit in\nforce.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns dials-per-second (DPS) metrics for your account's outbound dials made\nwith the Call Control `Dial` command and TeXML, as time buckets with dial\ncounts, accepted and rejected dials, average and peak DPS, and the DPS limit in\nforce.",
+	Description: "Returns dials-per-second (DPS) metrics for your account's outbound dials made\nwith the Call Control `Dial` command and TeXML, as time buckets with dial\ncounts, accepted and rejected dials, average and peak DPS, and the DPS limit in\nforce.\n\nThe result has one record per region per bucket, ordered by `start_time` and\nthen `region`, newest first unless `sort=start_time`. Regions are never summed:\nthe DPS limit is enforced per region, so a cross-region total cannot be compared\nwith it.\n\nOnly buckets that saw dials are returned. Treat a missing bucket as zero dials.\n\nOnly complete 5-second windows are counted, and a window is counted about 15\nseconds after it closes. The newest `granularity=second` record is therefore\nyour live DPS, about 20 seconds old. Request the last minute or two with\n`sort=-start_time`; the first record of each `region` is that region's live rate\n(`page[limit]=1` would hide every region but one). If no recent record exists,\nthe live rate is zero.\n\nResults are cursor paginated. Follow `meta.next`, or pass `meta.cursors.after`\nas `page[after]`, until `meta.next` is absent. No total count is returned.\n\nThis endpoint is in development and can change before general availability.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[any]{
 			Name:      "end-time",

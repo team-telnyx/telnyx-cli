@@ -17,6 +17,7 @@ import (
 var whatsappUserDataRetrieve = cli.Command{
 	Name:            "retrieve",
 	Usage:           "Returns the WhatsApp user-data settings associated with the authenticated Telnyx\naccount.",
+	Description:     "Returns the WhatsApp user-data settings associated with the authenticated Telnyx\naccount.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleWhatsappUserDataRetrieve,
@@ -24,9 +25,10 @@ var whatsappUserDataRetrieve = cli.Command{
 }
 
 var whatsappUserDataUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates the supplied WhatsApp user-data settings for the authenticated Telnyx\naccount.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the supplied WhatsApp user-data settings for the authenticated Telnyx\naccount.",
+	Description: "Updates the supplied WhatsApp user-data settings for the authenticated Telnyx\naccount.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "webhook-failover-url",

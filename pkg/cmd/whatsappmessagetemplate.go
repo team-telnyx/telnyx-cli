@@ -15,9 +15,10 @@ import (
 )
 
 var whatsappMessageTemplatesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the content, components, language, and current review state of the\nspecified WhatsApp message template.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the content, components, language, and current review state of the\nspecified WhatsApp message template.",
+	Description: "Returns the content, components, language, and current review state of the\nspecified WhatsApp message template.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -30,9 +31,10 @@ var whatsappMessageTemplatesRetrieve = cli.Command{
 }
 
 var whatsappMessageTemplatesUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates the editable fields of the specified WhatsApp message template.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the editable fields of the specified WhatsApp message template.",
+	Description: "Updates the editable fields of the specified WhatsApp message template.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -55,9 +57,10 @@ var whatsappMessageTemplatesUpdate = cli.Command{
 }
 
 var whatsappMessageTemplatesDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes the specified WhatsApp message template.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes the specified WhatsApp message template.",
+	Description: "Deletes the specified WhatsApp message template.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

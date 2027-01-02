@@ -15,9 +15,10 @@ import (
 )
 
 var bundlePricingBillingBundlesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details of a single billing bundle by its ID, so you can inspect its\ncontents before purchasing a user bundle.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details of a single billing bundle by its ID, so you can inspect its\ncontents before purchasing a user bundle.",
+	Description: "Returns the details of a single billing bundle by its ID, so you can inspect its\ncontents before purchasing a user bundle.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "bundle-id",
@@ -36,9 +37,10 @@ var bundlePricingBillingBundlesRetrieve = cli.Command{
 }
 
 var bundlePricingBillingBundlesList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of the billing bundles available to your account, with\nsupport for filtering.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of the billing bundles available to your account, with\nsupport for filtering.",
+	Description: "Returns a paginated list of the billing bundles available to your account, with\nsupport for filtering.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",

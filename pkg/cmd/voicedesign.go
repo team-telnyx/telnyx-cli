@@ -16,9 +16,10 @@ import (
 )
 
 var voiceDesignsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new voice design (version 1) when `voice_design_id` is omitted. When\n`voice_design_id` is provided, adds a new version to the existing design\ninstead. A design can have at most 50 versions.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new voice design (version 1) when `voice_design_id` is omitted. When\n`voice_design_id` is provided, adds a new version to the existing design\ninstead. A design can have at most 50 versions.",
+	Description: "Creates a new voice design (version 1) when `voice_design_id` is omitted. When\n`voice_design_id` is provided, adds a new version to the existing design\ninstead. A design can have at most 50 versions.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "prompt",
@@ -85,9 +86,10 @@ var voiceDesignsCreate = cli.Command{
 }
 
 var voiceDesignsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the latest version of a voice design, or a specific version when\n`?version=N` is provided. The `id` parameter accepts either a UUID or the design\nname.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the latest version of a voice design, or a specific version when\n`?version=N` is provided. The `id` parameter accepts either a UUID or the design\nname.",
+	Description: "Returns the latest version of a voice design, or a specific version when\n`?version=N` is provided. The `id` parameter accepts either a UUID or the design\nname.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -105,9 +107,10 @@ var voiceDesignsRetrieve = cli.Command{
 }
 
 var voiceDesignsList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of voice designs belonging to the authenticated\naccount.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of voice designs belonging to the authenticated\naccount.",
+	Description: "Returns a paginated list of voice designs belonging to the authenticated\naccount.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "filter-name",
@@ -142,9 +145,10 @@ var voiceDesignsList = cli.Command{
 }
 
 var voiceDesignsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently deletes a voice design and all of its versions. This action cannot\nbe undone.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently deletes a voice design and all of its versions. This action cannot\nbe undone.",
+	Description: "Permanently deletes a voice design and all of its versions. This action cannot\nbe undone.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -157,9 +161,10 @@ var voiceDesignsDelete = cli.Command{
 }
 
 var voiceDesignsDeleteVersion = cli.Command{
-	Name:    "delete-version",
-	Usage:   "Permanently deletes a specific version of a voice design. The version number\nmust be a positive integer.",
-	Suggest: true,
+	Name:        "delete-version",
+	Usage:       "Permanently deletes a specific version of a voice design. The version number\nmust be a positive integer.",
+	Description: "Permanently deletes a specific version of a voice design. The version number\nmust be a positive integer.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -177,9 +182,10 @@ var voiceDesignsDeleteVersion = cli.Command{
 }
 
 var voiceDesignsDownloadSample = cli.Command{
-	Name:    "download-sample",
-	Usage:   "Downloads the WAV audio sample for the voice design. Returns the latest\nversion's sample by default, or a specific version when `?version=N` is\nprovided. The `id` parameter accepts either a UUID or the design name.",
-	Suggest: true,
+	Name:        "download-sample",
+	Usage:       "Downloads the WAV audio sample for the voice design. Returns the latest\nversion's sample by default, or a specific version when `?version=N` is\nprovided. The `id` parameter accepts either a UUID or the design name.",
+	Description: "Downloads the WAV audio sample for the voice design. Returns the latest\nversion's sample by default, or a specific version when `?version=N` is\nprovided. The `id` parameter accepts either a UUID or the design name.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -202,9 +208,10 @@ var voiceDesignsDownloadSample = cli.Command{
 }
 
 var voiceDesignsRename = cli.Command{
-	Name:    "rename",
-	Usage:   "Updates the name of a voice design. All versions retain their other properties.",
-	Suggest: true,
+	Name:        "rename",
+	Usage:       "Updates the name of a voice design. All versions retain their other properties.",
+	Description: "Updates the name of a voice design. All versions retain their other properties.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
