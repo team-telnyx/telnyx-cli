@@ -382,10 +382,26 @@ class ReleasePRAutoMergeGateTests(unittest.TestCase):
             self.assertEqual(main(args), 75)
             self.assertEqual(main(args[:-1]), 1)
 
-    def test_completion_and_schedule_recheck(self):
-        workflow = Path('.github/workflows/release-pr-readiness.yml').read_text()
-        for required in ['workflow_run:', 'schedule:', '--dry-run --once', '75)', 'cancel-in-progress: false', 'release-please--', 'statuses/', 'pending', 'expired', 'release-pr-readiness-${{ matrix.head_sha }}']:
-            self.assertIn(required, workflow)
+    def test_readiness_trigger_allowlist(self):
+        events = WORKFLOW.split("\non:\n", 1)[1].split("\npermissions:", 1)[0]
+        self.assertCountEqual(
+            re.findall(r"^  (\S.*)$", events, re.MULTILINE),
+            ["pull_request_target:", "workflow_dispatch:"],
+        )
+        self.assertNotRegex(WORKFLOW, r"\b(?:schedule|cron|workflow_run|RUN_HEAD)\b")
+        self.assertIn(
+            "  pull_request_target:\n"
+            "    branches: [main]\n"
+            "    types: [opened, reopened, synchronize, ready_for_review]\n",
+            events,
+        )
+        inputs = events.split("  workflow_dispatch:\n    inputs:\n", 1)[1]
+        for name, kind in (("pr_number", "number"), ("expected_head", "string")):
+            self.assertRegex(
+                inputs,
+                rf"(?m)^      {name}:\n(?:        description: .*\n)?"
+                rf"        required: true\n        type: {kind}$",
+            )
 
     def test_failure_after_pending_is_terminal(self):
         client = FixtureClient()
@@ -510,26 +526,17 @@ class ReleasePRAutoMergeGateTests(unittest.TestCase):
         self.assertIn("  policy-test:\n", workflow)
         self.assertNotIn("\n  test:\n", workflow)
 
-    def test_release_readiness_only_runs_for_open_pr_events(self):
-        with open(
-            ".github/workflows/release-pr-readiness.yml", encoding="utf-8"
-        ) as workflow_file:
-            workflow = workflow_file.read()
-
+    def test_readiness_only_admits_dispatch_or_open_prs_on_trusted_main(self):
         self.assertEqual(
-            sum(line == "  release-provenance:" for line in workflow.splitlines()), 1
+            sum(line == "  release-provenance:" for line in WORKFLOW.splitlines()), 1
         )
-        self.assertIn(
-            "types: [opened, reopened, synchronize, ready_for_review]", workflow
-        )
-        self.assertNotIn("ready_for_review, labeled", workflow)
         self.assertIn(
             "  resolve:\n"
             "    if: >-\n"
             "      github.ref == 'refs/heads/main' && github.event.repository.default_branch == 'main' &&\n"
-            "      (github.event_name == 'schedule' || github.event_name == 'workflow_run' ||\n"
-            "       github.event_name == 'workflow_dispatch' || github.event.pull_request.state == 'open')\n",
-            workflow,
+            "      (github.event_name == 'workflow_dispatch' ||\n"
+            "       (github.event_name == 'pull_request_target' && github.event.pull_request.state == 'open'))\n",
+            WORKFLOW,
         )
 
     def test_merge_uses_immediate_rest_put_and_never_enables_auto_merge(self):
@@ -580,7 +587,10 @@ WORKFLOW = Path('.github/workflows/release-pr-readiness.yml').read_text()
 EVENT_SHA = 'a' * 40
 REPO = 'team-telnyx/telnyx-cli'
 RESOLVE = 'Resolve immutable candidate'
+SEED = 'Mark release provenance pending'
+VALIDATE = 'Validate pending release head'
 PUBLISH = 'Publish exact-head release provenance result'
+ATTEST_CMD = f'.github/scripts/release_pr_auto_merge.py --pr-number 42 --expected-head {EVENT_SHA} --dry-run --once'
 
 
 class ReadinessEvents(unittest.TestCase):
@@ -596,7 +606,7 @@ class ReadinessEvents(unittest.TestCase):
         gh.write_text("""#!/bin/bash
 set -eu
 case "$*" in
-  *'/pulls?'*) if [ -n "${PAGES:-}" ]; then printf %s "$PAGES"; else printf '[[%s]]' "$PR"; fi ;;
+  *'--paginate --slurp '*'/pulls?'*) if [ -n "${PAGES:-}" ]; then printf %s "$PAGES"; else printf '[[%s]]' "$PR"; fi ;;
   *"/pulls/$PR_NUMBER") printf '%s' "$PR" ;;
   *"/commits/$HEAD_SHA/statuses?"*)
     case "$*" in
@@ -621,23 +631,29 @@ esac
         rows = [dict(context='release-provenance', state=state, created_at=created)] if state else []
         (self.dir / 'statuses').write_text(json.dumps(rows))
 
-    def step(self, name, rc=0, **env):
+    def step(self, name, rc=0, event='pull_request_target', **env):
         block = WORKFLOW.split('      - name: ' + name, 1)[1].split('      - name: ', 1)[0]
         if 'run: *validate_head' in block:
             block = WORKFLOW.split('run: &validate_head |\n', 1)[1]
         else:
             block = re.split(r'run: (?:&validate_head )?\|\n', block, 1)[1]
         script = textwrap.dedent(re.split(r'\n(?= {0,9}\S)', block)[0])
-        output = self.dir / (name + env.get('EVENT_NAME', 'workflow_run'))
+        output = self.dir / (name + event)
         output.write_text('')
         settings = dict(PHASE='publish' if name == PUBLISH else 'preflight',
                         PATH=f"{self.dir}:{os.environ['PATH']}", GITHUB_OUTPUT=str(output),
                         GITHUB_REPOSITORY=REPO, GITHUB_REF='refs/heads/main', PR=json.dumps(self.pr),
-                        PR_NUMBER='42', HEAD_SHA=EVENT_SHA, RUN_HEAD=EVENT_SHA, EVENT_NAME='workflow_run')
+                        PR_NUMBER='42', HEAD_SHA=EVENT_SHA, EVENT_NAME=event, GITHUB_EVENT_NAME=event)
+        if event == 'pull_request_target':
+            settings.update(EVENT_PR_NUMBER='42', EVENT_HEAD_SHA=EVENT_SHA)
         result = subprocess.run(['bash', '-eo', 'pipefail', '-c', script], cwd=self.dir,
                                 env={**settings, **env}, text=True, capture_output=True)
         self.assertEqual(result.returncode, rc, result.stderr)
         return dict(line.split('=', 1) for line in output.read_text().splitlines())
+
+    def dispatch(self, number='42', head=EVENT_SHA, **env):
+        return self.step(RESOLVE, event='workflow_dispatch', INPUT_PR_NUMBER=number,
+                         INPUT_EXPECTED_HEAD=head, **env)
 
     def attest(self, codes, event='pull_request_target', rc=0):
         trace = self.dir / 'trace'
@@ -650,152 +666,194 @@ esac
             stub = self.dir / name
             stub.write_text('#!/bin/bash -e\n' + script + '\n')
             stub.chmod(0o755)
-        result = self.step('Attest exact release head without merging', GITHUB_EVENT_NAME=event, rc=rc)
+        result = self.step('Attest exact release head without merging', event=event, rc=rc)
         return result, trace.read_text().splitlines()
 
     def test_recheck_pending_then_ready_on_same_head(self):
         result, calls = self.attest([75, 0])
         self.assertEqual(result, {'state': 'ready'})
-        cmd = f'.github/scripts/release_pr_auto_merge.py --pr-number 42 --expected-head {EVENT_SHA} --dry-run --once'
-        self.assertEqual(calls, [cmd, 'sleep 60', cmd])
+        self.assertEqual(calls, [ATTEST_CMD, 'sleep 60', ATTEST_CMD])
 
-    def test_recheck_exhaustion_leaves_pending(self):
+    def test_exhausted_pr_stays_pending_until_exact_head_dispatch_recovers(self):
+        self.status(None)
+        initial = self.step(RESOLVE)
+        self.assertEqual(initial['candidate'], 'true')
+        self.step(SEED)
+        self.assertEqual(self.step(VALIDATE), {'eligible': 'true'})
         result, calls = self.attest([75] * 16 + [0])
         self.assertEqual(result, {'state': 'waiting'})
-        self.assertEqual(calls, [calls[0], 'sleep 60'] * 15 + [calls[0]])
+        self.assertEqual(calls, [ATTEST_CMD, 'sleep 60'] * 15 + [ATTEST_CMD])
         self.step(PUBLISH, OUTCOME='success', RESULT=result['state'])
-        self.assertEqual(self.posts.read_text(), '')
+        self.assertEqual(self.posts.read_text().splitlines(), ['pending'])
+
+        manual = 'workflow_dispatch'
+        self.assertEqual(self.dispatch(), initial)
+        self.step(SEED, event=manual)
+        self.assertEqual(self.step(VALIDATE, event=manual), {'eligible': 'true'})
+        result, calls = self.attest([0], manual)
+        self.assertEqual(calls, [ATTEST_CMD])
+        self.assertEqual(result, {'state': 'ready'})
+        self.step(PUBLISH, event=manual, OUTCOME='success', RESULT=result['state'])
+        self.assertEqual(self.posts.read_text().splitlines(), ['pending', 'success'])
 
     def test_recheck_stops_on_hard_error(self):
         result, calls = self.attest([75, 1, 0], rc=1)
         self.assertEqual(result, {})
-        self.assertEqual(calls, [calls[0], 'sleep 60', calls[0]])
+        self.assertEqual(calls, [ATTEST_CMD, 'sleep 60', ATTEST_CMD])
+        self.step(PUBLISH, OUTCOME='failure', RESULT='', rc=1)
+        self.assertEqual(self.posts.read_text().splitlines(), ['failure'])
 
-    def test_recheck_other_events_remain_single_shot(self):
-        for event in ('workflow_dispatch', 'workflow_run', 'schedule'):
-            with self.subTest(event=event):
-                result, calls = self.attest([75, 0], event)
-                self.assertEqual(result, {'state': 'waiting'})
-                self.assertEqual(len(calls), 1)
+    def test_pending_dispatch_is_one_exact_head_attempt_without_sleep(self):
+        result, calls = self.attest([75, 0], 'workflow_dispatch')
+        self.assertEqual(result, {'state': 'waiting'})
+        self.assertEqual(calls, [ATTEST_CMD])
+        self.step(PUBLISH, event='workflow_dispatch', OUTCOME='success', RESULT=result['state'])
+        self.assertEqual(self.posts.read_text(), '')
 
-    def test_schedule_recovers_each_page_with_independent_deadlines(self):
+    def test_dispatch_checks_ownership_and_expiry_per_head_across_pages(self):
         other = dict(self.pr, number=43, head=dict(self.pr['head'], sha='b' * 40))
         pages = json.dumps([[self.pr], [other]])
-        resolved = self.step(RESOLVE, EVENT_NAME='schedule', RUN_HEAD='', PAGES=pages)
-        rows = json.loads(resolved.get('matrix', '[]'))
-        self.assertEqual(rows, [dict(pr_number=42, head_sha=EVENT_SHA),
-                                dict(pr_number=43, head_sha='b' * 40)])
-        for row, pr, age, rc in zip(rows, (self.pr, other), (21600, 0), (1, 0)):
+        for pr, age, rc in ((self.pr, 21600, 1), (other, 0, 0)):
+            number, head = str(pr['number']), pr['head']['sha']
+            env = dict(PR_NUMBER=number, HEAD_SHA=head, PR=json.dumps(pr), PAGES=pages)
+            resolved = self.dispatch(number, head, **env)
+            self.assertEqual(json.loads(resolved['matrix']), [dict(pr_number=pr['number'], head_sha=head)])
             self.status('pending', age)
-            self.step(PUBLISH, PR_NUMBER=str(row['pr_number']), HEAD_SHA=row['head_sha'],
-                      PR=json.dumps(pr), PAGES=pages, RESULT='ready', OUTCOME='success', rc=rc)
+            self.step(SEED, **env)
+            self.assertEqual(self.step(VALIDATE, **env), {} if age else {'eligible': 'true'})
+            self.step(PUBLISH, RESULT='ready', OUTCOME='success', rc=rc, **env)
         self.assertEqual(self.posts.read_text().splitlines(), ['failure', 'success'])
         self.assertIn('fail-fast: false', WORKFLOW)
         self.assertIn('    name: release-provenance\n', WORKFLOW)
 
     def test_conflicting_owners_cannot_publish_ready(self):
+        self.assertEqual(self.step(VALIDATE), {'eligible': 'true'})
         pages = json.dumps([[self.pr], [dict(self.pr, number=44)]])
         self.step(PUBLISH, PAGES=pages, RESULT='ready', OUTCOME='success', rc=1)
         self.assertEqual(self.posts.read_text().splitlines(), ['failure'])
 
     def test_locked_preflight_skips_ineligible_heads(self):
-        check = 'Validate pending release head'
-        self.assertIn(check, WORKFLOW.split('      - name: Attest')[0])
+        self.assertIn(VALIDATE, WORKFLOW.split('      - name: Attest')[0])
+        self.assertEqual(WORKFLOW.count("if: steps.validate.outputs.eligible == 'true'"), 2)
         for state, age in [('success', 0), ('failure', 0), (None, 0), ('pending', 21600), ('pending', -60)]:
             self.status(state, age)
-            self.assertFalse(self.step(check))
+            self.assertFalse(self.step(VALIDATE))
         self.status('pending')
-        self.assertFalse(self.step(check, PAGES=json.dumps([[self.pr], [dict(self.pr, number=44)]])))
-        self.assertFalse(self.step(check, PAGES='[[]]'))
-        self.assertEqual(self.step(check), {'eligible': 'true'})
+        self.assertFalse(self.step(VALIDATE, PAGES=json.dumps([[self.pr], [dict(self.pr, number=44)]])))
+        self.assertFalse(self.step(VALIDATE, PAGES='[[]]'))
+        self.assertEqual(self.step(VALIDATE), {'eligible': 'true'})
         self.assertEqual(self.posts.read_text(), '')
 
-    def test_empty_schedule_and_targeted_completion(self):
+    def test_only_pr_events_can_exempt_forks_or_non_release_heads(self):
+        for change in (dict(repo=dict(full_name='fork/cli')), dict(ref='feature')):
+            with self.subTest(change=change), mock.patch.dict(self.pr['head'], change):
+                self.assertEqual(self.step(RESOLVE), dict(candidate='false', head_sha=EVENT_SHA))
+                self.assertFalse(self.dispatch(rc=1))
         fork = dict(self.pr, number=44, head=dict(self.pr['head'], repo=dict(full_name='fork/cli')))
-        other = dict(self.pr, number=43, head=dict(self.pr['head'], sha='b' * 40))
-        self.assertFalse(self.step(RESOLVE, EVENT_NAME='schedule', RUN_HEAD='', PAGES=json.dumps([[fork]])))
-        pages = json.dumps([[fork, self.pr], [other]])
-        result = self.step(RESOLVE, RUN_HEAD='b' * 40, PAGES=pages)
-        self.assertEqual(json.loads(result['matrix']), [dict(pr_number=43, head_sha='b' * 40)])
+        self.assertFalse(self.step(VALIDATE, PAGES=json.dumps([[fork]])))
+        self.assertEqual(self.step(VALIDATE, PAGES=json.dumps([[fork], [self.pr]])), {'eligible': 'true'})
         self.assertEqual(self.posts.read_text(), '')
 
-    def test_conflict_has_one_sha_worker_without_electing_a_pr(self):
+    def test_dispatch_cannot_choose_between_conflicting_owners(self):
         pages = json.dumps([[self.pr], [dict(self.pr, number=44)]])
-        matrix = json.loads(self.step(RESOLVE, PAGES=pages)['matrix'])
-        self.assertEqual(matrix, [dict(head_sha=EVENT_SHA, pr_number=0)])
-        self.step(PUBLISH, PAGES=pages, PR_NUMBER='0', OUTCOME='skipped', RESULT='', rc=1)
+        self.assertEqual(json.loads(self.dispatch()['matrix']), [dict(head_sha=EVENT_SHA, pr_number=42)])
+        self.assertFalse(self.step(VALIDATE, PAGES=pages))
+        self.step(PUBLISH, PAGES=pages, OUTCOME='skipped', RESULT='', rc=1)
         self.assertEqual(self.posts.read_text().splitlines(), ['failure'])
+
+    def test_stale_worker_cannot_write_for_other_owners(self):
+        pages = json.dumps([[dict(self.pr, number=43)], [dict(self.pr, number=44)]])
+        self.assertFalse(self.step(VALIDATE, PAGES=pages))
+        self.step(PUBLISH, PAGES=pages, OUTCOME='success', RESULT='ready')
+        self.step(PUBLISH, PAGES=pages, PR_NUMBER='0', OUTCOME='skipped', RESULT='', rc=1)
+        self.assertEqual(self.posts.read_text(), '')
 
     def test_pending_beyond_first_page_preserves_expiry(self):
         self.status('pending', 21601)
         path = self.dir / 'statuses'
         rows = [dict(context='other', state='success')] * 101 + json.loads(path.read_text())
         path.write_text(json.dumps(rows))
-        for event in ('workflow_run', 'schedule'):
-            self.assertTrue(self.step(RESOLVE, EVENT_NAME=event))
-        self.step('Mark release provenance pending')
+        for resolved in (self.step(RESOLVE), self.dispatch()):
+            self.assertEqual(resolved['candidate'], 'true')
+            self.step(SEED)
+        self.assertFalse(self.step(VALIDATE))
         self.assertEqual(self.posts.read_text(), '')
         self.step(PUBLISH, OUTCOME='success', RESULT='ready', rc=1)
         self.assertEqual(self.posts.read_text().splitlines(), ['failure'])
 
-    def test_completion_requires_exact_live_head(self):
-        self.assertEqual(json.loads(self.step(RESOLVE)['matrix']), [dict(pr_number=42, head_sha=EVENT_SHA)])
-        for sha in ('b' * 40, ''):
-            with self.subTest(sha=sha):
-                self.assertFalse(self.step(RESOLVE, RUN_HEAD=sha))
+    def test_both_events_require_positive_pr_number_and_full_head(self):
+        for number, head in (('0', EVENT_SHA), ('42', ''), ('42', EVENT_SHA[:7]), ('42', 'z' * 40)):
+            with self.subTest(number=number, head=head):
+                self.assertFalse(self.step(RESOLVE, EVENT_PR_NUMBER=number, EVENT_HEAD_SHA=head, rc=1))
+                self.assertFalse(self.dispatch(number, head, rc=1))
+        self.assertEqual(self.posts.read_text(), '')
+
+    def test_both_events_require_matching_open_live_pr_on_main(self):
+        for change in (dict(number=43), dict(state='closed'), dict(base=dict(ref='master')),
+                       dict(head=dict(self.pr['head'], sha='b' * 40))):
+            with self.subTest(change=change), mock.patch.dict(self.pr, change):
+                self.assertFalse(self.step(RESOLVE))
+                self.assertFalse(self.dispatch())
         self.assertEqual(self.posts.read_text(), '')
 
     def test_only_main_can_admit_dispatch(self):
-        dispatch = dict(EVENT_NAME='workflow_dispatch', INPUT_PR_NUMBER='42', INPUT_EXPECTED_HEAD=EVENT_SHA)
-        self.assertEqual(self.step(RESOLVE, **dispatch)['head_sha'], EVENT_SHA)
-        self.assertFalse(self.step(RESOLVE, GITHUB_REF='refs/heads/next', **dispatch))
-        self.pr['head']['sha'] = 'b' * 40
-        self.assertFalse(self.step(RESOLVE, **dispatch))
+        self.assertEqual(self.dispatch()['head_sha'], EVENT_SHA)
+        for ref in ('refs/heads/next', 'refs/heads/master', 'refs/tags/main'):
+            with self.subTest(ref=ref):
+                self.assertFalse(self.dispatch(GITHUB_REF=ref))
 
-    def test_completion_cannot_replace_or_restart_initial_pending(self):
+    def test_dispatch_initializes_pending_without_resetting_its_deadline(self):
         self.status(None)
-        initial = self.step(RESOLVE, EVENT_NAME='pull_request_target', EVENT_HEAD_SHA=EVENT_SHA,
-                            EVENT_HEAD_REPOSITORY=REPO, EVENT_HEAD_REF=self.pr['head']['ref'],
-                            EVENT_PR_NUMBER='42', EVENT_TITLE=self.pr['title'])
-        self.assertEqual(initial['candidate'], 'true')
-        for event in ('workflow_run', 'schedule'):
-            # Discovery is read-only; the locked worker decides eligibility.
-            self.assertIn('matrix', self.step(RESOLVE, EVENT_NAME=event))
-            self.step(PUBLISH, OUTCOME='success', RESULT='ready')
-            self.assertEqual(self.posts.read_text(), '')
-        seed = 'Mark release provenance pending'
-        self.step(seed)
+        self.assertEqual(self.dispatch()['candidate'], 'true')
+        self.step(PUBLISH, OUTCOME='success', RESULT='ready')
+        self.assertEqual(self.posts.read_text(), '')
+        self.step(SEED)
         self.status('pending', 21500)
-        self.step(seed)
+        self.assertEqual(self.dispatch()['candidate'], 'true')
+        self.step(SEED)
+        self.assertEqual(self.step(VALIDATE), {'eligible': 'true'})
         self.assertEqual(self.posts.read_text().splitlines(), ['pending'])
-        # A workflow-level lock could evict the initializer before any shell runs.
-        self.assertNotRegex(WORKFLOW, r'(?m)^concurrency:')
-        admission, writer = WORKFLOW.split('  release-provenance:\n')
-        self.assertIn(seed, admission)
-        self.assertIn('group: release-pr-readiness-${{ matrix.head_sha }}', writer)
-        self.assertIn(PUBLISH, writer)
 
-    def test_overlapping_wakeups_cannot_overwrite_terminal_failure(self):
+    def test_overlapping_publishers_cannot_overwrite_failure_in_same_pending_window(self):
         # Both resolve before either gets the per-SHA writer slot.
         with ThreadPoolExecutor(2) as pool:
-            scheduled = pool.submit(self.step, RESOLVE, EVENT_NAME='schedule', RUN_HEAD='')
+            manual = pool.submit(self.dispatch)
             second = self.step(RESOLVE)
-            first = scheduled.result()
+            first = manual.result()
         self.assertEqual(first['matrix'], second['matrix'])
         self.step(PUBLISH, OUTCOME='failure', RESULT='', rc=1)
         self.step(PUBLISH, OUTCOME='success', RESULT='ready')
         self.assertEqual(self.posts.read_text().splitlines(), ['failure'])
 
+    def test_serialized_dispatch_after_terminal_status_requires_fresh_attestation(self):
+        manual = 'workflow_dispatch'
+        for outcome, terminal, rc in (('failure', 'failure', 1), ('success', 'success', 0)):
+            with self.subTest(previous=terminal):
+                self.status('pending')
+                self.posts.write_text('')
+                self.step(PUBLISH, OUTCOME=outcome, RESULT='ready', rc=rc)
+                self.assertEqual(self.dispatch()['candidate'], 'true')
+                self.step(SEED, event=manual)
+                self.assertEqual(self.posts.read_text().splitlines(), [terminal, 'pending'])
+                self.assertEqual(self.step(VALIDATE, event=manual), {'eligible': 'true'})
+                result, calls = self.attest([0], manual)
+                self.assertEqual(calls, [ATTEST_CMD])
+                self.step(PUBLISH, event=manual, OUTCOME='success', RESULT=result['state'])
+                self.assertEqual(self.posts.read_text().splitlines(), [terminal, 'pending', 'success'])
+
     def test_expiry_during_attestation_is_terminal_even_if_ready(self):
         self.assertTrue(self.step(RESOLVE))
+        self.assertEqual(self.step(VALIDATE), {'eligible': 'true'})
         self.status('pending', 21600)
         self.step(PUBLISH, OUTCOME='success', RESULT='ready', rc=1)
         self.assertEqual(self.posts.read_text().splitlines(), ['failure'])
 
     def test_head_advancing_after_resolution_blocks_publication(self):
         self.assertEqual(json.loads(self.step(RESOLVE)['matrix'])[0]['head_sha'], EVENT_SHA)
+        pages = json.dumps([[self.pr]])
         self.pr['head']['sha'] = 'b' * 40
-        self.step(PUBLISH, OUTCOME='success', RESULT='ready')
+        self.assertFalse(self.step(VALIDATE, PAGES=pages))
+        self.step(PUBLISH, PAGES=pages, OUTCOME='success', RESULT='ready')
         self.assertEqual(self.posts.read_text(), '')
 
     def test_waiting_then_ready_publishes_once(self):
@@ -820,13 +878,19 @@ esac
         self.assertEqual(self.posts.read_text().splitlines(), ['success'])
 
     def test_status_writers_queue_by_sha(self):
-        self.assertIn('group: release-pr-readiness-${{ github.event.pull_request.head.sha || inputs.expected_head || github.run_id }}', WORKFLOW)
+        # A workflow-level lock could evict the initializer before any shell runs.
+        self.assertNotRegex(WORKFLOW, r'(?m)^concurrency:')
+        admission, writer = WORKFLOW.split('  release-provenance:\n')
+        self.assertIn('group: release-pr-readiness-${{ github.event.pull_request.head.sha || inputs.expected_head || github.run_id }}', admission)
+        self.assertIn(f"- name: {SEED}\n        if: steps.candidate.outputs.candidate == 'true'\n", admission)
+        self.assertIn('group: release-pr-readiness-${{ matrix.head_sha }}', writer)
+        self.assertIn(PUBLISH, writer)
+        self.assertEqual(WORKFLOW.count('cancel-in-progress: false'), 2)
         self.assertEqual(WORKFLOW.count('queue: max'), 2)
 
     def test_stale_non_release_payload_cannot_bypass_live_release(self):
-        resolved = self.step(RESOLVE, EVENT_NAME='pull_request_target', EVENT_HEAD_SHA=EVENT_SHA,
-                             EVENT_HEAD_REPOSITORY=REPO, EVENT_HEAD_REF=self.pr['head']['ref'],
-                             EVENT_PR_NUMBER='42', EVENT_TITLE='draft')
+        resolved = self.step(RESOLVE, EVENT_HEAD_REPOSITORY='fork/cli', EVENT_HEAD_REF='feature',
+                             EVENT_TITLE='draft')
         self.assertEqual(resolved.get('candidate'), 'true')
 
 
