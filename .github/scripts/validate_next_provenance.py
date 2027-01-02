@@ -81,12 +81,14 @@ def changed_paths(left: Mapping[str, TreeEntry], right: Mapping[str, TreeEntry])
 def require_promotion_projection(
     staging: Mapping[str, TreeEntry], promotion: Mapping[str, TreeEntry], allowed: Iterable[str]
 ) -> None:
-    # Staging 0e0998a350df6685d722ba9d5e962b44d44786dc strips its receipt test.
+    # Staging strips its receipt test. Retain historical inputs and the
+    # reviewed fixture that exercises the build-before-push workflow.
     # Never authorize arbitrary edits, new blobs, or shipping the test to production.
     path = ".github/scripts/test_promotion_receipt.py"
     expected = {
         ("100644", "blob", "073bd58973ff8f51a51e82be666445fa39d87caa"),
         ("100644", "blob", "dbff880d52889305dbefc1a4c7315853f9a95989"),
+        ("100644", "blob", "48dde14718604740ba7d77cb81bacbdbbfdcfd76"),
     }
     _require(path not in promotion, "unexpected production path: " + path)
     projected = dict(staging)
