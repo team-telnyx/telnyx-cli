@@ -15,9 +15,10 @@ import (
 )
 
 var reportsMdrUsageReportsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Submit request for new new messaging usage report. This endpoint will pull and\naggregate messaging data in specified time period.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Submit request for new new messaging usage report. This endpoint will pull and\naggregate messaging data in specified time period.",
+	Description: "Submit request for new new messaging usage report. This endpoint will pull and\naggregate messaging data in specified time period.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "aggregation-type",
@@ -45,9 +46,10 @@ var reportsMdrUsageReportsCreate = cli.Command{
 }
 
 var reportsMdrUsageReportsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Fetch a single messaging usage report by id",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Fetch a single messaging usage report by id",
+	Description: "Fetch a single messaging usage report by id",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -60,9 +62,10 @@ var reportsMdrUsageReportsRetrieve = cli.Command{
 }
 
 var reportsMdrUsageReportsList = cli.Command{
-	Name:    "list",
-	Usage:   "Fetch all messaging usage reports. Usage reports are aggregated messaging data\nfor specified time period and breakdown",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Fetch all messaging usage reports. Usage reports are aggregated messaging data\nfor specified time period and breakdown",
+	Description: "Fetch all messaging usage reports. Usage reports are aggregated messaging data\nfor specified time period and breakdown\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",
@@ -82,9 +85,10 @@ var reportsMdrUsageReportsList = cli.Command{
 }
 
 var reportsMdrUsageReportsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently deletes the specified messaging usage report by its identifier.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently deletes the specified messaging usage report by its identifier.",
+	Description: "Permanently deletes the specified messaging usage report by its identifier.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -97,9 +101,10 @@ var reportsMdrUsageReportsDelete = cli.Command{
 }
 
 var reportsMdrUsageReportsFetchSync = cli.Command{
-	Name:    "fetch-sync",
-	Usage:   "Generate and fetch messaging usage report synchronously. This endpoint will both\ngenerate and fetch the messaging report over a specified time period. No polling\nis necessary but the response may take up to a couple of minutes.",
-	Suggest: true,
+	Name:        "fetch-sync",
+	Usage:       "Generate and fetch messaging usage report synchronously. This endpoint will both\ngenerate and fetch the messaging report over a specified time period. No polling\nis necessary but the response may take up to a couple of minutes.",
+	Description: "Generate and fetch messaging usage report synchronously. This endpoint will both\ngenerate and fetch the messaging report over a specified time period. No polling\nis necessary but the response may take up to a couple of minutes.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "aggregation-type",

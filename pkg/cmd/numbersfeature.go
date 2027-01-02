@@ -15,9 +15,10 @@ import (
 )
 
 var numbersFeaturesCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Retrieve the features for a list of numbers",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Retrieve the features for a list of numbers",
+	Description: "Retrieve the features for a list of numbers",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[[]string]{
 			Name:     "phone-number",

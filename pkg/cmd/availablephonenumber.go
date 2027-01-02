@@ -15,9 +15,10 @@ import (
 )
 
 var availablePhoneNumbersList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Searches the Telnyx inventory for available phone numbers. Filters support\nnumber patterns, location, number type, features, reservability, and other\ninventory constraints; the response includes matching numbers and search\nmetadata.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Searches the Telnyx inventory for available phone numbers. Filters support\nnumber patterns, location, number type, features, reservability, and other\ninventory constraints; the response includes matching numbers and search\nmetadata.",
+	Description: "Searches the Telnyx inventory for available phone numbers. Filters support\nnumber patterns, location, number type, features, reservability, and other\ninventory constraints; the response includes matching numbers and search\nmetadata.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -35,9 +36,19 @@ var availablePhoneNumbersList = requestflag.WithInnerFlags(cli.Command{
 			InnerField: "administrative_area",
 		},
 		&requestflag.InnerFlag[bool]{
+			Name:       "filter.aged-numbers",
+			Usage:      "When true, filters available warehouse inventory to numbers whose modified_on timestamp is at least 120 days old. Reserved or held numbers are not subject to this age condition; behavior for other inventory providers may differ.",
+			InnerField: "aged_numbers",
+		},
+		&requestflag.InnerFlag[bool]{
 			Name:       "filter.best-effort",
 			Usage:      "Filter to determine if best effort results should be included. Only available in USA/CANADA.",
 			InnerField: "best_effort",
+		},
+		&requestflag.InnerFlag[int64]{
+			Name:       "filter.consecutive",
+			Usage:      "Return consecutive blocks of available numbers. Determines the block size for consecutive number search.",
+			InnerField: "consecutive",
 		},
 		&requestflag.InnerFlag[string]{
 			Name:       "filter.country-code",
@@ -49,14 +60,24 @@ var availablePhoneNumbersList = requestflag.WithInnerFlags(cli.Command{
 			Usage:      "Filter to exclude phone numbers that are currently on hold/reserved for your account.",
 			InnerField: "exclude_held_numbers",
 		},
+		&requestflag.InnerFlag[bool]{
+			Name:       "filter.exclude-prev-owned-numbers",
+			Usage:      "When true, excludes numbers previously owned by the account.",
+			InnerField: "exclude_prev_owned_numbers",
+		},
 		&requestflag.InnerFlag[[]string]{
 			Name:       "filter.features",
 			Usage:      "Filter phone numbers with specific features.",
 			InnerField: "features",
 		},
+		&requestflag.InnerFlag[bool]{
+			Name:       "filter.international-sms-capable",
+			Usage:      "Filter to numbers that support international SMS.",
+			InnerField: "international_sms_capable",
+		},
 		&requestflag.InnerFlag[int64]{
 			Name:       "filter.limit",
-			Usage:      "Limits the number of results.",
+			Usage:      "Limits the number of results. Defaults to 50. Values above the normal limit of 500 are clamped; account-specific limits may differ.",
 			InnerField: "limit",
 		},
 		&requestflag.InnerFlag[string]{
@@ -64,10 +85,15 @@ var availablePhoneNumbersList = requestflag.WithInnerFlags(cli.Command{
 			Usage:      "Filter phone numbers by city.",
 			InnerField: "locality",
 		},
-		&requestflag.InnerFlag[string]{
+		&requestflag.InnerFlag[[]string]{
 			Name:       "filter.national-destination-code",
-			Usage:      "Filter by the national destination code of the number.",
+			Usage:      "Filter by the national destination code (area code) of the number. Accepts a single value, a comma-separated list, or repeated parameters.",
 			InnerField: "national_destination_code",
+		},
+		&requestflag.InnerFlag[bool]{
+			Name:       "filter.only-reserved-numbers",
+			Usage:      "When true, returns only numbers currently reserved for the account.",
+			InnerField: "only_reserved_numbers",
 		},
 		&requestflag.InnerFlag[map[string]any]{
 			Name:       "filter.phone-number",
@@ -93,6 +119,11 @@ var availablePhoneNumbersList = requestflag.WithInnerFlags(cli.Command{
 			Name:       "filter.reservable",
 			Usage:      "Filter to ensure only numbers that can be reserved are included in the results.",
 			InnerField: "reservable",
+		},
+		&requestflag.InnerFlag[bool]{
+			Name:       "filter.telnyx-bundle",
+			Usage:      "When true, filters for numbers eligible for a Telnyx bundle, not numbers already assigned to a bundle.",
+			InnerField: "telnyx_bundle",
 		},
 	},
 })

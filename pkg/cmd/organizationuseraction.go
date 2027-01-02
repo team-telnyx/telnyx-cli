@@ -15,9 +15,10 @@ import (
 )
 
 var organizationsUsersActionsRemove = cli.Command{
-	Name:    "remove",
-	Usage:   "Removes the specified user from your organization and returns the result of the\nremoval.",
-	Suggest: true,
+	Name:        "remove",
+	Usage:       "Removes the specified user from your organization and returns the result of the\nremoval.",
+	Description: "Removes the specified user from your organization and returns the result of the\nremoval.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

@@ -17,6 +17,7 @@ import (
 var aiAssistantsTagsList = cli.Command{
 	Name:            "list",
 	Usage:           "Retrieve all tags that have been applied to your AI assistants.",
+	Description:     "Retrieve all tags that have been applied to your AI assistants.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleAIAssistantsTagsList,
@@ -24,9 +25,10 @@ var aiAssistantsTagsList = cli.Command{
 }
 
 var aiAssistantsTagsAdd = cli.Command{
-	Name:    "add",
-	Usage:   "Add a tag to an AI assistant. Tags help you organize and filter your assistants.",
-	Suggest: true,
+	Name:        "add",
+	Usage:       "Add a tag to an AI assistant. Tags help you organize and filter your assistants.",
+	Description: "Add a tag to an AI assistant. Tags help you organize and filter your assistants.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "assistant-id",
@@ -44,9 +46,10 @@ var aiAssistantsTagsAdd = cli.Command{
 }
 
 var aiAssistantsTagsRemove = cli.Command{
-	Name:    "remove",
-	Usage:   "Removes the specified tag from the AI assistant and returns the assistant's\nupdated tag list.",
-	Suggest: true,
+	Name:        "remove",
+	Usage:       "Removes the specified tag from the AI assistant and returns the assistant's\nupdated tag list.",
+	Description: "Removes the specified tag from the AI assistant and returns the assistant's\nupdated tag list.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "assistant-id",

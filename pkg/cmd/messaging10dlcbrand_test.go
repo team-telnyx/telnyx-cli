@@ -15,13 +15,17 @@ func TestMessaging10dlcBrandCreate(t *testing.T) {
 			t,
 			"--api-key", "string",
 			"messaging-10dlc:brand", "create",
+			"--city", "New York",
 			"--country", "US",
 			"--display-name", "ABC Mobile",
 			"--email", "email",
 			"--entity-type", "PRIVATE_PROFIT",
+			"--phone", "+12024567890",
+			"--postal-code", "10001",
+			"--state", "NY",
+			"--street", "123",
 			"--vertical", "TECHNOLOGY",
 			"--business-contact-email", "name@example.com",
-			"--city", "New York",
 			"--company-name", "ABC Inc.",
 			"--ein", "111111111",
 			"--first-name", "John",
@@ -30,12 +34,8 @@ func TestMessaging10dlcBrandCreate(t *testing.T) {
 			"--last-name", "Smith",
 			"--mobile-phone", "+12024567890",
 			"--mock=true",
-			"--phone", "+12024567890",
-			"--postal-code", "10001",
-			"--state", "NY",
 			"--stock-exchange", "NASDAQ",
 			"--stock-symbol", "ABC",
-			"--street", "123",
 			"--webhook-failover-url", "https://webhook.com/9010a453-4df8-4be6-a551-1070892888d6",
 			"--webhook-url", "https://webhook.com/67ea78a8-9f32-4d04-b62d-f9502e8e5f93",
 			"--website", "http://www.abcmobile.com",
@@ -45,13 +45,17 @@ func TestMessaging10dlcBrandCreate(t *testing.T) {
 	t.Run("piping data", func(t *testing.T) {
 		// Test piping YAML data over stdin
 		pipeData := []byte("" +
+			"city: New York\n" +
 			"country: US\n" +
 			"displayName: ABC Mobile\n" +
 			"email: email\n" +
 			"entityType: PRIVATE_PROFIT\n" +
+			"phone: '+12024567890'\n" +
+			"postalCode: '10001'\n" +
+			"state: NY\n" +
+			"street: '123'\n" +
 			"vertical: TECHNOLOGY\n" +
 			"businessContactEmail: name@example.com\n" +
-			"city: New York\n" +
 			"companyName: ABC Inc.\n" +
 			"ein: '111111111'\n" +
 			"firstName: John\n" +
@@ -60,12 +64,8 @@ func TestMessaging10dlcBrandCreate(t *testing.T) {
 			"lastName: Smith\n" +
 			"mobilePhone: '+12024567890'\n" +
 			"mock: true\n" +
-			"phone: '+12024567890'\n" +
-			"postalCode: '10001'\n" +
-			"state: NY\n" +
 			"stockExchange: NASDAQ\n" +
 			"stockSymbol: ABC\n" +
-			"street: '123'\n" +
 			"webhookFailoverURL: https://webhook.com/9010a453-4df8-4be6-a551-1070892888d6\n" +
 			"webhookURL: https://webhook.com/67ea78a8-9f32-4d04-b62d-f9502e8e5f93\n" +
 			"website: http://www.abcmobile.com\n")
@@ -97,17 +97,16 @@ func TestMessaging10dlcBrandUpdate(t *testing.T) {
 			"--api-key", "string",
 			"messaging-10dlc:brand", "update",
 			"--brand-id", "brandId",
-			"--country", "US",
-			"--display-name", "ABC Mobile",
-			"--email", "email",
-			"--entity-type", "PRIVATE_PROFIT",
-			"--vertical", "TECHNOLOGY",
 			"--alt-business-id", "altBusinessId",
 			"--alt-business-id-type", "NONE",
 			"--business-contact-email", "name@example.com",
 			"--city", "New York",
 			"--company-name", "ABC Inc.",
+			"--country", "US",
+			"--display-name", "ABC Mobile",
 			"--ein", "111111111",
+			"--email", "email",
+			"--entity-type", "PRIVATE_PROFIT",
 			"--first-name", "John",
 			"--identity-status", "VERIFIED",
 			"--ip-address", "ipAddress",
@@ -119,6 +118,7 @@ func TestMessaging10dlcBrandUpdate(t *testing.T) {
 			"--stock-exchange", "NASDAQ",
 			"--stock-symbol", "ABC",
 			"--street", "123",
+			"--vertical", "TECHNOLOGY",
 			"--webhook-failover-url", "https://webhook.com/9010a453-4df8-4be6-a551-1070892888d6",
 			"--webhook-url", "https://webhook.com/67ea78a8-9f32-4d04-b62d-f9502e8e5f93",
 			"--website", "http://www.abcmobile.com",
@@ -128,17 +128,16 @@ func TestMessaging10dlcBrandUpdate(t *testing.T) {
 	t.Run("piping data", func(t *testing.T) {
 		// Test piping YAML data over stdin
 		pipeData := []byte("" +
-			"country: US\n" +
-			"displayName: ABC Mobile\n" +
-			"email: email\n" +
-			"entityType: PRIVATE_PROFIT\n" +
-			"vertical: TECHNOLOGY\n" +
 			"altBusinessId: altBusinessId\n" +
 			"altBusinessIdType: NONE\n" +
 			"businessContactEmail: name@example.com\n" +
 			"city: New York\n" +
 			"companyName: ABC Inc.\n" +
+			"country: US\n" +
+			"displayName: ABC Mobile\n" +
 			"ein: '111111111'\n" +
+			"email: email\n" +
+			"entityType: PRIVATE_PROFIT\n" +
 			"firstName: John\n" +
 			"identityStatus: VERIFIED\n" +
 			"ipAddress: ipAddress\n" +
@@ -150,6 +149,7 @@ func TestMessaging10dlcBrandUpdate(t *testing.T) {
 			"stockExchange: NASDAQ\n" +
 			"stockSymbol: ABC\n" +
 			"street: '123'\n" +
+			"vertical: TECHNOLOGY\n" +
 			"webhookFailoverURL: https://webhook.com/9010a453-4df8-4be6-a551-1070892888d6\n" +
 			"webhookURL: https://webhook.com/67ea78a8-9f32-4d04-b62d-f9502e8e5f93\n" +
 			"website: http://www.abcmobile.com\n")
@@ -216,18 +216,6 @@ func TestMessaging10dlcBrandGetSMSOtpByReference(t *testing.T) {
 			"messaging-10dlc:brand", "get-sms-otp-by-reference",
 			"--reference-id", "OTP4B2001",
 			"--brand-id", "B123ABC",
-		)
-	})
-}
-
-func TestMessaging10dlcBrandResend2faEmail(t *testing.T) {
-	t.Skip("Mock server tests are disabled")
-	t.Run("regular flags", func(t *testing.T) {
-		mocktest.TestRunMockTestWithFlags(
-			t,
-			"--api-key", "string",
-			"messaging-10dlc:brand", "resend-2fa-email",
-			"--brand-id", "brandId",
 		)
 	})
 }

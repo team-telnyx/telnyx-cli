@@ -15,9 +15,10 @@ import (
 )
 
 var texmlAccountsRecordingsJsonDeleteRecordingSidJson = cli.Command{
-	Name:    "delete-recording-sid-json",
-	Usage:   "Deletes recording resource identified by recording id.",
-	Suggest: true,
+	Name:        "delete-recording-sid-json",
+	Usage:       "Deletes recording resource identified by recording id.",
+	Description: "Deletes recording resource identified by recording id.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "account-sid",
@@ -35,9 +36,10 @@ var texmlAccountsRecordingsJsonDeleteRecordingSidJson = cli.Command{
 }
 
 var texmlAccountsRecordingsJsonRetrieveRecordingSidJson = cli.Command{
-	Name:    "retrieve-recording-sid-json",
-	Usage:   "Returns recording resource identified by recording id.",
-	Suggest: true,
+	Name:        "retrieve-recording-sid-json",
+	Usage:       "Returns recording resource identified by recording id.",
+	Description: "Returns recording resource identified by recording id.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "account-sid",

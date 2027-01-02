@@ -15,9 +15,10 @@ import (
 )
 
 var queuesCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new call queue with the provided configuration and returns the created\nqueue.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new call queue with the provided configuration and returns the created\nqueue.",
+	Description: "Creates a new call queue with the provided configuration and returns the created\nqueue.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "queue-name",
@@ -37,9 +38,10 @@ var queuesCreate = cli.Command{
 }
 
 var queuesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details of an existing call queue, including its current\nconfiguration.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details of an existing call queue, including its current\nconfiguration.",
+	Description: "Returns the details of an existing call queue, including its current\nconfiguration.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "queue-name",
@@ -52,9 +54,10 @@ var queuesRetrieve = cli.Command{
 }
 
 var queuesUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Update properties of an existing call queue.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Update properties of an existing call queue.",
+	Description: "Update properties of an existing call queue.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "queue-name",
@@ -73,9 +76,10 @@ var queuesUpdate = cli.Command{
 }
 
 var queuesList = cli.Command{
-	Name:    "list",
-	Usage:   "List all queues for the authenticated user.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "List all queues for the authenticated user.",
+	Description: "List all queues for the authenticated user.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",
@@ -99,9 +103,10 @@ var queuesList = cli.Command{
 }
 
 var queuesDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently deletes the specified call queue from your account.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently deletes the specified call queue from your account.",
+	Description: "Permanently deletes the specified call queue from your account.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "queue-name",

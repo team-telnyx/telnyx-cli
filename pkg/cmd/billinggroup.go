@@ -15,9 +15,10 @@ import (
 )
 
 var billingGroupsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Create a new billing group, which can be used to organize resources for billing\npurposes.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Create a new billing group, which can be used to organize resources for billing\npurposes.",
+	Description: "Create a new billing group, which can be used to organize resources for billing\npurposes.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "name",
@@ -30,9 +31,10 @@ var billingGroupsCreate = cli.Command{
 }
 
 var billingGroupsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve the details of a specific billing group.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve the details of a specific billing group.",
+	Description: "Retrieve the details of a specific billing group.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -45,9 +47,10 @@ var billingGroupsRetrieve = cli.Command{
 }
 
 var billingGroupsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Update the properties of an existing billing group.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Update the properties of an existing billing group.",
+	Description: "Update the properties of an existing billing group.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -65,9 +68,10 @@ var billingGroupsUpdate = cli.Command{
 }
 
 var billingGroupsList = cli.Command{
-	Name:    "list",
-	Usage:   "Retrieve a paginated list of billing groups on your account.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Retrieve a paginated list of billing groups on your account.",
+	Description: "Retrieve a paginated list of billing groups on your account.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",
@@ -87,9 +91,10 @@ var billingGroupsList = cli.Command{
 }
 
 var billingGroupsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Delete a billing group from your account.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Delete a billing group from your account.",
+	Description: "Delete a billing group from your account.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

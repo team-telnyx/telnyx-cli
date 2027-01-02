@@ -15,9 +15,10 @@ import (
 )
 
 var storageBucketsCreatePresignedURL = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create-presigned-url",
-	Usage:   "Returns a timed and authenticated URL to download (GET) or upload (PUT) an\nobject. This is the equivalent to AWS S3’s “presigned” URL. Please note that\nTelnyx performs authentication differently from AWS S3 and you MUST NOT use the\npresign method of AWS s3api CLI or SDK to generate the presigned URL.",
-	Suggest: true,
+	Name:        "create-presigned-url",
+	Usage:       "Returns a timed and authenticated URL to download (GET) or upload (PUT) an\nobject. This is the equivalent to AWS S3’s “presigned” URL. Please note that\nTelnyx performs authentication differently from AWS S3 and you MUST NOT use the\npresign method of AWS s3api CLI or SDK to generate the presigned URL.",
+	Description: "Returns a timed and authenticated URL to download (GET) or upload (PUT) an\nobject. This is the equivalent to AWS S3’s “presigned” URL. Please note that\nTelnyx performs authentication differently from AWS S3 and you MUST NOT use the\npresign method of AWS s3api CLI or SDK to generate the presigned URL.\n\nRefer to: https://developers.telnyx.com/docs/cloud-storage/presigned-urls",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "bucket-name",

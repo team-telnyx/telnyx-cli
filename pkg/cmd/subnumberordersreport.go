@@ -16,9 +16,10 @@ import (
 )
 
 var subNumberOrdersReportCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Create a CSV report for sub number orders. The report will be generated\nasynchronously and can be downloaded once complete.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Create a CSV report for sub number orders. The report will be generated\nasynchronously and can be downloaded once complete.",
+	Description: "Create a CSV report for sub number orders. The report will be generated\nasynchronously and can be downloaded once complete.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "country-code",
@@ -56,9 +57,10 @@ var subNumberOrdersReportCreate = cli.Command{
 }
 
 var subNumberOrdersReportRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Get the status and details of a sub number orders report.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Get the status and details of a sub number orders report.",
+	Description: "Get the status and details of a sub number orders report.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "report-id",
@@ -71,9 +73,10 @@ var subNumberOrdersReportRetrieve = cli.Command{
 }
 
 var subNumberOrdersReportDownload = cli.Command{
-	Name:    "download",
-	Usage:   "Download the CSV file for a completed sub number orders report. The report\nstatus must be 'success' before the file can be downloaded.",
-	Suggest: true,
+	Name:        "download",
+	Usage:       "Download the CSV file for a completed sub number orders report. The report\nstatus must be 'success' before the file can be downloaded.",
+	Description: "Download the CSV file for a completed sub number orders report. The report\nstatus must be 'success' before the file can be downloaded.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "report-id",

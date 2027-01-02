@@ -15,9 +15,10 @@ import (
 )
 
 var storageMigrationsActionsStop = cli.Command{
-	Name:    "stop",
-	Usage:   "Stops the specified in-progress storage migration and returns the updated\nmigration.",
-	Suggest: true,
+	Name:        "stop",
+	Usage:       "Stops the specified in-progress storage migration and returns the updated\nmigration.",
+	Description: "Stops the specified in-progress storage migration and returns the updated\nmigration.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

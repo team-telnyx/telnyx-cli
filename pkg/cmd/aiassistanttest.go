@@ -15,13 +15,14 @@ import (
 )
 
 var aiAssistantsTestsCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Creates a comprehensive test configuration for evaluating AI assistant\nperformance",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a comprehensive test configuration for evaluating AI assistant\nperformance",
+	Description: "Creates a comprehensive test configuration for evaluating AI assistant\nperformance",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "destination",
-			Usage:    "The target destination for the test conversation. Format depends on the channel: phone number for SMS/voice, webhook URL for web chat, etc.",
+			Usage:    "The target destination for the test conversation. Use the assistant ID for `web_chat` (the default channel), or an E.164 phone number for `phone_call`.",
 			Required: true,
 			BodyPath: "destination",
 		},
@@ -86,9 +87,10 @@ var aiAssistantsTestsCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var aiAssistantsTestsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieves detailed information about a specific assistant test",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieves detailed information about a specific assistant test",
+	Description: "Retrieves detailed information about a specific assistant test",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "test-id",
@@ -101,9 +103,10 @@ var aiAssistantsTestsRetrieve = cli.Command{
 }
 
 var aiAssistantsTestsUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Updates an existing assistant test configuration with new settings",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates an existing assistant test configuration with new settings",
+	Description: "Updates an existing assistant test configuration with new settings",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "test-id",
@@ -169,9 +172,10 @@ var aiAssistantsTestsUpdate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var aiAssistantsTestsList = cli.Command{
-	Name:    "list",
-	Usage:   "Retrieves a paginated list of assistant tests with optional filtering\ncapabilities",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Retrieves a paginated list of assistant tests with optional filtering\ncapabilities",
+	Description: "Retrieves a paginated list of assistant tests with optional filtering\ncapabilities\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "destination",
@@ -206,9 +210,10 @@ var aiAssistantsTestsList = cli.Command{
 }
 
 var aiAssistantsTestsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently removes an assistant test and all associated data",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently removes an assistant test and all associated data",
+	Description: "Permanently removes an assistant test and all associated data",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "test-id",

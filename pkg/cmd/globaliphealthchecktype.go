@@ -16,6 +16,7 @@ import (
 var globalIPHealthCheckTypesList = cli.Command{
 	Name:            "list",
 	Usage:           "Returns the health check types available for Global IPs, for use when creating\nGlobal IP health checks.",
+	Description:     "Returns the health check types available for Global IPs, for use when creating\nGlobal IP health checks.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleGlobalIPHealthCheckTypesList,

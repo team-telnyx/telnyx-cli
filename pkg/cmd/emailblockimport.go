@@ -15,9 +15,10 @@ import (
 )
 
 var emailBlocksImportsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Accepts `multipart/form-data` with a `file` field (the CSV) and an optional\n`block_ttl_days` (integer >0, default 30). Validates:",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Accepts `multipart/form-data` with a `file` field (the CSV) and an optional\n`block_ttl_days` (integer >0, default 30). Validates:",
+	Description: "Accepts `multipart/form-data` with a `file` field (the CSV) and an optional\n`block_ttl_days` (integer >0, default 30). Validates:\n\n- content ≤ 25 MiB, else `413`\n- row count ≤ 250 000, else `413`\n- header-only / all-blank / undetectable provider → `400` Returns `202` with the\n  import record (status `pending`); an Oban worker (`EmailBlockImportWorker`,\n  max_attempts 3) transitions `pending → processing → completed | failed`.\n\nNative Telnyx exports are detected by the stable first-12-column header\nsignature (`id` … `group_id`) and are restored with their original `from`,\n`domain_id`, `group_id`, `source`, `status`, `expires_at`, plus\n`bounce_category`, `dsn_code`, and `meta` when present (`scope` is re-derived\nfrom `domain_id`/`from`; the exported `scope` cell must be a valid enum value).\nLifecycle changes reconcile through the same create path as the API: a row\nalready in the requested state restores its mutable backup fields without a new\naudit event, and a real transition (e.g. tombstone → active) appends the\nmatching lifecycle event. `block_ttl_days` is not applied to native rows — their\nexported `expires_at` is preserved verbatim.\n\nCompetitor and generic imports (SendGrid / Mailgun / SES / generic) remain\naccount-scoped (`from`, `domain_id`, `group_id`, `scope` are not read) and\n`block_ttl_days` applies only to imported `manual_block` rows; other reasons get\n`expires_at: nil`. Provider is auto-detected from the CSV header (`sendgrid` /\n`mailgun` / `ses` / `generic`).",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "file",
@@ -38,9 +39,10 @@ var emailBlocksImportsCreate = cli.Command{
 }
 
 var emailBlocksImportsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Account-scoped fetch (cross-account → 404; malformed UUID → 404). Nullable\nfields are omitted until terminal: `provider`/`completed_at` when nil;\n`processed_rows`/`created_count`/`existing_count`/ `skipped_count`/`error_count`\nonly when `status == completed`; `errors` only when non-empty; `failure_reason`\nonly on terminal failure.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Account-scoped fetch (cross-account → 404; malformed UUID → 404). Nullable\nfields are omitted until terminal: `provider`/`completed_at` when nil;\n`processed_rows`/`created_count`/`existing_count`/ `skipped_count`/`error_count`\nonly when `status == completed`; `errors` only when non-empty; `failure_reason`\nonly on terminal failure.",
+	Description: "Account-scoped fetch (cross-account → 404; malformed UUID → 404). Nullable\nfields are omitted until terminal: `provider`/`completed_at` when nil;\n`processed_rows`/`created_count`/`existing_count`/ `skipped_count`/`error_count`\nonly when `status == completed`; `errors` only when non-empty; `failure_reason`\nonly on terminal failure.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

@@ -15,9 +15,10 @@ import (
 )
 
 var messaging10dlcCampaignUsecaseGetCost = cli.Command{
-	Name:    "get-cost",
-	Usage:   "Returns the upfront and monthly cost associated with the selected 10DLC campaign\nuse case.",
-	Suggest: true,
+	Name:        "get-cost",
+	Usage:       "Returns the upfront and monthly cost associated with the selected 10DLC campaign\nuse case.",
+	Description: "Returns the upfront and monthly cost associated with the selected 10DLC campaign\nuse case.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "usecase",

@@ -20,6 +20,7 @@ func TestRequirementGroupsCreate(t *testing.T) {
 			"--country-code", "US",
 			"--phone-number-type", "local",
 			"--customer-reference", "My Requirement Group",
+			"--end-user-type", "individual",
 			"--regulatory-requirement", "{field_value: field_value, requirement_id: requirement_id}",
 		)
 	})
@@ -37,6 +38,7 @@ func TestRequirementGroupsCreate(t *testing.T) {
 			"--country-code", "US",
 			"--phone-number-type", "local",
 			"--customer-reference", "My Requirement Group",
+			"--end-user-type", "individual",
 			"--regulatory-requirement.field-value", "field_value",
 			"--regulatory-requirement.requirement-id", "requirement_id",
 		)
@@ -49,6 +51,7 @@ func TestRequirementGroupsCreate(t *testing.T) {
 			"country_code: US\n" +
 			"phone_number_type: local\n" +
 			"customer_reference: My Requirement Group\n" +
+			"end_user_type: individual\n" +
 			"regulatory_requirements:\n" +
 			"  - field_value: field_value\n" +
 			"    requirement_id: requirement_id\n")

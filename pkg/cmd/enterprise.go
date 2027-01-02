@@ -15,9 +15,10 @@ import (
 )
 
 var enterprisesCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Create the legal entity (enterprise) that represents your business on the Telnyx\nplatform.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Create the legal entity (enterprise) that represents your business on the Telnyx\nplatform.",
+	Description: "Create the legal entity (enterprise) that represents your business on the Telnyx\nplatform.\n\nThe response carries a server-assigned `id` you use for every subsequent call.\nAn enterprise is created once and reused; the API collects all required fields\nup front.\n\nCommon failure modes:\n\n- `422` - a required field is missing or malformed (the response\n  `errors[].source.pointer` names the field).\n- `409` - an enterprise with the same identifying details already exists under\n  your account.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:     "billing-address",
@@ -250,9 +251,10 @@ var enterprisesCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var enterprisesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve a single enterprise by id. Returns `404` if the id does not exist or\ndoes not belong to your account.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve a single enterprise by id. Returns `404` if the id does not exist or\ndoes not belong to your account.",
+	Description: "Retrieve a single enterprise by id. Returns `404` if the id does not exist or\ndoes not belong to your account.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "enterprise-id",
@@ -265,9 +267,10 @@ var enterprisesRetrieve = cli.Command{
 }
 
 var enterprisesUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Replace the enterprise's mutable fields. Only mutable fields may be sent.\nServer-assigned and immutable fields (`id`, `record_type`, `created_at`,\n`updated_at`, status fields, `organization_type`, `country_code`, `role_type`)\ncannot be changed: including any of them in the body is rejected with\n`400 Bad Request` (`Field 'X' is not allowed in this request`).",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Replace the enterprise's mutable fields. Only mutable fields may be sent.\nServer-assigned and immutable fields (`id`, `record_type`, `created_at`,\n`updated_at`, status fields, `organization_type`, `country_code`, `role_type`)\ncannot be changed: including any of them in the body is rejected with\n`400 Bad Request` (`Field 'X' is not allowed in this request`).",
+	Description: "Replace the enterprise's mutable fields. Only mutable fields may be sent.\nServer-assigned and immutable fields (`id`, `record_type`, `created_at`,\n`updated_at`, status fields, `organization_type`, `country_code`, `role_type`)\ncannot be changed: including any of them in the body is rejected with\n`400 Bad Request` (`Field 'X' is not allowed in this request`).\n\nFor an approved BPO enterprise (`role_type` `bpo`), changing any identity field\n(legal name, DBA, website, FEIN, industry, number of employees, physical\naddress, organization contact, D-U-N-S number, legal type, SIC code, corporate\nregistration number, professional license number, or jurisdiction of\nincorporation) resets `bpo_verification_status` to `pending` for re-approval and\nsets every DIR authorization for that BPO to `rejected`. After re-approval, link\nit again with a newly signed LOA (a new `loa_document_id`); resending the old\none keeps the authorization `rejected`. Re-sending an unchanged value does not\nreset anything.\n\nIf Number Reputation is enabled on the enterprise, `legal_name`,\n`doing_business_as`, `website`, `fein`, `industry`, `number_of_employees`,\n`organization_physical_address`, `organization_contact`, and\n`dun_bradstreet_number` cannot be changed: the request is rejected with `400`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "enterprise-id",
@@ -475,9 +478,10 @@ var enterprisesUpdate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var enterprisesList = cli.Command{
-	Name:    "list",
-	Usage:   "Return the enterprises you own, paginated. The default page size is 20; the\nmaximum is 250.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Return the enterprises you own, paginated. The default page size is 20; the\nmaximum is 250.",
+	Description: "Return the enterprises you own, paginated. The default page size is 20; the\nmaximum is 250.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "filter-legal-name-contains",
@@ -516,9 +520,10 @@ var enterprisesList = cli.Command{
 }
 
 var enterprisesDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Soft-delete an enterprise.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Soft-delete an enterprise.",
+	Description: "Soft-delete an enterprise.\n\nFailure modes:\n\n- `400` - the enterprise still has dependent resources in a non-deletable state.\n  Remove those first; the response `detail` identifies what is blocking the\n  delete.\n- `409` - the enterprise has a dependent resource with an unresolved claim.\n  Resolve it before deleting.\n- `404` - the enterprise does not exist or does not belong to your account.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "enterprise-id",
@@ -531,9 +536,10 @@ var enterprisesDelete = cli.Command{
 }
 
 var enterprisesBrandedCalling = cli.Command{
-	Name:    "branded-calling",
-	Usage:   "Branded Calling must be activated on each enterprise. Activation is idempotent:",
-	Suggest: true,
+	Name:        "branded-calling",
+	Usage:       "Branded Calling must be activated on each enterprise. Activation is idempotent:",
+	Description: "Branded Calling must be activated on each enterprise. Activation is idempotent:\n\n- First call: marks the enterprise as activated, effective immediately; you can\n  create a DIR right away. The enterprise is registered with the Branded Calling\n  platform later, after its first DIR is approved. Returns `200` with\n  `branded_calling_enabled: true`.\n- Re-call after success: no-op, returns the same enterprise body.\n- Re-call after a failed registration: re-queues the registration, returns\n  `200`.\n\nPrerequisite: the calling user must have agreed to the Branded Calling Terms of\nService (`POST /terms_of_service/branded_calling/agree`). Without that, this\nendpoint returns `403 terms_of_service_not_accepted`.\n\nFailure modes:\n\n- `400` - the account has no available credit. Add funds and retry.\n- `400` - the enterprise is not in the United States. Branded Calling is\n  currently available only to US enterprises.\n- `403` - Branded Calling Terms of Service not accepted.\n- `404` - enterprise does not exist or does not belong to your account.\n\n**Pricing:** Activation itself is free, but the account must have available\ncredit. Branded Calling fees are charged per DIR and per branded call. See\nhttps://telnyx.com/pricing/branded-calling for current pricing.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "enterprise-id",

@@ -15,9 +15,10 @@ import (
 )
 
 var oauthClientsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new OAuth client on your account for authenticating third-party\nintegrations, and returns the created client.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new OAuth client on your account for authenticating third-party\nintegrations, and returns the created client.",
+	Description: "Creates a new OAuth client on your account for authenticating third-party\nintegrations, and returns the created client.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[[]string]{
 			Name:     "allowed-grant-type",
@@ -76,9 +77,10 @@ var oauthClientsCreate = cli.Command{
 }
 
 var oauthClientsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details of a single OAuth client on your account by its ID.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details of a single OAuth client on your account by its ID.",
+	Description: "Returns the details of a single OAuth client on your account by its ID.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -91,9 +93,10 @@ var oauthClientsRetrieve = cli.Command{
 }
 
 var oauthClientsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates the specified OAuth client's configuration and returns the updated\nclient.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the specified OAuth client's configuration and returns the updated\nclient.",
+	Description: "Updates the specified OAuth client's configuration and returns the updated\nclient.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -146,9 +149,10 @@ var oauthClientsUpdate = cli.Command{
 }
 
 var oauthClientsList = cli.Command{
-	Name:    "list",
-	Usage:   "Retrieve a paginated list of OAuth clients for the authenticated user",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Retrieve a paginated list of OAuth clients for the authenticated user",
+	Description: "Retrieve a paginated list of OAuth clients for the authenticated user\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "filter-allowed-grant-types-contains",
@@ -202,9 +206,10 @@ var oauthClientsList = cli.Command{
 }
 
 var oauthClientsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently deletes the specified OAuth client from your account.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently deletes the specified OAuth client from your account.",
+	Description: "Permanently deletes the specified OAuth client from your account.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

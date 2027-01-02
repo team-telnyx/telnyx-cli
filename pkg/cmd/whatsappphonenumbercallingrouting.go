@@ -15,9 +15,10 @@ import (
 )
 
 var whatsappPhoneNumbersCallingRoutingList = cli.Command{
-	Name:    "list",
-	Usage:   "Retrieve the connection ID currently stored for a WhatsApp Calling BYON (Bring\nYour Own Number) phone number: the connection that inbound WhatsApp calls to the\nnumber are delivered to.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Retrieve the connection ID currently stored for a WhatsApp Calling BYON (Bring\nYour Own Number) phone number: the connection that inbound WhatsApp calls to the\nnumber are delivered to.",
+	Description: "Retrieve the connection ID currently stored for a WhatsApp Calling BYON (Bring\nYour Own Number) phone number: the connection that inbound WhatsApp calls to the\nnumber are delivered to.\n\nUse it to check the result of\n`PATCH /whatsapp/phone_numbers/{id}/calling_routing`. A read made immediately\nafter an update can still return the previous value.\n\nSub-users need read permission on connections.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -30,9 +31,10 @@ var whatsappPhoneNumbersCallingRoutingList = cli.Command{
 }
 
 var whatsappPhoneNumbersCallingRoutingPatchAll = cli.Command{
-	Name:    "patch-all",
-	Usage:   "Set or clear the connection ID for a WhatsApp Calling BYON (Bring Your Own\nNumber) phone number: the connection that inbound WhatsApp calls to the number\nare delivered to.",
-	Suggest: true,
+	Name:        "patch-all",
+	Usage:       "Set or clear the connection ID for a WhatsApp Calling BYON (Bring Your Own\nNumber) phone number: the connection that inbound WhatsApp calls to the number\nare delivered to.",
+	Description: "Set or clear the connection ID for a WhatsApp Calling BYON (Bring Your Own\nNumber) phone number: the connection that inbound WhatsApp calls to the number\nare delivered to.\n\nThe update is processed asynchronously. A `202` response means the request was\naccepted, not that the routing changed. Check the result with\n`GET /whatsapp/phone_numbers/{id}/calling_routing`, which can return the\nprevious value immediately after an update. An update for a number that is not a\nWhatsApp Calling number in the account returns 404.\n\nThe connection must belong to the same account and must not be a WhatsApp\nconnection. Send `connection_id: null` to clear the routing; omitting\n`connection_id` is rejected. Numbers active on Telnyx are rejected, because they\nroute through their own connection assignment.\n\nSub-users need update permission on connections, and read permission to check\nthe result with `GET`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

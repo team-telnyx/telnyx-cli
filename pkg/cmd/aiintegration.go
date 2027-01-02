@@ -15,9 +15,10 @@ import (
 )
 
 var aiIntegrationsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details of a single available integration, including its\nconfiguration details.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details of a single available integration, including its\nconfiguration details.",
+	Description: "Returns the details of a single available integration, including its\nconfiguration details.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "integration-id",
@@ -32,6 +33,7 @@ var aiIntegrationsRetrieve = cli.Command{
 var aiIntegrationsList = cli.Command{
 	Name:            "list",
 	Usage:           "Returns the list of third-party integrations available to connect to your AI\nassistants and workflows.",
+	Description:     "Returns the list of third-party integrations available to connect to your AI\nassistants and workflows.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleAIIntegrationsList,

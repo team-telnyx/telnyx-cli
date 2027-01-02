@@ -15,9 +15,10 @@ import (
 )
 
 var inboundChannelsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Update the number of Voice Channels for the US Zone. This allows your account to\nhandle multiple simultaneous inbound calls to US numbers. Use this endpoint to\nincrease or decrease your capacity based on expected call volume.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Update the number of Voice Channels for the US Zone. This allows your account to\nhandle multiple simultaneous inbound calls to US numbers. Use this endpoint to\nincrease or decrease your capacity based on expected call volume.",
+	Description: "Update the number of Voice Channels for the US Zone. This allows your account to\nhandle multiple simultaneous inbound calls to US numbers. Use this endpoint to\nincrease or decrease your capacity based on expected call volume.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:     "channels",
@@ -33,6 +34,7 @@ var inboundChannelsUpdate = cli.Command{
 var inboundChannelsList = cli.Command{
 	Name:            "list",
 	Usage:           "Returns the US Zone voice channels for your account. voice channels allows you\nto use Channel Billing for calls to your Telnyx phone numbers. Please check the\n<a href=\"https://support.telnyx.com/en/articles/8428806-global-channel-billing\">Telnyx\nSupport Articles</a> section for full information and examples of how to utilize\nChannel Billing.",
+	Description:     "Returns the US Zone voice channels for your account. voice channels allows you\nto use Channel Billing for calls to your Telnyx phone numbers. Please check the\n<a href=\"https://support.telnyx.com/en/articles/8428806-global-channel-billing\">Telnyx\nSupport Articles</a> section for full information and examples of how to utilize\nChannel Billing.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleInboundChannelsList,

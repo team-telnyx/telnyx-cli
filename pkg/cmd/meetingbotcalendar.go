@@ -15,9 +15,10 @@ import (
 )
 
 var meetingBotCalendarRetrieveOAuthCallback = cli.Command{
-	Name:    "retrieve-oauth-callback",
-	Usage:   "Browser redirect after calendar consent. Use the returned oauth_url rather than\nconstructing this request. Verified state identifies the connecting user.\nReturns HTML for success, cancellation, or failure; no JSON error envelope or\nbearer token is used.",
-	Suggest: true,
+	Name:        "retrieve-oauth-callback",
+	Usage:       "Browser redirect after calendar consent. Use the returned oauth_url rather than\nconstructing this request. Verified state identifies the connecting user.\nReturns HTML for success, cancellation, or failure; no JSON error envelope or\nbearer token is used.",
+	Description: "Browser redirect after calendar consent. Use the returned oauth_url rather than\nconstructing this request. Verified state identifies the connecting user.\nReturns HTML for success, cancellation, or failure; no JSON error envelope or\nbearer token is used.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "code",

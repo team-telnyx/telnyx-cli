@@ -15,9 +15,10 @@ import (
 )
 
 var emailUnsubscribeGroupsSuppressionsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a suppression with `reason: unsubscribe`, `source: manual`,\n`group_id: <this group>`. All other body fields are ignored; only `to` is read.\nIdempotent (same dedupe key → `200`, no new event).",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a suppression with `reason: unsubscribe`, `source: manual`,\n`group_id: <this group>`. All other body fields are ignored; only `to` is read.\nIdempotent (same dedupe key → `200`, no new event).",
+	Description: "Creates a suppression with `reason: unsubscribe`, `source: manual`,\n`group_id: <this group>`. All other body fields are ignored; only `to` is read.\nIdempotent (same dedupe key → `200`, no new event).",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -35,9 +36,10 @@ var emailUnsubscribeGroupsSuppressionsCreate = cli.Command{
 }
 
 var emailUnsubscribeGroupsSuppressionsList = cli.Command{
-	Name:    "list",
-	Usage:   "Account + group scoped. Offset pagination only (`page[number]` default 1,\n`page[size]` default 25, max 100). No `sort`/`filter`/ cursor — ordering fixed\n`desc created_at, desc id`. Uses the shared `QueryParser.parse_offset/1` — a\nmalformed `page` returns `400` (code `10015`), consistent with\n`GET /v2/email_blocks`. `meta` includes `total_pages`. Rows reuse the standard\nsuppression shape (`group_id` set to this group).",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Account + group scoped. Offset pagination only (`page[number]` default 1,\n`page[size]` default 25, max 100). No `sort`/`filter`/ cursor — ordering fixed\n`desc created_at, desc id`. Uses the shared `QueryParser.parse_offset/1` — a\nmalformed `page` returns `400` (code `10015`), consistent with\n`GET /v2/email_blocks`. `meta` includes `total_pages`. Rows reuse the standard\nsuppression shape (`group_id` set to this group).",
+	Description: "Account + group scoped. Offset pagination only (`page[number]` default 1,\n`page[size]` default 25, max 100). No `sort`/`filter`/ cursor — ordering fixed\n`desc created_at, desc id`. Uses the shared `QueryParser.parse_offset/1` — a\nmalformed `page` returns `400` (code `10015`), consistent with\n`GET /v2/email_blocks`. `meta` includes `total_pages`. Rows reuse the standard\nsuppression shape (`group_id` set to this group).\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -66,9 +68,10 @@ var emailUnsubscribeGroupsSuppressionsList = cli.Command{
 }
 
 var emailUnsubscribeGroupsSuppressionsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Soft-deletes all active blocks for (account, group, normalized email) — one\n`removed` audit event per block (`actor: manual`). The `email` path segment is\nnormalized (trim + lower-case) before matching. Idempotent on already-removed\nrows (returns `404` since they're no longer `active`).",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Soft-deletes all active blocks for (account, group, normalized email) — one\n`removed` audit event per block (`actor: manual`). The `email` path segment is\nnormalized (trim + lower-case) before matching. Idempotent on already-removed\nrows (returns `404` since they're no longer `active`).",
+	Description: "Soft-deletes all active blocks for (account, group, normalized email) — one\n`removed` audit event per block (`actor: manual`). The `email` path segment is\nnormalized (trim + lower-case) before matching. Idempotent on already-removed\nrows (returns `404` since they're no longer `active`).\n\nTwo distinct `404` cases: a missing/cross-account **group** returns\n`10001 \"The requested unsubscribe group was not found\"`; a group that exists but\nhas **no active suppression** for that email returns\n`10001 \"The requested group suppression was not found\"`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

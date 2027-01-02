@@ -15,9 +15,10 @@ import (
 )
 
 var aiMissionsRunsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Starts a new run of the specified mission and returns the created run object.\nTrack its progress through the run detail, plan, and events endpoints.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Starts a new run of the specified mission and returns the created run object.\nTrack its progress through the run detail, plan, and events endpoints.",
+	Description: "Starts a new run of the specified mission and returns the created run object.\nTrack its progress through the run detail, plan, and events endpoints.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "mission-id",
@@ -38,9 +39,10 @@ var aiMissionsRunsCreate = cli.Command{
 }
 
 var aiMissionsRunsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the full details of a single run, including its current status. Use this\nto poll an in-flight run or inspect the outcome of a completed one.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the full details of a single run, including its current status. Use this\nto poll an in-flight run or inspect the outcome of a completed one.",
+	Description: "Returns the full details of a single run, including its current status. Use this\nto poll an in-flight run or inspect the outcome of a completed one.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "mission-id",
@@ -58,9 +60,10 @@ var aiMissionsRunsRetrieve = cli.Command{
 }
 
 var aiMissionsRunsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates a run's status and/or result and returns the updated run object.\nTypically used by executing agents to report progress or record the final\noutcome.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates a run's status and/or result and returns the updated run object.\nTypically used by executing agents to report progress or record the final\noutcome.",
+	Description: "Updates a run's status and/or result and returns the updated run object.\nTypically used by executing agents to report progress or record the final\noutcome.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "mission-id",
@@ -99,9 +102,10 @@ var aiMissionsRunsUpdate = cli.Command{
 }
 
 var aiMissionsRunsList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of runs for the specified mission, optionally filtered\nby run status, so you can track the mission's execution history over time.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of runs for the specified mission, optionally filtered\nby run status, so you can track the mission's execution history over time.",
+	Description: "Returns a paginated list of runs for the specified mission, optionally filtered\nby run status, so you can track the mission's execution history over time.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "mission-id",
@@ -135,9 +139,10 @@ var aiMissionsRunsList = cli.Command{
 }
 
 var aiMissionsRunsCancelRun = cli.Command{
-	Name:    "cancel-run",
-	Usage:   "Cancels a running or paused run and returns the updated run object. A cancelled\nrun stops executing; start a new run to execute the mission again.",
-	Suggest: true,
+	Name:        "cancel-run",
+	Usage:       "Cancels a running or paused run and returns the updated run object. A cancelled\nrun stops executing; start a new run to execute the mission again.",
+	Description: "Cancels a running or paused run and returns the updated run object. A cancelled\nrun stops executing; start a new run to execute the mission again.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "mission-id",
@@ -155,9 +160,10 @@ var aiMissionsRunsCancelRun = cli.Command{
 }
 
 var aiMissionsRunsListRuns = cli.Command{
-	Name:    "list-runs",
-	Usage:   "Returns a paginated list of recent runs across every mission in your\norganization, optionally filtered by run status. Useful for monitoring overall\nmission activity without querying each mission individually.",
-	Suggest: true,
+	Name:        "list-runs",
+	Usage:       "Returns a paginated list of recent runs across every mission in your\norganization, optionally filtered by run status. Useful for monitoring overall\nmission activity without querying each mission individually.",
+	Description: "Returns a paginated list of recent runs across every mission in your\norganization, optionally filtered by run status. Useful for monitoring overall\nmission activity without querying each mission individually.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",
@@ -186,9 +192,10 @@ var aiMissionsRunsListRuns = cli.Command{
 }
 
 var aiMissionsRunsPauseRun = cli.Command{
-	Name:    "pause-run",
-	Usage:   "Pauses a currently running run and returns the updated run object. Execution\nhalts until the run is resumed.",
-	Suggest: true,
+	Name:        "pause-run",
+	Usage:       "Pauses a currently running run and returns the updated run object. Execution\nhalts until the run is resumed.",
+	Description: "Pauses a currently running run and returns the updated run object. Execution\nhalts until the run is resumed.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "mission-id",
@@ -206,9 +213,10 @@ var aiMissionsRunsPauseRun = cli.Command{
 }
 
 var aiMissionsRunsResumeRun = cli.Command{
-	Name:    "resume-run",
-	Usage:   "Resumes a previously paused run and returns the updated run object, letting\nexecution continue from where it was paused.",
-	Suggest: true,
+	Name:        "resume-run",
+	Usage:       "Resumes a previously paused run and returns the updated run object, letting\nexecution continue from where it was paused.",
+	Description: "Resumes a previously paused run and returns the updated run object, letting\nexecution continue from where it was paused.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "mission-id",

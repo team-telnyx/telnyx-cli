@@ -15,9 +15,10 @@ import (
 )
 
 var roomsActionsGenerateJoinClientToken = cli.Command{
-	Name:    "generate-join-client-token",
-	Usage:   "Synchronously create an Client Token to join a Room. Client Token is necessary\nto join a Telnyx Room. Client Token will expire after `token_ttl_secs`, a\nRefresh Token is also provided to refresh a Client Token, the Refresh Token\nexpires after `refresh_token_ttl_secs`.",
-	Suggest: true,
+	Name:        "generate-join-client-token",
+	Usage:       "Synchronously create an Client Token to join a Room. Client Token is necessary\nto join a Telnyx Room. Client Token will expire after `token_ttl_secs`, a\nRefresh Token is also provided to refresh a Client Token, the Refresh Token\nexpires after `refresh_token_ttl_secs`.",
+	Description: "Synchronously create an Client Token to join a Room. Client Token is necessary\nto join a Telnyx Room. Client Token will expire after `token_ttl_secs`, a\nRefresh Token is also provided to refresh a Client Token, the Refresh Token\nexpires after `refresh_token_ttl_secs`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "room-id",
@@ -42,9 +43,10 @@ var roomsActionsGenerateJoinClientToken = cli.Command{
 }
 
 var roomsActionsRefreshClientToken = cli.Command{
-	Name:    "refresh-client-token",
-	Usage:   "Synchronously refresh an Client Token to join a Room. Client Token is necessary\nto join a Telnyx Room. Client Token will expire after `token_ttl_secs`.",
-	Suggest: true,
+	Name:        "refresh-client-token",
+	Usage:       "Synchronously refresh an Client Token to join a Room. Client Token is necessary\nto join a Telnyx Room. Client Token will expire after `token_ttl_secs`.",
+	Description: "Synchronously refresh an Client Token to join a Room. Client Token is necessary\nto join a Telnyx Room. Client Token will expire after `token_ttl_secs`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "room-id",

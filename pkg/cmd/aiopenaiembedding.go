@@ -15,9 +15,10 @@ import (
 )
 
 var aiOpenAIEmbeddingsCreateEmbeddings = cli.Command{
-	Name:    "create-embeddings",
-	Usage:   "Creates an embedding vector representing the input text. This endpoint is\ncompatible with the\n[OpenAI Embeddings API](https://platform.openai.com/docs/api-reference/embeddings)\nand may be used with the OpenAI JS or Python SDK by setting the base URL to\n`https://api.telnyx.com/v2/ai/openai`.",
-	Suggest: true,
+	Name:        "create-embeddings",
+	Usage:       "Creates an embedding vector representing the input text. This endpoint is\ncompatible with the\n[OpenAI Embeddings API](https://platform.openai.com/docs/api-reference/embeddings)\nand may be used with the OpenAI JS or Python SDK by setting the base URL to\n`https://api.telnyx.com/v2/ai/openai`.",
+	Description: "Creates an embedding vector representing the input text. This endpoint is\ncompatible with the\n[OpenAI Embeddings API](https://platform.openai.com/docs/api-reference/embeddings)\nand may be used with the OpenAI JS or Python SDK by setting the base URL to\n`https://api.telnyx.com/v2/ai/openai`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[any]{
 			Name:     "input",
@@ -55,6 +56,7 @@ var aiOpenAIEmbeddingsCreateEmbeddings = cli.Command{
 var aiOpenAIEmbeddingsListEmbeddingModels = cli.Command{
 	Name:            "list-embedding-models",
 	Usage:           "Returns a list of available embedding models. This endpoint is compatible with\nthe OpenAI Models API format.",
+	Description:     "Returns a list of available embedding models. This endpoint is compatible with\nthe OpenAI Models API format.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleAIOpenAIEmbeddingsListEmbeddingModels,

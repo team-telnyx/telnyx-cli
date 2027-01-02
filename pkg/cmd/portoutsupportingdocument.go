@@ -15,9 +15,10 @@ import (
 )
 
 var portoutsSupportingDocumentsCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Creates a list of supporting documents on a portout request.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a list of supporting documents on a portout request.",
+	Description: "Creates a list of supporting documents on a portout request.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -48,9 +49,10 @@ var portoutsSupportingDocumentsCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var portoutsSupportingDocumentsList = cli.Command{
-	Name:    "list",
-	Usage:   "List every supporting documents for a portout request.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "List every supporting documents for a portout request.",
+	Description: "List every supporting documents for a portout request.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

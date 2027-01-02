@@ -15,9 +15,10 @@ import (
 )
 
 var recordingsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieves the details of an existing call recording.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieves the details of an existing call recording.",
+	Description: "Retrieves the details of an existing call recording.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "recording-id",
@@ -30,9 +31,10 @@ var recordingsRetrieve = cli.Command{
 }
 
 var recordingsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of your call recordings, with support for filtering to\nlocate specific recordings.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of your call recordings, with support for filtering to\nlocate specific recordings.",
+	Description: "Returns a paginated list of your call recordings, with support for filtering to\nlocate specific recordings.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -117,9 +119,10 @@ var recordingsList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var recordingsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently deletes the specified call recording and returns the deleted\nrecording resource. The media is removed and can no longer be downloaded.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently deletes the specified call recording and returns the deleted\nrecording resource. The media is removed and can no longer be downloaded.",
+	Description: "Permanently deletes the specified call recording and returns the deleted\nrecording resource. The media is removed and can no longer be downloaded.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "recording-id",

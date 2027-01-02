@@ -30,9 +30,11 @@ func TestMessagingProfilesCreate(t *testing.T) {
 			"--mms-transcoding=true",
 			"--mobile-only=true",
 			"--number-pool-settings", "{long_code_weight: 1, skip_unhealthy: true, toll_free_weight: 10, geomatch: false, sticky_sender: false}",
+			"--redaction-enabled=true",
+			"--redaction-level", "0",
 			"--resource-group-id", "resource_group_id",
 			"--smart-encoding=true",
-			"--url-shortener-settings", "{domain: example.ex, prefix: '', replace_blacklist_only: true, send_webhooks: false}",
+			"--url-shortener-settings", "{domain: example.ex, prefix: '', prevent_additional_segments: true, replace_blacklist_only: true, send_webhooks: false}",
 			"--webhook-api-version", "2",
 			"--webhook-failover-url", "https://backup.example.com/hooks",
 			"--webhook-url", "https://www.example.com/hooks",
@@ -68,10 +70,13 @@ func TestMessagingProfilesCreate(t *testing.T) {
 			"--number-pool-settings.toll-free-weight", "10",
 			"--number-pool-settings.geomatch=false",
 			"--number-pool-settings.sticky-sender=false",
+			"--redaction-enabled=true",
+			"--redaction-level", "0",
 			"--resource-group-id", "resource_group_id",
 			"--smart-encoding=true",
 			"--url-shortener-settings.domain", "example.ex",
 			"--url-shortener-settings.prefix", "",
+			"--url-shortener-settings.prevent-additional-segments=true",
 			"--url-shortener-settings.replace-blacklist-only=true",
 			"--url-shortener-settings.send-webhooks=false",
 			"--webhook-api-version", "2",
@@ -107,11 +112,14 @@ func TestMessagingProfilesCreate(t *testing.T) {
 			"  toll_free_weight: 10\n" +
 			"  geomatch: false\n" +
 			"  sticky_sender: false\n" +
+			"redaction_enabled: true\n" +
+			"redaction_level: 0\n" +
 			"resource_group_id: resource_group_id\n" +
 			"smart_encoding: true\n" +
 			"url_shortener_settings:\n" +
 			"  domain: example.ex\n" +
 			"  prefix: ''\n" +
+			"  prevent_additional_segments: true\n" +
 			"  replace_blacklist_only: true\n" +
 			"  send_webhooks: false\n" +
 			"webhook_api_version: '2'\n" +
@@ -160,7 +168,7 @@ func TestMessagingProfilesUpdate(t *testing.T) {
 			"--redaction-enabled=true",
 			"--redaction-level", "0",
 			"--smart-encoding=true",
-			"--url-shortener-settings", "{domain: example.ex, prefix: cmpny, replace_blacklist_only: true, send_webhooks: false}",
+			"--url-shortener-settings", "{domain: example.ex, prefix: cmpny, prevent_additional_segments: true, replace_blacklist_only: true, send_webhooks: false}",
 			"--v1-secret", "rP1VamejkU2v0qIUxntqLW2c",
 			"--webhook-api-version", "2",
 			"--webhook-failover-url", "https://backup.example.com/hooks",
@@ -202,6 +210,7 @@ func TestMessagingProfilesUpdate(t *testing.T) {
 			"--smart-encoding=true",
 			"--url-shortener-settings.domain", "example.ex",
 			"--url-shortener-settings.prefix", "cmpny",
+			"--url-shortener-settings.prevent-additional-segments=true",
 			"--url-shortener-settings.replace-blacklist-only=true",
 			"--url-shortener-settings.send-webhooks=false",
 			"--v1-secret", "rP1VamejkU2v0qIUxntqLW2c",
@@ -242,6 +251,7 @@ func TestMessagingProfilesUpdate(t *testing.T) {
 			"url_shortener_settings:\n" +
 			"  domain: example.ex\n" +
 			"  prefix: cmpny\n" +
+			"  prevent_additional_segments: true\n" +
 			"  replace_blacklist_only: true\n" +
 			"  send_webhooks: false\n" +
 			"v1_secret: rP1VamejkU2v0qIUxntqLW2c\n" +

@@ -15,9 +15,10 @@ import (
 )
 
 var reportsCdrUsageReportsFetchSync = cli.Command{
-	Name:    "fetch-sync",
-	Usage:   "Generate and fetch voice usage report synchronously. This endpoint will both\ngenerate and fetch the voice report over a specified time period. No polling is\nnecessary but the response may take up to a couple of minutes.",
-	Suggest: true,
+	Name:        "fetch-sync",
+	Usage:       "Generate and fetch voice usage report synchronously. This endpoint will both\ngenerate and fetch the voice report over a specified time period. No polling is\nnecessary but the response may take up to a couple of minutes.",
+	Description: "Generate and fetch voice usage report synchronously. This endpoint will both\ngenerate and fetch the voice report over a specified time period. No polling is\nnecessary but the response may take up to a couple of minutes.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "aggregation-type",

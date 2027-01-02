@@ -15,9 +15,10 @@ import (
 )
 
 var agentGatewaysGuardrailsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Adds a check the instance runs on model and tool requests. It runs on every\nrequest when `always_on`, and otherwise on the requests that name it in\n`guardrails`. The instance must be `ready`; otherwise the request answers `409`.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Adds a check the instance runs on model and tool requests. It runs on every\nrequest when `always_on`, and otherwise on the requests that name it in\n`guardrails`. The instance must be `ready`; otherwise the request answers `409`.",
+	Description: "Adds a check the instance runs on model and tool requests. It runs on every\nrequest when `always_on`, and otherwise on the requests that name it in\n`guardrails`. The instance must be `ready`; otherwise the request answers `409`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "instance-id",
@@ -59,9 +60,10 @@ var agentGatewaysGuardrailsCreate = cli.Command{
 }
 
 var agentGatewaysGuardrailsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Changes a guardrail's `name`, `modes`, `always_on`, or `settings`. `settings` is\nreplaced whole, secrets included. The `type` cannot change. The instance must be\n`ready`; otherwise the request answers `409`.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Changes a guardrail's `name`, `modes`, `always_on`, or `settings`. `settings` is\nreplaced whole, secrets included. The `type` cannot change. The instance must be\n`ready`; otherwise the request answers `409`.",
+	Description: "Changes a guardrail's `name`, `modes`, `always_on`, or `settings`. `settings` is\nreplaced whole, secrets included. The `type` cannot change. The instance must be\n`ready`; otherwise the request answers `409`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "instance-id",
@@ -100,9 +102,10 @@ var agentGatewaysGuardrailsUpdate = cli.Command{
 }
 
 var agentGatewaysGuardrailsList = cli.Command{
-	Name:    "list",
-	Usage:   "Lists the instance's guardrails, without their secrets. The instance must be\n`ready`; otherwise the request answers `409`.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists the instance's guardrails, without their secrets. The instance must be\n`ready`; otherwise the request answers `409`.",
+	Description: "Lists the instance's guardrails, without their secrets. The instance must be\n`ready`; otherwise the request answers `409`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "instance-id",
@@ -115,9 +118,10 @@ var agentGatewaysGuardrailsList = cli.Command{
 }
 
 var agentGatewaysGuardrailsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Removes a guardrail and returns it as it was. The instance must be `ready`;\notherwise the request answers `409`.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Removes a guardrail and returns it as it was. The instance must be `ready`;\notherwise the request answers `409`.",
+	Description: "Removes a guardrail and returns it as it was. The instance must be `ready`;\notherwise the request answers `409`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "instance-id",

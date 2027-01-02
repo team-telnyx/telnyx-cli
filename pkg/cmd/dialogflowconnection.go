@@ -15,9 +15,10 @@ import (
 )
 
 var dialogflowConnectionsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Save Dialogflow Credentiails to Telnyx, so it can be used with other Telnyx\nservices.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Save Dialogflow Credentiails to Telnyx, so it can be used with other Telnyx\nservices.",
+	Description: "Save Dialogflow Credentiails to Telnyx, so it can be used with other Telnyx\nservices.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "connection-id",
@@ -57,9 +58,10 @@ var dialogflowConnectionsCreate = cli.Command{
 }
 
 var dialogflowConnectionsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Return details of the Dialogflow connection associated with the given\nCallControl connection.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Return details of the Dialogflow connection associated with the given\nCallControl connection.",
+	Description: "Return details of the Dialogflow connection associated with the given\nCallControl connection.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "connection-id",
@@ -72,9 +74,10 @@ var dialogflowConnectionsRetrieve = cli.Command{
 }
 
 var dialogflowConnectionsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates the stored Dialogflow connection for the specified connection and\nreturns the updated configuration.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the stored Dialogflow connection for the specified connection and\nreturns the updated configuration.",
+	Description: "Updates the stored Dialogflow connection for the specified connection and\nreturns the updated configuration.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "connection-id",
@@ -114,9 +117,10 @@ var dialogflowConnectionsUpdate = cli.Command{
 }
 
 var dialogflowConnectionsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes the stored Dialogflow connection for the specified connection.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes the stored Dialogflow connection for the specified connection.",
+	Description: "Deletes the stored Dialogflow connection for the specified connection.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "connection-id",

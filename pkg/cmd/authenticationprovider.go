@@ -15,9 +15,10 @@ import (
 )
 
 var authenticationProvidersCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new authentication provider for single sign-on, configured from the\nprovided identity provider details, and returns the created resource.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new authentication provider for single sign-on, configured from the\nprovided identity provider details, and returns the created resource.",
+	Description: "Creates a new authentication provider for single sign-on, configured from the\nprovided identity provider details, and returns the created resource.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "name",
@@ -77,9 +78,10 @@ var authenticationProvidersCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var authenticationProvidersRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieves the details of an existing authentication provider.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieves the details of an existing authentication provider.",
+	Description: "Retrieves the details of an existing authentication provider.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -92,9 +94,10 @@ var authenticationProvidersRetrieve = cli.Command{
 }
 
 var authenticationProvidersUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Updates settings of an existing authentication provider.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates settings of an existing authentication provider.",
+	Description: "Updates settings of an existing authentication provider.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -156,9 +159,10 @@ var authenticationProvidersUpdate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var authenticationProvidersList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns a list of your SSO authentication providers.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a list of your SSO authentication providers.",
+	Description: "Returns a list of your SSO authentication providers.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[int64]{
 			Name:      "page-number",
@@ -184,9 +188,10 @@ var authenticationProvidersList = cli.Command{
 }
 
 var authenticationProvidersDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Deletes an existing authentication provider.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Deletes an existing authentication provider.",
+	Description: "Deletes an existing authentication provider.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

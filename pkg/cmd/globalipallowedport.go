@@ -16,6 +16,7 @@ import (
 var globalIPAllowedPortsList = cli.Command{
 	Name:            "list",
 	Usage:           "Returns the ports allowed for Global IP traffic, for use when configuring Global\nIP resources.",
+	Description:     "Returns the ports allowed for Global IP traffic, for use when configuring Global\nIP resources.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleGlobalIPAllowedPortsList,

@@ -15,9 +15,10 @@ import (
 )
 
 var emailDedicatedIPsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Purchase a dedicated sending IP. Requires a verified, enterprise, or legacy\naccount, and an `Idempotency-Key` header: a request without the header returns\n`400` (code `10015`) and allocates nothing. Telnyx allocates the next available\nIP from stock. The optional `region` and `ip_version` fields each restrict which\nstock IP is allocated; they never change the allocated IP's metadata. An omitted\nfield applies no restriction for that field, and omitting the body applies\nneither restriction. An unsupported selector value returns `422`; a supported\nvalue that matches no available IP returns `429` and records the request on the\nwaitlist. Billing: $14/month/IP, charged as a monthly recurring charge (MRC)\nfrom purchase. The IP is returned in `provisioning` status with a Telnyx-managed\nPTR hostname and carries no mail until you call `start_warmup` and add it to a\npool that routes mail.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Purchase a dedicated sending IP. Requires a verified, enterprise, or legacy\naccount, and an `Idempotency-Key` header: a request without the header returns\n`400` (code `10015`) and allocates nothing. Telnyx allocates the next available\nIP from stock. The optional `region` and `ip_version` fields each restrict which\nstock IP is allocated; they never change the allocated IP's metadata. An omitted\nfield applies no restriction for that field, and omitting the body applies\nneither restriction. An unsupported selector value returns `422`; a supported\nvalue that matches no available IP returns `429` and records the request on the\nwaitlist. Billing: $14/month/IP, charged as a monthly recurring charge (MRC)\nfrom purchase. The IP is returned in `provisioning` status with a Telnyx-managed\nPTR hostname and carries no mail until you call `start_warmup` and add it to a\npool that routes mail.",
+	Description: "Purchase a dedicated sending IP. Requires a verified, enterprise, or legacy\naccount, and an `Idempotency-Key` header: a request without the header returns\n`400` (code `10015`) and allocates nothing. Telnyx allocates the next available\nIP from stock. The optional `region` and `ip_version` fields each restrict which\nstock IP is allocated; they never change the allocated IP's metadata. An omitted\nfield applies no restriction for that field, and omitting the body applies\nneither restriction. An unsupported selector value returns `422`; a supported\nvalue that matches no available IP returns `429` and records the request on the\nwaitlist. Billing: $14/month/IP, charged as a monthly recurring charge (MRC)\nfrom purchase. The IP is returned in `provisioning` status with a Telnyx-managed\nPTR hostname and carries no mail until you call `start_warmup` and add it to a\npool that routes mail.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:       "idempotency-key",
@@ -40,9 +41,10 @@ var emailDedicatedIPsCreate = cli.Command{
 }
 
 var emailDedicatedIPsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve a single dedicated IP by its identifier, including warm-up state,\nbilling state, and the DNS/PTR provisioning checklist.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve a single dedicated IP by its identifier, including warm-up state,\nbilling state, and the DNS/PTR provisioning checklist.",
+	Description: "Retrieve a single dedicated IP by its identifier, including warm-up state,\nbilling state, and the DNS/PTR provisioning checklist.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -55,9 +57,10 @@ var emailDedicatedIPsRetrieve = cli.Command{
 }
 
 var emailDedicatedIPsUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Move the IP to another pool, or pause/resume its warm-up ramp. One change\napplies per request. `pool_id` takes precedence over warm-up changes. Otherwise,\nuse `warmup_paused` or `warmup.paused`; a Boolean `warmup_paused` takes\nprecedence. Moving the last IP out of a pool requires `force: true` and\n`drain: true`. The PTR hostname is managed by Telnyx: a request that includes\n`ptr_hostname` returns `422` unless `pool_id` or a warm-up field is present, in\nwhich case `ptr_hostname` is ignored.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Move the IP to another pool, or pause/resume its warm-up ramp. One change\napplies per request. `pool_id` takes precedence over warm-up changes. Otherwise,\nuse `warmup_paused` or `warmup.paused`; a Boolean `warmup_paused` takes\nprecedence. Moving the last IP out of a pool requires `force: true` and\n`drain: true`. The PTR hostname is managed by Telnyx: a request that includes\n`ptr_hostname` returns `422` unless `pool_id` or a warm-up field is present, in\nwhich case `ptr_hostname` is ignored.",
+	Description: "Move the IP to another pool, or pause/resume its warm-up ramp. One change\napplies per request. `pool_id` takes precedence over warm-up changes. Otherwise,\nuse `warmup_paused` or `warmup.paused`; a Boolean `warmup_paused` takes\nprecedence. Moving the last IP out of a pool requires `force: true` and\n`drain: true`. The PTR hostname is managed by Telnyx: a request that includes\n`ptr_hostname` returns `422` unless `pool_id` or a warm-up field is present, in\nwhich case `ptr_hostname` is ignored.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -111,9 +114,10 @@ var emailDedicatedIPsUpdate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var emailDedicatedIPsList = cli.Command{
-	Name:    "list",
-	Usage:   "List the dedicated sending IPs owned by the account, newest first. Narrow the\nlist with `filter[status]`, `filter[pool_id]`, and `filter[region]`; supplied\nfilters combine, so an IP must match every one. An empty value, or a nested or\narray value such as `filter[status][]=active`, applies no filter, and other\n`filter[...]` keys are ignored. A value that no IP can match (an unknown status,\na `pool_id` that is not a UUID, or a value containing a NUL byte) returns an\nempty list, not an error.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "List the dedicated sending IPs owned by the account, newest first. Narrow the\nlist with `filter[status]`, `filter[pool_id]`, and `filter[region]`; supplied\nfilters combine, so an IP must match every one. An empty value, or a nested or\narray value such as `filter[status][]=active`, applies no filter, and other\n`filter[...]` keys are ignored. A value that no IP can match (an unknown status,\na `pool_id` that is not a UUID, or a value containing a NUL byte) returns an\nempty list, not an error.",
+	Description: "List the dedicated sending IPs owned by the account, newest first. Narrow the\nlist with `filter[status]`, `filter[pool_id]`, and `filter[region]`; supplied\nfilters combine, so an IP must match every one. An empty value, or a nested or\narray value such as `filter[status][]=active`, applies no filter, and other\n`filter[...]` keys are ignored. A value that no IP can match (an unknown status,\na `pool_id` that is not a UUID, or a value containing a NUL byte) returns an\nempty list, not an error.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "filter-pool-id",
@@ -136,9 +140,10 @@ var emailDedicatedIPsList = cli.Command{
 }
 
 var emailDedicatedIPsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Release the dedicated IP to Telnyx. The IP stops carrying mail immediately,\nleaves its pool, and moves to `released`. Telnyx sets `quarantine_until` to 30\ndays after release. Release requests that the MRC stop asynchronously. Check\n`billing`: `stopping` means the stop is pending, `stopped` means it completed,\nand `stop_failed` means the charge remains. If the charge was never created or\nits creation has not completed, `billing` keeps showing the creation status\n(`not_started`, `pending`, `in_progress`, or `failed`). Any status except\n`released` can be released. Releasing the last IP in a pool requires\n`force=true` and `drain=true`.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Release the dedicated IP to Telnyx. The IP stops carrying mail immediately,\nleaves its pool, and moves to `released`. Telnyx sets `quarantine_until` to 30\ndays after release. Release requests that the MRC stop asynchronously. Check\n`billing`: `stopping` means the stop is pending, `stopped` means it completed,\nand `stop_failed` means the charge remains. If the charge was never created or\nits creation has not completed, `billing` keeps showing the creation status\n(`not_started`, `pending`, `in_progress`, or `failed`). Any status except\n`released` can be released. Releasing the last IP in a pool requires\n`force=true` and `drain=true`.",
+	Description: "Release the dedicated IP to Telnyx. The IP stops carrying mail immediately,\nleaves its pool, and moves to `released`. Telnyx sets `quarantine_until` to 30\ndays after release. Release requests that the MRC stop asynchronously. Check\n`billing`: `stopping` means the stop is pending, `stopped` means it completed,\nand `stop_failed` means the charge remains. If the charge was never created or\nits creation has not completed, `billing` keeps showing the creation status\n(`not_started`, `pending`, `in_progress`, or `failed`). Any status except\n`released` can be released. Releasing the last IP in a pool requires\n`force=true` and `drain=true`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

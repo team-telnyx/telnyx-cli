@@ -15,9 +15,10 @@ import (
 )
 
 var phoneNumbersRegulatoryRequirementsRetrieve = requestflag.WithInnerFlags(cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the regulatory requirements that apply to the supplied comma-separated\nphone numbers. The response includes the matching requirement records and\npagination metadata.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the regulatory requirements that apply to the supplied comma-separated\nphone numbers. The response includes the matching requirement records and\npagination metadata.",
+	Description: "Returns the regulatory requirements that apply to the supplied comma-separated\nphone numbers. The response includes the matching requirement records and\npagination metadata.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",

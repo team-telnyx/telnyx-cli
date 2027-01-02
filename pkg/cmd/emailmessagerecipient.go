@@ -15,9 +15,10 @@ import (
 )
 
 var emailMessagesRecipientsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the current delivery state of a single recipient, including status,\nbillable flag, SMTP detail, and lifecycle timestamps. BCC recipient addresses\nare redacted (returned as null).",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the current delivery state of a single recipient, including status,\nbillable flag, SMTP detail, and lifecycle timestamps. BCC recipient addresses\nare redacted (returned as null).",
+	Description: "Returns the current delivery state of a single recipient, including status,\nbillable flag, SMTP detail, and lifecycle timestamps. BCC recipient addresses\nare redacted (returned as null).",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "email-id",
@@ -35,9 +36,10 @@ var emailMessagesRecipientsRetrieve = cli.Command{
 }
 
 var emailMessagesRecipientsList = cli.Command{
-	Name:    "list",
-	Usage:   "Lists per-recipient delivery states for a single message with cursor pagination.\nEach recipient has an independent status, billable flag, and lifecycle\ntimestamps. BCC recipient addresses are redacted (returned as null) to protect\nBCC privacy. Default page size is 25, maximum is 100.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists per-recipient delivery states for a single message with cursor pagination.\nEach recipient has an independent status, billable flag, and lifecycle\ntimestamps. BCC recipient addresses are redacted (returned as null) to protect\nBCC privacy. Default page size is 25, maximum is 100.",
+	Description: "Lists per-recipient delivery states for a single message with cursor pagination.\nEach recipient has an independent status, billable flag, and lifecycle\ntimestamps. BCC recipient addresses are redacted (returned as null) to protect\nBCC privacy. Default page size is 25, maximum is 100.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "email-id",

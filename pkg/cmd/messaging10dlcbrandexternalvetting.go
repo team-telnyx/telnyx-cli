@@ -15,9 +15,10 @@ import (
 )
 
 var messaging10dlcBrandExternalVettingList = cli.Command{
-	Name:    "list",
-	Usage:   "Get list of external vetting records for a given brand. Only ACTIVE records are\nreturned unless `vettingStatus` is set.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Get list of external vetting records for a given brand. Only ACTIVE records are\nreturned unless `vettingStatus` is set.",
+	Description: "Get list of external vetting records for a given brand. Only ACTIVE records are\nreturned unless `vettingStatus` is set.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "brand-id",
@@ -36,9 +37,10 @@ var messaging10dlcBrandExternalVettingList = cli.Command{
 }
 
 var messaging10dlcBrandExternalVettingImports = cli.Command{
-	Name:    "imports",
-	Usage:   "This operation can be used to import an external vetting record from a\nTCR-approved vetting provider. If the vetting provider confirms validity of the\nrecord, it will be saved with the brand and will be considered for future\ncampaign qualification.",
-	Suggest: true,
+	Name:        "imports",
+	Usage:       "This operation can be used to import an external vetting record from a\nTCR-approved vetting provider. If the vetting provider confirms validity of the\nrecord, it will be saved with the brand and will be considered for future\ncampaign qualification.",
+	Description: "This operation can be used to import an external vetting record from a\nTCR-approved vetting provider. If the vetting provider confirms validity of the\nrecord, it will be saved with the brand and will be considered for future\ncampaign qualification.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "brand-id",
@@ -68,9 +70,10 @@ var messaging10dlcBrandExternalVettingImports = cli.Command{
 }
 
 var messaging10dlcBrandExternalVettingOrder = cli.Command{
-	Name:    "order",
-	Usage:   "Order new external vetting for a brand.",
-	Suggest: true,
+	Name:        "order",
+	Usage:       "Order new external vetting for a brand.",
+	Description: "Order new external vetting for a brand.\n\nDuplicate orders for the same `evpId` and `vettingClass` return `400` with code\n`10012` if a successful vetting exists within the last 180 days, or one is\ncurrently being processed. Failed vettings can be retried immediately.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "brand-id",

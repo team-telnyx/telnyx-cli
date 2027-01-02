@@ -15,9 +15,10 @@ import (
 )
 
 var aiMissionsRunsTelnyxAgentsList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns the Telnyx agents currently linked to the specified run. Linked agents\nparticipate in executing the run's plan.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns the Telnyx agents currently linked to the specified run. Linked agents\nparticipate in executing the run's plan.",
+	Description: "Returns the Telnyx agents currently linked to the specified run. Linked agents\nparticipate in executing the run's plan.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "mission-id",
@@ -35,9 +36,10 @@ var aiMissionsRunsTelnyxAgentsList = cli.Command{
 }
 
 var aiMissionsRunsTelnyxAgentsLink = cli.Command{
-	Name:    "link",
-	Usage:   "Link a Telnyx AI agent (voice/messaging) to a run",
-	Suggest: true,
+	Name:        "link",
+	Usage:       "Link a Telnyx AI agent (voice/messaging) to a run",
+	Description: "Link a Telnyx AI agent (voice/messaging) to a run",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "mission-id",
@@ -61,9 +63,10 @@ var aiMissionsRunsTelnyxAgentsLink = cli.Command{
 }
 
 var aiMissionsRunsTelnyxAgentsUnlink = cli.Command{
-	Name:    "unlink",
-	Usage:   "Unlinks the specified Telnyx agent from the run so it no longer participates in\nexecution. The run itself and its history are unaffected.",
-	Suggest: true,
+	Name:        "unlink",
+	Usage:       "Unlinks the specified Telnyx agent from the run so it no longer participates in\nexecution. The run itself and its history are unaffected.",
+	Description: "Unlinks the specified Telnyx agent from the run so it no longer participates in\nexecution. The run itself and its history are unaffected.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "mission-id",

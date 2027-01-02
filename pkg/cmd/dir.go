@@ -16,9 +16,10 @@ import (
 )
 
 var dirRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns a single DIR by id. The enterprise is resolved server-side from the DIR\nid. Returns `404` if the DIR does not exist or is not yours.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns a single DIR by id. The enterprise is resolved server-side from the DIR\nid. Returns `404` if the DIR does not exist or is not yours.",
+	Description: "Returns a single DIR by id. The enterprise is resolved server-side from the DIR\nid. Returns `404` if the DIR does not exist or is not yours.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "dir-id",
@@ -31,9 +32,10 @@ var dirRetrieve = cli.Command{
 }
 
 var dirUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Edit a DIR. DIRs in `draft`, `rejected`, `unsuccessful`, or `suspended` can be\nedited freely: PATCH is a pure edit, `status` is never changed, and you re-vet\nby calling `POST /v2/dir/{dir_id}/submit` explicitly. A `verified` DIR can also\nbe edited in place: a PATCH that changes any value returns the DIR to `draft`;\nthe currently approved identity keeps displaying, and the edited content goes\nlive only after you re-submit and the DIR is approved again. A PATCH that\nchanges nothing (an empty body or values identical to the current ones) leaves\nthe DIR `verified`, so idempotent retries are safe. Changing only\n`bpo_authorizations` or `webhook_url` is the exception: the DIR stays\n`verified`. Each BPO authorization is reviewed on its own instead. DIRs in any\nother status (`submitted`, `in_review`, `expired`, `infringement_claimed`,\n`permanently_rejected`) cannot be edited.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Edit a DIR. DIRs in `draft`, `rejected`, `unsuccessful`, or `suspended` can be\nedited freely: PATCH is a pure edit, `status` is never changed, and you re-vet\nby calling `POST /v2/dir/{dir_id}/submit` explicitly. A `verified` DIR can also\nbe edited in place: a PATCH that changes any value returns the DIR to `draft`;\nthe currently approved identity keeps displaying, and the edited content goes\nlive only after you re-submit and the DIR is approved again. A PATCH that\nchanges nothing (an empty body or values identical to the current ones) leaves\nthe DIR `verified`, so idempotent retries are safe. Changing only\n`bpo_authorizations` or `webhook_url` is the exception: the DIR stays\n`verified`. Each BPO authorization is reviewed on its own instead. DIRs in any\nother status (`submitted`, `in_review`, `expired`, `infringement_claimed`,\n`permanently_rejected`) cannot be edited.",
+	Description: "Edit a DIR. DIRs in `draft`, `rejected`, `unsuccessful`, or `suspended` can be\nedited freely: PATCH is a pure edit, `status` is never changed, and you re-vet\nby calling `POST /v2/dir/{dir_id}/submit` explicitly. A `verified` DIR can also\nbe edited in place: a PATCH that changes any value returns the DIR to `draft`;\nthe currently approved identity keeps displaying, and the edited content goes\nlive only after you re-submit and the DIR is approved again. A PATCH that\nchanges nothing (an empty body or values identical to the current ones) leaves\nthe DIR `verified`, so idempotent retries are safe. Changing only\n`bpo_authorizations` or `webhook_url` is the exception: the DIR stays\n`verified`. Each BPO authorization is reviewed on its own instead. DIRs in any\nother status (`submitted`, `in_review`, `expired`, `infringement_claimed`,\n`permanently_rejected`) cannot be edited.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "dir-id",
@@ -136,9 +138,10 @@ var dirUpdate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var dirList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns every DIR (Display Identity Record) you own, across all of your\nenterprises, as a single list. Pagination is JSON:API style (`page[number]`,\n`page[size]`, max 250). Supports `filter[]` query params:\n`filter[enterprise_id]`, `filter[status]`, `filter[display_name][contains]`,\n`filter[call_reason][contains]`, plus the renewal-window filters\n`filter[expiring_at][gte]` / `filter[expiring_at][lte]`. Sortable by\n`created_at`, `updated_at`, `display_name`, `status` (prefix `-` for descending;\ndefault `-created_at`).",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns every DIR (Display Identity Record) you own, across all of your\nenterprises, as a single list. Pagination is JSON:API style (`page[number]`,\n`page[size]`, max 250). Supports `filter[]` query params:\n`filter[enterprise_id]`, `filter[status]`, `filter[display_name][contains]`,\n`filter[call_reason][contains]`, plus the renewal-window filters\n`filter[expiring_at][gte]` / `filter[expiring_at][lte]`. Sortable by\n`created_at`, `updated_at`, `display_name`, `status` (prefix `-` for descending;\ndefault `-created_at`).",
+	Description: "Returns every DIR (Display Identity Record) you own, across all of your\nenterprises, as a single list. Pagination is JSON:API style (`page[number]`,\n`page[size]`, max 250). Supports `filter[]` query params:\n`filter[enterprise_id]`, `filter[status]`, `filter[display_name][contains]`,\n`filter[call_reason][contains]`, plus the renewal-window filters\n`filter[expiring_at][gte]` / `filter[expiring_at][lte]`. Sortable by\n`created_at`, `updated_at`, `display_name`, `status` (prefix `-` for descending;\ndefault `-created_at`).\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "filter-call-reason-contains",
@@ -198,9 +201,10 @@ var dirList = cli.Command{
 }
 
 var dirDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Request deletion of a DIR. This does not remove the DIR on this call: it records\nthe request, moves the DIR to `delete_requested`, and Telnyx completes the\nremoval (de-registration and cleanup) shortly after. A verified DIR keeps\nserving its branded identity, and keeps billing, until the removal is executed.\nFailure modes: `400` if a child phone number is still attached or the DIR is\n`in_review` (wait for the review to finish), `409` if the DIR has an unresolved\ninfringement claim, `404` if the DIR is not yours.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Request deletion of a DIR. This does not remove the DIR on this call: it records\nthe request, moves the DIR to `delete_requested`, and Telnyx completes the\nremoval (de-registration and cleanup) shortly after. A verified DIR keeps\nserving its branded identity, and keeps billing, until the removal is executed.\nFailure modes: `400` if a child phone number is still attached or the DIR is\n`in_review` (wait for the review to finish), `409` if the DIR has an unresolved\ninfringement claim, `404` if the DIR is not yours.",
+	Description: "Request deletion of a DIR. This does not remove the DIR on this call: it records\nthe request, moves the DIR to `delete_requested`, and Telnyx completes the\nremoval (de-registration and cleanup) shortly after. A verified DIR keeps\nserving its branded identity, and keeps billing, until the removal is executed.\nFailure modes: `400` if a child phone number is still attached or the DIR is\n`in_review` (wait for the review to finish), `409` if the DIR has an unresolved\ninfringement claim, `404` if the DIR is not yours.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "dir-id",
@@ -213,9 +217,10 @@ var dirDelete = cli.Command{
 }
 
 var dirBpoLoa = requestflag.WithInnerFlags(cli.Command{
-	Name:    "bpo-loa",
-	Usage:   "The Letter of Authorization in which a Brand Owner authorizes an approved BPO\n(Business Process Outsourcer) to place branded calls that display this DIR on\nthe owner's behalf. Both parties are read from the caller's account: the Brand\nOwner is the enterprise that owns the DIR, and the BPO is `bpo_enterprise_id`.\nNo business identity is accepted in the body.",
-	Suggest: true,
+	Name:        "bpo-loa",
+	Usage:       "The Letter of Authorization in which a Brand Owner authorizes an approved BPO\n(Business Process Outsourcer) to place branded calls that display this DIR on\nthe owner's behalf. Both parties are read from the caller's account: the Brand\nOwner is the enterprise that owns the DIR, and the BPO is `bpo_enterprise_id`.\nNo business identity is accepted in the body.",
+	Description: "The Letter of Authorization in which a Brand Owner authorizes an approved BPO\n(Business Process Outsourcer) to place branded calls that display this DIR on\nthe owner's behalf. Both parties are read from the caller's account: the Brand\nOwner is the enterprise that owns the DIR, and the BPO is `bpo_enterprise_id`.\nNo business identity is accepted in the body.\n\nWhen `signature` is omitted the PDF is returned unsigned so the Brand Owner can\nsign it externally and the BPO can upload it via the Documents API. When\n`signature` is present the PDF embeds the supplied image, printed name, and\nsigned-at date.\n\nReturns `application/pdf`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "dir-id",
@@ -258,6 +263,7 @@ var dirBpoLoa = requestflag.WithInnerFlags(cli.Command{
 var dirListDocumentTypes = cli.Command{
 	Name:            "list-document-types",
 	Usage:           "Reference list of `document_type` values accepted by\n`DirCreateRequest.documents[].document_type` and the infringement-contest\nendpoint. Each entry has a stable `short_name` (used in API calls) and a\ncustomer-facing description.",
+	Description:     "Reference list of `document_type` values accepted by\n`DirCreateRequest.documents[].document_type` and the infringement-contest\nendpoint. Each entry has a stable `short_name` (used in API calls) and a\ncustomer-facing description.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleDirListDocumentTypes,
@@ -265,9 +271,10 @@ var dirListDocumentTypes = cli.Command{
 }
 
 var dirListInfringementClaims = cli.Command{
-	Name:    "list-infringement-claims",
-	Usage:   "Return the trademark or copyright claims filed against this DIR. Each claim's\n`status` is `pending` (newly filed; DIR auto-suspended), `contested` (you have\nsubmitted contest evidence; awaiting resolution), or `resolved` (final).\nResolution outcomes: `upheld` (claim accepted; DIR stays\nsuspended/permanently_rejected), `rejected` (claim dismissed; DIR restored to\n`verified`), `modified` (partial outcome).",
-	Suggest: true,
+	Name:        "list-infringement-claims",
+	Usage:       "Return the trademark or copyright claims filed against this DIR. Each claim's\n`status` is `pending` (newly filed; DIR auto-suspended), `contested` (you have\nsubmitted contest evidence; awaiting resolution), or `resolved` (final).\nResolution outcomes: `upheld` (claim accepted; DIR stays\nsuspended/permanently_rejected), `rejected` (claim dismissed; DIR restored to\n`verified`), `modified` (partial outcome).",
+	Description: "Return the trademark or copyright claims filed against this DIR. Each claim's\n`status` is `pending` (newly filed; DIR auto-suspended), `contested` (you have\nsubmitted contest evidence; awaiting resolution), or `resolved` (final).\nResolution outcomes: `upheld` (claim accepted; DIR stays\nsuspended/permanently_rejected), `rejected` (claim dismissed; DIR restored to\n`verified`), `modified` (partial outcome).\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "dir-id",
@@ -296,9 +303,10 @@ var dirListInfringementClaims = cli.Command{
 }
 
 var dirNewLoa = requestflag.WithInnerFlags(cli.Command{
-	Name:    "new-loa",
-	Usage:   "Generate a pre-filled Letter of Authorization (LOA) PDF for a DIR. Enterprise\nidentity (legal name, DBA, address, contact, website, tax id) and the DIR\ndisplay name are read server-side; the caller supplies the telephone numbers to\nauthorize, an optional Authorized Agent block, and an optional drawn signature.",
-	Suggest: true,
+	Name:        "new-loa",
+	Usage:       "Generate a pre-filled Letter of Authorization (LOA) PDF for a DIR. Enterprise\nidentity (legal name, DBA, address, contact, website, tax id) and the DIR\ndisplay name are read server-side; the caller supplies the telephone numbers to\nauthorize, an optional Authorized Agent block, and an optional drawn signature.",
+	Description: "Generate a pre-filled Letter of Authorization (LOA) PDF for a DIR. Enterprise\nidentity (legal name, DBA, address, contact, website, tax id) and the DIR\ndisplay name are read server-side; the caller supplies the telephone numbers to\nauthorize, an optional Authorized Agent block, and an optional drawn signature.\n\nWhen `signature` is omitted the PDF is returned unsigned so the customer can\nsign it externally and upload it via the Documents API. When `signature` is\npresent the PDF embeds the supplied image, printed name, and signed-at date.\n\nReturns `application/pdf`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "dir-id",
@@ -406,9 +414,10 @@ var dirNewLoa = requestflag.WithInnerFlags(cli.Command{
 })
 
 var dirRetrieveBpoAuthorizations = cli.Command{
-	Name:    "retrieve-bpo-authorizations",
-	Usage:   "List the BPO (Business Process Outsourcer) accounts a Brand Owner has authorized\non this DIR, together with the review state of each authorization.",
-	Suggest: true,
+	Name:        "retrieve-bpo-authorizations",
+	Usage:       "List the BPO (Business Process Outsourcer) accounts a Brand Owner has authorized\non this DIR, together with the review state of each authorization.",
+	Description: "List the BPO (Business Process Outsourcer) accounts a Brand Owner has authorized\non this DIR, together with the review state of each authorization.\n\nAuthorizations are supplied as the `bpo_authorizations` array when creating or\nupdating a DIR, and each one is reviewed on its own. Only an `approved`\nauthorization adds that BPO to this DIR's authorized callers in the branded\ncalling registry; `pending` and `rejected` authorizations do not. Each entry\nincludes the `loa_document_id` you submitted: because `bpo_authorizations`\nreplaces the whole list on every DIR update, send each entry you want to keep\nback with its `loa_document_id` unchanged, and it keeps its review state. A\nrejected entry carries a `rejection_reason`. Returns an empty list when the DIR\nhas authorized no BPOs.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "dir-id",
@@ -433,9 +442,10 @@ var dirRetrieveBpoAuthorizations = cli.Command{
 }
 
 var dirSubmit = cli.Command{
-	Name:    "submit",
-	Usage:   "Submit a DIR for vetting. Sends the DIR back through the vetting cycle from any\nnon-terminal status. When re-submitting from `suspended` or `expired`, the DIR's\nprevious Branded Calling registration is torn down transactionally and its phone\nnumbers flip back to `submitted`. When re-submitting from `verified`, the\nexisting registration stays live throughout the new vetting cycle.",
-	Suggest: true,
+	Name:        "submit",
+	Usage:       "Submit a DIR for vetting. Sends the DIR back through the vetting cycle from any\nnon-terminal status. When re-submitting from `suspended` or `expired`, the DIR's\nprevious Branded Calling registration is torn down transactionally and its phone\nnumbers flip back to `submitted`. When re-submitting from `verified`, the\nexisting registration stays live throughout the new vetting cycle.",
+	Description: "Submit a DIR for vetting. Sends the DIR back through the vetting cycle from any\nnon-terminal status. When re-submitting from `suspended` or `expired`, the DIR's\nprevious Branded Calling registration is torn down transactionally and its phone\nnumbers flip back to `submitted`. When re-submitting from `verified`, the\nexisting registration stays live throughout the new vetting cycle.\n\nReturns `400` from `submitted`/`in_review`/`permanently_rejected`. Returns `400`\nif the DIR has an unresolved infringement claim.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "dir-id",
@@ -448,9 +458,10 @@ var dirSubmit = cli.Command{
 }
 
 var dirUpdateInfringement = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update-infringement",
-	Usage:   "Push a fix for a DIR that is `suspended` with an open infringement claim back\ninto vetting. `POST /dir/{dir_id}/submit` is blocked while a claim is open, so\nthis is the customer-callable path to update the DIR's content and re-certify\nbefore Telnyx adjudicates the claim. All four certification booleans must be\n`true`. Optional content fields (`display_name`, `logo_url`, `call_reasons`,\n`documents`) update the DIR; documents are append-only.",
-	Suggest: true,
+	Name:        "update-infringement",
+	Usage:       "Push a fix for a DIR that is `suspended` with an open infringement claim back\ninto vetting. `POST /dir/{dir_id}/submit` is blocked while a claim is open, so\nthis is the customer-callable path to update the DIR's content and re-certify\nbefore Telnyx adjudicates the claim. All four certification booleans must be\n`true`. Optional content fields (`display_name`, `logo_url`, `call_reasons`,\n`documents`) update the DIR; documents are append-only.",
+	Description: "Push a fix for a DIR that is `suspended` with an open infringement claim back\ninto vetting. `POST /dir/{dir_id}/submit` is blocked while a claim is open, so\nthis is the customer-callable path to update the DIR's content and re-certify\nbefore Telnyx adjudicates the claim. All four certification booleans must be\n`true`. Optional content fields (`display_name`, `logo_url`, `call_reasons`,\n`documents`) update the DIR; documents are append-only.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "dir-id",

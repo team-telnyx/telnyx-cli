@@ -15,9 +15,10 @@ import (
 )
 
 var roomsSessionsActionsEnd = cli.Command{
-	Name:    "end",
-	Usage:   "Note: this will also kick all participants currently present in the room",
-	Suggest: true,
+	Name:        "end",
+	Usage:       "Note: this will also kick all participants currently present in the room",
+	Description: "Note: this will also kick all participants currently present in the room",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "room-session-id",
@@ -30,9 +31,10 @@ var roomsSessionsActionsEnd = cli.Command{
 }
 
 var roomsSessionsActionsKick = cli.Command{
-	Name:    "kick",
-	Usage:   "Removes the selected participants from the specified room session. Apply the\naction to a list of participant IDs or to `all`, with optional participant IDs\nexcluded from the action.",
-	Suggest: true,
+	Name:        "kick",
+	Usage:       "Removes the selected participants from the specified room session. Apply the\naction to a list of participant IDs or to `all`, with optional participant IDs\nexcluded from the action.",
+	Description: "Removes the selected participants from the specified room session. Apply the\naction to a list of participant IDs or to `all`, with optional participant IDs\nexcluded from the action.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "room-session-id",
@@ -55,9 +57,10 @@ var roomsSessionsActionsKick = cli.Command{
 }
 
 var roomsSessionsActionsMute = cli.Command{
-	Name:    "mute",
-	Usage:   "Mutes the selected participants in the specified room session. Apply the action\nto a list of participant IDs or to `all`, with optional participant IDs excluded\nfrom the action.",
-	Suggest: true,
+	Name:        "mute",
+	Usage:       "Mutes the selected participants in the specified room session. Apply the action\nto a list of participant IDs or to `all`, with optional participant IDs excluded\nfrom the action.",
+	Description: "Mutes the selected participants in the specified room session. Apply the action\nto a list of participant IDs or to `all`, with optional participant IDs excluded\nfrom the action.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "room-session-id",
@@ -80,9 +83,10 @@ var roomsSessionsActionsMute = cli.Command{
 }
 
 var roomsSessionsActionsUnmute = cli.Command{
-	Name:    "unmute",
-	Usage:   "Unmutes the selected participants in the specified room session. Apply the\naction to a list of participant IDs or to `all`, with optional participant IDs\nexcluded from the action.",
-	Suggest: true,
+	Name:        "unmute",
+	Usage:       "Unmutes the selected participants in the specified room session. Apply the\naction to a list of participant IDs or to `all`, with optional participant IDs\nexcluded from the action.",
+	Description: "Unmutes the selected participants in the specified room session. Apply the\naction to a list of participant IDs or to `all`, with optional participant IDs\nexcluded from the action.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "room-session-id",

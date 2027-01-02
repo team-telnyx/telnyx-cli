@@ -15,9 +15,10 @@ import (
 )
 
 var emailInboxesMessagesUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates the explicit read state of an account-scoped inbound message. Set\n`read_at` to `true` to mark the message read at the server's current time, to an\nISO 8601 timestamp to use that timestamp, or to `null` to mark the message\nunread. Repeating the same update is idempotent.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates the explicit read state of an account-scoped inbound message. Set\n`read_at` to `true` to mark the message read at the server's current time, to an\nISO 8601 timestamp to use that timestamp, or to `null` to mark the message\nunread. Repeating the same update is idempotent.",
+	Description: "Updates the explicit read state of an account-scoped inbound message. Set\n`read_at` to `true` to mark the message read at the server's current time, to an\nISO 8601 timestamp to use that timestamp, or to `null` to mark the message\nunread. Repeating the same update is idempotent.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "inbox-id",
@@ -40,9 +41,10 @@ var emailInboxesMessagesUpdate = cli.Command{
 }
 
 var emailInboxesMessagesList = cli.Command{
-	Name:    "list",
-	Usage:   "Lists inbound messages newest first. All access is scoped to the authenticated\naccount. `filter[search]` performs PostgreSQL full-text search over the subject,\nplain-text body, and HTML body. Filters compose with stable cursor pagination.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists inbound messages newest first. All access is scoped to the authenticated\naccount. `filter[search]` performs PostgreSQL full-text search over the subject,\nplain-text body, and HTML body. Filters compose with stable cursor pagination.",
+	Description: "Lists inbound messages newest first. All access is scoped to the authenticated\naccount. `filter[search]` performs PostgreSQL full-text search over the subject,\nplain-text body, and HTML body. Filters compose with stable cursor pagination.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "inbox-id",
@@ -110,9 +112,10 @@ var emailInboxesMessagesList = cli.Command{
 }
 
 var emailInboxesMessagesDrafts = cli.Command{
-	Name:    "drafts",
-	Usage:   "Creates an unsent reply draft for an inbound message. Unlike the\n`/actions/reply` endpoint, which sends immediately, this stores a draft that can\nbe reviewed and edited before sending.",
-	Suggest: true,
+	Name:        "drafts",
+	Usage:       "Creates an unsent reply draft for an inbound message. Unlike the\n`/actions/reply` endpoint, which sends immediately, this stores a draft that can\nbe reviewed and edited before sending.",
+	Description: "Creates an unsent reply draft for an inbound message. Unlike the\n`/actions/reply` endpoint, which sends immediately, this stores a draft that can\nbe reviewed and edited before sending.\n\n`reply_to_message_id` and `thread_id` are inherited from the parent message and\ncannot be set by the caller. The recipient, `Re:` subject and\n`In-Reply-To`/`References` headers are pre-filled from the parent using the same\nrules as a live reply, so sending the draft threads identically. Supplying `to`\nor `subject` explicitly overrides the pre-filled value.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "inbox-id",

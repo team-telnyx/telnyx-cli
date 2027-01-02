@@ -15,9 +15,10 @@ import (
 )
 
 var simCardsActionsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "This API fetches detailed information about a SIM card action to follow-up on an\nexisting asynchronous operation.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "This API fetches detailed information about a SIM card action to follow-up on an\nexisting asynchronous operation.",
+	Description: "This API fetches detailed information about a SIM card action to follow-up on an\nexisting asynchronous operation.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -30,9 +31,10 @@ var simCardsActionsRetrieve = cli.Command{
 }
 
 var simCardsActionsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "This API lists a paginated collection of SIM card actions. It enables exploring\na collection of existing asynchronous operations using specific filters.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "This API lists a paginated collection of SIM card actions. It enables exploring\na collection of existing asynchronous operations using specific filters.",
+	Description: "This API lists a paginated collection of SIM card actions. It enables exploring\na collection of existing asynchronous operations using specific filters.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -80,9 +82,10 @@ var simCardsActionsList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var simCardsActionsBulkDisableVoice = cli.Command{
-	Name:    "bulk-disable-voice",
-	Usage:   "This API triggers an asynchronous operation to disable voice on SIM cards\nbelonging to a specified SIM Card Group.<br/> For each SIM Card a SIM Card\nAction will be generated. The status of the SIM Card Actions can be followed\nthrough the\n[List SIM Card Action](https://developers.telnyx.com/api-reference/sim-card-actions/list-sim-card-actions)\nAPI.",
-	Suggest: true,
+	Name:        "bulk-disable-voice",
+	Usage:       "This API triggers an asynchronous operation to disable voice on SIM cards\nbelonging to a specified SIM Card Group.<br/> For each SIM Card a SIM Card\nAction will be generated. The status of the SIM Card Actions can be followed\nthrough the\n[List SIM Card Action](https://developers.telnyx.com/api-reference/sim-card-actions/list-sim-card-actions)\nAPI.",
+	Description: "This API triggers an asynchronous operation to disable voice on SIM cards\nbelonging to a specified SIM Card Group.<br/> For each SIM Card a SIM Card\nAction will be generated. The status of the SIM Card Actions can be followed\nthrough the\n[List SIM Card Action](https://developers.telnyx.com/api-reference/sim-card-actions/list-sim-card-actions)\nAPI.\n\nThe overall status of the Bulk SIM Card Action can be followed through the\n[List Bulk SIM Card Action](https://developers.telnyx.com/api-reference/sim-card-actions/list-bulk-sim-card-actions)\nAPI.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "sim-card-group-id",
@@ -95,9 +98,10 @@ var simCardsActionsBulkDisableVoice = cli.Command{
 }
 
 var simCardsActionsBulkEnableVoice = cli.Command{
-	Name:    "bulk-enable-voice",
-	Usage:   "This API triggers an asynchronous operation to enable voice on SIM cards\nbelonging to a specified SIM Card Group.<br/> For each SIM Card a SIM Card\nAction will be generated. The status of the SIM Card Actions can be followed\nthrough the\n[List SIM Card Action](https://developers.telnyx.com/api-reference/sim-card-actions/list-sim-card-actions)\nAPI.",
-	Suggest: true,
+	Name:        "bulk-enable-voice",
+	Usage:       "This API triggers an asynchronous operation to enable voice on SIM cards\nbelonging to a specified SIM Card Group.<br/> For each SIM Card a SIM Card\nAction will be generated. The status of the SIM Card Actions can be followed\nthrough the\n[List SIM Card Action](https://developers.telnyx.com/api-reference/sim-card-actions/list-sim-card-actions)\nAPI.",
+	Description: "This API triggers an asynchronous operation to enable voice on SIM cards\nbelonging to a specified SIM Card Group.<br/> For each SIM Card a SIM Card\nAction will be generated. The status of the SIM Card Actions can be followed\nthrough the\n[List SIM Card Action](https://developers.telnyx.com/api-reference/sim-card-actions/list-sim-card-actions)\nAPI.\n\nThe overall status of the Bulk SIM Card Action can be followed through the\n[List Bulk SIM Card Action](https://developers.telnyx.com/api-reference/sim-card-actions/list-bulk-sim-card-actions)\nAPI.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "sim-card-group-id",
@@ -115,9 +119,10 @@ var simCardsActionsBulkEnableVoice = cli.Command{
 }
 
 var simCardsActionsBulkSetPublicIPs = cli.Command{
-	Name:    "bulk-set-public-ips",
-	Usage:   "This API triggers an asynchronous operation to set a public IP for each of the\nspecified SIM cards.<br/> For each SIM Card a SIM Card Action will be generated.\nThe status of the SIM Card Action can be followed through the\n[List SIM Card Action](https://developers.telnyx.com/api-reference/sim-card-actions/list-sim-card-actions)\nAPI.",
-	Suggest: true,
+	Name:        "bulk-set-public-ips",
+	Usage:       "This API triggers an asynchronous operation to set a public IP for each of the\nspecified SIM cards.<br/> For each SIM Card a SIM Card Action will be generated.\nThe status of the SIM Card Action can be followed through the\n[List SIM Card Action](https://developers.telnyx.com/api-reference/sim-card-actions/list-sim-card-actions)\nAPI.",
+	Description: "This API triggers an asynchronous operation to set a public IP for each of the\nspecified SIM cards.<br/> For each SIM Card a SIM Card Action will be generated.\nThe status of the SIM Card Action can be followed through the\n[List SIM Card Action](https://developers.telnyx.com/api-reference/sim-card-actions/list-sim-card-actions)\nAPI.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[[]string]{
 			Name:     "sim-card-id",
@@ -130,9 +135,10 @@ var simCardsActionsBulkSetPublicIPs = cli.Command{
 }
 
 var simCardsActionsDisable = cli.Command{
-	Name:    "disable",
-	Usage:   "This API disables a SIM card, disconnecting it from the network and making it\nimpossible to consume data.<br/> The API will trigger an asynchronous operation\ncalled a SIM Card Action. Transitioning to the disabled state may take a period\nof time. The status of the SIM Card Action can be followed through the\n[List SIM Card Action](https://developers.telnyx.com/api-reference/sim-card-actions/list-sim-card-actions)\nAPI.",
-	Suggest: true,
+	Name:        "disable",
+	Usage:       "This API disables a SIM card, disconnecting it from the network and making it\nimpossible to consume data.<br/> The API will trigger an asynchronous operation\ncalled a SIM Card Action. Transitioning to the disabled state may take a period\nof time. The status of the SIM Card Action can be followed through the\n[List SIM Card Action](https://developers.telnyx.com/api-reference/sim-card-actions/list-sim-card-actions)\nAPI.",
+	Description: "This API disables a SIM card, disconnecting it from the network and making it\nimpossible to consume data.<br/> The API will trigger an asynchronous operation\ncalled a SIM Card Action. Transitioning to the disabled state may take a period\nof time. The status of the SIM Card Action can be followed through the\n[List SIM Card Action](https://developers.telnyx.com/api-reference/sim-card-actions/list-sim-card-actions)\nAPI.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -145,9 +151,10 @@ var simCardsActionsDisable = cli.Command{
 }
 
 var simCardsActionsDisableVoice = cli.Command{
-	Name:    "disable-voice",
-	Usage:   "This API disables voice calling on a SIM card. The SIM card will no longer be\nable to make or receive calls.<br/> The API will trigger an asynchronous\noperation called a SIM Card Action. The status of the SIM Card Action can be\nfollowed through the\n[List SIM Card Action](https://developers.telnyx.com/api-reference/sim-card-actions/list-sim-card-actions)\nAPI.",
-	Suggest: true,
+	Name:        "disable-voice",
+	Usage:       "This API disables voice calling on a SIM card. The SIM card will no longer be\nable to make or receive calls.<br/> The API will trigger an asynchronous\noperation called a SIM Card Action. The status of the SIM Card Action can be\nfollowed through the\n[List SIM Card Action](https://developers.telnyx.com/api-reference/sim-card-actions/list-sim-card-actions)\nAPI.",
+	Description: "This API disables voice calling on a SIM card. The SIM card will no longer be\nable to make or receive calls.<br/> The API will trigger an asynchronous\noperation called a SIM Card Action. The status of the SIM Card Action can be\nfollowed through the\n[List SIM Card Action](https://developers.telnyx.com/api-reference/sim-card-actions/list-sim-card-actions)\nAPI.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -160,9 +167,10 @@ var simCardsActionsDisableVoice = cli.Command{
 }
 
 var simCardsActionsEnable = cli.Command{
-	Name:    "enable",
-	Usage:   "This API enables a SIM card, connecting it to the network and making it possible\nto consume data.<br/> To enable a SIM card, it must be associated with a SIM\ncard group.<br/> The API will trigger an asynchronous operation called a SIM\nCard Action. Transitioning to the enabled state may take a period of time. The\nstatus of the SIM Card Action can be followed through the\n[List SIM Card Action](https://developers.telnyx.com/api-reference/sim-card-actions/list-sim-card-actions)\nAPI.",
-	Suggest: true,
+	Name:        "enable",
+	Usage:       "This API enables a SIM card, connecting it to the network and making it possible\nto consume data.<br/> To enable a SIM card, it must be associated with a SIM\ncard group.<br/> The API will trigger an asynchronous operation called a SIM\nCard Action. Transitioning to the enabled state may take a period of time. The\nstatus of the SIM Card Action can be followed through the\n[List SIM Card Action](https://developers.telnyx.com/api-reference/sim-card-actions/list-sim-card-actions)\nAPI.",
+	Description: "This API enables a SIM card, connecting it to the network and making it possible\nto consume data.<br/> To enable a SIM card, it must be associated with a SIM\ncard group.<br/> The API will trigger an asynchronous operation called a SIM\nCard Action. Transitioning to the enabled state may take a period of time. The\nstatus of the SIM Card Action can be followed through the\n[List SIM Card Action](https://developers.telnyx.com/api-reference/sim-card-actions/list-sim-card-actions)\nAPI.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -175,9 +183,10 @@ var simCardsActionsEnable = cli.Command{
 }
 
 var simCardsActionsEnableVoice = cli.Command{
-	Name:    "enable-voice",
-	Usage:   "This API enables voice calling on a SIM card. When a <code>connection_id</code>\nis provided, the SIM is associated with the specified Mobile Voice Connection.\nThe connection must be owned by the same user and of type\n<code>mobile_voice</code>.<br/> The API will trigger an asynchronous operation\ncalled a SIM Card Action. The status of the SIM Card Action can be followed\nthrough the\n[List SIM Card Action](https://developers.telnyx.com/api-reference/sim-card-actions/list-sim-card-actions)\nAPI.",
-	Suggest: true,
+	Name:        "enable-voice",
+	Usage:       "This API enables voice calling on a SIM card. When a <code>connection_id</code>\nis provided, the SIM is associated with the specified Mobile Voice Connection.\nThe connection must be owned by the same user and of type\n<code>mobile_voice</code>.<br/> The API will trigger an asynchronous operation\ncalled a SIM Card Action. The status of the SIM Card Action can be followed\nthrough the\n[List SIM Card Action](https://developers.telnyx.com/api-reference/sim-card-actions/list-sim-card-actions)\nAPI.",
+	Description: "This API enables voice calling on a SIM card. When a <code>connection_id</code>\nis provided, the SIM is associated with the specified Mobile Voice Connection.\nThe connection must be owned by the same user and of type\n<code>mobile_voice</code>.<br/> The API will trigger an asynchronous operation\ncalled a SIM Card Action. The status of the SIM Card Action can be followed\nthrough the\n[List SIM Card Action](https://developers.telnyx.com/api-reference/sim-card-actions/list-sim-card-actions)\nAPI.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -195,9 +204,10 @@ var simCardsActionsEnableVoice = cli.Command{
 }
 
 var simCardsActionsRemovePublicIP = cli.Command{
-	Name:    "remove-public-ip",
-	Usage:   "This API removes an existing public IP from a SIM card. <br/><br/> The API will\ntrigger an asynchronous operation called a SIM Card Action. The status of the\nSIM Card Action can be followed through the\n[List SIM Card Action](https://developers.telnyx.com/api-reference/sim-card-actions/list-sim-card-actions)\nAPI.",
-	Suggest: true,
+	Name:        "remove-public-ip",
+	Usage:       "This API removes an existing public IP from a SIM card. <br/><br/> The API will\ntrigger an asynchronous operation called a SIM Card Action. The status of the\nSIM Card Action can be followed through the\n[List SIM Card Action](https://developers.telnyx.com/api-reference/sim-card-actions/list-sim-card-actions)\nAPI.",
+	Description: "This API removes an existing public IP from a SIM card. <br/><br/> The API will\ntrigger an asynchronous operation called a SIM Card Action. The status of the\nSIM Card Action can be followed through the\n[List SIM Card Action](https://developers.telnyx.com/api-reference/sim-card-actions/list-sim-card-actions)\nAPI.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -210,9 +220,10 @@ var simCardsActionsRemovePublicIP = cli.Command{
 }
 
 var simCardsActionsSetPublicIP = cli.Command{
-	Name:    "set-public-ip",
-	Usage:   "This API makes a SIM card reachable on the public internet by mapping a random\npublic IP to the SIM card. <br/><br/> The API will trigger an asynchronous\noperation called a SIM Card Action. The status of the SIM Card Action can be\nfollowed through the\n[List SIM Card Action](https://developers.telnyx.com/api-reference/sim-card-actions/list-sim-card-actions)\nAPI. <br/><br/> Setting a Public IP to a SIM Card incurs a charge and will only\nsucceed if the account has sufficient funds.",
-	Suggest: true,
+	Name:        "set-public-ip",
+	Usage:       "This API makes a SIM card reachable on the public internet by mapping a random\npublic IP to the SIM card. <br/><br/> The API will trigger an asynchronous\noperation called a SIM Card Action. The status of the SIM Card Action can be\nfollowed through the\n[List SIM Card Action](https://developers.telnyx.com/api-reference/sim-card-actions/list-sim-card-actions)\nAPI. <br/><br/> Setting a Public IP to a SIM Card incurs a charge and will only\nsucceed if the account has sufficient funds.",
+	Description: "This API makes a SIM card reachable on the public internet by mapping a random\npublic IP to the SIM card. <br/><br/> The API will trigger an asynchronous\noperation called a SIM Card Action. The status of the SIM Card Action can be\nfollowed through the\n[List SIM Card Action](https://developers.telnyx.com/api-reference/sim-card-actions/list-sim-card-actions)\nAPI. <br/><br/> Setting a Public IP to a SIM Card incurs a charge and will only\nsucceed if the account has sufficient funds.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -230,9 +241,10 @@ var simCardsActionsSetPublicIP = cli.Command{
 }
 
 var simCardsActionsSetStandby = cli.Command{
-	Name:    "set-standby",
-	Usage:   "The SIM card will be able to connect to the network once the process to set it\nto standby has been completed, thus making it possible to consume data.<br/> To\nset a SIM card to standby, it must be associated with SIM card group.<br/> The\nAPI will trigger an asynchronous operation called a SIM Card Action.\nTransitioning to the standby state may take a period of time. The status of the\nSIM Card Action can be followed through the\n[List SIM Card Action](https://developers.telnyx.com/api-reference/sim-card-actions/list-sim-card-actions)\nAPI.",
-	Suggest: true,
+	Name:        "set-standby",
+	Usage:       "The SIM card will be able to connect to the network once the process to set it\nto standby has been completed, thus making it possible to consume data.<br/> To\nset a SIM card to standby, it must be associated with SIM card group.<br/> The\nAPI will trigger an asynchronous operation called a SIM Card Action.\nTransitioning to the standby state may take a period of time. The status of the\nSIM Card Action can be followed through the\n[List SIM Card Action](https://developers.telnyx.com/api-reference/sim-card-actions/list-sim-card-actions)\nAPI.",
+	Description: "The SIM card will be able to connect to the network once the process to set it\nto standby has been completed, thus making it possible to consume data.<br/> To\nset a SIM card to standby, it must be associated with SIM card group.<br/> The\nAPI will trigger an asynchronous operation called a SIM Card Action.\nTransitioning to the standby state may take a period of time. The status of the\nSIM Card Action can be followed through the\n[List SIM Card Action](https://developers.telnyx.com/api-reference/sim-card-actions/list-sim-card-actions)\nAPI.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -245,9 +257,10 @@ var simCardsActionsSetStandby = cli.Command{
 }
 
 var simCardsActionsValidateRegistrationCodes = cli.Command{
-	Name:    "validate-registration-codes",
-	Usage:   "It validates whether SIM card registration codes are valid or not.",
-	Suggest: true,
+	Name:        "validate-registration-codes",
+	Usage:       "It validates whether SIM card registration codes are valid or not.",
+	Description: "It validates whether SIM card registration codes are valid or not.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[[]string]{
 			Name:     "registration-code",

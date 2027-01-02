@@ -15,9 +15,10 @@ import (
 )
 
 var advancedOrdersCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates an advanced number order from the requested order configuration. The\nresponse contains the resulting advanced order and its initial state.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates an advanced number order from the requested order configuration. The\nresponse contains the resulting advanced order and its initial state.",
+	Description: "Creates an advanced number order from the requested order configuration. The\nresponse contains the resulting advanced order and its initial state.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "area-code",
@@ -65,9 +66,10 @@ var advancedOrdersCreate = cli.Command{
 }
 
 var advancedOrdersRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the advanced number order identified by `order_id`, including its\nconfiguration and current state.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the advanced number order identified by `order_id`, including its\nconfiguration and current state.",
+	Description: "Returns the advanced number order identified by `order_id`, including its\nconfiguration and current state.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "order-id",
@@ -82,6 +84,7 @@ var advancedOrdersRetrieve = cli.Command{
 var advancedOrdersList = cli.Command{
 	Name:            "list",
 	Usage:           "Returns the advanced number orders associated with the account. Each result\nincludes the order configuration and its current state.",
+	Description:     "Returns the advanced number orders associated with the account. Each result\nincludes the order configuration and its current state.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleAdvancedOrdersList,
@@ -89,9 +92,10 @@ var advancedOrdersList = cli.Command{
 }
 
 var advancedOrdersUpdateRequirementGroup = cli.Command{
-	Name:    "update-requirement-group",
-	Usage:   "Updates the requirement-group configuration for the specified advanced number\norder. The response contains the updated advanced order.",
-	Suggest: true,
+	Name:        "update-requirement-group",
+	Usage:       "Updates the requirement-group configuration for the specified advanced number\norder. The response contains the updated advanced order.",
+	Description: "Updates the requirement-group configuration for the specified advanced number\norder. The response contains the updated advanced order.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "advanced-order-id",

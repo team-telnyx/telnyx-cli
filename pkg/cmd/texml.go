@@ -15,9 +15,10 @@ import (
 )
 
 var texmlInitiateAICall = requestflag.WithInnerFlags(cli.Command{
-	Name:    "initiate-ai-call",
-	Usage:   "Initiate an outbound AI call with warm-up support: Telnyx attempts to warm up\nthe assistant identified by `AIAssistantId` before placing the call and starts\nit automatically when the called party answers. Validates parameters, builds an\ninternal TeXML with an AI Assistant configuration, encodes instructions into\nclient state, and calls the dial API. The Twiml, Texml, and Url parameters are\nnot allowed and will result in a 422 error.",
-	Suggest: true,
+	Name:        "initiate-ai-call",
+	Usage:       "Initiate an outbound AI call with warm-up support: Telnyx attempts to warm up\nthe assistant identified by `AIAssistantId` before placing the call and starts\nit automatically when the called party answers. Validates parameters, builds an\ninternal TeXML with an AI Assistant configuration, encodes instructions into\nclient state, and calls the dial API. The Twiml, Texml, and Url parameters are\nnot allowed and will result in a 422 error.",
+	Description: "Initiate an outbound AI call with warm-up support: Telnyx attempts to warm up\nthe assistant identified by `AIAssistantId` before placing the call and starts\nit automatically when the called party answers. Validates parameters, builds an\ninternal TeXML with an AI Assistant configuration, encodes instructions into\nclient state, and calls the dial API. The Twiml, Texml, and Url parameters are\nnot allowed and will result in a 422 error.\n\n**Expected callback events:**\n\nStatus callbacks: `initiated`, `ringing`, `answered`, one terminal status\n(`completed`, `no-answer`, `busy`, `canceled`, or `failed`), then `analyzed`\nafter post-call processing completes.\n\nConversation callbacks: `conversation_created` and `conversation_ended`.\n\nRecording, AMD, transcription, and deepfake detection callbacks are only sent\nwhen those features are enabled.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "connection-id",
@@ -303,9 +304,10 @@ var texmlInitiateAICall = requestflag.WithInnerFlags(cli.Command{
 })
 
 var texmlSecrets = cli.Command{
-	Name:    "secrets",
-	Usage:   "Create a TeXML secret which can be later used as a Dynamic Parameter for TeXML\nwhen using Mustache Templates in your TeXML. In your TeXML you will be able to\nuse your secret name, and this name will be replaced by the actual secret value\nwhen processing the TeXML on Telnyx side. The secrets are not visible in any\nlogs.",
-	Suggest: true,
+	Name:        "secrets",
+	Usage:       "Create a TeXML secret which can be later used as a Dynamic Parameter for TeXML\nwhen using Mustache Templates in your TeXML. In your TeXML you will be able to\nuse your secret name, and this name will be replaced by the actual secret value\nwhen processing the TeXML on Telnyx side. The secrets are not visible in any\nlogs.",
+	Description: "Create a TeXML secret which can be later used as a Dynamic Parameter for TeXML\nwhen using Mustache Templates in your TeXML. In your TeXML you will be able to\nuse your secret name, and this name will be replaced by the actual secret value\nwhen processing the TeXML on Telnyx side. The secrets are not visible in any\nlogs.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "name",

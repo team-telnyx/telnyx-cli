@@ -15,9 +15,10 @@ import (
 )
 
 var aiMemoryNamespacesSettingsList = cli.Command{
-	Name:    "list",
-	Usage:   "What is currently set for this namespace. `instructions: null` means none are\nset and summaries use the neutral default.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "What is currently set for this namespace. `instructions: null` means none are\nset and summaries use the neutral default.",
+	Description: "What is currently set for this namespace. `instructions: null` means none are\nset and summaries use the neutral default.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "namespace",
@@ -31,9 +32,10 @@ var aiMemoryNamespacesSettingsList = cli.Command{
 }
 
 var aiMemoryNamespacesSettingsPatchAll = requestflag.WithInnerFlags(cli.Command{
-	Name:    "patch-all",
-	Usage:   "Only the fields you send are changed; anything omitted is left as it is, so `{}`\nchanges nothing. Sending `instructions: null`, or an empty or whitespace-only\nstring, clears them and returns summaries to the neutral default.",
-	Suggest: true,
+	Name:        "patch-all",
+	Usage:       "Only the fields you send are changed; anything omitted is left as it is, so `{}`\nchanges nothing. Sending `instructions: null`, or an empty or whitespace-only\nstring, clears them and returns summaries to the neutral default.",
+	Description: "Only the fields you send are changed; anything omitted is left as it is, so `{}`\nchanges nothing. Sending `instructions: null`, or an empty or whitespace-only\nstring, clears them and returns summaries to the neutral default.\n\nInstructions are capped at 2000 characters. A longer note is refused rather than\ntruncated, because a note cut mid-sentence is a worse steer than none. A change\nreaches each summary the next time that summary is regenerated, not immediately.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "namespace",

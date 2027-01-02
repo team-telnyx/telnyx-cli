@@ -15,9 +15,10 @@ import (
 )
 
 var verificationsActionsVerify = cli.Command{
-	Name:    "verify",
-	Usage:   "Checks the supplied code, or the supplied status for a custom-code verification,\nagainst the verification identified by ID. The response indicates whether the\nverification was accepted or rejected.",
-	Suggest: true,
+	Name:        "verify",
+	Usage:       "Checks the supplied code, or the supplied status for a custom-code verification,\nagainst the verification identified by ID. The response indicates whether the\nverification was accepted or rejected.",
+	Description: "Checks the supplied code, or the supplied status for a custom-code verification,\nagainst the verification identified by ID. The response indicates whether the\nverification was accepted or rejected.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "verification-id",

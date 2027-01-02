@@ -15,9 +15,10 @@ import (
 )
 
 var uacConnectionsCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Creates a UAC connection. A UAC (User Agent Client) Connection registers Telnyx\nto your PBX — the opposite of a standard SIP trunk, where the PBX registers to\nTelnyx. Use UAC when your PBX doesn’t support outbound SIP registration or you\nneed Telnyx to maintain the registration.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a UAC connection. A UAC (User Agent Client) Connection registers Telnyx\nto your PBX — the opposite of a standard SIP trunk, where the PBX registers to\nTelnyx. Use UAC when your PBX doesn’t support outbound SIP registration or you\nneed Telnyx to maintain the registration.",
+	Description: "Creates a UAC connection. A UAC (User Agent Client) Connection registers Telnyx\nto your PBX — the opposite of a standard SIP trunk, where the PBX registers to\nTelnyx. Use UAC when your PBX doesn’t support outbound SIP registration or you\nneed Telnyx to maintain the registration.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "connection-name",
@@ -53,6 +54,12 @@ var uacConnectionsCreate = requestflag.WithInnerFlags(cli.Command{
 			Usage:    "Specifies if call cost webhooks should be sent for this connection.",
 			Default:  false,
 			BodyPath: "call_cost_in_webhooks",
+		},
+		&requestflag.Flag[bool]{
+			Name:     "confirm-blind-transfer",
+			Usage:    "Whether confirmed blind-transfer handling is requested for this SIP connection. Optional. Defaults to false when omitted on creation. Only JSON true and false are accepted. Null and non-boolean values return HTTP 422. Call handling depends on runtime support.",
+			Default:  false,
+			BodyPath: "confirm_blind_transfer",
 		},
 		&requestflag.Flag[bool]{
 			Name:     "default-on-hold-comfort-noise-enabled",
@@ -401,9 +408,10 @@ var uacConnectionsCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var uacConnectionsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieves the details of an existing UAC connection.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieves the details of an existing UAC connection.",
+	Description: "Retrieves the details of an existing UAC connection.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -416,9 +424,10 @@ var uacConnectionsRetrieve = cli.Command{
 }
 
 var uacConnectionsUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Updates settings of an existing UAC connection.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates settings of an existing UAC connection.",
+	Description: "Updates settings of an existing UAC connection.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -453,6 +462,11 @@ var uacConnectionsUpdate = requestflag.WithInnerFlags(cli.Command{
 			Usage:    "Specifies if call cost webhooks should be sent for this connection.",
 			Default:  false,
 			BodyPath: "call_cost_in_webhooks",
+		},
+		&requestflag.Flag[bool]{
+			Name:     "confirm-blind-transfer",
+			Usage:    "Whether confirmed blind-transfer handling is requested for this SIP connection. Optional. Omit this field to keep the saved value, or send false to disable the preference. Only JSON true and false are accepted. Null and non-boolean values return HTTP 422. Call handling depends on runtime support.",
+			BodyPath: "confirm_blind_transfer",
 		},
 		&requestflag.Flag[string]{
 			Name:     "connection-name",
@@ -806,9 +820,10 @@ var uacConnectionsUpdate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var uacConnectionsList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns a list of your UAC connections. A UAC (User Agent Client) Connection\nregisters Telnyx to your PBX — the opposite of a standard SIP trunk, where the\nPBX registers to Telnyx. Use UAC when your PBX doesn’t support outbound SIP\nregistration or you need Telnyx to maintain the registration.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a list of your UAC connections. A UAC (User Agent Client) Connection\nregisters Telnyx to your PBX — the opposite of a standard SIP trunk, where the\nPBX registers to Telnyx. Use UAC when your PBX doesn’t support outbound SIP\nregistration or you need Telnyx to maintain the registration.",
+	Description: "Returns a list of your UAC connections. A UAC (User Agent Client) Connection\nregisters Telnyx to your PBX — the opposite of a standard SIP trunk, where the\nPBX registers to Telnyx. Use UAC when your PBX doesn’t support outbound SIP\nregistration or you need Telnyx to maintain the registration.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -857,9 +872,10 @@ var uacConnectionsList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var uacConnectionsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently deletes the specified UAC connection from your account.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently deletes the specified UAC connection from your account.",
+	Description: "Permanently deletes the specified UAC connection from your account.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

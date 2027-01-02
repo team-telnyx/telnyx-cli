@@ -16,9 +16,10 @@ import (
 )
 
 var enterprisesReputationLoaUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Point the enterprise's reputation settings at a new signed LOA document. This\nresets LOA approval to `pending`; the new document must be approved before\nadditional phone numbers can be added.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Point the enterprise's reputation settings at a new signed LOA document. This\nresets LOA approval to `pending`; the new document must be approved before\nadditional phone numbers can be added.",
+	Description: "Point the enterprise's reputation settings at a new signed LOA document. This\nresets LOA approval to `pending`; the new document must be approved before\nadditional phone numbers can be added.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "enterprise-id",
@@ -37,9 +38,10 @@ var enterprisesReputationLoaUpdate = cli.Command{
 }
 
 var enterprisesReputationLoaRender = requestflag.WithInnerFlags(cli.Command{
-	Name:    "render",
-	Usage:   "Render the LOA for this enterprise as a PDF. The enterprise identity, address,\nand authorized-representative contact are taken from the enterprise record; the\noptional `agent` block is supplied only when a third-party partner manages the\nnumbers. The response is the PDF itself (unsigned unless a `signature` is\nprovided). Sign it and upload it to the Telnyx Documents API\n(`POST /v2/documents`, see https://developers.telnyx.com/api/documents) to\nobtain the `loa_document_id` required by `POST .../reputation`.",
-	Suggest: true,
+	Name:        "render",
+	Usage:       "Render the LOA for this enterprise as a PDF. The enterprise identity, address,\nand authorized-representative contact are taken from the enterprise record; the\noptional `agent` block is supplied only when a third-party partner manages the\nnumbers. The response is the PDF itself (unsigned unless a `signature` is\nprovided). Sign it and upload it to the Telnyx Documents API\n(`POST /v2/documents`, see https://developers.telnyx.com/api/documents) to\nobtain the `loa_document_id` required by `POST .../reputation`.",
+	Description: "Render the LOA for this enterprise as a PDF. The enterprise identity, address,\nand authorized-representative contact are taken from the enterprise record; the\noptional `agent` block is supplied only when a third-party partner manages the\nnumbers. The response is the PDF itself (unsigned unless a `signature` is\nprovided). Sign it and upload it to the Telnyx Documents API\n(`POST /v2/documents`, see https://developers.telnyx.com/api/documents) to\nobtain the `loa_document_id` required by `POST .../reputation`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "enterprise-id",

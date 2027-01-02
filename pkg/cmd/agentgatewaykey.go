@@ -15,9 +15,10 @@ import (
 )
 
 var agentGatewaysKeysCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Issues a key on the instance. The key's value is in this response only. Every\nfield is optional; a key without `models` may use every model the instance\nserves. The instance must be `ready`; otherwise the request answers `409`.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Issues a key on the instance. The key's value is in this response only. Every\nfield is optional; a key without `models` may use every model the instance\nserves. The instance must be `ready`; otherwise the request answers `409`.",
+	Description: "Issues a key on the instance. The key's value is in this response only. Every\nfield is optional; a key without `models` may use every model the instance\nserves. The instance must be `ready`; otherwise the request answers `409`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "instance-id",
@@ -75,9 +76,10 @@ var agentGatewaysKeysCreate = cli.Command{
 }
 
 var agentGatewaysKeysUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Changes a key's settings without reissuing it. A field left out stays as it is,\nand `null` clears it. `models: []` lifts the model restriction. `expires_in`\ncounts from now. Setting `blocked` to `true` makes the instance refuse the key\nwith `401` while keeping its settings and spend; `false` lets it through again.\nThe instance must be `ready`; otherwise the request answers `409`.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Changes a key's settings without reissuing it. A field left out stays as it is,\nand `null` clears it. `models: []` lifts the model restriction. `expires_in`\ncounts from now. Setting `blocked` to `true` makes the instance refuse the key\nwith `401` while keeping its settings and spend; `false` lets it through again.\nThe instance must be `ready`; otherwise the request answers `409`.",
+	Description: "Changes a key's settings without reissuing it. A field left out stays as it is,\nand `null` clears it. `models: []` lifts the model restriction. `expires_in`\ncounts from now. Setting `blocked` to `true` makes the instance refuse the key\nwith `401` while keeping its settings and spend; `false` lets it through again.\nThe instance must be `ready`; otherwise the request answers `409`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "instance-id",
@@ -145,9 +147,10 @@ var agentGatewaysKeysUpdate = cli.Command{
 }
 
 var agentGatewaysKeysList = cli.Command{
-	Name:    "list",
-	Usage:   "Lists the instance's keys, without their values. Returns the first 100. The\ninstance must be `ready`; otherwise the request answers `409`.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists the instance's keys, without their values. Returns the first 100. The\ninstance must be `ready`; otherwise the request answers `409`.",
+	Description: "Lists the instance's keys, without their values. Returns the first 100. The\ninstance must be `ready`; otherwise the request answers `409`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "instance-id",
@@ -165,9 +168,10 @@ var agentGatewaysKeysList = cli.Command{
 }
 
 var agentGatewaysKeysDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Revokes a key and returns it as it was, without its value. The instance must be\n`ready`; otherwise the request answers `409`.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Revokes a key and returns it as it was, without its value. The instance must be\n`ready`; otherwise the request answers `409`.",
+	Description: "Revokes a key and returns it as it was, without its value. The instance must be\n`ready`; otherwise the request answers `409`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "instance-id",

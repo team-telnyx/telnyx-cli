@@ -15,9 +15,10 @@ import (
 )
 
 var aiSandboxesCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Creates a sandbox and returns it at once in state `queued`. It then starts in\nthe background (`queued` → `preparing`, when its GPUs need preparing →\n`scheduled` → `starting` → `running`); follow it with\n`GET /ai/sandboxes/{sandbox_id}`, or wait for it to end with\n`GET /ai/sandboxes/{sandbox_id}/wait`.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a sandbox and returns it at once in state `queued`. It then starts in\nthe background (`queued` → `preparing`, when its GPUs need preparing →\n`scheduled` → `starting` → `running`); follow it with\n`GET /ai/sandboxes/{sandbox_id}`, or wait for it to end with\n`GET /ai/sandboxes/{sandbox_id}/wait`.",
+	Description: "Creates a sandbox and returns it at once in state `queued`. It then starts in\nthe background (`queued` → `preparing`, when its GPUs need preparing →\n`scheduled` → `starting` → `running`); follow it with\n`GET /ai/sandboxes/{sandbox_id}`, or wait for it to end with\n`GET /ai/sandboxes/{sandbox_id}/wait`.\n\nSet `gpu` to a type and a count from its `allowed_counts`, as listed by\n`GET /ai/sandbox-gpu-types`. Currently each type lists one count, its node's GPU\ncount, so a sandbox rents a whole GPU node. Its CPU, memory and disk come from\nthe type.\n\nDefaults: `timeout` 300 s (send `null` for no limit), `queue_timeout` 600 s,\nnetwork mode `public`.\n\nWhen there's no capacity, the sandbox waits in the queue for up to\n`queue_timeout`; queued and preparing time isn't billed. A create that would\ntake your organization over its GPU limit for the type fails at once with\n`quota_exceeded`; contact support to raise the limit.\n\nSend an `Idempotency-Key`: if the response is lost, a retry with the same key\nreturns the same sandbox instead of starting (and billing) a second one.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:     "gpu",
@@ -124,9 +125,10 @@ var aiSandboxesCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var aiSandboxesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns one sandbox: its `state`, `termination_reason`, `exit_code` and `ready`,\nwhat was requested, and what was resolved. Poll it to follow a sandbox starting\nup (`state: running`, `ready: true`).",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns one sandbox: its `state`, `termination_reason`, `exit_code` and `ready`,\nwhat was requested, and what was resolved. Poll it to follow a sandbox starting\nup (`state: running`, `ready: true`).",
+	Description: "Returns one sandbox: its `state`, `termination_reason`, `exit_code` and `ready`,\nwhat was requested, and what was resolved. Poll it to follow a sandbox starting\nup (`state: running`, `ready: true`).\n\nTerminated sandboxes stay readable for at least 30 days.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "sandbox-id",
@@ -139,9 +141,10 @@ var aiSandboxesRetrieve = cli.Command{
 }
 
 var aiSandboxesUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Replaces the sandbox's whole tag set; `{}` clears it. Tags are the only thing\nyou can change after create; any other field is rejected. Works on terminated\nsandboxes too.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Replaces the sandbox's whole tag set; `{}` clears it. Tags are the only thing\nyou can change after create; any other field is rejected. Works on terminated\nsandboxes too.",
+	Description: "Replaces the sandbox's whole tag set; `{}` clears it. Tags are the only thing\nyou can change after create; any other field is rejected. Works on terminated\nsandboxes too.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "sandbox-id",
@@ -164,9 +167,10 @@ var aiSandboxesUpdate = cli.Command{
 }
 
 var aiSandboxesList = cli.Command{
-	Name:    "list",
-	Usage:   "Lists your organization's sandboxes, newest first. Without `state`, only\nnon-terminated sandboxes are listed; add `state=terminated` for finished ones.\nFilter by exact `name`, or by tags with `tag[<key>]=<value>`; every given tag\nmust match.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists your organization's sandboxes, newest first. Without `state`, only\nnon-terminated sandboxes are listed; add `state=terminated` for finished ones.\nFilter by exact `name`, or by tags with `tag[<key>]=<value>`; every given tag\nmust match.",
+	Description: "Lists your organization's sandboxes, newest first. Without `state`, only\nnon-terminated sandboxes are listed; add `state=terminated` for finished ones.\nFilter by exact `name`, or by tags with `tag[<key>]=<value>`; every given tag\nmust match.\n\nTerminated sandboxes stay readable for at least 30 days.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "name",
@@ -205,9 +209,10 @@ var aiSandboxesList = cli.Command{
 }
 
 var aiSandboxesRetrieveLogs = cli.Command{
-	Name:    "retrieve-logs",
-	Usage:   "The output (stdout and stderr) of the sandbox's main process. Exec output isn't\nincluded; read it through the exec attach WebSocket.",
-	Suggest: true,
+	Name:        "retrieve-logs",
+	Usage:       "The output (stdout and stderr) of the sandbox's main process. Exec output isn't\nincluded; read it through the exec attach WebSocket.",
+	Description: "The output (stdout and stderr) of the sandbox's main process. Exec output isn't\nincluded; read it through the exec attach WebSocket.\n\n- **`follow=false` (default):** one page of stored output as JSON, in order.\n  Paging uses a cursor, not page numbers, because the log keeps growing: pass\n  `meta.next_page_after` as `page[after]` for the next page.\n  `meta.next_page_after` is `null` once you've reached the end of what's stored\n  so far; keep your last position to poll a running sandbox.\n- **`follow=true`:** a Server-Sent Events stream (`text/event-stream`): the\n  output stored so far, then new output a few seconds after the sandbox prints\n  it. Every `log` and `gap` event's `id` is a position: after a cut connection\n  (e.g. the edge proxy's ~600 s connection limit), reconnect with\n  `Last-Event-ID` (or `page[after]`) to continue without gaps or duplicates. A\n  heartbeat comment arrives every 30 s. Once the sandbox has ended and every\n  stored line was sent, an `end` event says how its log ended: `complete`,\n  `incomplete` (with `reason`), or `settling` (a later read may return more);\n  then the stream closes. A sandbox that hasn't ended, queued ones included,\n  never gets `end`.\n\nEvery line names its stream, and `stream=stdout|stderr` keeps only that stream's\nlines (and the gaps that touch it), with either value of `follow`. Lines are in\nthe order they were stored, which closely follows the order the sandbox printed\nthem (lines a few seconds apart can interleave); each carries the time it was\nwritten, to the nanosecond. Lines are cut at 256 KiB, and bytes that weren't\nvalid UTF-8 appear as U+FFFD.\n\nOutput that isn't available is shown in place as a `gap` entry, never skipped,\nwith its reason: `expired` (past its retention, or removed or changed in your\nbucket), `log_bucket_unavailable` (your bucket couldn't be written) or\n`size_cap_reached`. A position that isn't one this API returned is a `422`.\n\nThe logs are stored in your own Cloud Storage bucket (the sandbox's\n`log_bucket`), where you can also read them with any S3 tool: under\n`sandboxes/{sandbox_id}/`, zstd-compressed NDJSON objects, one record per line,\n`{\"ts\": …, \"stream\": \"stdout\"|\"stderr\", \"line\": …}`: chunk objects\n(`chunks/<sha256>.ndjson.zst`) while the sandbox runs, then the whole log as\n`logs-<id>-<nnnn>.ndjson.zst`.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "sandbox-id",
@@ -246,9 +251,10 @@ var aiSandboxesRetrieveLogs = cli.Command{
 }
 
 var aiSandboxesRetrieveMetrics = cli.Command{
-	Name:    "retrieve-metrics",
-	Usage:   "The latest values plus a per-minute series for a time range: CPU, memory, disk\nand network. The range defaults to the last 60 minutes of the sandbox's life (up\nto now, or to its end) and spans at most 24 h; the series has one point per 60\ns, is empty where nothing is stored, and is kept 30 days.",
-	Suggest: true,
+	Name:        "retrieve-metrics",
+	Usage:       "The latest values plus a per-minute series for a time range: CPU, memory, disk,\nnetwork, and each GPU's utilization and memory. The range defaults to the last\n60 minutes of the sandbox's life (up to now, or to its end) and spans at most 24\nh; the series has one point per 60 s, is empty where nothing is stored, and is\nkept 30 days.",
+	Description: "The latest values plus a per-minute series for a time range: CPU, memory, disk,\nnetwork, and each GPU's utilization and memory. The range defaults to the last\n60 minutes of the sandbox's life (up to now, or to its end) and spans at most 24\nh; the series has one point per 60 s, is empty where nothing is stored, and is\nkept 30 days.\n\nCPU, network and disk are measured on the host, outside the sandbox; disk is the\nbytes used on `/data`, the sandbox's disk, refreshed every one to two minutes,\nand doesn't include the root filesystem. Memory and GPU numbers are reported\nfrom inside the sandbox. Memory, disk and GPU numbers are for display only. GPU\nnumbers are read inside the sandbox with `nvidia-smi` about every 15 s, so they\nneed an image with glibc. A sandbox's last few seconds, and a sandbox that lives\nless than about 15 s, may not be measured.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "sandbox-id",
@@ -271,9 +277,10 @@ var aiSandboxesRetrieveMetrics = cli.Command{
 }
 
 var aiSandboxesRetrieveWait = cli.Command{
-	Name:    "retrieve-wait",
-	Usage:   "Long-poll: returns as soon as the sandbox is `terminated`, or after at most 10\ns, whichever comes first, always with `200` and the sandbox as it is then. If\n`state` isn't `terminated` yet, call again. This is how you wait for a\nlong-running sandbox without holding one connection open.",
-	Suggest: true,
+	Name:        "retrieve-wait",
+	Usage:       "Long-poll: returns as soon as the sandbox is `terminated`, or after at most 10\ns, whichever comes first, always with `200` and the sandbox as it is then. If\n`state` isn't `terminated` yet, call again. This is how you wait for a\nlong-running sandbox without holding one connection open.",
+	Description: "Long-poll: returns as soon as the sandbox is `terminated`, or after at most 10\ns, whichever comes first, always with `200` and the sandbox as it is then. If\n`state` isn't `terminated` yet, call again. This is how you wait for a\nlong-running sandbox without holding one connection open.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "sandbox-id",
@@ -292,9 +299,10 @@ var aiSandboxesRetrieveWait = cli.Command{
 }
 
 var aiSandboxesTerminate = cli.Command{
-	Name:    "terminate",
-	Usage:   "Stops the sandbox. A queued or preparing sandbox is cancelled at once. A sandbox\nthat has been placed is stopped asynchronously: its processes get `SIGTERM`,\nthen `SIGKILL` if they're still running after a grace period, and it reaches\n`terminated` with `termination_reason: terminated_by_user` and the main\nprocess's `exit_code` if it ran. The response shows the sandbox as it is now;\nuse `GET /ai/sandboxes/{sandbox_id}/wait` to see it end.",
-	Suggest: true,
+	Name:        "terminate",
+	Usage:       "Stops the sandbox. A queued or preparing sandbox is cancelled at once. A sandbox\nthat has been placed is stopped asynchronously: its processes get `SIGTERM`,\nthen `SIGKILL` if they're still running after a grace period, and it reaches\n`terminated` with `termination_reason: terminated_by_user` and the main\nprocess's `exit_code` if it ran. The response shows the sandbox as it is now;\nuse `GET /ai/sandboxes/{sandbox_id}/wait` to see it end.",
+	Description: "Stops the sandbox. A queued or preparing sandbox is cancelled at once. A sandbox\nthat has been placed is stopped asynchronously: its processes get `SIGTERM`,\nthen `SIGKILL` if they're still running after a grace period, and it reaches\n`terminated` with `termination_reason: terminated_by_user` and the main\nprocess's `exit_code` if it ran. The response shows the sandbox as it is now;\nuse `GET /ai/sandboxes/{sandbox_id}/wait` to see it end.\n\nIf the sandbox already ended on its own, its own reason stays. Terminating a\nterminated sandbox succeeds and changes nothing.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "sandbox-id",

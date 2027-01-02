@@ -344,17 +344,3 @@ func TestMessagingTollfreeVerificationRequestsDelete(t *testing.T) {
 		)
 	})
 }
-
-func TestMessagingTollfreeVerificationRequestsRetrieveStatusHistory(t *testing.T) {
-	t.Skip("Mock server tests are disabled")
-	t.Run("regular flags", func(t *testing.T) {
-		mocktest.TestRunMockTestWithFlags(
-			t,
-			"--api-key", "string",
-			"messaging-tollfree:verification:requests", "retrieve-status-history",
-			"--id", "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
-			"--page-number", "1",
-			"--page-size", "1",
-		)
-	})
-}

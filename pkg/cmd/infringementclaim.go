@@ -15,9 +15,10 @@ import (
 )
 
 var infringementClaimsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieve a single claim by id. Returns `404` if the claim does not exist or is\nnot against a DIR you own.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieve a single claim by id. Returns `404` if the claim does not exist or is\nnot against a DIR you own.",
+	Description: "Retrieve a single claim by id. Returns `404` if the claim does not exist or is\nnot against a DIR you own.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "claim-id",
@@ -30,9 +31,10 @@ var infringementClaimsRetrieve = cli.Command{
 }
 
 var infringementClaimsContest = requestflag.WithInnerFlags(cli.Command{
-	Name:    "contest",
-	Usage:   "Submit a written response and supporting documents disputing the claim. The\nfirst call moves the claim from `pending` to `contested`; subsequent calls\nappend supplementary evidence without changing status. The `documents[]` you\nattach are aggregated across rounds in the claim's `contest_documents` field.",
-	Suggest: true,
+	Name:        "contest",
+	Usage:       "Submit a written response and supporting documents disputing the claim. The\nfirst call moves the claim from `pending` to `contested`; subsequent calls\nappend supplementary evidence without changing status. The `documents[]` you\nattach are aggregated across rounds in the claim's `contest_documents` field.",
+	Description: "Submit a written response and supporting documents disputing the claim. The\nfirst call moves the claim from `pending` to `contested`; subsequent calls\nappend supplementary evidence without changing status. The `documents[]` you\nattach are aggregated across rounds in the claim's `contest_documents` field.\n\nOnly `pending` and `contested` claims accept new evidence. A `resolved` claim\nreturns `400`.\n\nFailure modes:\n\n- `400` - the claim is `resolved` (terminal); cannot be contested further.\n- `404` - the claim does not exist or is not against a DIR you own.\n- `422` - `contest_notes` is too short (< 10 chars), too long (> 2000 chars),\n  `documents` is > 20 entries, or a `document_id` is duplicated within the same\n  submission.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "claim-id",

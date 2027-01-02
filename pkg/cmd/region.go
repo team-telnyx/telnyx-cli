@@ -16,6 +16,7 @@ import (
 var regionsList = cli.Command{
 	Name:            "list",
 	Usage:           "List all regions and the interfaces that region supports",
+	Description:     "List all regions and the interfaces that region supports",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleRegionsList,

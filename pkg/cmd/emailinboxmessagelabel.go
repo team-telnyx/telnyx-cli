@@ -15,9 +15,10 @@ import (
 )
 
 var emailInboxesMessagesLabelsCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Adds one or more mutable labels to a message. Labels carry agent workflow state\nsuch as `spam`, `needs_review`, or `processed`.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Adds one or more mutable labels to a message. Labels carry agent workflow state\nsuch as `spam`, `needs_review`, or `processed`.",
+	Description: "Adds one or more mutable labels to a message. Labels carry agent workflow state\nsuch as `spam`, `needs_review`, or `processed`.\n\nLabels are **not** the same as the send-time `tags` on outbound messages: `tags`\nare immutable and propagate to Email Detail Records and Mission Control for\nbilling attribution, while labels are mailbox state that never reaches the\nreporting contract.\n\nThe operation is an idempotent set union — adding a label the message already\ncarries is a no-op and still returns 200. Labels are case-sensitive, and message\nlabels are independent of thread labels.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "inbox-id",
@@ -41,9 +42,10 @@ var emailInboxesMessagesLabelsCreate = cli.Command{
 }
 
 var emailInboxesMessagesLabelsDeleteAll = cli.Command{
-	Name:    "delete-all",
-	Usage:   "Removes one or more labels from a message. Idempotent — removing a label the\nmessage does not carry is a no-op and still returns 200. Removal is\ncase-sensitive.",
-	Suggest: true,
+	Name:        "delete-all",
+	Usage:       "Removes one or more labels from a message. Idempotent — removing a label the\nmessage does not carry is a no-op and still returns 200. Removal is\ncase-sensitive.",
+	Description: "Removes one or more labels from a message. Idempotent — removing a label the\nmessage does not carry is a no-op and still returns 200. Removal is\ncase-sensitive.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "inbox-id",

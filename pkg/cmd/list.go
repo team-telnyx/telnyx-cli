@@ -17,6 +17,7 @@ import (
 var listRetrieveAll = cli.Command{
 	Name:            "retrieve-all",
 	Usage:           "Retrieve a list of all phone numbers using Channel Billing, grouped by Zone.",
+	Description:     "Retrieve a list of all phone numbers using Channel Billing, grouped by Zone.",
 	Suggest:         true,
 	Flags:           []cli.Flag{},
 	Action:          handleListRetrieveAll,
@@ -24,9 +25,10 @@ var listRetrieveAll = cli.Command{
 }
 
 var listRetrieveByZone = cli.Command{
-	Name:    "retrieve-by-zone",
-	Usage:   "Retrieve a list of phone numbers using Channel Billing for a specific Zone.",
-	Suggest: true,
+	Name:        "retrieve-by-zone",
+	Usage:       "Retrieve a list of phone numbers using Channel Billing for a specific Zone.",
+	Description: "Retrieve a list of phone numbers using Channel Billing for a specific Zone.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "channel-zone-id",

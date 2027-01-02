@@ -1,0 +1,3 @@
+# Embedded snapshots must retain exact upstream bytes on every platform.
+SKILL.md -text
+source.json -text

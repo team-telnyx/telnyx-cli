@@ -15,9 +15,10 @@ import (
 )
 
 var aiMissionsKnowledgeBasesCreateKnowledgeBase = cli.Command{
-	Name:    "create-knowledge-base",
-	Usage:   "Create a new knowledge base for a mission",
-	Suggest: true,
+	Name:        "create-knowledge-base",
+	Usage:       "Create a new knowledge base for a mission",
+	Description: "Create a new knowledge base for a mission",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "mission-id",
@@ -30,9 +31,10 @@ var aiMissionsKnowledgeBasesCreateKnowledgeBase = cli.Command{
 }
 
 var aiMissionsKnowledgeBasesDeleteKnowledgeBase = cli.Command{
-	Name:    "delete-knowledge-base",
-	Usage:   "Detaches the specified knowledge base from the mission so its content is no\nlonger available to agents in subsequent runs.",
-	Suggest: true,
+	Name:        "delete-knowledge-base",
+	Usage:       "Detaches the specified knowledge base from the mission so its content is no\nlonger available to agents in subsequent runs.",
+	Description: "Detaches the specified knowledge base from the mission so its content is no\nlonger available to agents in subsequent runs.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "mission-id",
@@ -50,9 +52,10 @@ var aiMissionsKnowledgeBasesDeleteKnowledgeBase = cli.Command{
 }
 
 var aiMissionsKnowledgeBasesGetKnowledgeBase = cli.Command{
-	Name:    "get-knowledge-base",
-	Usage:   "Returns the details of a single knowledge base attached to the specified\nmission.",
-	Suggest: true,
+	Name:        "get-knowledge-base",
+	Usage:       "Returns the details of a single knowledge base attached to the specified\nmission.",
+	Description: "Returns the details of a single knowledge base attached to the specified\nmission.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "mission-id",
@@ -70,9 +73,10 @@ var aiMissionsKnowledgeBasesGetKnowledgeBase = cli.Command{
 }
 
 var aiMissionsKnowledgeBasesListKnowledgeBases = cli.Command{
-	Name:    "list-knowledge-bases",
-	Usage:   "Returns the knowledge bases attached to the specified mission. Knowledge bases\nprovide reference content agents can draw on during runs.",
-	Suggest: true,
+	Name:        "list-knowledge-bases",
+	Usage:       "Returns the knowledge bases attached to the specified mission. Knowledge bases\nprovide reference content agents can draw on during runs.",
+	Description: "Returns the knowledge bases attached to the specified mission. Knowledge bases\nprovide reference content agents can draw on during runs.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "mission-id",
@@ -85,9 +89,10 @@ var aiMissionsKnowledgeBasesListKnowledgeBases = cli.Command{
 }
 
 var aiMissionsKnowledgeBasesUpdateKnowledgeBase = cli.Command{
-	Name:    "update-knowledge-base",
-	Usage:   "Replaces the definition of the specified knowledge base on this mission.",
-	Suggest: true,
+	Name:        "update-knowledge-base",
+	Usage:       "Replaces the definition of the specified knowledge base on this mission.",
+	Description: "Replaces the definition of the specified knowledge base on this mission.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "mission-id",

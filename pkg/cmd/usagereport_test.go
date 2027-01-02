@@ -45,3 +45,18 @@ func TestUsageReportsGetOptions(t *testing.T) {
 		)
 	})
 }
+
+func TestUsageReportsRetrieveSummary(t *testing.T) {
+	t.Skip("Mock server tests are disabled")
+	t.Run("regular flags", func(t *testing.T) {
+		mocktest.TestRunMockTestWithFlags(
+			t,
+			"--api-key", "string",
+			"usage-reports", "retrieve-summary",
+			"--date-range", "date_range",
+			"--end-date", "end_date",
+			"--start-date", "start_date",
+			"--authorization-bearer", "authorization_bearer",
+		)
+	})
+}

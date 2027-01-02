@@ -52,6 +52,8 @@ func TestLegacyReportingBatchDetailRecordsSpeechToTextList(t *testing.T) {
 			t,
 			"--api-key", "string",
 			"legacy:reporting:batch-detail-records:speech-to-text", "list",
+			"--page-number", "0",
+			"--page-size", "0",
 		)
 	})
 }

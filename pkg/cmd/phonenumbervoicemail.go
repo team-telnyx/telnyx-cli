@@ -15,9 +15,10 @@ import (
 )
 
 var phoneNumbersVoicemailCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Create voicemail settings for a phone number. You can also configure a custom\ngreeting by setting the `greeting` object: use `mode` `custom_greeting` together\nwith a `media_name` that points to an audio file uploaded through the Media\nStorage API, or `mode` `default` to use the standard system greeting.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Create voicemail settings for a phone number. You can also configure a custom\ngreeting by setting the `greeting` object: use `mode` `custom_greeting` together\nwith a `media_name` that points to an audio file uploaded through the Media\nStorage API, or `mode` `default` to use the standard system greeting.",
+	Description: "Create voicemail settings for a phone number. You can also configure a custom\ngreeting by setting the `greeting` object: use `mode` `custom_greeting` together\nwith a `media_name` that points to an audio file uploaded through the Media\nStorage API, or `mode` `default` to use the standard system greeting.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "phone-number-id",
@@ -58,9 +59,10 @@ var phoneNumbersVoicemailCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var phoneNumbersVoicemailRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the voicemail settings for a phone number",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the voicemail settings for a phone number",
+	Description: "Returns the voicemail settings for a phone number",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "phone-number-id",
@@ -73,9 +75,10 @@ var phoneNumbersVoicemailRetrieve = cli.Command{
 }
 
 var phoneNumbersVoicemailUpdate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "update",
-	Usage:   "Update voicemail settings for a phone number. You can also configure a custom\ngreeting by setting the `greeting` object: use `mode` `custom_greeting` together\nwith a `media_name` that points to an audio file uploaded through the Media\nStorage API, or `mode` `default` to use the standard system greeting.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Update voicemail settings for a phone number. You can also configure a custom\ngreeting by setting the `greeting` object: use `mode` `custom_greeting` together\nwith a `media_name` that points to an audio file uploaded through the Media\nStorage API, or `mode` `default` to use the standard system greeting.",
+	Description: "Update voicemail settings for a phone number. You can also configure a custom\ngreeting by setting the `greeting` object: use `mode` `custom_greeting` together\nwith a `media_name` that points to an audio file uploaded through the Media\nStorage API, or `mode` `default` to use the standard system greeting.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "phone-number-id",

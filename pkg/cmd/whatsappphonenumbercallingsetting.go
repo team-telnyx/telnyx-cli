@@ -15,9 +15,10 @@ import (
 )
 
 var whatsappPhoneNumbersCallingSettingsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the WhatsApp calling configuration for the specified phone number.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the WhatsApp calling configuration for the specified phone number.",
+	Description: "Returns the WhatsApp calling configuration for the specified phone number.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "phone-number",
@@ -30,9 +31,10 @@ var whatsappPhoneNumbersCallingSettingsRetrieve = cli.Command{
 }
 
 var whatsappPhoneNumbersCallingSettingsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Enables or disables WhatsApp calling for the specified phone number.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Enables or disables WhatsApp calling for the specified phone number.",
+	Description: "Enables or disables WhatsApp calling for the specified phone number.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "phone-number",

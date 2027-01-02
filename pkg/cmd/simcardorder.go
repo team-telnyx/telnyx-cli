@@ -15,9 +15,10 @@ import (
 )
 
 var simCardOrdersCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new order for physical SIM cards, including quantity and shipping\ndetails, and returns the created order.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new order for physical SIM cards, including quantity and shipping\ndetails, and returns the created order.",
+	Description: "Creates a new order for physical SIM cards, including quantity and shipping\ndetails, and returns the created order.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "address-id",
@@ -37,9 +38,10 @@ var simCardOrdersCreate = cli.Command{
 }
 
 var simCardOrdersRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Returns the details of a single SIM card order by its ID, including its status.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Returns the details of a single SIM card order by its ID, including its status.",
+	Description: "Returns the details of a single SIM card order by its ID, including its status.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -52,9 +54,10 @@ var simCardOrdersRetrieve = cli.Command{
 }
 
 var simCardOrdersList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Get all SIM card orders according to filters.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Get all SIM card orders according to filters.",
+	Description: "Get all SIM card orders according to filters.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",

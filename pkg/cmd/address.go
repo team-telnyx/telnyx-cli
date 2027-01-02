@@ -15,9 +15,10 @@ import (
 )
 
 var addressesCreate = cli.Command{
-	Name:    "create",
-	Usage:   "Creates a new address on your account from the provided details, for use with\nservices that require a physical address such as emergency calling and\nregulatory compliance.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a new address on your account from the provided details, for use with\nservices that require a physical address such as emergency calling and\nregulatory compliance.",
+	Description: "Creates a new address on your account from the provided details, for use with\nservices that require a physical address such as emergency calling and\nregulatory compliance.\n\nBy default, the new record is validated for emergency use at creation time. If\nthe address fails validation, no record is created and the request is rejected\nwith a 422 response; the `errors` array includes a suggested value for each\noffending field when one is available.\n\nSet `validate_address` to `false` to skip validation at creation, for example\nwhen the address was already validated with the Validate an address action. The\nrecord is then created without emergency validation: if it is not valid it will\nnot be able to be used for emergency services (such as a phone number's\nemergency address), and because address records cannot be updated, a new record\nhas to be created to correct it.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "business-name",
@@ -108,9 +109,10 @@ var addressesCreate = cli.Command{
 }
 
 var addressesRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieves the details of an existing address.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieves the details of an existing address.",
+	Description: "Retrieves the details of an existing address.\n\n### Get the emergency address for a phone number\n\nRetrieve the phone number first. If its `emergency_address_id` is set, use that\nvalue as the address ID for this request.\n\nSee\n[Retrieve a phone number](https://developers.telnyx.com/api-reference/phone-number-configurations/retrieve-a-phone-number).",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -123,9 +125,10 @@ var addressesRetrieve = cli.Command{
 }
 
 var addressesList = requestflag.WithInnerFlags(cli.Command{
-	Name:    "list",
-	Usage:   "Returns a paginated list of the addresses on your account, with support for\nfiltering and sorting.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a paginated list of the addresses on your account, with support for\nfiltering and sorting.",
+	Description: "Returns a paginated list of the addresses on your account, with support for\nfiltering and sorting.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[map[string]any]{
 			Name:      "filter",
@@ -177,9 +180,10 @@ var addressesList = requestflag.WithInnerFlags(cli.Command{
 })
 
 var addressesDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Permanently deletes the specified address from your account.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Permanently deletes the specified address from your account.",
+	Description: "Permanently deletes the specified address from your account.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

@@ -15,9 +15,10 @@ import (
 )
 
 var emailEventsList = cli.Command{
-	Name:    "list",
-	Usage:   "Lists account-level email events sorted oldest first by\n`occurred_at asc, id asc`. Each row contains a legacy email.-prefixed event_type\nand an additive canonical_event_type. Gateway rejection renders email.failed\nwith canonical email.gw_reject; ambiguous injection timeout renders\nemail.injection_timeout in both; MTA expiration renders email.bounced with\ncanonical email.expired. Message-scoped queued, sending, sandbox, cancelled, and\ndaily_limit_exceeded rows fan out per durable recipient with stable derived IDs\nmatching webhook delivery. Scheduled is the cardinality exception: account\npolling retains one message-scoped scheduled row with its stored event ID, while\nscheduled webhook publication fans out per recipient with derived IDs; reconcile\nscheduled events by message ID, event type, and occurrence time rather than\nevent UUID. Recipient-scoped stored rows retain their stored UUIDs across\npolling and webhook delivery. Legacy names are derived from stored rows; an\nAdminBounce row stored as failed renders email.failed in polling while its\nwebhook retains email.bounced, both with canonical email.failed.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Lists account-level email events sorted oldest first by\n`occurred_at asc, id asc`. Each row contains a legacy email.-prefixed event_type\nand an additive canonical_event_type. Gateway rejection renders email.failed\nwith canonical email.gw_reject; ambiguous injection timeout renders\nemail.injection_timeout in both; MTA expiration renders email.bounced with\ncanonical email.expired. Message-scoped queued, sending, sandbox, cancelled, and\ndaily_limit_exceeded rows fan out per durable recipient with stable derived IDs\nmatching webhook delivery. Scheduled is the cardinality exception: account\npolling retains one message-scoped scheduled row with its stored event ID, while\nscheduled webhook publication fans out per recipient with derived IDs; reconcile\nscheduled events by message ID, event type, and occurrence time rather than\nevent UUID. Recipient-scoped stored rows retain their stored UUIDs across\npolling and webhook delivery. Legacy names are derived from stored rows; an\nAdminBounce row stored as failed renders email.failed in polling while its\nwebhook retains email.bounced, both with canonical email.failed.",
+	Description: "Lists account-level email events sorted oldest first by\n`occurred_at asc, id asc`. Each row contains a legacy email.-prefixed event_type\nand an additive canonical_event_type. Gateway rejection renders email.failed\nwith canonical email.gw_reject; ambiguous injection timeout renders\nemail.injection_timeout in both; MTA expiration renders email.bounced with\ncanonical email.expired. Message-scoped queued, sending, sandbox, cancelled, and\ndaily_limit_exceeded rows fan out per durable recipient with stable derived IDs\nmatching webhook delivery. Scheduled is the cardinality exception: account\npolling retains one message-scoped scheduled row with its stored event ID, while\nscheduled webhook publication fans out per recipient with derived IDs; reconcile\nscheduled events by message ID, event type, and occurrence time rather than\nevent UUID. Recipient-scoped stored rows retain their stored UUIDs across\npolling and webhook delivery. Legacy names are derived from stored rows; an\nAdminBounce row stored as failed renders email.failed in polling while its\nwebhook retains email.bounced, both with canonical email.failed.\n\nIn non-interactive iterator output modes: Automatically fetches subsequent pages. Page size controls the size of each request; some pagination schemes also use an explicitly set size as the iteration limit, as noted below.\n\nUse --max-items to limit the total number of items in non-interactive iterator output modes.\n\n--format raw performs one request and ignores --max-items; it returns the response envelope.\n\nInteractive explore mode does not enforce these iteration limits.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "email-id",
@@ -60,9 +61,10 @@ var emailEventsList = cli.Command{
 }
 
 var emailEventsRetrieveStats = cli.Command{
-	Name:    "retrieve-stats",
-	Usage:   "Returns counts and rates for email events over a time range. The default start\ntime is 30 days ago.",
-	Suggest: true,
+	Name:        "retrieve-stats",
+	Usage:       "Returns counts and rates for email events over a time range. The default start\ntime is 30 days ago.",
+	Description: "Returns counts and rates for email events over a time range. The default start\ntime is 30 days ago.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[any]{
 			Name:      "from",

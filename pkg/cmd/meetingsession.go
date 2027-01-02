@@ -15,9 +15,10 @@ import (
 )
 
 var meetingSessionsCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Creates a meeting session and returns 201, or 200 for a replay. Use a unique\n`idempotency_key` per intended join and reuse the same key and request on\nretries. Reusing a key with a different join configuration or meeting URL can\nreturn 409 invalid_state. Always retry with the original request. The session\ncan pass through joining and waiting_for_admission before active. Optional\n`camera_image` input is write-only and applies when no assistant avatar takes\nprecedence. An ignored URL is not fetched. An effective URL source is resolved\nbefore bot creation; the source URL and image bytes are not returned in the\nsession response. Treat signed URLs as credentials. With\n`assistant.avatar: true`, the assistant is read before the bot is created: an\nassistant without a Telnyx avatar configured is rejected with 400\n`invalid_request` (message prefix `assistant_avatar_not_configured:`), an\nunknown assistant with 400 `invalid_request` (prefix `assistant_not_found:`),\nand a failed lookup with 503 `assistant_lookup_unavailable`; no bot is created\nin any of these cases.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Creates a meeting session and returns 201, or 200 for a replay. Use a unique\n`idempotency_key` per intended join and reuse the same key and request on\nretries. Reusing a key with a different join configuration or meeting URL can\nreturn 409 invalid_state. Always retry with the original request. The session\ncan pass through joining and waiting_for_admission before active. Optional\n`camera_image` input is write-only and applies when no assistant avatar takes\nprecedence. An ignored URL is not fetched. An effective URL source is resolved\nbefore bot creation; the source URL and image bytes are not returned in the\nsession response. Treat signed URLs as credentials. With\n`assistant.avatar: true`, the assistant is read before the bot is created: an\nassistant without a Telnyx avatar configured is rejected with 400\n`invalid_request` (message prefix `assistant_avatar_not_configured:`), an\nunknown assistant with 400 `invalid_request` (prefix `assistant_not_found:`),\nand a failed lookup with 503 `assistant_lookup_unavailable`; no bot is created\nin any of these cases.",
+	Description: "Creates a meeting session and returns 201, or 200 for a replay. Use a unique\n`idempotency_key` per intended join and reuse the same key and request on\nretries. Reusing a key with a different join configuration or meeting URL can\nreturn 409 invalid_state. Always retry with the original request. The session\ncan pass through joining and waiting_for_admission before active. Optional\n`camera_image` input is write-only and applies when no assistant avatar takes\nprecedence. An ignored URL is not fetched. An effective URL source is resolved\nbefore bot creation; the source URL and image bytes are not returned in the\nsession response. Treat signed URLs as credentials. With\n`assistant.avatar: true`, the assistant is read before the bot is created: an\nassistant without a Telnyx avatar configured is rejected with 400\n`invalid_request` (message prefix `assistant_avatar_not_configured:`), an\nunknown assistant with 400 `invalid_request` (prefix `assistant_not_found:`),\nand a failed lookup with 503 `assistant_lookup_unavailable`; no bot is created\nin any of these cases.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:     "meeting-url",
@@ -202,9 +203,10 @@ var meetingSessionsCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var meetingSessionsRetrieve = cli.Command{
-	Name:    "retrieve",
-	Usage:   "Retrieves a single meeting session by ID. A session that does not exist or that\nbelongs to a different account both return 404.",
-	Suggest: true,
+	Name:        "retrieve",
+	Usage:       "Retrieves a single meeting session by ID. A session that does not exist or that\nbelongs to a different account both return 404.",
+	Description: "Retrieves a single meeting session by ID. A session that does not exist or that\nbelongs to a different account both return 404.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -217,9 +219,10 @@ var meetingSessionsRetrieve = cli.Command{
 }
 
 var meetingSessionsUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Updates mutable properties of a meeting session. Only sessions in the scheduled\nstate can be updated; any other state returns 409 with the invalid_state error\ncode. All request fields are optional, and an empty object is a valid no-op\nupdate. Calendar-controlled Google Meet and Teams sessions return 409\ncalendar_managed; change the event instead. A conflicting pending edit returns\n409 edit_in_progress. On a timeout or 503, read the session and retry the same\nchanges.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Updates mutable properties of a meeting session. Only sessions in the scheduled\nstate can be updated; any other state returns 409 with the invalid_state error\ncode. All request fields are optional, and an empty object is a valid no-op\nupdate. Calendar-controlled Google Meet and Teams sessions return 409\ncalendar_managed; change the event instead. A conflicting pending edit returns\n409 edit_in_progress. On a timeout or 503, read the session and retry the same\nchanges.",
+	Description: "Updates mutable properties of a meeting session. Only sessions in the scheduled\nstate can be updated; any other state returns 409 with the invalid_state error\ncode. All request fields are optional, and an empty object is a valid no-op\nupdate. Calendar-controlled Google Meet and Teams sessions return 409\ncalendar_managed; change the event instead. A conflicting pending edit returns\n409 edit_in_progress. On a timeout or 503, read the session and retry the same\nchanges.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -242,9 +245,10 @@ var meetingSessionsUpdate = cli.Command{
 }
 
 var meetingSessionsList = cli.Command{
-	Name:    "list",
-	Usage:   "Returns a list of meeting sessions, optionally filtered by status. List items\nomit assistant.dynamic_variables and recording_export. Some items include\nremote_state_observed_at; retrieve the individual session for current state.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "Returns a list of meeting sessions, optionally filtered by status. List items\nomit assistant.dynamic_variables and recording_export. Some items include\nremote_state_observed_at; retrieve the individual session for current state.",
+	Description: "Returns a list of meeting sessions, optionally filtered by status. List items\nomit assistant.dynamic_variables and recording_export. Some items include\nremote_state_observed_at; retrieve the individual session for current state.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "status",
@@ -257,9 +261,10 @@ var meetingSessionsList = cli.Command{
 }
 
 var meetingSessionsDelete = cli.Command{
-	Name:    "delete",
-	Usage:   "Stops a meeting session without deleting its persisted record. Scheduled bots\nare cancelled, while bots that are joining or active are asked to leave. The\npersisted meeting session record remains available. A successful response can\nreport leaving while departure is pending. Poll until ended, failed, or\nadmission_denied. Exported Storage objects are unaffected.",
-	Suggest: true,
+	Name:        "delete",
+	Usage:       "Stops a meeting session without deleting its persisted record. Scheduled bots\nare cancelled, while bots that are joining or active are asked to leave. The\npersisted meeting session record remains available. A successful response can\nreport leaving while departure is pending. Poll until ended, failed, or\nadmission_denied. Exported Storage objects are unaffected.",
+	Description: "Stops a meeting session without deleting its persisted record. Scheduled bots\nare cancelled, while bots that are joining or active are asked to leave. The\npersisted meeting session record remains available. A successful response can\nreport leaving while departure is pending. Poll until ended, failed, or\nadmission_denied. Exported Storage objects are unaffected.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -272,9 +277,10 @@ var meetingSessionsDelete = cli.Command{
 }
 
 var meetingSessionsDeleteRecordingMedia = cli.Command{
-	Name:    "delete-recording-media",
-	Usage:   "Irreversibly requests deletion of the aggregate recording media for the session.\nThe operation retains the Telnyx-local Meeting session, transcript segments,\nevents, artifacts, and usage records. It is separate from\n`DELETE /meeting_sessions/{id}`, which stops or cancels participation without\ndeleting the persisted session. A missing/foreign session returns 404; a\ndeletion request whose outcome is unknown returns 502. Customer Storage exports\ndo not support this operation (422 unsupported_capability); delete the exported\nobject through Storage instead. Stopping a session does not delete an exported\nobject.",
-	Suggest: true,
+	Name:        "delete-recording-media",
+	Usage:       "Irreversibly requests deletion of the aggregate recording media for the session.\nThe operation retains the Telnyx-local Meeting session, transcript segments,\nevents, artifacts, and usage records. It is separate from\n`DELETE /meeting_sessions/{id}`, which stops or cancels participation without\ndeleting the persisted session. A missing/foreign session returns 404; a\ndeletion request whose outcome is unknown returns 502. Customer Storage exports\ndo not support this operation (422 unsupported_capability); delete the exported\nobject through Storage instead. Stopping a session does not delete an exported\nobject.",
+	Description: "Irreversibly requests deletion of the aggregate recording media for the session.\nThe operation retains the Telnyx-local Meeting session, transcript segments,\nevents, artifacts, and usage records. It is separate from\n`DELETE /meeting_sessions/{id}`, which stops or cancels participation without\ndeleting the persisted session. A missing/foreign session returns 404; a\ndeletion request whose outcome is unknown returns 502. Customer Storage exports\ndo not support this operation (422 unsupported_capability); delete the exported\nobject through Storage instead. Stopping a session does not delete an exported\nobject.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -287,9 +293,10 @@ var meetingSessionsDeleteRecordingMedia = cli.Command{
 }
 
 var meetingSessionsDeleteTranscript = cli.Command{
-	Name:    "delete-transcript",
-	Usage:   "Irreversibly deletes the transcript of a meeting session: every transcript\nsegment, and the transcript.segment entries in the session's event history. The\nsession must have reached a terminal status and its transcript must be finalized\n(transcript.completed emitted); otherwise the request returns 409 invalid_state.\nA session that ended before the bot joined returns 200 with nothing to delete.\nThe call is idempotent: repeating it returns 200 with the original\ntranscript_deleted_at and segments_deleted 0. Afterwards the session carries\ntranscript_deleted_at, a transcript.deleted event is emitted, GET\n/meeting_sessions/{id}/transcript returns an empty list, and POST\n/meeting_sessions/{id}/artifacts returns 409 transcript_deleted. Artifacts\ngenerated before the deletion, webhook payloads already delivered, and\nrecordings are not deleted. A missing or foreign session returns 404.",
-	Suggest: true,
+	Name:        "delete-transcript",
+	Usage:       "Irreversibly deletes the transcript of a meeting session: every transcript\nsegment, and the transcript.segment entries in the session's event history. The\nsession must have reached a terminal status and its transcript must be finalized\n(transcript.completed emitted); otherwise the request returns 409 invalid_state.\nA session that ended before the bot joined returns 200 with nothing to delete.\nThe call is idempotent: repeating it returns 200 with the original\ntranscript_deleted_at and segments_deleted 0. Afterwards the session carries\ntranscript_deleted_at, a transcript.deleted event is emitted, GET\n/meeting_sessions/{id}/transcript returns an empty list, and POST\n/meeting_sessions/{id}/artifacts returns 409 transcript_deleted. Artifacts\ngenerated before the deletion, webhook payloads already delivered, and\nrecordings are not deleted. A missing or foreign session returns 404.",
+	Description: "Irreversibly deletes the transcript of a meeting session: every transcript\nsegment, and the transcript.segment entries in the session's event history. The\nsession must have reached a terminal status and its transcript must be finalized\n(transcript.completed emitted); otherwise the request returns 409 invalid_state.\nA session that ended before the bot joined returns 200 with nothing to delete.\nThe call is idempotent: repeating it returns 200 with the original\ntranscript_deleted_at and segments_deleted 0. Afterwards the session carries\ntranscript_deleted_at, a transcript.deleted event is emitted, GET\n/meeting_sessions/{id}/transcript returns an empty list, and POST\n/meeting_sessions/{id}/artifacts returns 409 transcript_deleted. Artifacts\ngenerated before the deletion, webhook payloads already delivered, and\nrecordings are not deleted. A missing or foreign session returns 404.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -302,9 +309,10 @@ var meetingSessionsDeleteTranscript = cli.Command{
 }
 
 var meetingSessionsRetrieveEvents = cli.Command{
-	Name:    "retrieve-events",
-	Usage:   "Returns stored events ordered by ascending `seq`. To continue, pass the last\nreturned item's `seq` as `after`. An empty page means no later stored events\nexisted at read time; this operation returns no separate next-page cursor.\nDefault `limit` is 100 and maximum is 1,000.",
-	Suggest: true,
+	Name:        "retrieve-events",
+	Usage:       "Returns stored events ordered by ascending `seq`. To continue, pass the last\nreturned item's `seq` as `after`. An empty page means no later stored events\nexisted at read time; this operation returns no separate next-page cursor.\nDefault `limit` is 100 and maximum is 1,000.",
+	Description: "Returns stored events ordered by ascending `seq`. To continue, pass the last\nreturned item's `seq` as `after`. An empty page means no later stored events\nexisted at read time; this operation returns no separate next-page cursor.\nDefault `limit` is 100 and maximum is 1,000.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -329,9 +337,10 @@ var meetingSessionsRetrieveEvents = cli.Command{
 }
 
 var meetingSessionsRetrieveMeeting = cli.Command{
-	Name:    "retrieve-meeting",
-	Usage:   "Returns the meeting title and timing for a session, a participant list with one\nentry per participant ID, and the ordered join and leave events. Available while\nthe meeting is live and after it has ended. The bot itself is not listed, and\nthe transcript is not included. `participants[].id` matches `participant_id` on\ntranscript segments.",
-	Suggest: true,
+	Name:        "retrieve-meeting",
+	Usage:       "Returns the meeting title and timing for a session, a participant list with one\nentry per participant ID, and the ordered join and leave events. Available while\nthe meeting is live and after it has ended. The bot itself is not listed, and\nthe transcript is not included. `participants[].id` matches `participant_id` on\ntranscript segments.",
+	Description: "Returns the meeting title and timing for a session, a participant list with one\nentry per participant ID, and the ordered join and leave events. Available while\nthe meeting is live and after it has ended. The bot itself is not listed, and\nthe transcript is not included. `participants[].id` matches `participant_id` on\ntranscript segments.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -344,9 +353,10 @@ var meetingSessionsRetrieveMeeting = cli.Command{
 }
 
 var meetingSessionsRetrieveRecordings = cli.Command{
-	Name:    "retrieve-recordings",
-	Usage:   "Retrieve recording export status. Customer Storage exports include\nrecording_export with the bucket, region, key and pending/exported/failed\nstatus, or null when no reference is available. The data array is empty for\nthese exports. Download or share the object using the Storage API once its\nstatus is exported. Zoom recordings and existing Google Meet or Teams recordings\nheld by the Meeting service continue returning temporary download links in data\nthrough this same endpoint and session ID. Those recordings do not require\nStorage setup or migration. Refresh this endpoint when a link expires. Select\nthe download method from the returned fields, not the platform alone. Sessions\ncreated with recording_retention also return a retention object with the\nautomatic deletion state. recording_export keeps reporting exported after the\nrecording has been deleted; read retention.status.",
-	Suggest: true,
+	Name:        "retrieve-recordings",
+	Usage:       "Retrieve recording export status. Customer Storage exports include\nrecording_export with the bucket, region, key and pending/exported/failed\nstatus, or null when no reference is available. The data array is empty for\nthese exports. Download or share the object using the Storage API once its\nstatus is exported. Zoom recordings and existing Google Meet or Teams recordings\nheld by the Meeting service continue returning temporary download links in data\nthrough this same endpoint and session ID. Those recordings do not require\nStorage setup or migration. Refresh this endpoint when a link expires. Select\nthe download method from the returned fields, not the platform alone. Sessions\ncreated with recording_retention also return a retention object with the\nautomatic deletion state. recording_export keeps reporting exported after the\nrecording has been deleted; read retention.status.",
+	Description: "Retrieve recording export status. Customer Storage exports include\nrecording_export with the bucket, region, key and pending/exported/failed\nstatus, or null when no reference is available. The data array is empty for\nthese exports. Download or share the object using the Storage API once its\nstatus is exported. Zoom recordings and existing Google Meet or Teams recordings\nheld by the Meeting service continue returning temporary download links in data\nthrough this same endpoint and session ID. Those recordings do not require\nStorage setup or migration. Refresh this endpoint when a link expires. Select\nthe download method from the returned fields, not the platform alone. Sessions\ncreated with recording_retention also return a retention object with the\nautomatic deletion state. recording_export keeps reporting exported after the\nrecording has been deleted; read retention.status.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",
@@ -359,9 +369,10 @@ var meetingSessionsRetrieveRecordings = cli.Command{
 }
 
 var meetingSessionsRetrieveTranscript = cli.Command{
-	Name:    "retrieve-transcript",
-	Usage:   "Returns transcript segments ordered by ascending seq. Default limit is 100,\nmaximum 1000. Continue with after=meta.next_after. On an empty page,\nmeta.next_after preserves a positive supplied after cursor, or is null when no\npositive cursor was supplied. wait_seconds holds an empty read for up to 25\nseconds; a timeout still returns 200. After the transcript has been deleted,\nthis operation returns 200 with an empty list. Each segment carries\n`participant_id`, the ID of the participant who spoke.",
-	Suggest: true,
+	Name:        "retrieve-transcript",
+	Usage:       "Returns transcript segments ordered by ascending seq. Default limit is 100,\nmaximum 1000. Continue with after=meta.next_after. On an empty page,\nmeta.next_after preserves a positive supplied after cursor, or is null when no\npositive cursor was supplied. wait_seconds holds an empty read for up to 25\nseconds; a timeout still returns 200. After the transcript has been deleted,\nthis operation returns 200 with an empty list. Each segment carries\n`participant_id`, the ID of the participant who spoke.",
+	Description: "Returns transcript segments ordered by ascending seq. Default limit is 100,\nmaximum 1000. Continue with after=meta.next_after. On an empty page,\nmeta.next_after preserves a positive supplied after cursor, or is null when no\npositive cursor was supplied. wait_seconds holds an empty read for up to 25\nseconds; a timeout still returns 200. After the transcript has been deleted,\nthis operation returns 200 with an empty list. Each segment carries\n`participant_id`, the ID of the participant who spoke.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "id",

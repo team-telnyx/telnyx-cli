@@ -15,9 +15,10 @@ import (
 )
 
 var dirReferencesCreate = requestflag.WithInnerFlags(cli.Command{
-	Name:    "create",
-	Usage:   "Submit the two business references and one financial reference for a DIR.",
-	Suggest: true,
+	Name:        "create",
+	Usage:       "Submit the two business references and one financial reference for a DIR.",
+	Description: "Submit the two business references and one financial reference for a DIR.\n\nReferences (two business references and one financial reference) are needed only\nif the documents uploaded with the DIR don't already prove the business is\nlegitimate and financially stable. Any one of these is enough proof: audited or\ncertified financial statements (uploaded as `other`, with a description), a\ncommercial credit report (uploaded as `business_credit_report`), or references.\nTelnyx reviewers decide during vetting whether your documents are enough.\n\nReferences can't be changed while the DIR is `verified`. Update the DIR first,\nwhich returns it to draft.\n\nThe request body carries exactly two business references plus one financial\nreference. The first submission stores them and returns `201`. Resubmitting\nreturns `200`: identical values are simply confirmed and nothing is written,\nwhile changed values replace those references.\n\nA replaced reference's pending verification call is cancelled and its dial-in\ncode stops working, and the replacement contact is emailed fresh scheduling\ndetails. References whose details did not change keep their existing call, code,\nand the notice already sent to them.\n\nThe response always echoes the stored references in the same shape as the GET.\n\nWho qualifies: the two business references confirm the company's reputation and\noperations. Each should be a senior contact at an organization the business\nworks with, such as a vendor, partner, or client: a C-suite executive (CEO, CFO,\nCTO, COO), an owner or founder as reflected in the company's corporate records,\nor a senior manager, director, or executive. The financial reference confirms\nthe company pays its bills and should be a licensed certified public accountant\n(CPA) the company uses, a contact at a bank or financial institution that has a\nrelationship with the company, or a reasonable alternative banking or financial\nreference.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "dir-id",
@@ -117,9 +118,10 @@ var dirReferencesCreate = requestflag.WithInnerFlags(cli.Command{
 })
 
 var dirReferencesUpdate = cli.Command{
-	Name:    "update",
-	Usage:   "Partially update one reference, addressed by the DIR id plus the reference's\ntype (business or financial) and slot.",
-	Suggest: true,
+	Name:        "update",
+	Usage:       "Partially update one reference, addressed by the DIR id plus the reference's\ntype (business or financial) and slot.",
+	Description: "Partially update one reference, addressed by the DIR id plus the reference's\ntype (business or financial) and slot.\n\nCosmetic fields (full name, job title, organization, relationship, email) are\nalways editable. The phone number and timezone may only be changed while a\nscheduled call has not yet been dialed; if a call is in progress or all attempts\nare complete, those fields are locked. Changing the timezone reschedules any\npending call into the new local calling window.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "dir-id",
@@ -178,9 +180,10 @@ var dirReferencesUpdate = cli.Command{
 }
 
 var dirReferencesList = cli.Command{
-	Name:    "list",
-	Usage:   "List the business and financial references submitted for a DIR.",
-	Suggest: true,
+	Name:        "list",
+	Usage:       "List the business and financial references submitted for a DIR.",
+	Description: "List the business and financial references submitted for a DIR.\n\nReturns the two business references (slots 1 and 2) followed by the single\nfinancial reference. Each entry carries its `ref_type` and `slot`, which\ntogether address the reference when updating it, alongside the details supplied\nwhen it was submitted (name, title, organization, relationship, phone, email,\ntimezone). No internal identifiers are exposed. Returns an empty list when no\nreferences were submitted.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "dir-id",

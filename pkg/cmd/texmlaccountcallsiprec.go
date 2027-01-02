@@ -15,9 +15,10 @@ import (
 )
 
 var texmlAccountsCallsSiprecSiprecSidJson = cli.Command{
-	Name:    "siprec-sid-json",
-	Usage:   "Updates siprec session identified by siprec_sid.",
-	Suggest: true,
+	Name:        "siprec-sid-json",
+	Usage:       "Updates siprec session identified by siprec_sid.",
+	Description: "Updates siprec session identified by siprec_sid.",
+	Suggest:     true,
 	Flags: []cli.Flag{
 		&requestflag.Flag[string]{
 			Name:      "account-sid",
