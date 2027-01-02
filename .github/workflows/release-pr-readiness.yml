@@ -1,15 +1,10 @@
 name: Exact-head release PR readiness
 
+# Actions policy 30574 allows only these two events.
 on:
   pull_request_target:
     branches: [main]
     types: [opened, reopened, synchronize, ready_for_review]
-  workflow_run:
-    workflows: [CI, CodeQL, Release Doctor, Release PR Guard]
-    types: [completed]
-    branches: ['release-please--**']
-  schedule:
-    - cron: '13,43 * * * *'
   workflow_dispatch:
     inputs:
       pr_number:
@@ -32,8 +27,8 @@ jobs:
   resolve:
     if: >-
       github.ref == 'refs/heads/main' && github.event.repository.default_branch == 'main' &&
-      (github.event_name == 'schedule' || github.event_name == 'workflow_run' ||
-       github.event_name == 'workflow_dispatch' || github.event.pull_request.state == 'open')
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'pull_request_target' && github.event.pull_request.state == 'open'))
     runs-on: ubuntu-latest
     # Commit statuses belong to a SHA, not a PR. Queue initializers with
     # final writers so a later wakeup cannot displace pending publication.
@@ -44,7 +39,6 @@ jobs:
     outputs:
       matrix: ${{ steps.candidate.outputs.matrix }}
     env:
-      RUN_HEAD: ${{ github.event.workflow_run.head_sha }}
       EVENT_NAME: ${{ github.event_name }}
       EVENT_PR_NUMBER: ${{ github.event.pull_request.number }}
       EVENT_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
@@ -58,25 +52,7 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$GITHUB_REF" == refs/heads/main ]] || exit 0
-          if [[ "$EVENT_NAME" == schedule || "$EVENT_NAME" == workflow_run ]]; then
-            if [[ "$EVENT_NAME" == workflow_run ]]; then
-              [[ "$RUN_HEAD" =~ ^[0-9a-f]{40}$ ]] || exit 0
-            fi
-            # Completion is a wakeup only, never evidence of a passing check.
-            matrix=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls?state=open&base=main&per_page=100" |
-              jq -c --arg repo "$GITHUB_REPOSITORY" --arg sha "$RUN_HEAD" '
-                [ .[][] | select(.state == "open" and .base.ref == "main" and .head.repo.full_name == $repo and
-                  (.head.ref | strings | startswith("release-please--")) and
-                  (.head.sha | strings | length == 40 and test("^[0-9a-f]{40}$")) and
-                  (.number | numbers | . > 0 and . == floor) and
-                  ($sha == "" or .head.sha == $sha)) |
-                  {pr_number: .number, head_sha: .head.sha} ] | unique | group_by(.head_sha) |
-                # Zero is conflict-only: never attest or select an arbitrary owner.
-                map(if length == 1 then .[0] else {head_sha: .[0].head_sha, pr_number: 0} end)')
-            [[ "$matrix" != '[]' ]] || exit 0
-            echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
-            exit 0
-          elif [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+          if [[ "$EVENT_NAME" == workflow_dispatch ]]; then
             PR_NUMBER="$INPUT_PR_NUMBER"
             HEAD_SHA="$INPUT_EXPECTED_HEAD"
           else
@@ -125,7 +101,7 @@ jobs:
             --raw-field description='Not a Release Please PR; provenance gate not applicable'
 
       - name: Mark release provenance pending
-        if: steps.candidate.outputs.candidate == 'true' && github.event_name != 'schedule' && github.event_name != 'workflow_run'
+        if: steps.candidate.outputs.candidate == 'true'
         env:
           HEAD_SHA: ${{ steps.candidate.outputs.head_sha }}
         run: |
@@ -164,22 +140,20 @@ jobs:
           PHASE: preflight
         run: &validate_head |
           set -euo pipefail
-          [[ "$PR_NUMBER" =~ ^(0|[1-9][0-9]*)$ && "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ && "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]] || exit 1
           owners=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls?state=open&base=main&per_page=100" |
             jq -r --arg sha "$HEAD_SHA" --arg repo "$GITHUB_REPOSITORY" --argjson number "$PR_NUMBER" '
               [.[][] | select(.state == "open" and .base.ref == "main" and .head.sha == $sha and
                 .head.repo.full_name == $repo and (.head.ref | startswith("release-please--"))) | .number] |
-              unique | if length > 1 and ($number == 0 or index($number) != null) then "conflict"
-              elif . == [$number] and $number > 0 then "sole" else "stale" end')
+              unique | if length > 1 and index($number) != null then "conflict"
+              elif . == [$number] then "sole" else "stale" end')
           [[ "$owners" != stale ]] || exit 0
           [[ "$owners" == sole ]] || OUTCOME=failure
-          if [[ "$PR_NUMBER" != 0 ]]; then
-            pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER")
-            jq -e --arg repo "$GITHUB_REPOSITORY" --arg sha "$HEAD_SHA" --argjson number "$PR_NUMBER" '
-              .number == $number and .state == "open" and .base.ref == "main" and .head.sha == $sha and
-              .head.repo.full_name == $repo and (.head.ref | startswith("release-please--"))
-            ' <<< "$pr" >/dev/null || exit 0
-          fi
+          pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER")
+          jq -e --arg repo "$GITHUB_REPOSITORY" --arg sha "$HEAD_SHA" --argjson number "$PR_NUMBER" '
+            .number == $number and .state == "open" and .base.ref == "main" and .head.sha == $sha and
+            .head.repo.full_name == $repo and (.head.ref | startswith("release-please--"))
+          ' <<< "$pr" >/dev/null || exit 0
           # A queued wakeup may outlive the pending status or its deadline.
           window=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/commits/$HEAD_SHA/statuses?per_page=100" |
             jq -r '[.[][] | select(.context == "release-provenance")][0] |
@@ -193,7 +167,7 @@ jobs:
             exit 0
           fi
           if [[ "$OUTCOME" == success && "$window" == pending && "$RESULT" == waiting ]]; then
-            echo 'Still waiting for required checks; keep provenance pending.'
+            echo "::warning::Release provenance remains pending. After required checks finish, run this workflow on main with pr_number=$PR_NUMBER and expected_head=$HEAD_SHA."
             exit 0
           fi
           if [[ "$OUTCOME" == success && "$window" == pending && "$RESULT" == ready ]]; then
